@@ -1,0 +1,25 @@
+// Offline-Cache für die Lehrbuch-App. Wird von build_app.py erzeugt.
+const CACHE = "lehrbuch-2503b66a72";
+const DATEIEN = ["./", "app.css", "app.js", "audio/L01_T01_Dialog.mp3", "audio/L01_T02_Dialog.mp3", "audio/L01_T03_Vokabeln.mp3", "audio/L01_T04_Lesetext.mp3", "audio/L01_T05_Grammatik.mp3", "audio/L01_T06_Hoeruebung.mp3", "audio/L02_T01_Dialog.mp3", "audio/L02_T02_Dialog.mp3", "audio/L02_T03_Vokabeln.mp3", "audio/L02_T04_Lesetext.mp3", "audio/L02_T05_Grammatik.mp3", "audio/L02_T06_Hoeruebung.mp3", "audio/L03_T01_Dialog.mp3", "audio/L03_T02_Dialog.mp3", "audio/L03_T03_Vokabeln.mp3", "audio/L03_T04_Lesetext.mp3", "audio/L03_T05_Grammatik.mp3", "audio/L03_T06_Hoeruebung.mp3", "audio/L04_T01_Dialog.mp3", "audio/L04_T02_Dialog.mp3", "audio/L04_T03_Vokabeln.mp3", "audio/L04_T04_Lesetext.mp3", "audio/L04_T05_Grammatik.mp3", "audio/L04_T06_Hoeruebung.mp3", "audio/L05_T01_Dialog.mp3", "audio/L05_T02_Dialog.mp3", "audio/L05_T03_Vokabeln.mp3", "audio/L05_T04_Lesetext.mp3", "audio/L05_T05_Grammatik.mp3", "audio/L05_T06_Hoeruebung.mp3", "audio/L06_T01_Dialog.mp3", "audio/L06_T02_Dialog.mp3", "audio/L06_T03_Vokabeln.mp3", "audio/L06_T04_Lesetext.mp3", "audio/L06_T05_Grammatik.mp3", "audio/L06_T06_Hoeruebung.mp3", "audio/L07_T01_Dialog.mp3", "audio/L07_T02_Dialog.mp3", "audio/L07_T03_Vokabeln.mp3", "audio/L07_T04_Lesetext.mp3", "audio/L07_T05_Grammatik.mp3", "audio/L07_T06_Hoeruebung.mp3", "audio/L08_T01_Dialog.mp3", "audio/L08_T02_Dialog.mp3", "audio/L08_T03_Vokabeln.mp3", "audio/L08_T04_Lesetext.mp3", "audio/L08_T05_Grammatik.mp3", "audio/L08_T06_Hoeruebung.mp3", "audio/L09_T01_Dialog.mp3", "audio/L09_T02_Dialog.mp3", "audio/L09_T03_Vokabeln.mp3", "audio/L09_T04_Lesetext.mp3", "audio/L09_T05_Grammatik.mp3", "audio/L09_T06_Hoeruebung.mp3", "audio/L10_T01_Dialog.mp3", "audio/L10_T02_Dialog.mp3", "audio/L10_T03_Vokabeln.mp3", "audio/L10_T04_Lesetext.mp3", "audio/L10_T05_Grammatik.mp3", "audio/L10_T06_Hoeruebung.mp3", "audio/L11_T01_Dialog.mp3", "audio/L11_T02_Dialog.mp3", "audio/L11_T03_Vokabeln.mp3", "audio/L11_T04_Lesetext.mp3", "audio/L11_T05_Grammatik.mp3", "audio/L11_T06_Hoeruebung.mp3", "audio/L12_T01_Dialog.mp3", "audio/L12_T02_Dialog.mp3", "audio/L12_T03_Vokabeln.mp3", "audio/L12_T04_Lesetext.mp3", "audio/L12_T05_Grammatik.mp3", "audio/L12_T06_Hoeruebung.mp3", "audio/L13_T01_Dialog.mp3", "audio/L13_T02_Dialog.mp3", "audio/L13_T03_Vokabeln.mp3", "audio/L13_T04_Lesetext.mp3", "audio/L13_T05_Grammatik.mp3", "audio/L13_T06_Hoeruebung.mp3", "audio/L14_T01_Dialog.mp3", "audio/L14_T02_Dialog.mp3", "audio/L14_T03_Vokabeln.mp3", "audio/L14_T04_Lesetext.mp3", "audio/L14_T05_Grammatik.mp3", "audio/L14_T06_Hoeruebung.mp3", "audio/L15_T01_Dialog.mp3", "audio/L15_T02_Dialog.mp3", "audio/L15_T03_Vokabeln.mp3", "audio/L15_T04_Lesetext.mp3", "audio/L15_T05_Grammatik.mp3", "audio/L15_T06_Hoeruebung.mp3", "audio/L16_T01_Dialog.mp3", "audio/L16_T02_Dialog.mp3", "audio/L16_T03_Vokabeln.mp3", "audio/L16_T04_Lesetext.mp3", "audio/L16_T05_Grammatik.mp3", "audio/L16_T06_Hoeruebung.mp3", "audio/L17_T01_Dialog.mp3", "audio/L17_T02_Dialog.mp3", "audio/L17_T03_Vokabeln.mp3", "audio/L17_T04_Lesetext.mp3", "audio/L17_T05_Grammatik.mp3", "audio/L17_T06_Hoeruebung.mp3", "audio/L18_T01_Dialog.mp3", "audio/L18_T02_Dialog.mp3", "audio/L18_T03_Vokabeln.mp3", "audio/L18_T04_Lesetext.mp3", "audio/L18_T05_Grammatik.mp3", "audio/L18_T06_Hoeruebung.mp3", "audio/L19_T01_Dialog.mp3", "audio/L19_T02_Dialog.mp3", "audio/L19_T03_Vokabeln.mp3", "audio/L19_T04_Lesetext.mp3", "audio/L19_T05_Grammatik.mp3", "audio/L19_T06_Hoeruebung.mp3", "audio/L20_T01_Dialog.mp3", "audio/L20_T02_Dialog.mp3", "audio/L20_T03_Vokabeln.mp3", "audio/L20_T04_Lesetext.mp3", "audio/L20_T05_Grammatik.mp3", "audio/L20_T06_Hoeruebung.mp3", "fonts/shs-300.woff2", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "manifest.json"];
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
+  // Audio: Range-Anfragen aus dem Cache bedienen (Safari braucht 206 zum Spulen)
+  const range = e.request.headers.get("range");
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(async r => {
+    if (!r) return fetch(e.request);
+    if (!range) return r;
+    const buf = await r.arrayBuffer();
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    const start = m && m[1] ? +m[1] : 0, end = m && m[2] ? +m[2] : buf.byteLength - 1;
+    return new Response(buf.slice(start, end + 1), {status: 206, headers: {
+      "Content-Type": r.headers.get("Content-Type") || "audio/mpeg",
+      "Content-Range": `bytes ${start}-${end}/${buf.byteLength}`,
+      "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes"}});
+  }));
+});

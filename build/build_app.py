@@ -1,0 +1,340 @@
+"""Lehrbuch als mobile Web-App (PWA) bauen.
+Aufruf: python3 -I build_app.py [AUSGABE]   (Standard: ./dist neben diesem Skript)
+Liest: ../lehrbuch/src (buch.yaml, lektionen/lNN.yaml, pinyin_tools.py, fonts) und ../lehrbuch/audio/LNN.
+Braucht: pyyaml, pypinyin, fonttools, brotli, pillow, ffmpeg.
+Gebaut werden die Lektionen in LEKTIONEN."""
+import os, re, sys, json, html, shutil, subprocess, hashlib, yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, "lehrbuch", "src")
+AUDIO = os.path.join(ROOT, "lehrbuch", "audio")
+WEB = os.path.join(HERE, "web")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist")
+LEKTIONEN = list(range(1, 21))
+
+sys.path.insert(0, SRC)
+from pinyin_tools import pinyin as PY, aussprache, FEHLEND  # noqa: E402
+
+E = html.escape
+HZ = r"[\u3400-\u9fff][\u3400-\u9fff\u3000-\u303f\uff00-\uffef…]*"
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+PYW = re.compile(r"^\s*\(?\s*[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü' ]*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]")
+
+
+def md(s, py=True):
+    """**fett**, *kursiv*, Absätze; Hanzi-Läufe bekommen Pinyin dahinter (außer es steht schon da)."""
+    s = E(s.strip())
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\*(.+?)\*", r"<i>\1</i>", s)
+
+    def rep(m):
+        z = m.group(0)
+        rest = re.sub(r"^(</[bi]>)+", "", m.string[m.end():])
+        rest = re.sub(r"^-[^\s(]*\s*(?=\()", "", rest)  # „把-Satz (bǎ)“: Pinyin steht schon in Klammern
+        p = "" if (not py or PYW.match(rest)) else f'<span class="pyi">{E(PY(z))}</span>'
+        return f'<span class="zh">{z}</span>{p}'
+    s = re.sub(HZ, rep, s)
+    return "".join(f"<p>{p}</p>" for p in s.split("\n\n")) if "\n\n" in s else s
+
+
+def zhb(s, cls=""):
+    """Hanzi-Zeile mit Pinyin-Zeile darunter."""
+    return f'<span class="zl {cls}"><span class="zh">{E(s)}</span><span class="py">{E(PY(s))}</span></span>'
+
+
+def ist_zh(c):
+    return bool(re.match(HZ, c.strip()) or re.match(r"^[✗✓]\s*[\u3400-\u9fff]", c.strip()))
+
+
+def zelle(c):
+    return zhb(c) if ist_zh(c) else md(c)
+
+
+def saetze(text):
+    return [x for x in re.findall(r"[^。！？]+[。！？]?", text.strip()) if x.strip()]
+
+
+# ---------- Audio-Zeitmarken (Satzanfänge über Stille-Erkennung) ----------
+def satzanfaenge(mp3, n, min_pause):
+    r = subprocess.run(["ffmpeg", "-i", mp3, "-af", f"silencedetect=n=-40dB:d={min_pause}", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+    if len(ends) < n:
+        print(f"WARNUNG {os.path.basename(mp3)}: {len(ends)} Pausen gefunden, {n} erwartet – keine Satzsprünge")
+        return None
+    return [round(max(0, t - 0.15), 2) for t in ends[:n]]
+
+
+# ---------- Lektion rendern ----------
+def hoerteil(L):
+    if L.get("hoerteil"):
+        return L["hoerteil"]
+    hu = next((u for u in L["uebungen"] if u["typ"] == "hoeren"), None)
+    nr = next((i for i, u in enumerate(L["uebungen"], 1) if u["typ"] == "hoeren"), 4)
+    return ([{"track": d["track"], "titel": f"Dialog {i}: {d['titel'].split('：')[-1]}"} for i, d in enumerate(L["dialoge"], 1)]
+            + [{"track": 3, "titel": "Vokabeln zum Nachsprechen"}, {"track": L["lesetext"]["track"], "titel": f"Lesetext: {L['lesetext']['titel']}"},
+               {"track": 5, "titel": "Grammatik: Beispielsätze zum Nachsprechen"},
+               {"track": hu["track"] if hu else 6, "titel": f"Hörübung (Übung {nr})"}])
+
+
+def lektion(L, tracks):
+    n = L["nr"]
+    sek = []  # (id, label, html)
+
+    def h2(zh, de, track=None):
+        b = f'<button class="tbtn" data-track="{track}" aria-label="Audio abspielen">{PLAY}</button>' if track else ""
+        return f'<h2>{zhb(zh)}<span class="h2de">{E(de)}</span>{b}</h2>'
+
+    # Kopf
+    ziele = "".join(f"<li>{md(z)}</li>" for z in L["lernziele"])
+    kopf = f"""<header class="lkopf"><div class="lk">Lektion {n} · {E(L['block'])}</div>
+<h1 class="zh">{E(L['titel_zh'])}</h1><div class="py">{E(L['titel_py'])}</div><div class="de">{E(L['titel_de'])}</div>
+<div class="ziele"><b>Lernziele</b><ul>{ziele}</ul></div></header>"""
+
+    # Dialoge
+    for i, d in enumerate(L["dialoge"], 1):
+        t = d["track"]
+        zeiten = tracks.get(t, {}).get("zeilen")
+        o = [h2(d["titel"].split("：")[-1], d["titel_de"], t), f'<p class="situation">{E(d["situation"])}</p><ol class="dialog">']
+        for j, (spk, z, py, de) in enumerate(d["zeilen"]):
+            ts = f' data-track="{t}" data-t="{zeiten[j]}"' if zeiten else ""
+            o.append(f'<li class="dz"{ts}><span class="spk"><span class="zh">{E(spk)}</span><span class="py">{E(L["sprecher"][spk]["py"])}</span></span>'
+                     f'<span class="satz"><span class="zh">{E(z)}</span><span class="py dpy">{E(py)}</span><span class="de">{E(de)}</span></span></li>')
+        o.append("</ol>")
+        sek.append((f"dialog{i}", f"Dialog {i}", "".join(o)))
+
+    # Wortschatz: Lupe + Zeichen + Satzbau + Kultur
+    w = L["wortschatz_box"]
+    o = [h2("词语", w["titel"])]
+    o += [f'<div class="lupe"><div class="lw">{zhb(e["wort"])}</div><div>{md(e["text"])}</div></div>' for e in w["eintraege"]]
+    if L.get("zeichen"):
+        zz = L["zeichen"]
+        o.append(f'<div class="box"><h3>{E(zz["titel"])} {md("汉字故事")}</h3>')
+        for e in zz["eintraege"]:
+            o.append(f'<div class="zeichen"><div class="gz"><span class="zh">{E(e["zeichen"])}</span><span class="py">{E(e["py"])}</span></div>'
+                     f'<div><div class="teile">{md(e["teile"])}</div><p>{md(e["text"])}</p><p class="klein">{md(e["woerter"])}</p></div></div>')
+        o.append("</div>")
+    k = L.get("kultur")
+    if k:
+        o.append(f'<div class="box kultur"><h3>{md(k["titel"])}</h3>{md(k["text"])}</div>')
+    sek.append(("wortschatz", "Wortschatz", "".join(o)))
+
+    # Grammatik
+    t5 = tracks.get(5, {}).get("zeilen")
+    bi = 0
+    o = [h2("语法", "Grammatik", 5)]
+    for i, g in enumerate(L["grammatik"], 1):
+        o.append(f'<h3>G{i} · {md(g["titel"])}</h3>{md(g["text"])}')
+        if g.get("formel"):
+            o.append(f'<div class="formel">{md(g["formel"])}</div>')
+        if g.get("tabelle"):
+            tb = g["tabelle"]
+            o.append('<div class="scroll"><table><tr>' + "".join(f"<th>{md(h)}</th>" for h in tb["kopf"]) + "</tr>")
+            o += ["<tr>" + "".join(f"<td>{zelle(c)}</td>" for c in r) + "</tr>" for r in tb["zeilen"]]
+            o.append("</table></div>")
+        if g.get("regeln"):
+            o.append('<ul class="regeln">' + "".join(f"<li>{md(r)}</li>" for r in g["regeln"]) + "</ul>")
+        if g.get("muster"):
+            o.append('<div class="muster">' + "".join(
+                f'<div class="mu"><div class="mf">{zelle(a)}</div><div class="mb">{md(b)}</div><div>{zelle(c)}</div></div>' for a, b, c in g["muster"]) + "</div>")
+        li = []
+        for z, p, d in g["beispiele"]:
+            ts = f' data-track="5" data-t="{t5[bi]}"' if t5 else ""
+            bi += 1
+            li.append(f'<li class="dz"{ts}><span class="satz"><span class="zh">{E(z)}</span><span class="py">{E(p)}</span><span class="de">{E(d)}</span></span></li>')
+        o.append('<ol class="bsp">' + "".join(li) + "</ol>")
+    s = L["satzbau"]
+    o.append(f'<div class="box"><h3>{md(s["titel"])}</h3>{md(s["text"])}<div class="orte">')
+    o += [f'<div class="ort">{zhb(a) if not b else f"<span class=zl><span class=zh>{E(a)}</span><span class=py>{E(b)}</span></span>"}'
+          f'<span class="de">{E(c)}</span><span class="klein">{md(dd)}</span></div>' for a, b, c, dd in s["zeilen"]]
+    o.append(f'</div><p>{md(s["hinweis"])}</p></div>')
+    sek.append(("grammatik", "Grammatik", "".join(o)))
+
+    # Lesetext
+    lt = L["lesetext"]
+    o = [h2(lt["titel"], "Lesetext", lt["track"]), '<div class="lesetext">']
+    o += [f'<span class="ls">{zhb(x)}</span>' for x in saetze(lt["text"])]
+    o.append(f'</div><p class="de lde">{E(lt["uebersetzung"])}</p><h3>Fragen zum Text</h3><ol class="fragen">')
+    o += [f'<li><span class="zl"><span class="zh">{E(f)}</span><span class="py">{E(p)}</span></span><div class="loes">{zhb(a)}</div></li>' for f, p, a in lt["fragen"]]
+    o.append("</ol>")
+    sek.append(("lesetext", "Lesetext", "".join(o)))
+
+    # Übungen
+    o = [h2("练习", "Übungen")]
+    loes = []
+    for i, u in enumerate(L["uebungen"], 1):
+        tb = f' <button class="tbtn klein" data-track="{u["track"]}" aria-label="Audio abspielen">{PLAY}</button>' if u.get("track") else ""
+        o.append(f'<div class="ueb" id="l{n}-u{i}"><h3><span class="un">Ü{i}</span>{md(u["titel"])}{tb}</h3>')
+        lz = []
+        if u["typ"] == "schreiben":
+            o.append(f'<p>{md(u["aufgabe"])}</p><div class="loes">{zhb(u["muster"])}</div>')
+            lz.append(f'<p class="klein">Musterlösung</p>{zhb(u["muster"])}')
+        else:
+            o.append("<ol>")
+            for a, b in u["items"]:
+                if u["typ"] == "uebersetzen":
+                    frage, antw = f'<span class="frde">{E(a)}</span>', zelle(b)
+                elif u["typ"] == "hoeren":
+                    frage, antw = zhb(a), f'<b>{E(b)}</b>'
+                elif u["typ"] == "luecke":
+                    frage, antw = zhb(a), zhb(b)
+                else:
+                    frage, antw = zhb(a), zelle(b)
+                o.append(f'<li>{frage}<div class="loes">{antw}</div></li>')
+                lz.append(antw)
+            o.append("</ol>")
+        if u["typ"] == "hoeren":
+            lz.append(f'<details><summary>Hörtext</summary>{zhb(u["hoertext"])}<p class="de">{E(u["hoertext_de"])}</p></details>')
+        o.append("</div>")
+        if u["typ"] == "schreiben":
+            loes.append(f'<div class="lb"><h3>Ü{i}</h3>{"".join(lz)}</div>')
+        else:
+            loes.append(f'<div class="lb"><h3>Ü{i}</h3><ol>' + "".join(f"<li>{x}</li>" for x in lz if not x.startswith("<details"))
+                        + "</ol>" + "".join(x for x in lz if x.startswith("<details")) + "</div>")
+    sek.append(("uebungen", "Übungen", "".join(o)))
+
+    # Hören
+    o = [h2("听力", "Hörteil"), '<ul class="tracks">']
+    for t in hoerteil(L):
+        o.append(f'<li><button class="trk" data-track="{t["track"]}"><span class="tn">{t["track"]:02d}</span>'
+                 f'<span class="tt">{md(t["titel"], py=False)}</span><span class="td">{tracks[t["track"]]["dauer"]}</span></button></li>')
+    o.append("</ul>")
+    sek.append(("hoeren", "Hören", "".join(o)))
+
+    # Vokabeln
+    o = [h2("生词", "Vokabeln", 3), '<ul class="vok">']
+    for v in L["vokabeln"]:
+        o.append(f'<li><span class="vz zh">{E(v[0])}</span><span class="vm"><span class="py">{E(v[1])}</span>'
+                 f'<span class="aus">{E(aussprache(v[1]))}</span></span><span class="vd">{E(v[3])}<span class="wa">{E(v[2])}</span></span></li>')
+    o.append("</ul>")
+    sek.append(("vokabeln", "Vokabeln", "".join(o)))
+
+    # Lösungen
+    o = [h2("答案", "Lösungen"), '<div class="lb"><h3>Fragen zum Lesetext</h3><ol>']
+    o += [f"<li>{zhb(a)}</li>" for f, p, a in lt["fragen"]]
+    o.append("</ol></div>")
+    o += loes
+    sek.append(("loesungen", "Lösungen", "".join(o)))
+
+    nav = "".join(f'<a href="#" data-sek="l{n}-{i}">{E(lab)}</a>' for i, lab, _ in sek)
+    body = kopf + "".join(f'<section id="l{n}-{i}" data-label="{E(lab)}">{h}</section>' for i, lab, h in sek)
+    if n + 1 in LEKTIONEN:
+        body += f'<a class="naechste" href="#l{n + 1:02d}">Weiter zu Lektion {n + 1} →</a>'
+    else:
+        body += '<a class="naechste" href="#lektionen">Zur Lektionsliste</a>'
+    return nav, body
+
+
+def lektionsliste(B, fertig):
+    o = []
+    for b in B["bloecke"]:
+        o.append(f'<h2 class="blk">{E(b["name"])}</h2><ul class="lliste">')
+        for nr, zh, de, gr in b["lektionen"]:
+            if nr in fertig:
+                o.append(f'<li><a class="lle" href="#l{nr:02d}"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
+                         f'<span class="py">{E(PY(zh))}</span><span class="lgde">{E(de)}</span><span class="lgr">{md(gr, py=False)}</span></span></a></li>')
+            else:
+                o.append(f'<li><span class="lle aus"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
+                         f'<span class="lgde">{E(de)}</span><span class="lgr">folgt in der App</span></span></span></li>')
+        o.append("</ul>")
+    return "".join(o)
+
+
+# ---------- Fonts ----------
+def fonts(text, out):
+    from fontTools import subset
+    os.makedirs(out, exist_ok=True)
+    zeichen = set(text) | set(chr(c) for c in range(0x20, 0x250)) | set("·–—…“”„‘’▶❚⏸↺↻✓✗←→·、。，！？：；（）《》「」")
+    zeichen = "".join(sorted(c for c in zeichen if ord(c) >= 0x20))
+    for w, name in [(300, "Light"), (400, "Normal"), (700, "Bold")]:
+        opt = subset.Options()
+        opt.flavor = "woff2"
+        opt.layout_features = ["*"]
+        opt.name_IDs = ["*"]
+        f = subset.load_font(os.path.join(SRC, "fonts", f"SourceHanSansCN-{name}.otf"), opt)
+        s = subset.Subsetter(opt)
+        s.populate(text=zeichen)
+        s.subset(f)
+        subset.save_font(f, os.path.join(out, f"shs-{w}.woff2"), opt)
+
+
+def icons(out):
+    from PIL import Image, ImageDraw, ImageFont
+    fnt = os.path.join(SRC, "fonts", "SourceHanSansCN-Bold.otf")
+    for sz in (180, 192, 512):
+        im = Image.new("RGB", (sz, sz), "#16130f")
+        d = ImageDraw.Draw(im)
+        f = ImageFont.truetype(fnt, int(sz * 0.62))
+        d.text((sz / 2, sz / 2), "学", font=f, fill="#e8604c", anchor="mm")
+        im.save(os.path.join(out, f"icon-{sz}.png"))
+
+
+def dauer(mp3):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3], capture_output=True, text=True)
+    s = float(r.stdout.strip())
+    return s, f"{int(s // 60)}:{int(s % 60):02d}"
+
+
+def main():
+    B = yaml.safe_load(open(os.path.join(SRC, "buch.yaml"), encoding="utf-8"))
+    os.makedirs(os.path.join(OUT, "audio"), exist_ok=True)
+    navs, bodies, trackdata = {}, {}, {}
+    for n in LEKTIONEN:
+        L = yaml.safe_load(open(os.path.join(SRC, "lektionen", f"l{n:02d}.yaml"), encoding="utf-8"))
+        tracks = {}
+        for f in sorted(os.listdir(os.path.join(AUDIO, f"L{n:02d}"))):
+            m = re.match(r"L\d+_T(\d+)_(\w+)\.mp3", f)
+            if not m:
+                continue
+            t = int(m.group(1))
+            src = os.path.join(AUDIO, f"L{n:02d}", f)
+            ziel = f"audio/{f}"
+            shutil.copy(src, os.path.join(OUT, ziel))
+            sek, txt = dauer(src)
+            tracks[t] = {"datei": ziel, "dauer": txt}
+        titel = {t["track"]: t["titel"] for t in hoerteil(L)}
+        for t in tracks:
+            tracks[t]["titel"] = f"L{n} · " + titel.get(t, f"Track {t}")
+        for d in L["dialoge"]:
+            tracks[d["track"]]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[d["track"]]["datei"]), len(d["zeilen"]), 0.5)
+        nb = sum(len(g["beispiele"]) for g in L["grammatik"])
+        tracks[5]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[5]["datei"]), nb, 0.9)
+        navs[n], bodies[n] = lektion(L, tracks)
+        trackdata[n] = {t: {"datei": v["datei"], "titel": v["titel"]} for t, v in tracks.items()}
+
+    liste = lektionsliste(B, set(LEKTIONEN))
+    tpl = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
+    lek_html = "".join(
+        f'<div class="view lektion" id="v-l{n:02d}" data-l="{n}" hidden><nav class="sekbar" aria-label="Abschnitte">{navs[n]}</nav>'
+        f'<div class="inhalt">{bodies[n]}</div></div>' for n in LEKTIONEN)
+    html_out = (tpl.replace("{{BUCH_ZH}}", E(B["titel_zh"])).replace("{{BUCH_PY}}", E(PY(B["titel_zh"])))
+                .replace("{{LISTE}}", liste).replace("{{LEKTIONEN}}", lek_html)
+                .replace("{{TRACKS}}", json.dumps(trackdata, ensure_ascii=False)))
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html_out)
+    for f in ("app.css", "app.js", "manifest.json"):
+        shutil.copy(os.path.join(WEB, f), os.path.join(OUT, f))
+
+    fonts(html_out + open(os.path.join(WEB, "app.js"), encoding="utf-8").read(), os.path.join(OUT, "fonts"))
+    icons(OUT)
+
+    # Service Worker mit Dateiliste + Versions-Hash (für Offline-Nutzung bei eigenem Hosting)
+    dateien = []
+    for d, _, fs in os.walk(OUT):
+        for f in fs:
+            if f != "sw.js":
+                dateien.append(os.path.relpath(os.path.join(d, f), OUT).replace(os.sep, "/"))
+    dateien.sort()
+    h = hashlib.sha1()
+    for f in dateien:
+        h.update(open(os.path.join(OUT, f), "rb").read())
+    sw = open(os.path.join(WEB, "sw.tpl.js"), encoding="utf-8").read()
+    sw = sw.replace("{{VERSION}}", h.hexdigest()[:10]).replace("{{DATEIEN}}", json.dumps(["./"] + dateien))
+    open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8").write(sw)
+    if FEHLEND:
+        print("PINYIN-FALLBACK:", "".join(sorted(FEHLEND)))
+    print("fertig:", OUT, len(dateien) + 1, "Dateien")
+
+
+if __name__ == "__main__":
+    main()

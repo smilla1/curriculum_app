@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一步一步学中文 – Lehrbuch-App</title>
+<meta name="claude:search" content="Mobile Lese-App zum Chinesisch-Lehrbuch HSK 3, Lektionen 1 bis 20: Dialoge, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil. Dunkles Design mit heller Schrift, Abschnittsleiste zum Springen, Schalter für Pinyin, Übersetzung und Lösungen, Mini-Audioplayer mit Satzsprung. Ähnlich einer Sprachlern-App oder eines digitalen Lehrbuchs.">
+<meta name="theme-color" content="#15120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="学中文">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/shs-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <button class="zur" id="zurueck" aria-label="Zurück" hidden>←</button>
+  <div class="bt" id="bartitel">学中文</div>
+</header>
+
+<main>
+<div class="view" id="v-start">
+  <div class="held">
+    <div class="riesig zh" aria-hidden="true">学</div>
+    <h1 class="zh">{{BUCH_ZH}}</h1>
+    <div class="py">{{BUCH_PY}}</div>
+    <p class="unter">Schritt für Schritt Chinesisch</p>
+  </div>
+  <a class="weiter" id="weiter" href="#l01" hidden><span>Weiterlernen</span><b id="weitertxt"></b></a>
+  <div class="baende">
+    <a class="band" href="#lektionen"><span class="bn">Band 1</span><span class="bh">HSK 3</span><span class="bi">20 Lektionen</span></a>
+    <span class="band aus"><span class="bn">Band 2</span><span class="bh">HSK 4</span><span class="bi">folgt</span></span>
+  </div>
+</div>
+
+<div class="view" id="v-lektionen" hidden>
+  <div class="inhalt">
+    <h1 class="seitent">Band 1 · HSK 3</h1>
+    {{LISTE}}
+  </div>
+</div>
+
+{{LEKTIONEN}}
+</main>
+
+<div class="unten" id="unten">
+  <div class="player" id="player" hidden>
+    <button id="p-zur" class="pk" aria-label="10 Sekunden zurück">−10</button>
+    <button id="p-play" class="pb" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <button id="p-vor" class="pk" aria-label="30 Sekunden vor">+30</button>
+    <div class="pm">
+      <div class="ptitel" id="p-titel"></div>
+      <div class="pzeile"><input type="range" id="p-pos" min="0" max="100" step="0.1" value="0" aria-label="Position"><span id="p-zeit">0:00</span></div>
+    </div>
+  </div>
+  <div class="schalter" id="schalter" hidden>
+    <button id="s-py" aria-pressed="true">Pinyin</button>
+    <button id="s-de" aria-pressed="true">Übersetzung</button>
+    <button id="s-lo" aria-pressed="false">Lösungen</button>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<script>window.TRACKS = {{TRACKS}};</script>
+<script src="app.js"></script>
+</body>
+</html>
