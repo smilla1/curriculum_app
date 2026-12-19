@@ -1,6 +1,6 @@
-# 一步一步学中文 – Lehrbuch-App HSK 3
+# 一步一步学中文 – Lehrbuch-App HSK 3 + HSK 4
 
-Mobile Web-App (PWA) zum Lehrbuch „Schritt für Schritt Chinesisch – HSK 3“: 20 Lektionen mit Dialogen, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil.
+Mobile Web-App (PWA) zum Lehrbuch „Schritt für Schritt Chinesisch“: Band 1 (HSK 3) und Band 2 (HSK 4), je 20 Lektionen, mit Dialogen, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil.
 
 - Darkmode, Source Han Sans (als Teilmenge eingebettet)
 - Abschnittsleiste pro Lektion, Schalter für Pinyin, Übersetzung und Lösungen

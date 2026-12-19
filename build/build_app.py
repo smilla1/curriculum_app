@@ -1,20 +1,41 @@
 """Lehrbuch als mobile Web-App (PWA) bauen.
 Aufruf: python3 -I build_app.py [AUSGABE]   (Standard: ./dist neben diesem Skript)
-Liest: ../lehrbuch/src (buch.yaml, lektionen/lNN.yaml, pinyin_tools.py, fonts) und ../lehrbuch/audio/LNN.
+Liest je Band: ../<ordner>/src (buch.yaml, lektionen/lNN.yaml, pinyin_tools.py) und ../<ordner>/audio/LNN.
 Braucht: pyyaml, pypinyin, fonttools, brotli, pillow, ffmpeg.
-Gebaut werden die Lektionen in LEKTIONEN."""
+Bände und Lektionen: Liste BAENDE."""
 import os, re, sys, json, html, shutil, subprocess, hashlib, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, "lehrbuch", "src")
-AUDIO = os.path.join(ROOT, "lehrbuch", "audio")
+SRC = os.path.join(ROOT, "lehrbuch", "src")  # Fonts kommen aus Band 1
 WEB = os.path.join(HERE, "web")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist")
-LEKTIONEN = list(range(1, 21))
+# (Band-Nr., Quellordner, Kurzname, View-Präfix, Audio-Unterordner, Lektionen)
+BAENDE = [
+    (1, "lehrbuch", "HSK 3", "", "audio", list(range(1, 21))),
+    (2, "lehrbuch_hsk4", "HSK 4", "h4-", "audio/hsk4", list(range(1, 21))),
+]
+# wird von band_setzen() je Band belegt
+PY = aussprache = None
+FEHLEND = set()
+PFX = ""
+LEKTIONEN = []
+LISTE = "lektionen"
 
-sys.path.insert(0, SRC)
-from pinyin_tools import pinyin as PY, aussprache, FEHLEND  # noqa: E402
+
+def band_setzen(ordner, pfx, lektionen):
+    """Pinyin-Werkzeuge des Bandes laden (jeder Band hat sein eigenes Lexikon)."""
+    global PY, aussprache, PFX, LEKTIONEN, LISTE
+    import importlib.util
+    src = os.path.join(ROOT, ordner, "src")
+    spec = importlib.util.spec_from_file_location(f"pinyin_tools_{ordner}", os.path.join(src, "pinyin_tools.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    PY, aussprache = m.pinyin, m.aussprache
+    FEHLEND.update(m.FEHLEND)
+    m.FEHLEND = FEHLEND
+    PFX, LEKTIONEN = pfx, lektionen
+    LISTE = "lektionen" + ("-" + pfx.rstrip("-") if pfx else "")
 
 E = html.escape
 HZ = r"[\u3400-\u9fff][\u3400-\u9fff\u3000-\u303f\uff00-\uffef…]*"
@@ -165,7 +186,7 @@ def lektion(L, tracks):
     loes = []
     for i, u in enumerate(L["uebungen"], 1):
         tb = f' <button class="tbtn klein" data-track="{u["track"]}" aria-label="Audio abspielen">{PLAY}</button>' if u.get("track") else ""
-        o.append(f'<div class="ueb" id="l{n}-u{i}"><h3><span class="un">Ü{i}</span>{md(u["titel"])}{tb}</h3>')
+        o.append(f'<div class="ueb" id="{PFX}l{n}-u{i}"><h3><span class="un">Ü{i}</span>{md(u["titel"])}{tb}</h3>')
         lz = []
         if u["typ"] == "schreiben":
             o.append(f'<p>{md(u["aufgabe"])}</p><div class="loes">{zhb(u["muster"])}</div>')
@@ -217,12 +238,12 @@ def lektion(L, tracks):
     o += loes
     sek.append(("loesungen", "Lösungen", "".join(o)))
 
-    nav = "".join(f'<a href="#" data-sek="l{n}-{i}">{E(lab)}</a>' for i, lab, _ in sek)
-    body = kopf + "".join(f'<section id="l{n}-{i}" data-label="{E(lab)}">{h}</section>' for i, lab, h in sek)
+    nav = "".join(f'<a href="#" data-sek="{PFX}l{n}-{i}">{E(lab)}</a>' for i, lab, _ in sek)
+    body = kopf + "".join(f'<section id="{PFX}l{n}-{i}" data-label="{E(lab)}">{h}</section>' for i, lab, h in sek)
     if n + 1 in LEKTIONEN:
-        body += f'<a class="naechste" href="#l{n + 1:02d}">Weiter zu Lektion {n + 1} →</a>'
+        body += f'<a class="naechste" href="#{PFX}l{n + 1:02d}">Weiter zu Lektion {n + 1} →</a>'
     else:
-        body += '<a class="naechste" href="#lektionen">Zur Lektionsliste</a>'
+        body += f'<a class="naechste" href="#{LISTE}">Zur Lektionsliste</a>'
     return nav, body
 
 
@@ -232,7 +253,7 @@ def lektionsliste(B, fertig):
         o.append(f'<h2 class="blk">{E(b["name"])}</h2><ul class="lliste">')
         for nr, zh, de, gr in b["lektionen"]:
             if nr in fertig:
-                o.append(f'<li><a class="lle" href="#l{nr:02d}"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
+                o.append(f'<li><a class="lle" href="#{PFX}l{nr:02d}"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
                          f'<span class="py">{E(PY(zh))}</span><span class="lgde">{E(de)}</span><span class="lgr">{md(gr, py=False)}</span></span></a></li>')
             else:
                 o.append(f'<li><span class="lle aus"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
@@ -276,41 +297,56 @@ def dauer(mp3):
     return s, f"{int(s // 60)}:{int(s % 60):02d}"
 
 
-def main():
-    B = yaml.safe_load(open(os.path.join(SRC, "buch.yaml"), encoding="utf-8"))
-    os.makedirs(os.path.join(OUT, "audio"), exist_ok=True)
+def band(nr, ordner, kurz, pfx, aud, lektionen):
+    band_setzen(ordner, pfx, lektionen)
+    B = yaml.safe_load(open(os.path.join(ROOT, ordner, "src", "buch.yaml"), encoding="utf-8"))
+    os.makedirs(os.path.join(OUT, aud), exist_ok=True)
     navs, bodies, trackdata = {}, {}, {}
     for n in LEKTIONEN:
-        L = yaml.safe_load(open(os.path.join(SRC, "lektionen", f"l{n:02d}.yaml"), encoding="utf-8"))
+        L = yaml.safe_load(open(os.path.join(ROOT, ordner, "src", "lektionen", f"l{n:02d}.yaml"), encoding="utf-8"))
         tracks = {}
-        for f in sorted(os.listdir(os.path.join(AUDIO, f"L{n:02d}"))):
+        adir = os.path.join(ROOT, ordner, "audio", f"L{n:02d}")
+        for f in sorted(os.listdir(adir)):
             m = re.match(r"L\d+_T(\d+)_(\w+)\.mp3", f)
             if not m:
                 continue
             t = int(m.group(1))
-            src = os.path.join(AUDIO, f"L{n:02d}", f)
-            ziel = f"audio/{f}"
-            shutil.copy(src, os.path.join(OUT, ziel))
-            sek, txt = dauer(src)
+            ziel = f"{aud}/{f}"
+            shutil.copy(os.path.join(adir, f), os.path.join(OUT, ziel))
+            sek, txt = dauer(os.path.join(adir, f))
             tracks[t] = {"datei": ziel, "dauer": txt}
         titel = {t["track"]: t["titel"] for t in hoerteil(L)}
         for t in tracks:
-            tracks[t]["titel"] = f"L{n} · " + titel.get(t, f"Track {t}")
+            tracks[t]["titel"] = f"{kurz} · L{n} · " + titel.get(t, f"Track {t}")
         for d in L["dialoge"]:
             tracks[d["track"]]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[d["track"]]["datei"]), len(d["zeilen"]), 0.5)
         nb = sum(len(g["beispiele"]) for g in L["grammatik"])
         tracks[5]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[5]["datei"]), nb, 0.9)
         navs[n], bodies[n] = lektion(L, tracks)
-        trackdata[n] = {t: {"datei": v["datei"], "titel": v["titel"]} for t, v in tracks.items()}
+        trackdata[f"{pfx}{n}"] = {t: {"datei": v["datei"], "titel": v["titel"]} for t, v in tracks.items()}
 
-    liste = lektionsliste(B, set(LEKTIONEN))
-    tpl = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
+    liste = (f'<div class="view" id="v-{LISTE}" data-titel="Band {nr} · {E(kurz)}" hidden><div class="inhalt">'
+             f'<h1 class="seitent">Band {nr} · {E(kurz)}</h1>{lektionsliste(B, set(LEKTIONEN))}</div></div>')
     lek_html = "".join(
-        f'<div class="view lektion" id="v-l{n:02d}" data-l="{n}" hidden><nav class="sekbar" aria-label="Abschnitte">{navs[n]}</nav>'
-        f'<div class="inhalt">{bodies[n]}</div></div>' for n in LEKTIONEN)
-    html_out = (tpl.replace("{{BUCH_ZH}}", E(B["titel_zh"])).replace("{{BUCH_PY}}", E(PY(B["titel_zh"])))
-                .replace("{{LISTE}}", liste).replace("{{LEKTIONEN}}", lek_html)
-                .replace("{{TRACKS}}", json.dumps(trackdata, ensure_ascii=False)))
+        f'<div class="view lektion" id="v-{pfx}l{n:02d}" data-l="{pfx}{n}" data-nr="{n}" data-band="{E(kurz)}" data-liste="{LISTE}" hidden>'
+        f'<nav class="sekbar" aria-label="Abschnitte">{navs[n]}</nav><div class="inhalt">{bodies[n]}</div></div>' for n in LEKTIONEN)
+    return B, liste + lek_html, trackdata
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    views, tracks = "", {}
+    for b in BAENDE:
+        B, v, t = band(*b)
+        if b[0] == 1:
+            B1 = B
+            titel_py = PY(B["titel_zh"])
+        views += v
+        tracks.update(t)
+    tpl = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
+    html_out = (tpl.replace("{{BUCH_ZH}}", E(B1["titel_zh"])).replace("{{BUCH_PY}}", E(titel_py))
+                .replace("{{VIEWS}}", views)
+                .replace("{{TRACKS}}", json.dumps(tracks, ensure_ascii=False)))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html_out)
     for f in ("app.css", "app.js", "manifest.json"):
         shutil.copy(os.path.join(WEB, f), os.path.join(OUT, f))

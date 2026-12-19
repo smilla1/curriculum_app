@@ -16,8 +16,8 @@ function zeige() {
   aktLek = lek;
   $("schalter").hidden = !lek;
   $("zurueck").hidden = id === "start";
-  $("bartitel").textContent = lek ? "Lektion " + lek.dataset.l + " · " + lek.querySelector(".lkopf h1").textContent
-    : id === "lektionen" ? "Band 1 · HSK 3" : "学中文";
+  $("bartitel").textContent = lek ? lek.dataset.band + " · L" + lek.dataset.nr + " · " + lek.querySelector(".lkopf h1").textContent
+    : $("v-" + id).dataset.titel || "学中文";
   if (lek) {
     const pos = speicher.get("pos", null);
     if (pos && pos.view === id && pos.sek) springe(pos.sek, false); else scrollTo(0, 0);
@@ -25,7 +25,7 @@ function zeige() {
   markiere();
 }
 $("zurueck").addEventListener("click", () => {
-  location.hash = aktLek ? "lektionen" : "start";
+  location.hash = aktLek ? aktLek.dataset.liste : "start";
 });
 addEventListener("hashchange", zeige);
 
@@ -34,7 +34,8 @@ function weiterlernen() {
   if (!pos || !document.getElementById("v-" + pos.view)) { w.hidden = true; return; }
   w.hidden = false;
   w.href = "#" + pos.view;
-  $("weitertxt").textContent = "Lektion " + parseInt(pos.view.slice(1)) + " · " + (pos.label || "");
+  const v = document.getElementById("v-" + pos.view);
+  $("weitertxt").textContent = v.dataset.nr ? v.dataset.band + " · Lektion " + v.dataset.nr + " · " + (pos.label || "") : "";
 }
 
 /* ---------- Abschnittsleiste ---------- */
