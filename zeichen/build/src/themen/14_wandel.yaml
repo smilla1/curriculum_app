@@ -1,0 +1,417 @@
+thema: "Wandel und Austausch"
+thema_zh: 变化
+zeichen:
+  - z: 化
+    py: huà
+    grund: "verwandeln; -isieren"
+    teile: "亻 (Mensch) + 匕 (umgedrehter Mensch)"
+    bild: |
+      Links ein aufrechter Mensch 亻, rechts ein Mensch auf dem Kopf. Der Mensch kehrt sich um: *Verwandlung*. Schon die ältesten Inschriften zeigen diese zwei Figuren.
+    geschichte: |
+      Der Konfuzianismus sprach vom 教化, *durch Bildung verwandeln*. Ein Herrscher sollte sein Volk durch Vorbild und Lehre verändern, nicht durch Strafe. Die buddhistischen Mönche wiederum gingen 化缘, *Almosen sammeln*, wörtlich *das Schicksal verwandeln*.
+    heute: |
+      Als Endung macht 化 aus Wörtern Prozesse, wie das deutsche *-isieren*: 现代化 *Modernisierung*, 全球化 *Globalisierung*, 自动化 *Automatisierung*. Im Alltag: 变化 *Veränderung*, 文化 *Kultur*, 化妆 *sich schminken*, 消化 *verdauen*.
+    merke: "…化 = -isierung: 现代化, 全球化."
+    gruppen:
+      - t: "Verändern"
+        w:
+          - [变化, "Veränderung"]
+          - [融化, "schmelzen"]
+          - [消化, "verdauen"]
+          - [化妆, "sich schminken"]
+        b:
+          - [这几年北京的变化很大。, "Peking hat sich in den letzten Jahren stark verändert."]
+      - t: "Wissenschaft"
+        w:
+          - [化学, "Chemie"]
+          - [化石, "Fossil"]
+          - [化验, "Labortest"]
+        b:
+          - [医生让我去化验一下血。, "Der Arzt hat mich zur Blutuntersuchung geschickt."]
+      - t: "-isierung"
+        w:
+          - [现代化, "Modernisierung"]
+          - [全球化, "Globalisierung"]
+          - [自动化, "Automatisierung"]
+          - [文化, "Kultur"]
+        b:
+          - [全球化让世界变小了。, "Die Globalisierung hat die Welt kleiner gemacht."]
+
+  - z: 转
+    py: zhuǎn
+    grund: "wenden, weiterleiten; drehen (zhuàn)"
+    teile: "车 (Wagen) + 专 (Spindel, Laut)"
+    bild: |
+      Links 车, der Wagen mit seinem Rad, rechts 专, ursprünglich eine Spindel, die sich dreht. Ein Rad, das sich dreht: 转. Liest man zhuǎn, heißt es *wenden, weitergeben*; liest man zhuàn, *sich im Kreis drehen*.
+    geschichte: |
+      Die chinesische Dichtung kennt die Regel 起承转合: Einleitung, Weiterführung, *Wendung*, Abschluss. Im dritten Teil 转 nimmt das Gedicht eine überraschende Wendung. Auch Aufsätze in der Schule folgen oft noch diesem Muster.
+    heute: |
+      Das Handy ist voller 转: 转发 *teilen, weiterleiten*, 转账 *Geld überweisen*. Beim Taxi sagst du 左转 *links abbiegen* und 右转. Und 转转 zhuànzhuan heißt *ein bisschen herumschlendern*.
+    merke: "zhuǎn = wenden, weiterleiten; zhuàn = kreisen."
+    gruppen:
+      - t: "Wenden und abbiegen"
+        w:
+          - [转弯, "abbiegen"]
+          - [左转, "links abbiegen"]
+          - [转身, "sich umdrehen"]
+          - [好转, "sich bessern"]
+        b:
+          - [前面路口左转。, "An der nächsten Kreuzung links abbiegen."]
+      - t: "Weiterleiten"
+        w:
+          - [转发, "weiterleiten, teilen"]
+          - [转告, "ausrichten"]
+          - [转账, "Geld überweisen"]
+          - [转机, "umsteigen (Flug)"]
+        b:
+          - [请你转告他，明天开会。, "Richte ihm bitte aus, dass morgen eine Sitzung ist."]
+      - t: "Kreisen (zhuàn)"
+        w:
+          - [转转, "herumschlendern"]
+          - [旋转, "sich drehen"]
+          - [转圈, "im Kreis gehen"]
+        b:
+          - [我们去公园转转吧。, "Lass uns ein bisschen durch den Park schlendern."]
+
+  - z: 流
+    py: liú
+    grund: "fließen; Strömung"
+    teile: "氵 (Wasser) + Kind mit Haaren nach unten"
+    bild: |
+      Links 氵 *Wasser*. Rechts ein Kind, das kopfüber zur Welt kommt, darunter fließendes Fruchtwasser. 流 ist das *Fließen*, und alles, was strömt: Wasser, Menschen, Moden.
+    geschichte: |
+      Ein altes Sprichwort sagt: 流水不腐，户枢不蠹, *fließendes Wasser fault nicht, eine bewegte Türangel rostet nicht*. Bewegung hält lebendig. Die Kalligrafie lobt eine Schrift, die 行云流水 ist, *wie ziehende Wolken und fließendes Wasser*.
+    heute: |
+      流行 heißt *beliebt, in Mode*, 流利 *fließend* sprechen. Im Netz ist 流量 die *Aufmerksamkeit*, die jemand bekommt, und ein 流量明星 ein *Star mit vielen Klicks*. Im Winter grassiert die 流感, die *Grippe*.
+    merke: "说得很流利 = spricht sehr fließend."
+    gruppen:
+      - t: "Fließen"
+        w:
+          - [流水, "fließendes Wasser"]
+          - [流泪, "Tränen vergießen"]
+          - [流汗, "schwitzen"]
+          - [河流, "Fluss"]
+        b:
+          - [他感动得流泪了。, "Er war so gerührt, dass er weinte."]
+      - t: "Fließend und beliebt"
+        w:
+          - [流利, "fließend"]
+          - [流行, "beliebt, in Mode"]
+          - [一流, "erstklassig"]
+          - [流量, "Datenvolumen; Klicks"]
+        b:
+          - [她的汉语说得很流利。, "Sie spricht fließend Chinesisch."]
+      - t: "Austausch"
+        w:
+          - [交流, "Austausch; sich austauschen"]
+          - [流感, "Grippe"]
+          - [流动, "fließen, mobil sein"]
+        b:
+          - [我们常常用中文交流。, "Wir unterhalten uns oft auf Chinesisch."]
+
+  - z: 传
+    py: chuán
+    grund: "weitergeben; Biografie (zhuàn)"
+    teile: "亻 (Mensch) + 专 (Laut); Langform 傳"
+    bild: |
+      Ein Mensch 亻 und 专 als Lautgeber. 传 war die *Poststation*, an der Boten Pferde wechselten und Nachrichten weitergaben. Daraus wurde *weitergeben, überliefern*. Mit zhuàn gelesen heißt es *Biografie*: eine überlieferte Lebensgeschichte.
+    geschichte: |
+      Die Geschichtsschreibung des 司马迁 besteht zu großen Teilen aus 列传, *Biografien*. Auch Romane heißen so: 水浒传, *Die Räuber vom Liangshan-Moor*. Und 传说 sind *Legenden*, die von Mund zu Mund gingen.
+    heute: |
+      传统 *Tradition* gibt das Alte weiter, 宣传 *Werbung, Propaganda* das Neue. Krankheiten 传染 *stecken an*. Ein 传真 ist ein *Fax*, und wer etwas hochlädt, 上传 es.
+    merke: "chuán = weitergeben; zhuàn = Biografie (自传)."
+    gruppen:
+      - t: "Weitergeben"
+        w:
+          - [传统, "Tradition"]
+          - [传说, "Legende"]
+          - [遗传, "Vererbung"]
+          - [上传, "hochladen"]
+        b:
+          - [这个传说很有意思。, "Diese Legende ist sehr interessant."]
+      - t: "Verbreiten"
+        w:
+          - [宣传, "werben, propagieren"]
+          - [传染, "anstecken"]
+          - [传播, "verbreiten"]
+          - [传真, "Fax"]
+        b:
+          - [感冒会传染，你要小心。, "Erkältungen sind ansteckend, pass auf."]
+      - t: "Biografie (zhuàn)"
+        w:
+          - [自传, "Autobiografie"]
+          - [传记, "Biografie"]
+          - [水浒传, "Die Räuber vom Liangshan-Moor"]
+        b:
+          - [我在看一本名人的自传。, "Ich lese gerade die Autobiografie einer berühmten Person."]
+
+  - z: 交
+    py: jiāo
+    grund: "kreuzen; übergeben; Freundschaft"
+    teile: "Mensch mit gekreuzten Beinen"
+    bild: |
+      Ein Mensch, von vorn gesehen, die Beine *über Kreuz*. Wo sich Dinge kreuzen, *begegnen* sie sich. Daraus wurden *übergeben*, *austauschen* und *Freundschaft schließen*.
+    geschichte: |
+      Eine berühmte Freundschaft war die von 管仲 und 鲍叔牙: Bao half seinem armen Freund immer wieder und empfahl ihn dem Fürsten. Daher spricht man von 管鲍之交, *einer Freundschaft wie die von Guan und Bao*.
+    heute: |
+      交朋友 heißt *Freunde finden*, 交作业 *Hausaufgaben abgeben*, 交费 *Gebühren zahlen*. 交通 ist der *Verkehr*, 交流 der *Austausch*. Und 外交 ist die *Diplomatie*.
+    gruppen:
+      - t: "Begegnen und Freundschaft"
+        w:
+          - [交朋友, "Freunde finden"]
+          - [社交, "gesellschaftlicher Umgang"]
+          - [外交, "Diplomatie"]
+          - [交往, "Umgang haben"]
+        b:
+          - [他很喜欢交朋友。, "Er findet gern neue Freunde."]
+      - t: "Abgeben und tauschen"
+        w:
+          - [交作业, "Hausaufgaben abgeben"]
+          - [交费, "Gebühren zahlen"]
+          - [交换, "tauschen"]
+          - [交流, "Austausch"]
+        b:
+          - [明天要交作业。, "Morgen müssen wir die Hausaufgaben abgeben."]
+      - t: "Kreuzung und Verkehr"
+        w:
+          - [交通, "Verkehr"]
+          - [交通灯, "Ampel"]
+          - [立交桥, "Verkehrskreuz, Überführung"]
+        b:
+          - [北京的交通很堵。, "In Peking ist viel Stau."]
+
+  - z: 通
+    py: tōng
+    grund: "durchgehen, verbinden; verstehen"
+    teile: "辶 (gehen) + 甬 (Laut)"
+    bild: |
+      Links 辶 *gehen*, rechts 甬, ein Weg zwischen Mauern. Ein Weg, der *durchgeht*, ohne Hindernis: 通. Was durchgängig ist, ist *verbunden*. Und wer eine Sache ganz durchdrungen hat, *versteht* sie.
+    geschichte: |
+      Die chinesische Medizin sagt: 通则不痛，痛则不通, *wo es fließt, tut es nicht weh, wo es weh tut, fließt es nicht*. Gemeint ist der Strom von 气 und Blut im Körper. Der Satz wird bis heute zitiert.
+    heute: |
+      交通 *Verkehr*, 普通 *gewöhnlich* und 通知 *benachrichtigen* sind Grundwörter. 通过 heißt *durch, bestehen*: 通过考试. 沟通 ist *Kommunikation*. Wer die ganze Nacht durchmacht, 通宵. Und ein Vortrag, den man nicht versteht, 讲不通.
+    gruppen:
+      - t: "Durchgehen"
+        w:
+          - [通过, "durch; bestehen"]
+          - [通宵, "die ganze Nacht"]
+          - [通道, "Durchgang"]
+        b:
+          - [她通过了HSK四级考试。, "Sie hat die HSK-4-Prüfung bestanden."]
+      - t: "Verbinden"
+        w:
+          - [交通, "Verkehr"]
+          - [通知, "benachrichtigen; Mitteilung"]
+          - [沟通, "kommunizieren"]
+          - [通信, "Kommunikation"]
+        b:
+          - [我们要多沟通。, "Wir sollten mehr miteinander reden."]
+      - t: "Gewöhnlich und kundig"
+        w:
+          - [普通, "gewöhnlich"]
+          - [普通话, "Hochchinesisch"]
+          - [通常, "gewöhnlich, normalerweise"]
+          - [精通, "beherrschen"]
+        b:
+          - [我通常七点起床。, "Normalerweise stehe ich um sieben auf."]
+
+  - z: 达
+    py: dá
+    grund: "erreichen, gelangen"
+    teile: "辶 (gehen) + 大 (Laut); Langform 達"
+    bild: |
+      Links 辶 *gehen*. Die Langform 達 hatte rechts ein kleines Schaf. Gemeint ist ein Weg, der *ungehindert ans Ziel* führt. Die Kurzform setzt einfach 大 ein, das ähnlich klingt.
+    geschichte: |
+      Konfuzius sagte: 己欲达而达人, *was man selbst erreichen will, soll man auch anderen ermöglichen*. In der Übersetzungstheorie gilt die Regel 信达雅: *treu, verständlich, elegant*. 达 steht dort für *verständlich*, der Text soll beim Leser ankommen.
+    heute: |
+      到达 heißt *ankommen*, 达到 *erreichen*. Ein Land ist 发达, *entwickelt*. 表达 ist *ausdrücken*. Aus dem Japanischen kam 达人, der *Experte*: 美食达人 *Feinschmecker*.
+    gruppen:
+      - t: "Ankommen"
+        w:
+          - [到达, "ankommen"]
+          - [抵达, "eintreffen"]
+          - [直达, "direkt, ohne Umsteigen"]
+        b:
+          - [火车几点到达上海？, "Wann kommt der Zug in Shanghai an?"]
+      - t: "Erreichen"
+        w:
+          - [达到, "erreichen"]
+          - [发达, "entwickelt"]
+          - [长达, "bis zu (Länge, Dauer)"]
+        b:
+          - [他终于达到了目标。, "Er hat sein Ziel endlich erreicht."]
+      - t: "Ausdrücken"
+        w:
+          - [表达, "ausdrücken"]
+          - [达人, "Experte"]
+        b:
+          - [我不知道怎么用汉语表达。, "Ich weiß nicht, wie ich das auf Chinesisch ausdrücken soll."]
+
+  - z: 往
+    py: wǎng
+    grund: "gehen nach; früher"
+    teile: "彳 (Schritt) + 主 (Laut)"
+    bild: |
+      Links 彳, ein Schritt auf der Straße. Rechts stand früher ein Fuß über dem Boden. 往 heißt *hingehen*. Was hinter einem liegt, ist *vergangen*: So bedeutet 往 auch *früher*.
+    geschichte: |
+      Der Satz 一如既往 heißt *wie immer, wie bisher*. Und 往事 sind *vergangene Dinge*. Ein Gedicht des letzten Kaisers der Südlichen Tang, 李煜, beginnt mit der Klage: 往事只堪哀, *die Vergangenheit ist nur noch zu betrauern*.
+    heute: |
+      Als Richtungswort: 往前走 *geradeaus gehen*, 往左拐 *links abbiegen*. 往往 heißt *häufig, oft*. 以往 ist *früher*, 往返 *hin und zurück*. Und 向往 ist das *Sehnen nach etwas*.
+    merke: "往 + Richtung + Verb: 往前走, 往左拐."
+    gruppen:
+      - t: "Richtung"
+        w:
+          - [往前走, "geradeaus gehen"]
+          - [前往, "sich begeben nach"]
+          - [往返, "hin und zurück"]
+        b:
+          - [一直往前走，然后往右拐。, "Immer geradeaus und dann rechts abbiegen."]
+      - t: "Früher"
+        w:
+          - [以往, "früher, bisher"]
+          - [往事, "vergangene Dinge"]
+          - [往年, "frühere Jahre"]
+        b:
+          - [今年比往年热。, "Dieses Jahr ist es heißer als in früheren Jahren."]
+      - t: "Oft und Sehnsucht"
+        w:
+          - [往往, "häufig"]
+          - [向往, "sich sehnen nach"]
+          - [来往, "Kontakt, Verkehr"]
+        b:
+          - [周末公园里往往人很多。, "Am Wochenende sind im Park oft viele Leute."]
+
+  - z: 展
+    py: zhǎn
+    grund: "entfalten; ausstellen"
+    teile: "尸 (Körper) + Kleidung darunter"
+    bild: |
+      Unter 尸 erkennt man Kleidung, die ausgebreitet wird. 展 heißt *ausbreiten, entfalten*. Was man ausbreitet, kann man *zeigen*, und so wurde daraus die *Ausstellung*.
+    geschichte: |
+      Ein schöner Ausdruck ist 大展宏图, *einen großen Plan entfalten*. Man wünscht ihn jemandem, der eine Firma gründet oder eine neue Stelle antritt. Auch 展翅高飞, *die Flügel ausbreiten und hoch fliegen*, ist ein beliebter Glückwunsch.
+    heute: |
+      发展 *Entwicklung* ist eines der wichtigsten Wörter in den Nachrichten. 展览 ist die *Ausstellung*, 画展 eine *Bilderausstellung*, 车展 eine *Automesse*. 进展 heißt *Fortschritt*, 展示 *präsentieren*.
+    gruppen:
+      - t: "Entwickeln"
+        w:
+          - [发展, "Entwicklung"]
+          - [进展, "Fortschritt"]
+          - [开展, "durchführen, entfalten"]
+        b:
+          - [中国经济发展得很快。, "Chinas Wirtschaft entwickelt sich sehr schnell."]
+      - t: "Ausstellen"
+        w:
+          - [展览, "Ausstellung"]
+          - [画展, "Bilderausstellung"]
+          - [车展, "Automesse"]
+          - [展示, "präsentieren"]
+        b:
+          - [这个周末有一个画展。, "Dieses Wochenende gibt es eine Bilderausstellung."]
+      - t: "Entfalten"
+        w:
+          - [展开, "entfalten, ausbreiten"]
+          - [大展宏图, "einen großen Plan verwirklichen"]
+        b:
+          - [祝你在新公司大展宏图！, "Viel Erfolg in der neuen Firma!"]
+
+  - z: 留
+    py: liú
+    grund: "bleiben, behalten; hinterlassen"
+    teile: "卯 (Laut) + 田 (Feld)"
+    bild: |
+      Unten 田, das *Feld*, oben ein Zeichenteil, das den Laut gibt. Wer bei seinem Feld *bleibt*, verlässt es nicht. Aus *bleiben* wurde *zurückhalten* und *hinterlassen*.
+    geschichte: |
+      Bei einem Abschied hält man den Gast höflich zurück: 留客. Er wiederum sagt 留步, *bleib stehen, begleite mich nicht weiter*. Im Mittelalter schickten Japan und Korea Studenten nach China, die 留学生. Das Wort benutzt man bis heute für *Auslandsstudenten*.
+    heute: |
+      留学 *im Ausland studieren* und 留学生 sind dir bestimmt vertraut. 留言 ist eine *hinterlassene Nachricht*, auch ein Kommentar im Netz. 留下 heißt *dableiben, hinterlassen*, 保留 *behalten*, 留意 *aufpassen*.
+    gruppen:
+      - t: "Bleiben"
+        w:
+          - [留下, "dableiben; hinterlassen"]
+          - [停留, "sich aufhalten"]
+          - [留步, "bitte nicht weiter begleiten"]
+        b:
+          - [你留下来吃饭吧。, "Bleib doch zum Essen."]
+      - t: "Studieren"
+        w:
+          - [留学, "im Ausland studieren"]
+          - [留学生, "Auslandsstudent"]
+        b:
+          - [她在德国留过学。, "Sie hat in Deutschland studiert."]
+      - t: "Behalten und hinterlassen"
+        w:
+          - [留言, "Nachricht hinterlassen"]
+          - [保留, "behalten"]
+          - [留念, "zur Erinnerung"]
+          - [留意, "aufpassen"]
+        b:
+          - [我们拍张照片留念吧。, "Lass uns zur Erinnerung ein Foto machen."]
+
+  - z: 推
+    py: tuī
+    grund: "schieben, drücken; empfehlen"
+    teile: "扌 (Hand) + 隹 (Vogel, Laut)"
+    bild: |
+      Links 扌 *Hand*, rechts 隹, ein kurzschwänziger Vogel, der nur den Laut gibt. 推 ist *mit der Hand schieben*. Wer etwas nach vorn schiebt, *fördert* es, und wer jemanden vorschiebt, *empfiehlt* ihn.
+    geschichte: |
+      Der Dichter 贾岛 ritt auf einem Esel und grübelte über einen Vers: Sollte der Mönch das Tor 推 *aufschieben* oder 敲 *anklopfen*? Ganz in Gedanken stieß er mit dem Gefolge des Dichters 韩愈 zusammen. Han Yu riet zu 敲. Seitdem heißt 推敲 *jedes Wort abwägen*.
+    heute: |
+      An Türen steht 推 *drücken* und 拉 *ziehen*. 推荐 heißt *empfehlen*, 推迟 *verschieben*. Ein Produkt wird 推广, *beworben*. Und wer eine Einladung ablehnt, 推辞.
+    merke: "推敲 = an Formulierungen feilen."
+    gruppen:
+      - t: "Schieben"
+        w:
+          - [推开, "aufschieben, aufdrücken"]
+          - [推车, "Wagen schieben; Schiebewagen"]
+          - [推动, "vorantreiben"]
+        b:
+          - [门上写着“推”，不是“拉”。, "Auf der Tür steht „drücken“, nicht „ziehen“."]
+      - t: "Empfehlen und bewerben"
+        w:
+          - [推荐, "empfehlen"]
+          - [推广, "bewerben, verbreiten"]
+          - [推出, "herausbringen"]
+        b:
+          - [你能给我推荐一本书吗？, "Kannst du mir ein Buch empfehlen?"]
+      - t: "Aufschieben und abwägen"
+        w:
+          - [推迟, "verschieben"]
+          - [推辞, "ablehnen"]
+          - [推敲, "an Worten feilen"]
+          - [推测, "vermuten"]
+        b:
+          - [会议推迟到下周了。, "Die Sitzung ist auf nächste Woche verschoben."]
+
+  - z: 接
+    py: jiē
+    grund: "empfangen, abholen; verbinden"
+    teile: "扌 (Hand) + 妾 (Laut)"
+    bild: |
+      Links 扌 *Hand*, rechts 妾 als Lautgeber. 接 ist *mit der Hand entgegennehmen*. Wer etwas annimmt, *verbindet* sich damit, und wer jemanden in Empfang nimmt, *holt ihn ab*.
+    geschichte: |
+      In alten Familien gab es die Zeremonie des 接风, *den Wind empfangen*: Man gab für jemanden, der von einer weiten Reise heimkam, ein Willkommensessen. Das Gegenstück ist 送行 oder 饯行 vor der Abreise. Beide Bräuche gibt es noch.
+    heute: |
+      接电话 heißt *ans Telefon gehen*, 接人 *jemanden abholen*. 接受 ist *annehmen*, 直接 *direkt*. 接着 heißt *weiter, als Nächstes*. Und eine Steckdose oder Schnittstelle ist ein 接口.
+    gruppen:
+      - t: "Empfangen"
+        w:
+          - [接电话, "ans Telefon gehen"]
+          - [接人, "jemanden abholen"]
+          - [迎接, "empfangen, begrüßen"]
+          - [接待, "empfangen, bewirten"]
+        b:
+          - [我去机场接你。, "Ich hole dich am Flughafen ab."]
+      - t: "Annehmen"
+        w:
+          - [接受, "annehmen"]
+          - [接触, "in Kontakt kommen"]
+        b:
+          - [我接受你的道歉。, "Ich nehme deine Entschuldigung an."]
+      - t: "Verbinden und fortsetzen"
+        w:
+          - [直接, "direkt"]
+          - [间接, "indirekt"]
+          - [接着, "weiter, anschließend"]
+          - [连接, "verbinden"]
+        b:
+          - [吃完饭，我们接着聊。, "Nach dem Essen reden wir weiter."]

@@ -1,0 +1,407 @@
+thema: "Wesen und Eigenschaften"
+thema_zh: 性质
+zeichen:
+  - z: 性
+    py: xìng
+    grund: "Wesen, Natur; Geschlecht"
+    teile: "忄 (Herz) + 生 (geboren, Laut)"
+    bild: |
+      Links 忄 *Herz*, rechts 生 *geboren*. Das Herz, mit dem man geboren wird: die *angeborene Natur*. Daraus wurden *Charakter*, *Eigenschaft* und auch *Geschlecht*.
+    geschichte: |
+      Die Philosophen stritten über die menschliche Natur. 孟子 meinte: 性善, *der Mensch ist von Natur aus gut*. 荀子 hielt dagegen: 性恶, *er ist von Natur aus schlecht* und braucht Erziehung. Die Kinderfibel 三字经 beginnt mit 孟子s Antwort: 人之初，性本善.
+    heute: |
+      性格 ist der *Charakter*, 个性 die *Persönlichkeit*. 女性 und 男性 sind *Frauen* und *Männer*, 性别 das *Geschlecht*. Ein beliebtes Einkaufswort ist 性价比, das *Preis-Leistungs-Verhältnis*. Als Endung bildet 性 Eigenschaften: 可能性 *Möglichkeit*, 重要性 *Bedeutung*.
+    merke: "性价比很高 = gutes Preis-Leistungs-Verhältnis."
+    gruppen:
+      - t: "Charakter"
+        w:
+          - [性格, "Charakter"]
+          - [个性, "Persönlichkeit"]
+          - [耐性, "Geduld"]
+          - [任性, "eigensinnig"]
+        b:
+          - [他的个性很强。, "Er hat eine starke Persönlichkeit."]
+      - t: "Geschlecht"
+        w:
+          - [性别, "Geschlecht"]
+          - [女性, "Frau, weiblich"]
+          - [男性, "Mann, männlich"]
+        b:
+          - [请填写您的性别和年龄。, "Bitte geben Sie Geschlecht und Alter an."]
+      - t: "Eigenschaft"
+        w:
+          - [可能性, "Möglichkeit"]
+          - [重要性, "Bedeutung"]
+          - [积极性, "Motivation"]
+          - [性价比, "Preis-Leistungs-Verhältnis"]
+        b:
+          - [这个手机性价比很高。, "Dieses Handy hat ein sehr gutes Preis-Leistungs-Verhältnis."]
+
+  - z: 精
+    py: jīng
+    grund: "fein, auserlesen; Essenz, Geist"
+    teile: "米 (Reis) + 青 (Laut)"
+    bild: |
+      Links 米 *Reis*, rechts 青 als Lautgeber. 精 war *polierter Reis*, das Beste vom Korn. Daraus wurden *fein, auserlesen* und die *Essenz*. In der chinesischen Medizin ist 精 die *Lebensessenz*, und mit 神 ergibt sich 精神, der *Geist*.
+    geschichte: |
+      Die Medizin spricht von den drei Schätzen: 精气神, *Essenz, Lebensenergie und Geist*. Wer gut auf sie achtet, lebt lange. Ein schöner Ausdruck für Hingabe ist 精益求精, *das Feine noch feiner machen*: immer weiter verbessern.
+    heute: |
+      精彩 heißt *großartig, spannend*, 精神 *Geist, Energie*. 精力 ist die *Tatkraft*. 酒精 ist *Alkohol*. Im Netz ist ein 戏精 jemand, der *ständig Drama macht*. Und 妖精 sind *Kobolde* oder *Verführerinnen*.
+    gruppen:
+      - t: "Fein und auserlesen"
+        w:
+          - [精彩, "großartig, spannend"]
+          - [精致, "fein gearbeitet"]
+          - [精品, "Spitzenprodukt"]
+          - [精确, "präzise"]
+        b:
+          - [昨天的比赛很精彩。, "Das Spiel gestern war sehr spannend."]
+      - t: "Geist und Kraft"
+        w:
+          - [精神, "Geist; munter"]
+          - [精力, "Tatkraft"]
+          - [精通, "beherrschen"]
+        b:
+          - [你今天看起来很有精神。, "Du siehst heute sehr munter aus."]
+      - t: "Essenz und Wesen"
+        w:
+          - [酒精, "Alkohol"]
+          - [妖精, "Kobold"]
+          - [戏精, "Drama-Queen"]
+        b:
+          - [别理他，他就是个戏精。, "Beachte ihn nicht, er macht nur Theater."]
+
+  - z: 神
+    py: shén
+    grund: "Gott, Geist; Ausdruck"
+    teile: "礻 (Altar) + 申 (Blitz)"
+    bild: |
+      Links 礻, ein *Altar*. Rechts 申, ursprünglich ein *Blitz*, der sich über den Himmel zieht. Der Blitz galt als Zeichen göttlicher Macht. 神 ist der *Gott*, der *Geist*, und alles Wunderbare.
+    geschichte: |
+      Chinesische Götter sind oft vergöttlichte Menschen. 关羽, ein General der Drei Reiche, wurde zum Kriegs- und Reichtumsgott 关公. In vielen Läden steht seine Statue. Und der 财神, der *Reichtumsgott*, wird zum Neujahr in jedes Haus eingeladen.
+    heute: |
+      精神 ist der *Geist*, 神秘 *geheimnisvoll*, 神奇 *wundersam*. 眼神 ist der *Blick*. Wer abgelenkt ist, 走神. Im Netz verehrt man 男神 und 女神, also *Traummänner* und *Traumfrauen*.
+    gruppen:
+      - t: "Götter"
+        w:
+          - [神仙, "Unsterbliche"]
+          - [财神, "Reichtumsgott"]
+          - [神话, "Mythos"]
+        b:
+          - [这是一个古老的神话。, "Das ist ein alter Mythos."]
+      - t: "Wunderbar"
+        w:
+          - [神秘, "geheimnisvoll"]
+          - [神奇, "wundersam"]
+          - [女神, "Göttin; Traumfrau"]
+          - [男神, "Traummann"]
+        b:
+          - [这个地方很神秘。, "Dieser Ort ist sehr geheimnisvoll."]
+      - t: "Geist und Aufmerksamkeit"
+        w:
+          - [精神, "Geist"]
+          - [眼神, "Blick"]
+          - [走神, "abgelenkt sein"]
+          - [神经, "Nerv"]
+        b:
+          - [上课的时候别走神。, "Sei im Unterricht nicht abgelenkt."]
+
+  - z: 特
+    py: tè
+    grund: "besonders"
+    teile: "牛 (Rind) + 寺 (Laut)"
+    bild: |
+      Links 牛 *Rind*, rechts 寺 als Lautgeber. 特 war ein *Stier*, besonders ein ausgewählter Stier für das Opfer. Was ausgewählt wird, ist *besonders*.
+    geschichte: |
+      In alten Ritualen opferte man einen einzelnen Stier, das 特牲. Das war eine besondere Ehre. Heute wird 特 vor allem als *besonders* gebraucht, und Shenzhen wurde 1980 zur ersten 经济特区, *Sonderwirtschaftszone*.
+    heute: |
+      特别 heißt *besonders*, 特点 *Merkmal*, 特色 *Eigenart*. 特产 sind *Spezialitäten*. Aus dem Englischen kommen 模特 *Model* und 特斯拉 *Tesla*, hier nur als Laut. 特意 bedeutet *extra, absichtlich*.
+    gruppen:
+      - t: "Besonders"
+        w:
+          - [特别, "besonders"]
+          - [特殊, "speziell"]
+          - [独特, "einzigartig"]
+          - [特意, "extra, eigens"]
+        b:
+          - [我特意给你买了这本书。, "Ich habe dir dieses Buch extra gekauft."]
+      - t: "Merkmal"
+        w:
+          - [特点, "Merkmal"]
+          - [特色, "Eigenart"]
+          - [特产, "Spezialität"]
+          - [特征, "Kennzeichen"]
+        b:
+          - [这家饭馆很有特色。, "Dieses Restaurant hat einen besonderen Charakter."]
+      - t: "Laut"
+        w:
+          - [模特, "Model"]
+          - [特区, "Sonderzone"]
+        b:
+          - [她是一个模特。, "Sie ist Model."]
+
+  - z: 美
+    py: měi
+    grund: "schön; lecker; Amerika"
+    teile: "羊 (Schaf) + 大 (groß)"
+    bild: |
+      Oben 羊 *Schaf*, unten 大 *groß*. Eine Deutung: Ein großes Schaf ist *schön* und *lecker*. Eine andere: ein Mensch 大 mit Schafshörnern oder Federn als Kopfschmuck. In beiden Fällen ist 美 *schön*.
+    geschichte: |
+      Ein altes Ideal ist 尽善尽美, *vollkommen gut und vollkommen schön*. Konfuzius benutzte es für Musik. Als Amerika bekannt wurde, nannte man es 美利坚, nach dem Laut von „America“. Kurz 美国, *schönes Land*.
+    heute: |
+      美丽 heißt *schön*, 美食 *gutes Essen*. 美国 ist *Amerika*, 美元 der *Dollar*. 美术 ist *bildende Kunst*, 美容 *Kosmetik*. Ein typischer Satz in Werbung: 美好的生活, *ein schönes Leben*.
+    gruppen:
+      - t: "Schön"
+        w:
+          - [美丽, "schön"]
+          - [美好, "schön, wunderbar"]
+          - [完美, "perfekt"]
+          - [美女, "schöne Frau"]
+        b:
+          - [杭州是一个美丽的城市。, "Hangzhou ist eine schöne Stadt."]
+      - t: "Kunst und Pflege"
+        w:
+          - [美术, "bildende Kunst"]
+          - [美容, "Kosmetik"]
+          - [美食, "gutes Essen"]
+          - [赞美, "loben"]
+        b:
+          - [成都有很多美食。, "In Chengdu gibt es viel gutes Essen."]
+      - t: "Amerika"
+        w:
+          - [美国, "USA"]
+          - [美元, "US-Dollar"]
+          - [美洲, "Amerika (Kontinent)"]
+        b:
+          - [一美元换多少人民币？, "Wie viel Renminbi bekommt man für einen Dollar?"]
+
+  - z: 严
+    py: yán
+    grund: "streng, ernst"
+    teile: "Langform 嚴: 吅 (zwei Münder) + 厂 + 敢"
+    bild: |
+      In der Langform 嚴 stehen oben zwei Münder 吅, darunter eine Felswand 厂 und 敢 *wagen*. Laute Befehle von oben: *streng*. Die Kurzform 严 vereinfacht alles zu einer Art Rahmen.
+    geschichte: |
+      Ein Sprichwort sagt: 严师出高徒, *ein strenger Lehrer bringt gute Schüler hervor*. Der Vater galt als 严父, der *strenge Vater*, die Mutter als 慈母, die *gütige Mutter*. Diese Rollenteilung prägte viele Familien.
+    heute: |
+      严格 heißt *streng*, 严重 *schwer, ernst*. 严肃 ist *ernsthaft*. 尊严 ist die *Würde*. Wenn ein Problem ernst ist: 问题很严重.
+    gruppen:
+      - t: "Streng"
+        w:
+          - [严格, "streng"]
+          - [严厉, "hart, streng"]
+          - [严师, "strenger Lehrer"]
+        b:
+          - [我们老师很严格。, "Unser Lehrer ist sehr streng."]
+      - t: "Ernst"
+        w:
+          - [严重, "ernst, schwer"]
+          - [严肃, "ernsthaft"]
+          - [庄严, "feierlich"]
+        b:
+          - [他的病很严重。, "Seine Krankheit ist sehr ernst."]
+      - t: "Würde"
+        w:
+          - [尊严, "Würde"]
+          - [严禁, "streng verboten"]
+        b:
+          - [这里严禁吸烟。, "Rauchen ist hier streng verboten."]
+
+  - z: 深
+    py: shēn
+    grund: "tief; dunkel (Farbe)"
+    teile: "氵 (Wasser) + 罙 (Laut)"
+    bild: |
+      Links 氵 *Wasser*, rechts 罙, das man als Hand deutet, die in eine Höhle greift. Wasser, das tief in die Erde reicht: *tief*. Von der Tiefe kommt man zu *dunkel* und zu *intensiv*.
+    geschichte: |
+      Ein Vers des Tang-Dichters 李白 lautet: 桃花潭水深千尺，不及汪伦送我情, *der Pfirsichblütenteich ist tausend Fuß tief, doch nicht so tief wie Wang Luns Freundschaft beim Abschied*. Die Tiefe des Wassers steht für die Tiefe der Gefühle.
+    heute: |
+      深刻 heißt *tiefgehend*: 印象深刻 *bleibender Eindruck*. 深夜 ist *tiefe Nacht*. Farben sind 深 oder 浅: 深蓝 *dunkelblau*. 深呼吸 heißt *tief einatmen*. Und 深圳 ist die Tech-Metropole im Süden.
+    merke: "深 = tief, dunkel; 浅 = flach, hell."
+    gruppen:
+      - t: "Tief"
+        w:
+          - [深刻, "tiefgehend"]
+          - [深入, "eindringen, vertiefen"]
+          - [深呼吸, "tief einatmen"]
+          - [深夜, "tiefe Nacht"]
+        b:
+          - [这本书给我留下了深刻的印象。, "Dieses Buch hat einen tiefen Eindruck bei mir hinterlassen."]
+      - t: "Dunkel"
+        w:
+          - [深色, "dunkle Farbe"]
+          - [深蓝, "dunkelblau"]
+        b:
+          - [我想要深色的。, "Ich möchte eine dunkle Farbe."]
+      - t: "Erfahren"
+        w:
+          - [资深, "erfahren, Senior-"]
+          - [深圳, "Shenzhen"]
+        b:
+          - [她是一位资深记者。, "Sie ist eine erfahrene Journalistin."]
+
+  - z: 原
+    py: yuán
+    grund: "Ursprung; ursprünglich"
+    teile: "厂 (Felswand) + 泉 (Quelle)"
+    bild: |
+      Unter einer Felswand 厂 sprudelt eine Quelle 泉. 原 ist die *Quelle*, der *Ursprung*. Für die Wasserquelle schrieb man später 源 mit 氵, und 原 blieb für *ursprünglich*. Weil die Quelle auf einer Ebene entspringt, heißt 原 auch *Ebene*.
+    geschichte: |
+      Das 中原, die *Zentrale Ebene* am Gelben Fluss, gilt als Wiege der chinesischen Kultur. Wer die Zentrale Ebene beherrschte, beherrschte China. Das Wort steht bis heute für das Kernland.
+    heute: |
+      原因 ist der *Grund*, 原来 *ursprünglich; ach so!*. 原谅 heißt *verzeihen*. Ein 草原 ist eine *Steppe*. Online wichtig: 原创 *eigener Inhalt, Original*. Und 原价 ist der *ursprüngliche Preis*.
+    merke: "原来如此！ = Ach so ist das!"
+    gruppen:
+      - t: "Ursprung"
+        w:
+          - [原因, "Grund, Ursache"]
+          - [原来, "ursprünglich; ach so"]
+          - [原则, "Prinzip"]
+          - [原创, "Original"]
+        b:
+          - [原来你也在这儿！, "Ach, du bist auch hier!"]
+      - t: "Rohstoff und Preis"
+        w:
+          - [原料, "Rohstoff"]
+          - [原价, "ursprünglicher Preis"]
+        b:
+          - [这件衣服原价五百块。, "Dieses Kleidungsstück hat ursprünglich 500 Yuan gekostet."]
+      - t: "Verzeihen und Ebene"
+        w:
+          - [原谅, "verzeihen"]
+          - [草原, "Steppe"]
+          - [平原, "Ebene"]
+        b:
+          - [请原谅我。, "Bitte verzeih mir."]
+
+  - z: 光
+    py: guāng
+    grund: "Licht; leer, nur"
+    teile: "火 (Feuer) über 儿 (Mensch)"
+    bild: |
+      Oben 火 *Feuer*, unten 儿, ein kniender Mensch. Ein Mensch, der Feuer über dem Kopf trägt: *Licht*. Wenn etwas ganz ausgeleuchtet ist, ist es *leer*. So heißt 光 auch *ganz aufgebraucht*.
+    geschichte: |
+      Für Gäste sagt man 光临: *Ihr Kommen bringt Licht*. Daher begrüßt jeder Laden mit 欢迎光临. In der Kampagne 光盘行动 *Aktion leerer Teller* ruft man dazu auf, beim Essen nichts übrig zu lassen. Hier ist 光 *leer*.
+    heute: |
+      阳光 ist *Sonnenschein*, 光明 *hell, Licht*. 吃光 heißt *aufessen*, 用光 *aufbrauchen*. Am 11. November feiert man den 光棍节, den *Singles' Day*, an dem man online einkauft.
+    merke: "欢迎光临！ = Herzlich willkommen! (im Laden)"
+    gruppen:
+      - t: "Licht"
+        w:
+          - [阳光, "Sonnenschein"]
+          - [光明, "Licht, hell"]
+          - [灯光, "Lampenlicht"]
+          - [时光, "Zeit"]
+        b:
+          - [今天阳光很好。, "Heute scheint schön die Sonne."]
+      - t: "Willkommen"
+        w:
+          - [光临, "beehren"]
+          - [欢迎光临, "herzlich willkommen"]
+          - [观光, "Sightseeing"]
+        b:
+          - [欢迎光临！请进。, "Herzlich willkommen! Bitte kommen Sie herein."]
+      - t: "Leer, ganz"
+        w:
+          - [吃光, "aufessen"]
+          - [用光, "aufbrauchen"]
+          - [光棍节, "Singles' Day"]
+          - [光头, "Glatze"]
+        b:
+          - [我的钱都用光了。, "Mein Geld ist aufgebraucht."]
+
+  - z: 密
+    py: mì
+    grund: "dicht; geheim; eng"
+    teile: "宀 (Dach) + 必 (Laut) + 山 (Berg)"
+    bild: |
+      Oben ein Dach 宀, in der Mitte 必 als Lautgeber, unten 山 *Berg*. 密 bedeutete einen dicht bewachsenen Berg, der wie ein Haus geschlossen ist. Was *dicht* ist, lässt nichts hindurch: *geheim*.
+    geschichte: |
+      Kaiserliche Befehle wurden mit 密旨, *geheimen Erlassen*, übermittelt. Der Kaiser 雍正 führte das System der 密折 ein: Beamte schrieben direkt und vertraulich an ihn. So erfuhr er von Korruption, bevor die Minister es verbergen konnten.
+    heute: |
+      秘密 ist ein *Geheimnis*, 密码 ein *Passwort*. 亲密 heißt *eng, vertraut*, 密切 *eng*. Wer etwas geheim hält, 保密. Und eine Stadt mit vielen Einwohnern hat eine hohe 人口密度.
+    gruppen:
+      - t: "Geheim"
+        w:
+          - [秘密, "Geheimnis"]
+          - [密码, "Passwort"]
+          - [保密, "geheim halten"]
+        b:
+          - [这是我们的秘密。, "Das ist unser Geheimnis."]
+      - t: "Eng"
+        w:
+          - [亲密, "vertraut"]
+          - [密切, "eng"]
+          - [紧密, "eng, dicht"]
+        b:
+          - [他们的关系很密切。, "Sie stehen sich sehr nahe."]
+      - t: "Dicht"
+        w:
+          - [密度, "Dichte"]
+          - [密集, "dicht, konzentriert"]
+        b:
+          - [这里的人口密度很高。, "Hier ist die Bevölkerungsdichte sehr hoch."]
+
+  - z: 固
+    py: gù
+    grund: "fest, stabil"
+    teile: "囗 (Umfassung) + 古 (alt, Laut)"
+    bild: |
+      Eine Umfassung 囗 schließt 古 *alt* ein. Was alt und gut eingeschlossen ist, steht *fest*. 固 bedeutet *fest, stabil* und auch *hartnäckig*.
+    geschichte: |
+      Festungen hießen 固若金汤, *fest wie eine Mauer aus Metall und ein Graben mit kochendem Wasser*. Kaum eine solche Stadt blieb in Kriegen unbesiegt. Heute benutzt man den Ausdruck für jede uneinnehmbare Verteidigung.
+    heute: |
+      固定 heißt *fest, fixiert*, 坚固 *stabil*. 巩固 bedeutet *festigen*, etwa Vokabeln. 固执 ist *stur*. Und 固然 heißt *zwar*: 固然好，但是太贵.
+    gruppen:
+      - t: "Fest"
+        w:
+          - [固定, "fest, fixiert"]
+          - [坚固, "stabil"]
+          - [牢固, "fest, solide"]
+        b:
+          - [他没有固定的工作。, "Er hat keine feste Arbeit."]
+      - t: "Festigen"
+        w:
+          - [巩固, "festigen"]
+          - [固体, "fester Körper"]
+        b:
+          - [我们要巩固学过的生词。, "Wir müssen die gelernten Vokabeln festigen."]
+      - t: "Hartnäckig"
+        w:
+          - [固执, "stur"]
+          - [顽固, "hartnäckig"]
+          - [固然, "zwar"]
+        b:
+          - [我爷爷有点儿固执。, "Mein Opa ist ein bisschen stur."]
+
+  - z: 专
+    py: zhuān
+    grund: "ganz auf eine Sache; speziell"
+    teile: "Langform 專: Spindel + 寸 (Hand)"
+    bild: |
+      In der Langform 專 dreht eine Hand 寸 eine Spindel. Wer spinnt, muss *ganz bei der Sache* sein. Daraus wurde *konzentriert* und *speziell*, nur für einen Zweck.
+    geschichte: |
+      Ein konfuzianisches Ideal war der Gelehrte, der alles kann. In der Moderne gewann der 专家, der *Experte*, an Ansehen. Heute ist in China 专业 *das Studienfach* eine Lebensentscheidung, über die Familien lange beraten.
+    heute: |
+      专业 ist *Fachrichtung* und *professionell*: 很专业. 专家 heißt *Experte*, 专门 *speziell, extra*. 专心 ist *konzentriert*. Und ein 专车 ist ein *Fahrdienst-Auto*, wie Uber.
+    gruppen:
+      - t: "Fach"
+        w:
+          - [专业, "Fach; professionell"]
+          - [专家, "Experte"]
+          - [专利, "Patent"]
+        b:
+          - [你学什么专业？, "Was studierst du?"]
+      - t: "Konzentriert"
+        w:
+          - [专心, "konzentriert"]
+          - [专注, "fokussiert"]
+        b:
+          - [他学习很专心。, "Er lernt sehr konzentriert."]
+      - t: "Speziell"
+        w:
+          - [专门, "speziell, extra"]
+          - [专车, "Fahrdienst"]
+          - [专题, "Sonderthema"]
+        b:
+          - [这是专门为孩子设计的。, "Das ist speziell für Kinder entworfen."]

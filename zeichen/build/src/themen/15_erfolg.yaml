@@ -1,0 +1,402 @@
+thema: "Kraft, Erfolg und Wettbewerb"
+thema_zh: 成败
+zeichen:
+  - z: 力
+    py: lì
+    grund: "Kraft, Stärke"
+    teile: "Bild eines Pflugs"
+    bild: |
+      Das alte Zeichen zeigt einen einfachen Grabstock oder Pflug mit Griff. Wer ihn in die Erde stößt, braucht *Kraft*. 力 steckt deshalb in vielen Zeichen für Arbeit und Anstrengung: 男 ist der Mann, der auf dem Feld 田 seine Kraft einsetzt, 动 ist *bewegen*, 加 *hinzufügen*.
+    geschichte: |
+      Ein altes Sprichwort sagt: 人多力量大, *viele Menschen, große Kraft*. In der Mao-Zeit wurde es zum Motto für große Bauprojekte. Und 力不从心 heißt, *die Kraft reicht nicht für das, was das Herz will*.
+    heute: |
+      努力 *sich anstrengen* ist eines der ersten Wörter, die man lernt. 压力 heißt *Druck, Stress*, 能力 *Fähigkeit*, 力气 *Körperkraft*. 巧克力 ist die *Schokolade*: Hier ist 力 nur Laut. Und 给力 heißt im Netz *super, stark*.
+    merke: "压力很大 = sehr gestresst."
+    gruppen:
+      - t: "Kraft"
+        w:
+          - [力气, "Körperkraft"]
+          - [力量, "Kraft, Stärke"]
+          - [体力, "körperliche Kraft"]
+          - [给力, "super, stark"]
+        b:
+          - [我没有力气了。, "Ich habe keine Kraft mehr."]
+      - t: "Anstrengung und Druck"
+        w:
+          - [努力, "sich anstrengen"]
+          - [压力, "Druck, Stress"]
+          - [尽力, "sein Bestes tun"]
+          - [吃力, "mühsam"]
+        b:
+          - [最近工作压力很大。, "In letzter Zeit ist der Druck bei der Arbeit groß."]
+      - t: "Fähigkeit"
+        w:
+          - [能力, "Fähigkeit"]
+          - [实力, "Stärke, Leistungsfähigkeit"]
+          - [魅力, "Charme, Anziehungskraft"]
+          - [巧克力, "Schokolade"]
+        b:
+          - [她的工作能力很强。, "Sie ist bei der Arbeit sehr fähig."]
+
+  - z: 争
+    py: zhēng
+    grund: "streiten, wetteifern"
+    teile: "zwei Hände, die an etwas ziehen; Langform 爭"
+    bild: |
+      Oben eine Hand, unten eine zweite Hand, dazwischen ein Gegenstand. Zwei Hände ziehen in verschiedene Richtungen am selben Ding: *streiten, um etwas kämpfen*. Daraus wurde auch *wetteifern*.
+    geschichte: |
+      Die Zeit der *Streitenden Reiche*, 战国时代, dauerte von etwa 475 bis 221 v. Chr. In dieser Zeit stritten auch die Denkschulen: 百家争鸣, *hundert Schulen wetteifern*. Konfuzianer, Taoisten und Legalisten entwickelten ihre Lehren gegeneinander.
+    heute: |
+      竞争 ist *Wettbewerb*, 战争 *Krieg*, 争论 *Streit, Debatte*. 争取 heißt *sich um etwas bemühen*: 争取第一名. Wer seiner Familie Ehre macht, ist 争气, wer enttäuscht, 不争气.
+    gruppen:
+      - t: "Streit"
+        w:
+          - [争论, "streiten, debattieren"]
+          - [战争, "Krieg"]
+          - [纷争, "Zwist"]
+        b:
+          - [他们为这件事争论了很久。, "Sie haben lange über diese Sache gestritten."]
+      - t: "Wettbewerb"
+        w:
+          - [竞争, "Wettbewerb"]
+          - [争取, "sich bemühen um"]
+          - [百家争鸣, "hundert Schulen wetteifern"]
+        b:
+          - [这个行业竞争很激烈。, "In dieser Branche ist der Wettbewerb sehr hart."]
+      - t: "Ehre machen"
+        w:
+          - [争气, "Ehre machen, sich behaupten"]
+          - [不争气, "enttäuschend sein"]
+        b:
+          - [孩子很争气，考上了大学。, "Das Kind hat allen Ehre gemacht und einen Studienplatz bekommen."]
+
+  - z: 失
+    py: shī
+    grund: "verlieren, verfehlen"
+    teile: "手 (Hand) + etwas, das herausfällt"
+    bild: |
+      Das alte Zeichen zeigt eine Hand 手, aus der etwas herausfällt. 失 heißt *verlieren, entgleiten*. Später kam *verfehlen* dazu: Was einem aus der Hand gleitet, ist ein *Fehler*.
+    geschichte: |
+      Eine berühmte Geschichte heißt 塞翁失马: Ein alter Mann an der Grenze verliert sein Pferd. Die Nachbarn bedauern ihn, doch das Pferd kehrt mit einem zweiten zurück. Der Sohn reitet es und bricht sich das Bein, und deshalb muss er nicht in den Krieg. Die Lehre: *Wer weiß, ob ein Verlust nicht ein Glück ist.*
+    heute: |
+      失去 ist *verlieren*, 失望 *enttäuscht*, 失败 *scheitern*. Wer arbeitslos ist, ist 失业, wer nicht schlafen kann, hat 失眠. Ein beliebter Trost: 失败是成功之母, *Scheitern ist die Mutter des Erfolgs*.
+    merke: "失败是成功之母: Aus Fehlern lernt man."
+    gruppen:
+      - t: "Verlieren"
+        w:
+          - [失去, "verlieren"]
+          - [丢失, "verloren gehen"]
+          - [损失, "Verlust"]
+          - [消失, "verschwinden"]
+        b:
+          - [他失去了这次机会。, "Er hat diese Chance verpasst."]
+      - t: "Scheitern"
+        w:
+          - [失败, "scheitern"]
+          - [失望, "enttäuscht"]
+          - [失误, "Fehler"]
+        b:
+          - [别失望，下次再试试。, "Sei nicht enttäuscht, versuch es nächstes Mal wieder."]
+      - t: "Ohne"
+        w:
+          - [失业, "arbeitslos"]
+          - [失眠, "Schlaflosigkeit"]
+          - [失恋, "Liebeskummer haben"]
+        b:
+          - [我最近常常失眠。, "Ich kann in letzter Zeit oft nicht schlafen."]
+
+  - z: 功
+    py: gōng
+    grund: "Verdienst, Leistung; Können"
+    teile: "工 (Arbeit, Laut) + 力 (Kraft)"
+    bild: |
+      Links 工 *Arbeit*, rechts 力 *Kraft*. Arbeit mit Kraft ergibt eine *Leistung*, einen *Verdienst*. Wer lange übt, erwirbt 功夫, *Können*.
+    geschichte: |
+      Im Westen kennt man 功夫 als *Kung-Fu*. Eigentlich heißt das Wort *Zeit und Mühe*, die man in etwas steckt. Ein guter Koch hat 功夫, ein Kalligraf auch. Erst durch Filme mit 李小龙 Bruce Lee wurde Kung-Fu weltweit zum Wort für chinesische Kampfkunst.
+    heute: |
+      成功 *Erfolg* ist das wichtigste Wort. 功课 sind *Schularbeiten*, 功能 die *Funktion* eines Geräts. 用功 heißt *fleißig lernen*. Und wer einen großen Verdienst hat, bekommt ein 功劳.
+    gruppen:
+      - t: "Erfolg"
+        w:
+          - [成功, "Erfolg; erfolgreich"]
+          - [功劳, "Verdienst"]
+          - [立功, "sich verdient machen"]
+        b:
+          - [祝你成功！, "Viel Erfolg!"]
+      - t: "Können und Fleiß"
+        w:
+          - [功夫, "Kung-Fu; Mühe, Können"]
+          - [用功, "fleißig lernen"]
+          - [功课, "Schularbeiten"]
+          - [气功, "Qigong"]
+        b:
+          - [他学习很用功。, "Er lernt sehr fleißig."]
+      - t: "Funktion"
+        w:
+          - [功能, "Funktion"]
+          - [功效, "Wirkung"]
+        b:
+          - [这个手机有很多功能。, "Dieses Handy hat viele Funktionen."]
+
+  - z: 绝
+    py: jué
+    grund: "abschneiden; äußerst; einzigartig"
+    teile: "纟 (Seide) + 色 (früher 刀 Messer + 卩)"
+    bild: |
+      Links 纟 *Seidenfaden*. Das alte Zeichen zeigte ein Messer, das Fäden *durchtrennt*. Was durchtrennt ist, ist *zu Ende*. Und was am äußersten Ende steht, ist *unübertroffen*.
+    geschichte: |
+      Chinesische Gedichte mit vier Zeilen heißen 绝句. Die berühmtesten stammen aus der Tang-Zeit. Ein 绝句 des 杜甫 beginnt: 两个黄鹂鸣翠柳, *zwei Pirole singen in grünen Weiden*. Kunstwerke von höchstem Rang heißen 绝品 oder 一绝.
+    heute: |
+      拒绝 heißt *ablehnen*, 绝对 *absolut*. 绝望 ist die *Verzweiflung*. Wenn etwas umwerfend gut ist, sagt man 绝了 oder 真绝. Bei Tieren heißt 灭绝 *aussterben*.
+    gruppen:
+      - t: "Abschneiden und ablehnen"
+        w:
+          - [拒绝, "ablehnen"]
+          - [断绝, "abbrechen (Kontakt)"]
+          - [灭绝, "aussterben"]
+        b:
+          - [他拒绝了我的邀请。, "Er hat meine Einladung abgelehnt."]
+      - t: "Äußerst"
+        w:
+          - [绝对, "absolut"]
+          - [绝大多数, "die überwiegende Mehrheit"]
+          - [绝望, "Verzweiflung"]
+        b:
+          - [这件事绝对不能告诉他。, "Davon darf er auf keinen Fall erfahren."]
+      - t: "Einzigartig"
+        w:
+          - [绝句, "Vierzeiler (Gedicht)"]
+          - [绝了, "unglaublich gut"]
+          - [一绝, "einzigartig"]
+        b:
+          - [这家店的烤鸭真是一绝。, "Die Peking-Ente in diesem Lokal ist einzigartig."]
+
+  - z: 取
+    py: qǔ
+    grund: "nehmen, holen"
+    teile: "耳 (Ohr) + 又 (Hand)"
+    bild: |
+      Links 耳 *Ohr*, rechts 又 *Hand*. Eine Hand greift ein Ohr. Im Krieg schnitt man den getöteten Feinden ein Ohr ab, um den Sieg zu belegen. Daraus wurde allgemein *nehmen, holen*.
+    geschichte: |
+      Eine bekannte Lebensweisheit lautet: 取之于民，用之于民, *vom Volk genommen, für das Volk verwendet*. So rechtfertigte man Steuern. Und 取经 heißt *heilige Schriften holen*: Der Mönch 玄奘 zog nach Indien, um buddhistische Sutren zu holen. Daraus entstand der Roman 西游记.
+    heute: |
+      取钱 ist *Geld abheben*, 取快递 *ein Paket abholen*. 取消 heißt *absagen*, 争取 *sich bemühen um*. Und einem Kind 取名字 *einen Namen geben*.
+    gruppen:
+      - t: "Holen"
+        w:
+          - [取钱, "Geld abheben"]
+          - [取快递, "Paket abholen"]
+          - [取票, "Ticket abholen"]
+          - [取经, "Erfahrungen holen"]
+        b:
+          - [我去银行取钱。, "Ich gehe zur Bank, Geld abheben."]
+      - t: "Erreichen"
+        w:
+          - [争取, "sich bemühen um"]
+          - [取得, "erreichen, erzielen"]
+          - [录取, "zulassen (Uni)"]
+        b:
+          - [他取得了很好的成绩。, "Er hat sehr gute Ergebnisse erzielt."]
+      - t: "Absagen und benennen"
+        w:
+          - [取消, "absagen, stornieren"]
+          - [取名字, "einen Namen geben"]
+        b:
+          - [因为下雨，比赛取消了。, "Wegen des Regens wurde das Spiel abgesagt."]
+
+  - z: 求
+    py: qiú
+    grund: "bitten, suchen; verlangen"
+    teile: "Bild eines Pelzmantels"
+    bild: |
+      Das alte Zeichen zeigt einen *Pelzmantel* mit herabhängenden Haaren. Einen Pelz wünschten sich alle im kalten Norden. Der Laut wurde für *erbitten, suchen* ausgeliehen, und für den Pelz schrieb man fortan 裘 mit 衣 *Kleid*.
+    geschichte: |
+      实事求是, *die Wahrheit in den Tatsachen suchen*, stammt aus der Han-Zeit. 邓小平 machte daraus das Motto seiner Reformen: Nicht die Theorie zählt, sondern was in der Praxis funktioniert. Der Ausdruck steht heute auf Schulen und Ämtern.
+    heute: |
+      要求 heißt *verlangen, Anforderung*, 请求 *bitten*. Wer eine Stelle sucht, 求职. Ein Heiratsantrag ist 求婚. Im Netz liest man oft 求帮忙 *bitte um Hilfe* oder 求推荐 *bitte um Empfehlung*.
+    gruppen:
+      - t: "Bitten"
+        w:
+          - [请求, "bitten; Bitte"]
+          - [求助, "um Hilfe bitten"]
+          - [求婚, "einen Heiratsantrag machen"]
+        b:
+          - [他昨天向女朋友求婚了。, "Er hat gestern seiner Freundin einen Heiratsantrag gemacht."]
+      - t: "Verlangen"
+        w:
+          - [要求, "verlangen; Anforderung"]
+          - [需求, "Bedarf"]
+          - [追求, "verfolgen, anstreben"]
+        b:
+          - [老师对我们要求很严格。, "Der Lehrer stellt hohe Anforderungen an uns."]
+      - t: "Suchen"
+        w:
+          - [求职, "Arbeit suchen"]
+          - [实事求是, "sachlich, realistisch"]
+        b:
+          - [我们要实事求是。, "Wir müssen uns an die Tatsachen halten."]
+
+  - z: 优
+    py: yōu
+    grund: "ausgezeichnet, überlegen"
+    teile: "亻 (Mensch) + 尤 (besonders, Laut); Langform 優"
+    bild: |
+      Links 亻 *Mensch*, rechts 尤 *besonders*. Ein besonderer Mensch: *ausgezeichnet*. Die Langform 優 bedeutete ursprünglich *Schauspieler*. Gute Schauspieler waren *überlegen*, und so verschob sich die Bedeutung.
+    geschichte: |
+      Im alten China nannte man Schauspieler 优伶. Ein Sprichwort aus dem 论语 lautet: 学而优则仕, *wer im Lernen hervorragend ist, soll Beamter werden*. So begründete man das Prüfungssystem.
+    heute: |
+      优秀 *hervorragend* ist ein typisches Lob in Zeugnissen. 优点 ist eine *Stärke*, 优势 ein *Vorteil*. 优惠 heißt *Rabatt*: 优惠券 ist ein *Gutschein*. Und 优先 bedeutet *Vorrang*.
+    merke: "优点 = Stärke; 缺点 = Schwäche."
+    gruppen:
+      - t: "Ausgezeichnet"
+        w:
+          - [优秀, "hervorragend"]
+          - [优美, "anmutig"]
+          - [优良, "gut, ausgezeichnet"]
+        b:
+          - [她是一个很优秀的学生。, "Sie ist eine hervorragende Schülerin."]
+      - t: "Vorteil"
+        w:
+          - [优点, "Stärke, Vorzug"]
+          - [优势, "Vorteil"]
+          - [优先, "Vorrang"]
+        b:
+          - [每个人都有优点和缺点。, "Jeder hat Stärken und Schwächen."]
+      - t: "Rabatt"
+        w:
+          - [优惠, "Rabatt, Vergünstigung"]
+          - [优惠券, "Gutschein"]
+        b:
+          - [今天买有优惠吗？, "Gibt es heute einen Rabatt?"]
+
+  - z: 势
+    py: shì
+    grund: "Macht, Lage, Tendenz"
+    teile: "执 (Laut) + 力 (Kraft); Langform 勢"
+    bild: |
+      Oben 执 als Lautgeber, unten 力 *Kraft*. Kraft, die in eine Richtung drängt: *Macht, Wucht*. Macht hängt von der *Lage* ab, und eine Lage hat eine *Richtung*. So reicht 势 von *Macht* bis *Tendenz*.
+    geschichte: |
+      Der Militärdenker 孙子{Sūnzǐ} schrieb über 势: Wie ein Stein, der einen Berg hinabrollt, wirkt eine gut genutzte Lage. Der Feldherr soll nicht jeden Kampf selbst gewinnen, sondern die Lage so gestalten, dass der Sieg von selbst kommt. Die Legalisten machten 势 zum Kern der Herrschaft.
+    heute: |
+      优势 ist ein *Vorteil*, 趋势 eine *Tendenz*, 形势 die *Lage*. 姿势 heißt *Haltung, Pose*, 手势 *Handzeichen*. Und 势利眼 ist ein *Snob*, der Menschen nach ihrer Macht beurteilt.
+    gruppen:
+      - t: "Lage und Tendenz"
+        w:
+          - [形势, "Lage"]
+          - [趋势, "Tendenz, Trend"]
+          - [局势, "Situation"]
+        b:
+          - [网上购物是一种新趋势。, "Online-Shopping ist ein neuer Trend."]
+      - t: "Macht und Vorteil"
+        w:
+          - [优势, "Vorteil"]
+          - [势力, "Einfluss, Macht"]
+          - [势利眼, "Snob"]
+        b:
+          - [你的优势是会说三种语言。, "Dein Vorteil ist, dass du drei Sprachen sprichst."]
+      - t: "Haltung"
+        w:
+          - [姿势, "Haltung, Pose"]
+          - [手势, "Handzeichen"]
+        b:
+          - [你坐的姿势不对。, "Du sitzt falsch."]
+
+  - z: 压
+    py: yā
+    grund: "drücken, unterdrücken"
+    teile: "厂 (Felswand) + 土 (Erde) + 丶; Langform 壓"
+    bild: |
+      Unter einer Felswand 厂 liegt Erde 土. Die Langform 壓 hatte 厭 als Lautgeber über 土. Erde, die von oben *gedrückt* wird: 压 ist *drücken, pressen*.
+    geschichte: |
+      Zum Neujahr bekommen Kinder 压岁钱, *Geld gegen das Alter*. Eine Erklärung sagt, das Geld *drückt* einen bösen Geist namens 祟 nieder, der nachts Kinder erschreckt. 岁 und 祟 klingen gleich. Heute kommt das Geld im roten Umschlag 红包.
+    heute: |
+      压力 *Druck, Stress* ist das häufigste Wort. Im Krankenhaus wird der 血压 *Blutdruck* gemessen. 压缩 heißt *komprimieren*, etwa eine Datei. Und wer Gefühle unterdrückt, 压抑 sie.
+    gruppen:
+      - t: "Druck"
+        w:
+          - [压力, "Druck, Stress"]
+          - [血压, "Blutdruck"]
+          - [气压, "Luftdruck"]
+        b:
+          - [我爸爸血压有点儿高。, "Mein Vater hat etwas hohen Blutdruck."]
+      - t: "Drücken"
+        w:
+          - [压缩, "komprimieren"]
+          - [按压, "drücken"]
+          - [压岁钱, "Neujahrsgeld für Kinder"]
+        b:
+          - [过年的时候孩子们都有压岁钱。, "Zum Neujahr bekommen alle Kinder Neujahrsgeld."]
+      - t: "Unterdrücken"
+        w:
+          - [压抑, "unterdrücken, bedrückt"]
+          - [压迫, "unterdrücken"]
+        b:
+          - [他心里很压抑。, "Er fühlt sich innerlich bedrückt."]
+
+  - z: 利
+    py: lì
+    grund: "scharf; Vorteil, Gewinn"
+    teile: "禾 (Getreide) + 刂 (Messer)"
+    bild: |
+      Links 禾 *Getreide*, rechts das Messer 刂. Mit einem scharfen Messer schneidet man das Getreide: 利 ist *scharf*. Eine gute Ernte bringt *Nutzen* und *Gewinn*.
+    geschichte: |
+      Konfuzius stellte 义 *Gerechtigkeit* und 利 *Profit* gegenüber: 君子喻于义，小人喻于利, *der Edle versteht sich auf Gerechtigkeit, der Kleingeist auf Gewinn*. Kaufleute galten deshalb lange als niedrigster Stand.
+    heute: |
+      顺利 heißt *reibungslos*, 流利 *fließend*. 利用 ist *ausnutzen*, 权利 *Recht*, 利息 *Zinsen*. 便利店 sind *Mini-Märkte*, die es an jeder Ecke gibt. Und 意大利 ist *Italien*: hier steht 利 nur für den Laut.
+    gruppen:
+      - t: "Reibungslos"
+        w:
+          - [顺利, "reibungslos"]
+          - [流利, "fließend"]
+          - [便利, "praktisch, bequem"]
+          - [便利店, "Mini-Markt"]
+        b:
+          - [祝你一切顺利！, "Ich wünsche dir, dass alles gut läuft!"]
+      - t: "Nutzen und Gewinn"
+        w:
+          - [利用, "ausnutzen, nutzen"]
+          - [利息, "Zinsen"]
+          - [利润, "Profit"]
+          - [有利, "vorteilhaft"]
+        b:
+          - [我们要利用好时间。, "Wir müssen die Zeit gut nutzen."]
+      - t: "Recht und Laut"
+        w:
+          - [权利, "Recht"]
+          - [胜利, "Sieg"]
+          - [意大利, "Italien"]
+        b:
+          - [每个人都有受教育的权利。, "Jeder hat das Recht auf Bildung."]
+
+  - z: 紧
+    py: jǐn
+    grund: "fest, eng; dringend"
+    teile: "Langform 緊: 臤 (fest) + 糸 (Seide)"
+    bild: |
+      In der Langform 緊 steht unten 糸 *Seidenfaden*, oben 臤 *fest*. Ein Faden, der *fest angezogen* ist: 紧. Was fest angezogen ist, ist *eng*. Und was keinen Spielraum hat, ist *dringend*.
+    geschichte: |
+      In der Erzählung 西游记 trägt der Affenkönig 孙悟空 einen goldenen Reif, den 紧箍. Wenn er nicht gehorcht, spricht sein Meister einen Spruch, und der Reif zieht sich zusammen. Heute nennt man jede einschränkende Regel scherzhaft einen 紧箍咒.
+    heute: |
+      紧张 heißt *nervös, angespannt*, 赶紧 *schnell, sofort*. 要紧 ist *wichtig*, 不要紧 *macht nichts*. 抓紧时间 heißt *keine Zeit verlieren*. Und eine Hose, die zu eng ist, ist 太紧了.
+    merke: "不要紧 = macht nichts, ist nicht schlimm."
+    gruppen:
+      - t: "Eng und fest"
+        w:
+          - [紧身, "eng anliegend"]
+          - [抓紧, "festhalten; sich beeilen"]
+          - [拉紧, "festziehen"]
+        b:
+          - [这条裤子太紧了。, "Diese Hose ist zu eng."]
+      - t: "Angespannt"
+        w:
+          - [紧张, "nervös, angespannt"]
+          - [紧急, "dringend, Notfall"]
+        b:
+          - [考试前我特别紧张。, "Vor Prüfungen bin ich sehr nervös."]
+      - t: "Schnell und wichtig"
+        w:
+          - [赶紧, "schnell, sofort"]
+          - [要紧, "wichtig"]
+          - [不要紧, "macht nichts"]
+        b:
+          - [要下雨了，我们赶紧走吧。, "Es fängt gleich an zu regnen, lass uns schnell gehen."]

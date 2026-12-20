@@ -1,0 +1,412 @@
+thema: "Wirtschaft und Gemeinwesen"
+thema_zh: 经济与社会
+zeichen:
+  - z: 产
+    py: chǎn
+    grund: "hervorbringen, produzieren; Besitz"
+    teile: "Langform 產: 生 (entstehen) + 彦 (Laut)"
+    bild: |
+      In der Langform 產 steht unten 生 *entstehen, gebären*, oben ein Teil von 彦 als Lautgeber. 产 heißt zuerst *gebären*, dann allgemein *hervorbringen*. Was man hervorgebracht hat, ist der *Besitz*.
+    geschichte: |
+      Der Name 共产党 heißt wörtlich *Partei des gemeinsamen Besitzes*. In der Mao-Zeit sollten Bauern in Volkskommunen alles teilen. Nach 1978 durften Familien wieder selbst produzieren und verkaufen, und die Erträge stiegen stark.
+    heute: |
+      产品 ist ein *Produkt*, 生产 *produzieren*. 国产 heißt *im Inland hergestellt*: 国产车, 国产手机. Jede Gegend hat ihre 特产, *Spezialitäten*. 房地产 ist die *Immobilienbranche*. Und Mütter nehmen 产假, *Mutterschutz*.
+    merke: "特产 = regionale Spezialität, gern als Mitbringsel."
+    gruppen:
+      - t: "Produzieren"
+        w:
+          - [生产, "produzieren"]
+          - [产品, "Produkt"]
+          - [国产, "im Inland hergestellt"]
+          - [产生, "entstehen, hervorrufen"]
+        b:
+          - [这家工厂生产汽车。, "Diese Fabrik stellt Autos her."]
+      - t: "Besitz"
+        w:
+          - [财产, "Vermögen"]
+          - [遗产, "Erbe"]
+          - [房地产, "Immobilien"]
+          - [破产, "Bankrott"]
+        b:
+          - [他把财产都留给了孩子。, "Er hat sein ganzes Vermögen den Kindern hinterlassen."]
+      - t: "Herkunft"
+        w:
+          - [特产, "Spezialität"]
+          - [产地, "Herkunftsort"]
+          - [产假, "Mutterschutz"]
+        b:
+          - [这是我们家乡的特产。, "Das ist eine Spezialität aus unserer Heimat."]
+
+  - z: 资
+    py: zī
+    grund: "Geld, Mittel; Ressource"
+    teile: "次 (Laut) + 贝 (Muschel = Geld)"
+    bild: |
+      Unten 贝, die Kaurimuschel, die früher als Geld diente. Oben 次 als Lautgeber. 资 sind die *Mittel*, mit denen man etwas tun kann: Geld, Vorräte, später auch Wissen und Erfahrung.
+    geschichte: |
+      In der alten Gesellschaft zählte 资历, *Dienstalter und Erfahrung*. Wer länger diente, stieg auf. In der Kulturrevolution wurde 资本主义 *Kapitalismus* zum Schimpfwort. Heute ist China einer der größten Investoren der Welt.
+    heute: |
+      工资 ist das *Gehalt*, 投资 *investieren*. Bei Recherchen sammelst du 资料, *Unterlagen*. 资源 heißt *Ressource*. Und wer ein bisschen hip und bürgerlich lebt, mit Kaffee und Bücherladen, ist 小资.
+    gruppen:
+      - t: "Geld"
+        w:
+          - [工资, "Gehalt"]
+          - [投资, "investieren"]
+          - [资金, "Kapital"]
+          - [资本, "Kapital"]
+        b:
+          - [他的工资不太高。, "Sein Gehalt ist nicht sehr hoch."]
+      - t: "Mittel und Unterlagen"
+        w:
+          - [资料, "Unterlagen, Material"]
+          - [资源, "Ressource"]
+          - [资讯, "Nachrichten, Infos"]
+        b:
+          - [我在网上查了很多资料。, "Ich habe im Internet viel recherchiert."]
+      - t: "Qualifikation und Lebensstil"
+        w:
+          - [资格, "Qualifikation"]
+          - [小资, "Bildungsbürger, hip"]
+        b:
+          - [他没有参加比赛的资格。, "Er ist für den Wettbewerb nicht qualifiziert."]
+
+  - z: 金
+    py: jīn
+    grund: "Gold, Metall; Geld"
+    teile: "Bild von Metallbarren in einer Form"
+    bild: |
+      Unter einem Dach liegen zwei kleine Punkte: Metallklumpen in einer Gussform. 金 war ursprünglich jedes *Metall*, besonders *Bronze*. Später wurde es zum *Gold*. Als Teil links in Zeichen wird es zu 钅: 钱 *Geld*, 铁 *Eisen*, 银 *Silber*.
+    geschichte: |
+      金 ist eines der fünf Elemente: 金木水火土. Eine Dynastie hieß 金 (1115–1234), gegründet von den Jurchen im Norden. Und 金 ist ein häufiger Familienname, auch in Korea, wo man ihn Kim spricht.
+    heute: |
+      现金 ist *Bargeld*, 奖金 eine *Prämie*, 金牌 eine *Goldmedaille*. 黄金周 heißt die *goldene Woche*: die Urlaubswoche um den Nationalfeiertag im Oktober. Ein 金鱼 ist ein *Goldfisch*.
+    merke: "钅 links = Metall: 钱, 铁, 银, 错."
+    gruppen:
+      - t: "Gold"
+        w:
+          - [黄金, "Gold"]
+          - [金子, "Gold"]
+          - [金牌, "Goldmedaille"]
+          - [金鱼, "Goldfisch"]
+        b:
+          - [他得了一块金牌。, "Er hat eine Goldmedaille gewonnen."]
+      - t: "Geld"
+        w:
+          - [现金, "Bargeld"]
+          - [奖金, "Prämie"]
+          - [资金, "Kapital"]
+          - [金融, "Finanzwesen"]
+        b:
+          - [这里可以用现金吗？, "Kann man hier bar bezahlen?"]
+      - t: "Kostbar"
+        w:
+          - [黄金周, "Goldene Woche"]
+          - [金属, "Metall"]
+        b:
+          - [黄金周的时候到处都是人。, "In der Goldenen Woche ist es überall voll."]
+
+  - z: 品
+    py: pǐn
+    grund: "Ware, Sorte; Rang; kosten"
+    teile: "drei 口 (Münder, Dinge)"
+    bild: |
+      Drei 口, übereinander gestapelt. Drei steht in der Schrift für *viele*. 品 sind *viele Dinge*, also *Waren*, und die *Sorten*, in die man sie ordnet. Weil 口 auch *Mund* ist, heißt 品 zudem *kosten, schmecken*.
+    geschichte: |
+      Die Beamten im Kaiserreich waren in neun Ränge eingeteilt, die 九品. Der niedrigste Beamte war 九品芝麻官, *ein Sesamkorn-Beamter des neunten Rangs*. Bis heute nennt man so scherzhaft einen kleinen Funktionär.
+    heute: |
+      产品 und 商品 sind *Produkte*, 食品 *Lebensmittel*, 日用品 *Alltagsbedarf*. 品牌 ist die *Marke*. 品尝 heißt *kosten*, 品茶 *Tee genießen*. Und 人品 ist der *Charakter* eines Menschen.
+    gruppen:
+      - t: "Waren"
+        w:
+          - [产品, "Produkt"]
+          - [商品, "Ware"]
+          - [食品, "Lebensmittel"]
+          - [日用品, "Alltagsbedarf"]
+          - [化妆品, "Kosmetik"]
+        b:
+          - [这家超市的食品很新鲜。, "Die Lebensmittel in diesem Supermarkt sind sehr frisch."]
+      - t: "Rang und Marke"
+        w:
+          - [品牌, "Marke"]
+          - [品质, "Qualität"]
+          - [人品, "Charakter"]
+        b:
+          - [他的人品很好。, "Er hat einen guten Charakter."]
+      - t: "Kosten"
+        w:
+          - [品尝, "kosten, probieren"]
+          - [品茶, "Tee verkosten"]
+          - [作品, "Werk"]
+        b:
+          - [欢迎品尝我们的新菜。, "Probieren Sie gern unsere neuen Gerichte."]
+
+  - z: 质
+    py: zhì
+    grund: "Beschaffenheit, Qualität; Pfand"
+    teile: "Langform 質: zwei Äxte 斤 + 贝 (Geld)"
+    bild: |
+      In der Langform 質 stehen oben zwei Äxte, unten 贝 *Geld*. Man deutet das so: Wertgegenstände als *Pfand* hinterlegen. Ein Pfand muss echt sein, also prüft man seine *Beschaffenheit*. So wurde aus dem Pfand die *Qualität*.
+    geschichte: |
+      In der Zeit der Streitenden Reiche schickten Fürsten ihre Söhne als 质子 an fremde Höfe, als *Geiseln* für Verträge. Auch der spätere erste Kaiser 秦始皇 wurde als Sohn einer solchen Geisel geboren. Diese Bedeutung lebt in 人质 *Geisel* weiter.
+    heute: |
+      质量 *Qualität* ist das häufigste Wort: 质量很好. 性质 ist das *Wesen* einer Sache, 物质 die *Materie*. 素质 bezeichnet die *Bildung und Manieren* eines Menschen. Wer etwas anzweifelt, 质疑 es.
+    gruppen:
+      - t: "Qualität"
+        w:
+          - [质量, "Qualität"]
+          - [品质, "Qualität"]
+          - [素质, "Bildung, Manieren"]
+        b:
+          - [这双鞋质量很好。, "Diese Schuhe sind von guter Qualität."]
+      - t: "Wesen"
+        w:
+          - [性质, "Wesen, Art"]
+          - [物质, "Materie"]
+          - [本质, "Wesen, Kern"]
+        b:
+          - [这两件事性质不同。, "Die beiden Sachen sind grundverschieden."]
+      - t: "Pfand und Zweifel"
+        w:
+          - [人质, "Geisel"]
+          - [质疑, "anzweifeln"]
+        b:
+          - [很多人质疑这个说法。, "Viele zweifeln diese Behauptung an."]
+
+  - z: 料
+    py: liào
+    grund: "Material; vermuten"
+    teile: "米 (Reis) + 斗 (Schöpfkelle)"
+    bild: |
+      Links 米 *Reis*, rechts 斗, eine Schöpfkelle zum Abmessen. 料 heißt *Reis abmessen*. Wer abmisst, schätzt ab, deshalb bedeutet 料 *vermuten*. Was man abmisst, ist das *Material*.
+    geschichte: |
+      Ein bekannter Ausdruck ist 料事如神, *Dinge vorhersehen wie ein Gott*. Man sagt das vom Strategen 诸葛亮, der in den Drei Reichen jeden Zug seiner Gegner vorausahnte. In Romanen und Opern ist er bis heute der kluge Ratgeber schlechthin.
+    heute: |
+      材料 und 资料 sind *Material, Unterlagen*. 饮料 heißt *Getränk*, 调料 *Gewürz*. 塑料 ist *Plastik*. Und wer etwas nicht erwartet hat, sagt 没料到 oder 出乎意料.
+    gruppen:
+      - t: "Material"
+        w:
+          - [材料, "Material"]
+          - [资料, "Unterlagen"]
+          - [原料, "Rohstoff"]
+          - [塑料, "Plastik"]
+        b:
+          - [请把材料准备好。, "Bitte bereite die Unterlagen vor."]
+      - t: "Essen und Trinken"
+        w:
+          - [饮料, "Getränk"]
+          - [调料, "Gewürz"]
+          - [料理, "Küche, Gericht"]
+        b:
+          - [你想喝什么饮料？, "Was möchtest du trinken?"]
+      - t: "Vermuten"
+        w:
+          - [预料, "vorhersehen"]
+          - [没料到, "nicht erwartet"]
+          - [出乎意料, "unerwartet"]
+        b:
+          - [结果出乎意料。, "Das Ergebnis war unerwartet."]
+
+  - z: 民
+    py: mín
+    grund: "Volk, Bürger; privat"
+    teile: "Auge, durchstochen von einer Ahle"
+    bild: |
+      Das alte Zeichen zeigt ein *Auge*, in das ein spitzer Gegenstand sticht. Gefangene wurden so geblendet und zu Sklaven gemacht. Später bezeichnete 民 allgemein das *einfache Volk*, im Gegensatz zu den Herrschenden.
+    geschichte: |
+      Der Philosoph 孟子 sagte: 民为贵，社稷次之，君为轻, *das Volk ist das Wichtigste, dann der Staat, der Herrscher zählt am wenigsten*. Dieser Satz war für Kaiser unbequem. Ein Kaiser der Ming ließ 孟子 deshalb zeitweise aus dem Tempel des Konfuzius entfernen.
+    heute: |
+      人民 ist das *Volk*: 人民币, 人民日报. 农民 sind *Bauern*, 居民 *Einwohner*, 网民 *Internetnutzer*. 民族 heißt *Nationalität*: China zählt offiziell 56. Und 民宿 sind *private Gästehäuser*.
+    gruppen:
+      - t: "Volk"
+        w:
+          - [人民, "Volk"]
+          - [人民币, "Renminbi"]
+          - [民族, "Nationalität, Volk"]
+          - [民主, "Demokratie"]
+        b:
+          - [中国有五十六个民族。, "China hat 56 Nationalitäten."]
+      - t: "Gruppen"
+        w:
+          - [农民, "Bauer"]
+          - [居民, "Einwohner"]
+          - [网民, "Internetnutzer"]
+          - [移民, "Einwanderer; auswandern"]
+        b:
+          - [这个城市有一千万居民。, "Diese Stadt hat zehn Millionen Einwohner."]
+      - t: "Privat und volkstümlich"
+        w:
+          - [民间, "volkstümlich"]
+          - [民宿, "Gästehaus"]
+          - [民歌, "Volkslied"]
+        b:
+          - [我们住在一家民宿里。, "Wir wohnen in einem Gästehaus."]
+
+  - z: 领
+    py: lǐng
+    grund: "Kragen, Hals; führen"
+    teile: "令 (befehlen, Laut) + 页 (Kopf)"
+    bild: |
+      Links 令 *Befehl*, rechts 页 *Kopf*. 领 war ursprünglich der *Nacken*, auf dem der Kopf sitzt. Daraus wurde der *Kragen*. Wer ein Gewand am Kragen hochhebt, hat es ganz im Griff. So wurde aus dem Kragen das *Führen*.
+    geschichte: |
+      Kleidung hatte früher einen festen Kragen, der Rang zeigte. Daher kommt 领袖, *Kragen und Ärmel*: die sichtbarsten Teile, also der *Anführer*. Das Wort benutzte man später für Mao und andere Führer.
+    heute: |
+      领导 ist der *Chef*, 领带 die *Krawatte*. 带领 heißt *anführen*. 领取 bedeutet *abholen*, etwa ein Paket. Und wer heiratet, geht 领证, *die Heiratsurkunde abholen*.
+    gruppen:
+      - t: "Kragen"
+        w:
+          - [领子, "Kragen"]
+          - [领带, "Krawatte"]
+          - [白领, "Büroangestellter"]
+        b:
+          - [他今天打了一条红领带。, "Er trägt heute eine rote Krawatte."]
+      - t: "Führen"
+        w:
+          - [领导, "Chef, Führung"]
+          - [带领, "anführen"]
+          - [领先, "führend sein"]
+          - [领域, "Bereich, Gebiet"]
+        b:
+          - [我们的领导很好。, "Unser Chef ist sehr nett."]
+      - t: "Abholen"
+        w:
+          - [领取, "abholen"]
+          - [领证, "heiraten (Urkunde abholen)"]
+          - [本领, "Fähigkeit"]
+        b:
+          - [他们下个月领证。, "Sie heiraten nächsten Monat standesamtlich."]
+
+  - z: 导
+    py: dǎo
+    grund: "führen, leiten"
+    teile: "巳 (Laut) + 寸 (Hand); Langform 導"
+    bild: |
+      Die Langform 導 zeigt 道 *Weg* über 寸, einer Hand. Eine Hand, die jemanden *den Weg entlangführt*: 导. Die Kurzform behält nur ein kleines Stück vom Weg.
+    geschichte: |
+      In der Medizin kennt man das 导引, alte Atem- und Bewegungsübungen, die den Fluss des 气 *lenken*. Aus ihnen entwickelten sich Übungen wie 气功. Auch Kanäle zur Bewässerung wurden 导 genannt: Man *leitete* das Wasser.
+    heute: |
+      导游 ist der *Reiseführer*, 导演 der *Regisseur*, 领导 der *Chef*. Im Auto hilft das 导航, das *Navi*. An der Uni hast du einen 导师, einen *Betreuer*. Und ein Halbleiter heißt 半导体, *halb leitender Körper*.
+    gruppen:
+      - t: "Führen"
+        w:
+          - [导游, "Reiseführer"]
+          - [导演, "Regisseur"]
+          - [领导, "Chef"]
+          - [导航, "Navi"]
+        b:
+          - [我们的导游会说德语。, "Unser Reiseführer spricht Deutsch."]
+      - t: "Anleiten"
+        w:
+          - [指导, "anleiten"]
+          - [辅导, "Nachhilfe geben"]
+          - [导师, "Betreuer, Mentor"]
+          - [引导, "lenken"]
+        b:
+          - [谢谢您的指导！, "Danke für Ihre Anleitung!"]
+      - t: "Leiten (Technik)"
+        w:
+          - [半导体, "Halbleiter"]
+          - [导致, "zur Folge haben"]
+        b:
+          - [下雨导致飞机晚点。, "Der Regen hat zu Flugverspätungen geführt."]
+
+  - z: 任
+    py: rèn
+    grund: "Aufgabe, Amt; beliebig"
+    teile: "亻 (Mensch) + 壬 (Tragestange, Laut)"
+    bild: |
+      Links 亻 *Mensch*, rechts 壬, das man als Tragestange deutet. Ein Mensch, der eine *Last trägt*. Daraus wurden *Aufgabe* und *Amt*. Wer eine Aufgabe übernimmt, lässt anderes geschehen, wie es will: So entstand *beliebig*.
+    geschichte: |
+      Ein konfuzianischer Satz lautet: 任重而道远, *die Last ist schwer und der Weg ist weit*. Gemeint ist die Pflicht des Gelehrten, sein Leben lang für das Gute einzustehen. Heute zitiert man ihn bei großen Aufgaben.
+    heute: |
+      责任 ist *Verantwortung*, 任务 eine *Aufgabe*. 任何 heißt *jeder, irgendein*: 任何人 *jedermann*. 主任 ist ein *Leiter*. Und ein verwöhntes Kind, das tut, was es will, ist 任性.
+    gruppen:
+      - t: "Aufgabe"
+        w:
+          - [任务, "Aufgabe"]
+          - [责任, "Verantwortung"]
+          - [担任, "übernehmen (Amt)"]
+          - [主任, "Leiter"]
+        b:
+          - [这个任务很难完成。, "Diese Aufgabe ist schwer zu erfüllen."]
+      - t: "Vertrauen"
+        w:
+          - [信任, "vertrauen"]
+          - [放任, "gewähren lassen"]
+        b:
+          - [我很信任他。, "Ich vertraue ihm sehr."]
+      - t: "Beliebig"
+        w:
+          - [任何, "jeder, irgendein"]
+          - [任性, "eigensinnig"]
+          - [任意, "beliebig"]
+        b:
+          - [有任何问题，请告诉我。, "Wenn du irgendeine Frage hast, sag es mir."]
+
+  - z: 保
+    py: bǎo
+    grund: "schützen, bewahren; garantieren"
+    teile: "亻 (Mensch) + 呆 (Kind)"
+    bild: |
+      Links 亻 ein Erwachsener, rechts 呆, ursprünglich ein kleines Kind. Ein Erwachsener, der ein Kind auf dem Rücken trägt: *schützen*. Wer schützt, *bewahrt* und *garantiert*.
+    geschichte: |
+      In der Song-Zeit gab es das 保甲-System: Je zehn Familien bildeten eine Gruppe, die füreinander bürgte. Ging einer gegen das Gesetz, wurden alle bestraft. Daher kommt der Gedanke, dass 保 auch *bürgen* bedeutet.
+    heute: |
+      保护 *schützen* und 保证 *garantieren* sind Grundwörter. 保险 ist die *Versicherung*, 保安 der *Wachmann*. 环保 heißt *Umweltschutz*. Und 保重 sagt man zum Abschied: *Pass auf dich auf*.
+    merke: "保重！ = Pass auf dich auf!"
+    gruppen:
+      - t: "Schützen"
+        w:
+          - [保护, "schützen"]
+          - [环保, "Umweltschutz"]
+          - [保安, "Wachmann"]
+          - [保重, "pass auf dich auf"]
+        b:
+          - [我们要保护环境。, "Wir müssen die Umwelt schützen."]
+      - t: "Bewahren"
+        w:
+          - [保持, "beibehalten"]
+          - [保存, "speichern, aufbewahren"]
+          - [保密, "geheim halten"]
+          - [保留, "behalten"]
+        b:
+          - [别忘了保存文件。, "Vergiss nicht, die Datei zu speichern."]
+      - t: "Garantieren"
+        w:
+          - [保证, "garantieren"]
+          - [保险, "Versicherung"]
+        b:
+          - [你买保险了吗？, "Hast du eine Versicherung abgeschlossen?"]
+
+  - z: 防
+    py: fáng
+    grund: "abwehren, vorbeugen"
+    teile: "阝 (Erdwall) + 方 (Laut)"
+    bild: |
+      Links 阝, ein *Erdwall*, rechts 方 als Lautgeber. 防 war der *Deich*, der das Wasser abhält. Aus dem Deich wurde *abwehren* und *vorbeugen*.
+    geschichte: |
+      Die Große Mauer ist das größte 防-Bauwerk der Welt: eine Verteidigungslinie gegen die Reitervölker im Norden. Ein altes Sprichwort sagt: 防民之口，甚于防川, *den Mund des Volkes zu stopfen ist schwerer, als einen Fluss einzudämmen*.
+    heute: |
+      预防 heißt *vorbeugen*, 防止 *verhindern*. 消防 ist die *Feuerwehr*, 国防 die *Landesverteidigung*. Im Sommer braucht man 防晒霜, *Sonnencreme*. Und 以防万一 heißt *für alle Fälle*.
+    merke: "以防万一 = für alle Fälle."
+    gruppen:
+      - t: "Vorbeugen"
+        w:
+          - [预防, "vorbeugen"]
+          - [防止, "verhindern"]
+          - [以防万一, "für alle Fälle"]
+        b:
+          - [带把伞吧，以防万一。, "Nimm einen Schirm mit, für alle Fälle."]
+      - t: "Schutz"
+        w:
+          - [防晒霜, "Sonnencreme"]
+          - [防水, "wasserdicht"]
+          - [防盗, "Diebstahlschutz"]
+        b:
+          - [这块手表防水吗？, "Ist diese Uhr wasserdicht?"]
+      - t: "Verteidigung"
+        w:
+          - [国防, "Landesverteidigung"]
+          - [消防, "Feuerwehr"]
+          - [防守, "verteidigen"]
+        b:
+          - [消防车来了。, "Die Feuerwehr ist da."]

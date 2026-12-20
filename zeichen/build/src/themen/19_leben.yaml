@@ -1,0 +1,480 @@
+thema: "Leben, Zeit und Dinge"
+thema_zh: 人生与世界
+zeichen:
+  - z: 命
+    py: mìng
+    grund: "Leben; Schicksal; Befehl"
+    teile: "口 (Mund) + 令 (Befehl)"
+    bild: |
+      Links 口 *Mund*, rechts 令 *Befehl*: ein Mensch, der kniend einen Befehl empfängt. 命 ist der *Befehl*, besonders der Befehl des Himmels. Was der Himmel befiehlt, ist das *Schicksal*, und das größte Geschenk des Himmels ist das *Leben*.
+    geschichte: |
+      Die Herrscher der Zhou-Zeit beriefen sich auf das 天命, das *Mandat des Himmels*. Ein ungerechter Herrscher verlor es, und ein Aufstand war gerechtfertigt. 革命 hieß deshalb ursprünglich *das Mandat entziehen*. Heute heißt es *Revolution*.
+    heute: |
+      生命 ist das *Leben*, 命运 das *Schicksal*. 救命！ ruft man in Not: *Hilfe!* 拼命 heißt *bis zum Äußersten*. 算命 ist *Wahrsagen*. Und 要命 heißt umgangssprachlich *furchtbar*: 热得要命 *unerträglich heiß*.
+    merke: "救命！ = Hilfe! (in Lebensgefahr)"
+    gruppen:
+      - t: "Leben"
+        w:
+          - [生命, "Leben"]
+          - [寿命, "Lebensdauer"]
+          - [救命, "Hilfe! Leben retten"]
+          - [拼命, "bis zum Äußersten"]
+        b:
+          - [他拼命地工作。, "Er arbeitet bis zur Erschöpfung."]
+      - t: "Schicksal"
+        w:
+          - [命运, "Schicksal"]
+          - [算命, "wahrsagen"]
+          - [天命, "Mandat des Himmels"]
+        b:
+          - [你相信命运吗？, "Glaubst du an das Schicksal?"]
+      - t: "Befehl und Umsturz"
+        w:
+          - [命令, "Befehl"]
+          - [革命, "Revolution"]
+          - [要命, "furchtbar"]
+        b:
+          - [今天热得要命。, "Heute ist es furchtbar heiß."]
+
+  - z: 养
+    py: yǎng
+    grund: "aufziehen, halten; pflegen"
+    teile: "羊 (Schaf, Laut) + 食 (Essen); Langform 養"
+    bild: |
+      In der Langform 養 steht oben 羊 *Schaf*, unten 食 *Essen*. Schafe *füttern*: 养. Daraus wurde *aufziehen*, *Tiere halten* und schließlich *pflegen*, auch die eigene Gesundheit.
+    geschichte: |
+      Kinder sollten ihre Eltern im Alter versorgen: 养儿防老, *Kinder aufziehen, um im Alter versorgt zu sein*. Das war der Kern der Familienethik. Heute kommen 养老院, *Altenheime*, hinzu, weil viele Kinder weit weg arbeiten.
+    heute: |
+      Wer einen Hund hat, sagt 我养了一只狗. 营养 ist *Ernährung*, 培养 *ausbilden*. 养成 heißt *sich angewöhnen*: 养成好习惯. 养生 ist der große Trend der *Gesundheitspflege*.
+    gruppen:
+      - t: "Aufziehen und halten"
+        w:
+          - [养狗, "einen Hund halten"]
+          - [养育, "großziehen"]
+          - [养老, "im Alter versorgen"]
+          - [养老院, "Altenheim"]
+        b:
+          - [我家养了一只猫。, "Wir haben eine Katze."]
+      - t: "Ausbilden und angewöhnen"
+        w:
+          - [培养, "ausbilden"]
+          - [养成, "sich angewöhnen"]
+          - [修养, "Bildung, Kultiviertheit"]
+        b:
+          - [我们要养成早睡的习惯。, "Wir sollten uns angewöhnen, früh schlafen zu gehen."]
+      - t: "Pflegen"
+        w:
+          - [营养, "Ernährung"]
+          - [养生, "Gesundheitspflege"]
+          - [保养, "pflegen, warten"]
+        b:
+          - [多吃水果，有营养。, "Iss mehr Obst, das ist gesund."]
+
+  - z: 受
+    py: shòu
+    grund: "empfangen, erleiden"
+    teile: "爫 (Hand) + 冖 (Gegenstand) + 又 (Hand)"
+    bild: |
+      Oben eine Hand 爫, unten eine Hand 又, dazwischen ein Gegenstand. Eine Hand gibt, die andere *empfängt*. Früher stand 受 für beides, für *geben* gab man später 扌 dazu: 授. Was man empfängt, kann auch Leid sein: *erleiden*.
+    geschichte: |
+      Ein Spruch des Konfuzius lautet: 己所不欲，勿施于人, *was du nicht willst, das man dir tu, das füg auch keinem andern zu*. Hier geht es darum, was man selbst nicht 受 *erleiden* möchte. Die Goldene Regel gibt es also auch in China.
+    heute: |
+      接受 heißt *annehmen*, 享受 *genießen*. 难受 ist *unwohl, traurig*. 受不了 sagt man, wenn man *etwas nicht aushält*. 受伤 heißt *sich verletzen*, 感受 *Empfindung*.
+    merke: "受不了 = halte ich nicht aus."
+    gruppen:
+      - t: "Empfangen"
+        w:
+          - [接受, "annehmen"]
+          - [受到, "erhalten, erfahren"]
+          - [享受, "genießen"]
+          - [感受, "empfinden"]
+        b:
+          - [我们好好享受假期吧。, "Lass uns die Ferien richtig genießen."]
+      - t: "Erleiden"
+        w:
+          - [难受, "unwohl, traurig"]
+          - [受伤, "sich verletzen"]
+          - [受不了, "nicht aushalten"]
+          - [忍受, "ertragen"]
+        b:
+          - [这么热的天我受不了。, "Bei so heißem Wetter halte ich es nicht aus."]
+      - t: "Beliebt"
+        w:
+          - [受欢迎, "beliebt"]
+          - [受益, "profitieren"]
+        b:
+          - [这首歌很受欢迎。, "Dieses Lied ist sehr beliebt."]
+
+  - z: 待
+    py: dài
+    grund: "warten; behandeln; bleiben (dāi)"
+    teile: "彳 (Schritt) + 寺 (Laut)"
+    bild: |
+      Links 彳, ein Schritt auf der Straße, rechts 寺 als Lautgeber. 待 ist *am Weg warten*. Wer wartet, empfängt den Ankommenden und *behandelt* ihn gut oder schlecht. In der Lesung dāi heißt 待 einfach *bleiben*.
+    geschichte: |
+      Eine bekannte Zeile heißt: 时不我待, *die Zeit wartet nicht auf mich*. Sie mahnt, keine Gelegenheit zu verpassen. Und ein Gastgeber 招待 seine Gäste: Die Gastfreundschaft gilt in China als Ehrensache.
+    heute: |
+      等待 heißt *warten*, 期待 *erwarten, sich freuen auf*. 对待 und 看待 bedeuten *behandeln, sehen*. 待遇 ist die *Bezahlung und Behandlung* in einem Job. Umgangssprachlich: 在家待着 *zu Hause bleiben* mit dāi.
+    merke: "dài = warten, behandeln; dāi = bleiben."
+    gruppen:
+      - t: "Warten"
+        w:
+          - [等待, "warten"]
+          - [期待, "sich freuen auf"]
+          - [迫不及待, "es kaum erwarten können"]
+        b:
+          - [我很期待这次旅行。, "Ich freue mich sehr auf diese Reise."]
+      - t: "Behandeln"
+        w:
+          - [对待, "behandeln"]
+          - [招待, "bewirten"]
+          - [接待, "empfangen"]
+          - [待遇, "Bezahlung, Konditionen"]
+        b:
+          - [这家公司的待遇很好。, "Die Konditionen in dieser Firma sind sehr gut."]
+      - t: "Bleiben (dāi)"
+        w:
+          - [待着, "bleiben"]
+          - [待一会儿, "eine Weile bleiben"]
+        b:
+          - [周末我在家待着。, "Am Wochenende bleibe ich zu Hause."]
+
+  - z: 态
+    py: tài
+    grund: "Haltung, Zustand"
+    teile: "太 (Laut) + 心 (Herz); Langform 態"
+    bild: |
+      Oben 太 als Lautgeber, unten 心 *Herz*. Die Haltung des Herzens: 态. Die Langform 態 hatte oben 能 *können*. Gemeint ist das *Auftreten*, wie man sich nach außen gibt.
+    geschichte: |
+      In der Kunsttheorie lobte man an Malerei und Kalligrafie das 神态, den *lebendigen Ausdruck*. Ein Pferd sollte nicht nur richtig gemalt sein, sondern Haltung zeigen. Heute spricht man von der 心态 eines Sportlers vor dem Wettkampf.
+    heute: |
+      态度 ist die *Einstellung*, 状态 der *Zustand*. 心态 ist die *innere Haltung*. 生态 heißt *Ökologie*. Und 表态 bedeutet *Stellung beziehen*.
+    gruppen:
+      - t: "Haltung"
+        w:
+          - [态度, "Einstellung"]
+          - [心态, "innere Haltung"]
+          - [表态, "Stellung beziehen"]
+        b:
+          - [心态好，一切都会好。, "Mit der richtigen Einstellung wird alles gut."]
+      - t: "Zustand"
+        w:
+          - [状态, "Zustand, Form"]
+          - [生态, "Ökologie"]
+          - [动态, "Entwicklung; Statusmeldung"]
+        b:
+          - [他今天的状态不太好。, "Er ist heute nicht so gut in Form."]
+      - t: "Ausdruck"
+        w:
+          - [神态, "Ausdruck, Miene"]
+          - [变态, "pervers, abartig"]
+        b:
+          - [画上的人神态很自然。, "Die Person auf dem Bild wirkt sehr natürlich."]
+
+  - z: 历
+    py: lì
+    grund: "durchlaufen; Kalender"
+    teile: "厂 (Felswand) + 力 (Laut); Langformen 歷 und 曆"
+    bild: |
+      Es gab zwei Langformen: 歷 mit 止 *Fuß*, *durchschreiten*, und 曆 mit 日 *Sonne*, der *Kalender*. Beide hatten oben zwei Getreidehalme unter einer Felswand: Schritt für Schritt durch die Felder gehen. Die Kurzform vereint beide zu 历.
+    geschichte: |
+      Der Kalender war Sache des Kaisers: Wer die Zeit ordnet, ordnet die Welt. Bis heute gibt es zwei Kalender, den 阳历 *Sonnenkalender* und den 农历 *Bauernkalender*, nach dem Neujahr und Mondfest berechnet werden.
+    heute: |
+      历史 ist die *Geschichte*, 经历 die *Erfahrung*. Bei der Bewerbung braucht man einen 简历 *Lebenslauf* und einen 学历 *Bildungsabschluss*. Und an der Wand hängt ein 日历.
+    gruppen:
+      - t: "Durchlaufen"
+        w:
+          - [经历, "Erfahrung; erleben"]
+          - [历史, "Geschichte"]
+          - [来历, "Herkunft"]
+        b:
+          - [这是我最难忘的经历。, "Das ist meine unvergesslichste Erfahrung."]
+      - t: "Lebenslauf"
+        w:
+          - [简历, "Lebenslauf"]
+          - [学历, "Bildungsabschluss"]
+          - [资历, "Erfahrung, Dienstjahre"]
+        b:
+          - [请把简历发给我。, "Schick mir bitte deinen Lebenslauf."]
+      - t: "Kalender"
+        w:
+          - [日历, "Kalender"]
+          - [农历, "Mondkalender"]
+          - [阳历, "Sonnenkalender"]
+        b:
+          - [春节是农历正月初一。, "Das Frühlingsfest ist am ersten Tag des ersten Mondmonats."]
+
+  - z: 世
+    py: shì
+    grund: "Generation; Welt"
+    teile: "drei 十 (Zehner) verbunden"
+    bild: |
+      Das Zeichen zeigt drei verbundene 十: dreißig. Dreißig Jahre sind eine *Generation*. Aus der Abfolge der Generationen wurde das *Zeitalter*, und alles, was in einem Zeitalter lebt, ist die *Welt*.
+    geschichte: |
+      Der Name des Kaisers 李世民, Gründer der Tang-Blütezeit, enthält 世. Um ihn zu ehren, durfte das Zeichen eine Zeit lang nicht geschrieben werden. Statt 世 schrieb man 代. So entstand der Brauch, Namenszeichen des Kaisers zu meiden.
+    heute: |
+      世界 ist die *Welt*, 世纪 das *Jahrhundert*. 去世 heißt *sterben*, höflich gesagt. 世界杯 ist die *Fußball-WM*. Und 一生一世 heißt *das ganze Leben*.
+    merke: "去世 = verstorben (höflich)."
+    gruppen:
+      - t: "Welt"
+        w:
+          - [世界, "Welt"]
+          - [世界杯, "Weltmeisterschaft"]
+          - [世上, "auf der Welt"]
+        b:
+          - [我想去世界各地旅行。, "Ich möchte durch die ganze Welt reisen."]
+      - t: "Zeit"
+        w:
+          - [世纪, "Jahrhundert"]
+          - [一生一世, "das ganze Leben"]
+          - [世代, "Generationen"]
+        b:
+          - [二十一世纪是网络的时代。, "Das 21. Jahrhundert ist das Zeitalter des Internets."]
+      - t: "Leben und Tod"
+        w:
+          - [去世, "sterben"]
+          - [出世, "geboren werden"]
+          - [身世, "Lebensgeschichte"]
+        b:
+          - [他爷爷去年去世了。, "Sein Großvater ist letztes Jahr gestorben."]
+
+  - z: 代
+    py: dài
+    grund: "ersetzen; Generation, Zeitalter"
+    teile: "亻 (Mensch) + 弋 (Pflock, Laut)"
+    bild: |
+      Links 亻 *Mensch*, rechts 弋 als Lautgeber. 代 ist *an die Stelle eines anderen treten*. So folgt eine Generation auf die andere: 代 heißt auch *Generation* und *Zeitalter*.
+    geschichte: |
+      Die Geschichte Chinas wird nach Dynastien gezählt: 朝代. Eine Generation folgt der anderen, ein Herrscherhaus dem nächsten. Weil 世 wegen des Kaisers 李世民 gemieden wurde, ersetzte 代 es oft, und so wurden beide Zeichen nahe Verwandte.
+    heute: |
+      时代 ist das *Zeitalter*, 现代 die *Moderne*, 古代 die *Antike*. 代表 heißt *vertreten, Vertreter*. 代替 ist *ersetzen*. Moderne Dienste: 代购 *Einkauf im Auftrag*, 代驾 *Fahrer, der dich in deinem Auto heimfährt*. Und 代沟 ist der *Generationenkonflikt*.
+    gruppen:
+      - t: "Ersetzen und vertreten"
+        w:
+          - [代替, "ersetzen"]
+          - [代表, "vertreten; Vertreter"]
+          - [代购, "Einkauf im Auftrag"]
+          - [代驾, "Ersatzfahrer"]
+        b:
+          - [喝酒了就叫代驾吧。, "Wenn du getrunken hast, ruf einen Ersatzfahrer."]
+      - t: "Zeitalter"
+        w:
+          - [时代, "Zeitalter"]
+          - [现代, "Moderne"]
+          - [古代, "Antike"]
+          - [年代, "Jahrzehnt, Epoche"]
+        b:
+          - [我父母是八十年代结婚的。, "Meine Eltern haben in den Achtzigern geheiratet."]
+      - t: "Generation"
+        w:
+          - [一代, "eine Generation"]
+          - [代沟, "Generationenkonflikt"]
+          - [朝代, "Dynastie"]
+        b:
+          - [我和爸爸之间有代沟。, "Zwischen meinem Vater und mir gibt es einen Generationenkonflikt."]
+
+  - z: 节
+    py: jié
+    grund: "Knoten (Bambus); Fest; Abschnitt; sparen"
+    teile: "Langform 節: ⺮{zhú} (Bambus) + 即 (Laut)"
+    bild: |
+      Die Langform 節 hat oben ⺮{zhú} *Bambus*. 节 ist der *Knoten* am Bambusrohr, der es in Abschnitte teilt. Daraus wurden *Abschnitt*, *Fest* als Knoten im Jahreslauf und *Maß halten*, also *sparen*.
+    geschichte: |
+      Der Bambus wächst Knoten um Knoten nach oben. Daher steht er für 气节, *Charakterfestigkeit*: Ein aufrechter Mensch gibt nicht nach. Das Sprichwort 芝麻开花节节高 heißt: *Wie die Sesamblüte, Knoten für Knoten immer höher*. Man wünscht damit stetigen Aufstieg.
+    heute: |
+      节日 sind *Feste*: 春节, 中秋节, 情人节. 节目 ist eine *Sendung*, 一节课 eine *Unterrichtsstunde*. 节约 und 节省 heißen *sparen*. 细节 ist ein *Detail*, 季节 die *Jahreszeit*.
+    merke: "…节 = …fest (春节, 中秋节); 一节课 = eine Stunde."
+    gruppen:
+      - t: "Feste"
+        w:
+          - [节日, "Fest"]
+          - [过节, "ein Fest feiern"]
+          - [情人节, "Valentinstag"]
+          - [中秋节, "Mondfest"]
+        b:
+          - [节日快乐！, "Frohes Fest!"]
+      - t: "Abschnitt"
+        w:
+          - [节目, "Sendung, Programm"]
+          - [一节课, "eine Unterrichtsstunde"]
+          - [季节, "Jahreszeit"]
+          - [细节, "Detail"]
+        b:
+          - [你最喜欢哪个季节？, "Welche Jahreszeit magst du am liebsten?"]
+      - t: "Sparen"
+        w:
+          - [节约, "sparen"]
+          - [节省, "einsparen"]
+          - [节能, "energiesparend"]
+        b:
+          - [我们要节约用水。, "Wir sollten Wasser sparen."]
+
+  - z: 物
+    py: wù
+    grund: "Ding, Sache"
+    teile: "牛 (Rind) + 勿 (Laut)"
+    bild: |
+      Links 牛 *Rind*, rechts 勿 als Lautgeber. Man deutet 物 als *buntes Rind*: Rinder waren der wertvollste Besitz, und ihre Fellfarben unterschieden sie. Aus dem Unterscheiden wurde *Sorte*, und daraus *Ding* überhaupt.
+    geschichte: |
+      Die Gelehrten sprachen von 格物致知, *die Dinge erforschen und so zum Wissen gelangen*. Die Song-Philosophen machten das zum Lernprogramm. In der Neuzeit hieß die Physik deshalb zunächst 格致. Heute ist sie 物理, *die Ordnung der Dinge*.
+    heute: |
+      礼物 ist ein *Geschenk*, 动物 ein *Tier*, 购物 *Einkaufen*. 食物 heißt *Essen*, 物价 *Preise*. 宠物 ist ein *Haustier*. Und ein Museum ist ein 博物馆, *Halle der vielen Dinge*.
+    gruppen:
+      - t: "Dinge"
+        w:
+          - [礼物, "Geschenk"]
+          - [食物, "Nahrung"]
+          - [物品, "Gegenstand"]
+          - [物价, "Preise"]
+        b:
+          - [这是我给你买的礼物。, "Das ist ein Geschenk, das ich dir gekauft habe."]
+      - t: "Lebewesen"
+        w:
+          - [动物, "Tier"]
+          - [植物, "Pflanze"]
+          - [宠物, "Haustier"]
+          - [人物, "Figur, Persönlichkeit"]
+        b:
+          - [你养过宠物吗？, "Hattest du schon mal ein Haustier?"]
+      - t: "Wissen und Handel"
+        w:
+          - [物理, "Physik"]
+          - [购物, "einkaufen"]
+          - [博物馆, "Museum"]
+        b:
+          - [周末我们去博物馆吧。, "Lass uns am Wochenende ins Museum gehen."]
+
+  - z: 目
+    py: mù
+    grund: "Auge; Punkt, Liste"
+    teile: "Bild eines Auges (hochkant)"
+    bild: |
+      Ein *Auge*, hochkant gestellt: außen die Lidform, innen die Pupille. Liegend sähe es so aus wie ein Auge. 目 steckt in vielen Zeichen für Sehen: 看, 眼, 睡. Was man mit dem Auge erfasst, ist ein *Punkt* in einer Liste.
+    geschichte: |
+      Ein beliebter Ausdruck ist 一目了然, *mit einem Blick klar*. Und 目不识丁 sagte man über Menschen, die *nicht einmal das Zeichen 丁 lesen können*, also Analphabeten. 丁 ist eines der einfachsten Zeichen.
+    heute: |
+      目的 ist der *Zweck*, 目标 das *Ziel*, 目前 *derzeit*. 节目 ist eine *Sendung*, 题目 eine *Aufgabe*. 项目 heißt *Projekt*. Im Netz ist 目录 das *Inhaltsverzeichnis*.
+    gruppen:
+      - t: "Auge und Blick"
+        w:
+          - [目光, "Blick"]
+          - [注目, "Aufmerksamkeit"]
+          - [一目了然, "auf einen Blick klar"]
+        b:
+          - [这张表一目了然。, "Diese Tabelle ist auf einen Blick verständlich."]
+      - t: "Ziel und Zeit"
+        w:
+          - [目的, "Zweck"]
+          - [目标, "Ziel"]
+          - [目前, "derzeit"]
+        b:
+          - [你学汉语的目的是什么？, "Wozu lernst du Chinesisch?"]
+      - t: "Punkt und Liste"
+        w:
+          - [节目, "Sendung"]
+          - [题目, "Aufgabe, Thema"]
+          - [项目, "Projekt"]
+          - [目录, "Inhaltsverzeichnis"]
+        b:
+          - [这个项目很重要。, "Dieses Projekt ist sehr wichtig."]
+
+  - z: 收
+    py: shōu
+    grund: "einsammeln, empfangen"
+    teile: "丩 (Laut) + 攵 (Hand mit Stock)"
+    bild: |
+      Links 丩 als Lautgeber, ursprünglich zwei verschlungene Ranken. Rechts 攵, eine Hand mit Stock. Mit dem Stock zusammentreiben: *einsammeln*. Aus dem Einsammeln wurden *ernten*, *empfangen* und *aufräumen*.
+    geschichte: |
+      Im Bauernjahr kam nach der Ernte die Ruhe: 秋收冬藏, *im Herbst ernten, im Winter einlagern*. Der Ausdruck stammt aus alten Kalendertexten und beschreibt den Rhythmus des Jahres.
+    heute: |
+      收到 heißt *erhalten*: 收到你的邮件了. 收入 ist das *Einkommen*. 收拾 heißt *aufräumen*. An der Kasse steht 收银台. 收费 heißt *gebührenpflichtig*. Und 收藏 ist *sammeln* oder im Netz *speichern, favorisieren*.
+    gruppen:
+      - t: "Empfangen"
+        w:
+          - [收到, "erhalten"]
+          - [收入, "Einkommen"]
+          - [收费, "Gebühr verlangen"]
+          - [收银台, "Kasse"]
+        b:
+          - [我收到你的信息了。, "Ich habe deine Nachricht bekommen."]
+      - t: "Ernten und sammeln"
+        w:
+          - [收获, "Ernte; Gewinn"]
+          - [收集, "sammeln"]
+          - [收藏, "sammeln; speichern"]
+          - [吸收, "aufnehmen"]
+        b:
+          - [这次旅行收获很大。, "Diese Reise hat mir viel gebracht."]
+      - t: "Aufräumen"
+        w:
+          - [收拾, "aufräumen"]
+          - [收起来, "wegräumen"]
+        b:
+          - [快把房间收拾一下。, "Räum schnell mal das Zimmer auf."]
+
+  - z: 选
+    py: xuǎn
+    grund: "auswählen, wählen"
+    teile: "辶 (gehen) + 先 (zuerst, Laut)"
+    bild: |
+      Links 辶 *gehen*, rechts 先 *zuerst*. Wer *vorangehen* darf, ist *ausgewählt*. 选 heißt *auswählen*, später auch *wählen* im politischen Sinn.
+    geschichte: |
+      In der Han-Zeit wählte man Beamte über Empfehlungen aus, das 察举-System. Später kam die Beamtenprüfung, 科举. Eine berühmte Gedichtsammlung heißt 文选, *Auswahl von Texten*: Ein Prinz der Liang-Zeit stellte sie zusammen.
+    heute: |
+      选择 heißt *auswählen; Wahl*. 选手 ist ein *Teilnehmer, Spieler*. 挑选 bedeutet *aussuchen*. An der Uni gibt es 选修课, *Wahlfächer*. Und bei Castingshows gibt es 海选, *offene Vorrunden*.
+    gruppen:
+      - t: "Auswählen"
+        w:
+          - [选择, "wählen; Wahl"]
+          - [挑选, "aussuchen"]
+          - [精选, "Auswahl, ausgewählt"]
+        b:
+          - [你可以选择你喜欢的颜色。, "Du kannst die Farbe wählen, die dir gefällt."]
+      - t: "Wettbewerb"
+        w:
+          - [选手, "Teilnehmer"]
+          - [海选, "offene Vorrunde"]
+          - [入选, "ausgewählt werden"]
+        b:
+          - [他入选了国家队。, "Er wurde für die Nationalmannschaft ausgewählt."]
+      - t: "Wählen"
+        w:
+          - [选举, "Wahl (politisch)"]
+          - [选修课, "Wahlfach"]
+        b:
+          - [我这学期选了一门选修课。, "Ich habe dieses Semester ein Wahlfach belegt."]
+
+  - z: 装
+    py: zhuāng
+    grund: "einpacken; einbauen; sich verstellen"
+    teile: "壮 (Laut) + 衣 (Kleid)"
+    bild: |
+      Oben 壮 als Lautgeber, unten 衣 *Kleid*. Kleider *einpacken*: 装. Wer sich Kleider anzieht, *macht sich zurecht*, und wer sich verkleidet, *verstellt sich*. Aus *einpacken* wurde auch *einbauen*.
+    geschichte: |
+      In der Peking-Oper legen die Schauspieler aufwendige Kostüme an, das 行头. Sich schminken und kleiden heißt 化装. Heute heißt 装 umgangssprachlich auch *angeben, sich wichtig machen*: 装酷 *auf cool machen*.
+    heute: |
+      服装 ist *Kleidung*, 西装 ein *Anzug*. 安装 heißt *installieren*, 装修 *renovieren*. 包装 ist die *Verpackung*. Und wer *so tut, als ob*, 假装: 别装了 *hör auf, dich zu verstellen*.
+    merke: "别装了！ = Tu nicht so!"
+    gruppen:
+      - t: "Kleidung"
+        w:
+          - [服装, "Kleidung"]
+          - [西装, "Anzug"]
+          - [装扮, "sich herausputzen"]
+        b:
+          - [他今天穿了一套西装。, "Er trägt heute einen Anzug."]
+      - t: "Einpacken und einbauen"
+        w:
+          - [包装, "Verpackung"]
+          - [安装, "installieren"]
+          - [装修, "renovieren"]
+          - [装满, "voll machen"]
+        b:
+          - [我的新房子正在装修。, "Meine neue Wohnung wird gerade renoviert."]
+      - t: "Sich verstellen"
+        w:
+          - [假装, "so tun, als ob"]
+          - [装作, "sich stellen"]
+          - [别装了, "tu nicht so"]
+        b:
+          - [他假装没看见我。, "Er tat so, als hätte er mich nicht gesehen."]

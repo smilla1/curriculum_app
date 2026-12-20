@@ -1,0 +1,448 @@
+thema: "Denken und Erkennen"
+thema_zh: 认识
+zeichen:
+  - z: 解
+    py: jiě
+    grund: "zerlegen, lösen; verstehen"
+    teile: "角 (Horn) + 刀 (Messer) + 牛 (Rind)"
+    bild: |
+      Ein Messer 刀 trennt das Horn 角 vom Rind 牛. 解 heißt *zerlegen*. Wer etwas zerlegt, *löst* es auf, und wer es in seine Teile zerlegt hat, *versteht* es. So führt ein Bild aus der Küche bis zum Verstehen.
+    geschichte: |
+      Bei 庄子 steht die Geschichte vom Koch 庖丁, der ein Rind zerlegt, ohne sein Messer je stumpf zu machen. Er schneidet nie gegen Knochen, sondern folgt den natürlichen Fugen. Der Fürst lernt daraus, wie man sein Leben führt. 庖丁解牛 steht heute für *meisterhaftes Können*.
+    heute: |
+      Die wichtigsten Wörter sind 解决 *lösen*, 了解 *kennen, verstehen* und 理解 *nachvollziehen*. 解释 heißt *erklären*, 误解 *Missverständnis*. Wenn Durst gelöscht wird, sagt man 解渴, und ein gelöstes Rätsel ist 解开.
+    merke: "了解 = Bescheid wissen; 理解 = Verständnis haben."
+    gruppen:
+      - t: "Lösen"
+        w:
+          - [解决, "lösen (Problem)"]
+          - [解开, "aufknoten, enträtseln"]
+          - [解渴, "Durst löschen"]
+          - [解放, "befreien"]
+        b:
+          - [这个问题怎么解决？, "Wie lösen wir dieses Problem?"]
+      - t: "Verstehen"
+        w:
+          - [了解, "kennen, Bescheid wissen"]
+          - [理解, "verstehen, nachvollziehen"]
+          - [误解, "Missverständnis"]
+          - [见解, "Ansicht"]
+        b:
+          - [我很理解你的心情。, "Ich verstehe gut, wie du dich fühlst."]
+      - t: "Erklären"
+        w:
+          - [解释, "erklären"]
+          - [讲解, "erläutern"]
+          - [解说, "kommentieren"]
+        b:
+          - [你能再解释一下吗？, "Kannst du das noch einmal erklären?"]
+
+  - z: 论
+    py: lùn
+    grund: "erörtern; Theorie"
+    teile: "讠 (Rede) + 仑 (Ordnung, Laut)"
+    bild: |
+      Links 讠 *Rede*, rechts 仑, das für *Ordnung* steht. 论 ist *geordnete Rede*: Gedanken der Reihe nach darlegen, *erörtern*. Was dabei herauskommt, ist eine *Theorie* oder ein *Urteil*.
+    geschichte: |
+      Das berühmteste Buch mit diesem Zeichen ist das 论语, die *Gespräche* des Konfuzius. Hier wird 论 ausnahmsweise lún gelesen und bedeutet *geordnet, zusammengestellt*. Schüler sammelten die Aussprüche ihres Meisters und ordneten sie.
+    heute: |
+      An der Uni schreibst du eine 论文, eine *Abschlussarbeit*. In der Klasse wird 讨论 *diskutiert*, und am Ende steht eine 结论, eine *Schlussfolgerung*. 无论 heißt *egal, ob*: 无论多忙，他都运动.
+    merke: "论语 liest man Lúnyǔ, sonst lùn."
+    gruppen:
+      - t: "Erörtern"
+        w:
+          - [讨论, "diskutieren"]
+          - [议论, "sich unterhalten über, tuscheln"]
+          - [评论, "kommentieren; Kommentar"]
+          - [争论, "streiten, debattieren"]
+        b:
+          - [我们讨论一下这个计划吧。, "Lass uns diesen Plan besprechen."]
+      - t: "Theorie und Ergebnis"
+        w:
+          - [理论, "Theorie"]
+          - [结论, "Schlussfolgerung"]
+          - [论文, "wissenschaftliche Arbeit"]
+          - [论语, "Gespräche des Konfuzius"]
+        b:
+          - [她正在写毕业论文。, "Sie schreibt gerade ihre Abschlussarbeit."]
+      - t: "Egal ob"
+        w:
+          - [无论, "egal, ob"]
+          - [不论, "ganz gleich"]
+        b:
+          - [无论多忙，他每天都运动。, "Egal wie beschäftigt er ist, er treibt jeden Tag Sport."]
+
+  - z: 观
+    py: guān
+    grund: "betrachten; Ansicht"
+    teile: "又 (Kurzform) + 见 (sehen); Langform 觀"
+    bild: |
+      In der Langform 觀 steht 雚, ein Reiher mit großen Augen, neben 見 *sehen*. Der Reiher steht still und beobachtet: 观 ist das *aufmerksame Betrachten*. Die Kurzform ersetzt den Reiher durch 又.
+    geschichte: |
+      Taoistische Tempel heißen 道观, gelesen dàoguàn. Von dort aus *beobachtete* man den Himmel und die Natur. In der Philosophie wurde 观 zur *Sicht auf die Welt*: Wer ein 世界观 hat, hat eine Weltanschauung.
+    heute: |
+      Im Netz spricht man von den 三观: Weltbild, Werte und Lebenseinstellung. Wenn zwei Menschen 三观不合 sind, passen sie nicht zusammen. Im Alltag: 观众 *Zuschauer*, 参观 *besichtigen*, 观点 *Standpunkt*.
+    merke: "乐观 = optimistisch, 悲观 = pessimistisch."
+    gruppen:
+      - t: "Betrachten"
+        w:
+          - [参观, "besichtigen"]
+          - [观察, "beobachten"]
+          - [观众, "Zuschauer"]
+          - [观光, "Sightseeing"]
+        b:
+          - [明天我们去参观博物馆。, "Morgen besichtigen wir das Museum."]
+      - t: "Ansicht"
+        w:
+          - [观点, "Standpunkt"]
+          - [观念, "Vorstellung, Denkweise"]
+          - [世界观, "Weltanschauung"]
+          - [客观, "objektiv"]
+          - [主观, "subjektiv"]
+        b:
+          - [我同意你的观点。, "Ich teile deinen Standpunkt."]
+      - t: "Einstellung"
+        w:
+          - [乐观, "optimistisch"]
+          - [悲观, "pessimistisch"]
+          - [外观, "Äußeres"]
+        b:
+          - [她是一个很乐观的人。, "Sie ist ein sehr optimistischer Mensch."]
+
+  - z: 念
+    py: niàn
+    grund: "denken an; laut lesen"
+    teile: "今 (jetzt) + 心 (Herz)"
+    bild: |
+      Oben 今 *jetzt*, unten 心 *Herz*. Was jetzt im Herzen ist, daran *denkt man*. 念 ist das Denken an jemanden, das *Vermissen*. Weil man beim Auswendiglernen laut vor sich hin spricht, heißt 念 auch *laut lesen*.
+    geschichte: |
+      Mönche 念经, *rezitieren Sutren*, oft stundenlang. Daher stammt der Ausdruck 念念有词, *ständig vor sich hin murmeln*. In alten Schulen lernten Kinder Texte durch lautes Lesen, deshalb heißt *zur Schule gehen* umgangssprachlich noch heute 念书.
+    heute: |
+      想念 und 怀念 sind Wörter der Sehnsucht: *vermissen*, *wehmütig zurückdenken*. 纪念 heißt *gedenken*, ein 纪念品 ist ein *Souvenir*. In der Theorie triffst du 概念 *Begriff* und 观念 *Vorstellung*.
+    gruppen:
+      - t: "Denken an"
+        w:
+          - [想念, "vermissen"]
+          - [怀念, "wehmütig zurückdenken"]
+          - [纪念, "gedenken"]
+          - [纪念品, "Souvenir"]
+        b:
+          - [我很想念家里的人。, "Ich vermisse meine Familie sehr."]
+      - t: "Laut lesen"
+        w:
+          - [念书, "lernen, zur Schule gehen"]
+          - [念课文, "den Lektionstext vorlesen"]
+        b:
+          - [请你念一下这个句子。, "Lies bitte diesen Satz vor."]
+      - t: "Vorstellung"
+        w:
+          - [概念, "Begriff"]
+          - [观念, "Vorstellung, Denkweise"]
+          - [信念, "Überzeugung"]
+        b:
+          - [我对这个概念还不太清楚。, "Dieser Begriff ist mir noch nicht ganz klar."]
+
+  - z: 象
+    py: xiàng
+    grund: "Elefant; Bild, Erscheinung"
+    teile: "Bild eines Elefanten"
+    bild: |
+      Hochkant gestellt erkennst du den Elefanten: oben der Rüssel und der Kopf, dann der Körper, die Beine und der Schwanz. Später wurde 象 auch zum *Bild*, zur *Erscheinung*.
+    geschichte: |
+      Vor dreitausend Jahren lebten in Nordchina noch Elefanten. Die Provinz Henan heißt abgekürzt 豫, und darin steckt 象. Als die Tiere verschwanden, kannten die Menschen sie nur noch aus Knochen. Der Philosoph 韩非子 erklärt: Aus den Knochen stellten sie sich das lebende Tier vor. Daher kommt 想象 *Vorstellungskraft*.
+    heute: |
+      大象 ist der *Elefant*, 印象 der *Eindruck*, 现象 das *Phänomen*. Ein sehr häufiges Wort: 对象 ist der *Partner* in einer Beziehung. 找对象 heißt also *einen Partner suchen*.
+    merke: "找对象 = einen Partner suchen."
+    gruppen:
+      - t: "Tier"
+        w:
+          - [大象, "Elefant"]
+          - [象棋, "chinesisches Schach"]
+        b:
+          - [动物园里有两头大象。, "Im Zoo gibt es zwei Elefanten."]
+      - t: "Bild und Eindruck"
+        w:
+          - [印象, "Eindruck"]
+          - [形象, "Image, Bild"]
+          - [想象, "sich vorstellen"]
+          - [现象, "Phänomen"]
+        b:
+          - [你对北京的印象怎么样？, "Welchen Eindruck hast du von Peking?"]
+      - t: "Partner und Gegenstand"
+        w:
+          - [对象, "Partner; Zielobjekt"]
+          - [象征, "Symbol; symbolisieren"]
+        b:
+          - [他还没有对象。, "Er hat noch keine Partnerin."]
+
+  - z: 相
+    py: xiāng
+    grund: "gegenseitig; Aussehen (xiàng)"
+    teile: "木 (Baum) + 目 (Auge)"
+    bild: |
+      Ein Auge 目 betrachtet einen Baum 木. 相 heißt ursprünglich *genau ansehen, prüfen*. Wer sich gegenseitig ansieht, tut es *miteinander*: So wurde daraus *gegenseitig*. In der Lesung xiàng blieb das *Aussehen*, das man betrachtet.
+    geschichte: |
+      Am Kaiserhof war der 宰相 der *Kanzler*. In alten Zeiten las man zudem das Gesicht: 看相 ist die *Gesichtsdeutung*. Heute nennt man den Regierungschef mancher Länder 首相, etwa in Japan.
+    heute: |
+      相信 *glauben* und 互相 *gegenseitig* brauchst du ständig. 相同 heißt *gleich*, 相处 *miteinander auskommen*. Mit xiàng: 照相 *fotografieren* und 长相 *Aussehen*. Und 真相 ist die *Wahrheit hinter einer Sache*.
+    merke: "xiāng = gegenseitig; xiàng = Aussehen, Bild (照相)."
+    gruppen:
+      - t: "Gegenseitig"
+        w:
+          - [互相, "gegenseitig"]
+          - [相信, "glauben, vertrauen"]
+          - [相处, "miteinander auskommen"]
+          - [相互, "gegenseitig"]
+        b:
+          - [我们应该互相帮助。, "Wir sollten uns gegenseitig helfen."]
+      - t: "Vergleich"
+        w:
+          - [相同, "gleich"]
+          - [相似, "ähnlich"]
+          - [相反, "Gegenteil"]
+          - [相关, "betreffend, zusammenhängend"]
+        b:
+          - [我们俩的爱好相同。, "Wir beide haben die gleichen Hobbys."]
+      - t: "Aussehen (xiàng)"
+        w:
+          - [照相, "fotografieren"]
+          - [长相, "Aussehen"]
+          - [真相, "wahrer Sachverhalt"]
+          - [首相, "Premierminister"]
+        b:
+          - [这里不能照相。, "Hier darf man nicht fotografieren."]
+
+  - z: 信
+    py: xìn
+    grund: "vertrauen; Brief, Nachricht"
+    teile: "亻 (Mensch) + 言 (Wort)"
+    bild: |
+      Ein Mensch 亻 steht neben seinem Wort 言. Wer zu seinem Wort steht, ist *vertrauenswürdig*. Ein Bote, dem man vertraut, überbringt die *Nachricht*. So heißt 信 *Vertrauen* und *Brief*.
+    geschichte: |
+      Konfuzius nannte 信 eine der fünf Tugenden. Er sagte: 人而无信，不知其可也, *ein Mensch ohne Verlässlichkeit, ich wüsste nicht, wozu er taugt*. Eine Brieftaube hieß 信鸽, ein Bote 信使.
+    heute: |
+      Heute schreibt man kaum Briefe, aber 信 lebt in 短信 *SMS* und 微信 *WeChat*. 信心 ist *Zuversicht*, 自信 *Selbstbewusstsein*. 迷信 heißt *Aberglaube*, 信用卡 *Kreditkarte*.
+    gruppen:
+      - t: "Vertrauen"
+        w:
+          - [相信, "glauben"]
+          - [信心, "Zuversicht"]
+          - [自信, "selbstbewusst"]
+          - [信任, "vertrauen"]
+          - [迷信, "Aberglaube"]
+        b:
+          - [我相信你能做好。, "Ich glaube, dass du es gut machst."]
+      - t: "Nachricht"
+        w:
+          - [短信, "SMS"]
+          - [微信, "WeChat"]
+          - [信息, "Information"]
+          - [信号, "Signal, Empfang"]
+        b:
+          - [这里手机没有信号。, "Hier hat das Handy keinen Empfang."]
+      - t: "Brief"
+        w:
+          - [写信, "einen Brief schreiben"]
+          - [信封, "Briefumschlag"]
+          - [信用卡, "Kreditkarte"]
+        b:
+          - [你多久没写信了？, "Wie lange hast du keinen Brief mehr geschrieben?"]
+
+  - z: 确
+    py: què
+    grund: "fest, sicher, wirklich"
+    teile: "石 (Stein) + 角 (Laut); Langform 確"
+    bild: |
+      Links 石 *Stein*. Was so hart ist wie Stein, ist *fest* und *sicher*. In der Langform 確 steht rechts 隺{hè} als Lautgeber, die Kurzform nimmt dafür 角.
+    geschichte: |
+      In alten Texten bedeutete 确 *hart, fest*: 确乎不拔, *fest und unerschütterlich*. Später wurde es zum Wort für *Gewissheit*. Ein gesicherter Beweis heißt 确证.
+    heute: |
+      确实 *tatsächlich* und 正确 *richtig* sind Alltagswörter. 准确 heißt *genau*, 明确 *klar*. Achtung bei 的确: Hier liest man 的 als dí, also díquè, *in der Tat*.
+    merke: "的确 = díquè, in der Tat."
+    gruppen:
+      - t: "Richtig und genau"
+        w:
+          - [正确, "richtig"]
+          - [准确, "genau, präzise"]
+          - [明确, "klar, eindeutig"]
+        b:
+          - [你的回答是正确的。, "Deine Antwort ist richtig."]
+      - t: "Tatsächlich"
+        w:
+          - [确实, "tatsächlich"]
+          - [的确, "in der Tat"]
+        b:
+          - [这个办法确实不错。, "Diese Methode ist tatsächlich gut."]
+      - t: "Sichergehen"
+        w:
+          - [确定, "festlegen, sicher sein"]
+          - [确认, "bestätigen"]
+          - [确保, "sicherstellen"]
+        b:
+          - [请确认一下您的地址。, "Bitte bestätigen Sie Ihre Adresse."]
+
+  - z: 证
+    py: zhèng
+    grund: "beweisen; Ausweis"
+    teile: "讠 (Rede) + 正 (richtig, Laut); Langform 證"
+    bild: |
+      Links 讠 *Rede*, rechts 正 *richtig*. Mit Worten zeigen, was richtig ist: *bezeugen, beweisen*. Die Langform 證 hatte 登 als Lautgeber. Aus dem Beweis wurde das *Dokument*, das etwas beweist.
+    geschichte: |
+      Vor Gericht zählte früher vor allem das Geständnis. Zeugen hießen 证人. Wer reisen wollte, brauchte einen Passierschein. Heute ist der 身份证 in China allgegenwärtig: Man braucht ihn für Zugtickets, Hotels und sogar für eine Handykarte.
+    heute: |
+      Dokumente enden oft auf 证: 身份证 *Personalausweis*, 签证 *Visum*, 学生证 *Studentenausweis*, 驾驶证 *Führerschein*. Dazu 证明 *beweisen, Bescheinigung* und 保证 *garantieren*.
+    merke: "…证 = Ausweis, Bescheinigung."
+    gruppen:
+      - t: "Ausweise"
+        w:
+          - [身份证, "Personalausweis"]
+          - [签证, "Visum"]
+          - [学生证, "Studentenausweis"]
+          - [证书, "Zeugnis, Zertifikat"]
+        b:
+          - [办签证需要多长时间？, "Wie lange dauert es, ein Visum zu bekommen?"]
+      - t: "Beweisen"
+        w:
+          - [证明, "beweisen; Bescheinigung"]
+          - [证据, "Beweis"]
+          - [证人, "Zeuge"]
+        b:
+          - [你有什么证据？, "Welche Beweise hast du?"]
+      - t: "Garantieren"
+        w:
+          - [保证, "garantieren"]
+          - [验证, "überprüfen; Verifizierung"]
+        b:
+          - [我保证下次不迟到。, "Ich verspreche, nächstes Mal nicht zu spät zu kommen."]
+
+  - z: 断
+    py: duàn
+    grund: "abbrechen, unterbrechen; urteilen"
+    teile: "Langform 斷: Seidenfäden + 斤 (Axt)"
+    bild: |
+      In der Langform 斷 sieht man links Seidenfäden, rechts 斤, die Axt. Die Axt durchtrennt die Fäden: *abschneiden, abbrechen*. Wer einen Streit mit einem klaren Schnitt beendet, *urteilt*.
+    geschichte: |
+      Der berühmte Richter 包公 der Song-Zeit gilt als Meister im 断案, *Fälle entscheiden*. Er urteilte gerecht, auch gegen Mächtige. Seine Geschichten sind bis heute in Opern und Fernsehserien beliebt.
+    heute: |
+      判断 *beurteilen* und 不断 *ununterbrochen* sind wichtige Wörter. Im Alltag passiert ständig 断网 *das Netz fällt aus* oder 断电 *Stromausfall*. Wer jemanden unterbricht, 打断 ihn. Und 断舍离 ist das chinesische Wort für *Ausmisten*.
+    gruppen:
+      - t: "Abbrechen"
+        w:
+          - [打断, "unterbrechen"]
+          - [中断, "abbrechen"]
+          - [断网, "Netzausfall"]
+          - [断电, "Stromausfall"]
+        b:
+          - [别打断我，让我说完。, "Unterbrich mich nicht, lass mich ausreden."]
+      - t: "Ununterbrochen"
+        w:
+          - [不断, "ununterbrochen, ständig"]
+          - [断断续续, "mit Unterbrechungen"]
+        b:
+          - [他的汉语不断进步。, "Sein Chinesisch wird immer besser."]
+      - t: "Urteilen"
+        w:
+          - [判断, "beurteilen"]
+          - [果断, "entschlossen"]
+          - [诊断, "Diagnose"]
+        b:
+          - [你要自己判断。, "Du musst selbst urteilen."]
+
+  - z: 决
+    py: jué
+    grund: "entscheiden; unbedingt"
+    teile: "冫 (Eis, früher 氵 Wasser) + 夬 (Laut)"
+    bild: |
+      Früher stand links 氵 *Wasser*. 决 bedeutete, dass ein Fluss *den Deich durchbricht*. Ist der Deich gebrochen, gibt es kein Zurück mehr. So wurde 决 zum *Entscheiden*: Wer entscheidet, lässt das Wasser in eine Richtung fließen.
+    geschichte: |
+      Der Gelbe Fluss brach in der Geschichte über tausendmal durch seine Deiche. Die Legende erzählt von 大禹, der die Flut bändigte, indem er Kanäle grub, statt nur Dämme zu bauen. Ein Deichbruch war eine Katastrophe, und 决 blieb ein starkes Wort.
+    heute: |
+      决定 *entscheiden* und 解决 *lösen* sind Grundwortschatz. 决心 ist der *feste Entschluss*, 坚决 heißt *entschlossen*. Im Sport ist 决赛 das *Finale*, 半决赛 das *Halbfinale*. Wer zögert, ist 犹豫不决.
+    gruppen:
+      - t: "Entscheiden"
+        w:
+          - [决定, "entscheiden"]
+          - [解决, "lösen"]
+          - [决心, "fester Entschluss"]
+          - [坚决, "entschlossen"]
+        b:
+          - [他下决心学好汉语。, "Er hat sich fest vorgenommen, gut Chinesisch zu lernen."]
+      - t: "Wettkampf"
+        w:
+          - [决赛, "Finale"]
+          - [半决赛, "Halbfinale"]
+        b:
+          - [今晚有足球决赛。, "Heute Abend ist das Fußballfinale."]
+      - t: "Zögern"
+        w:
+          - [犹豫不决, "unentschlossen zögern"]
+          - [判决, "Urteil (Gericht)"]
+        b:
+          - [别犹豫不决了，快选吧。, "Zögere nicht länger, wähl schnell."]
+
+  - z: 计
+    py: jì
+    grund: "rechnen; Plan, List"
+    teile: "讠 (Rede) + 十 (zehn)"
+    bild: |
+      Links 讠 *Rede*, rechts 十 *zehn*. Laut bis zehn zählen: *rechnen*. Wer rechnet, plant voraus, und so heißt 计 auch *Plan* und sogar *List*.
+    geschichte: |
+      Die 三十六计 sind eine berühmte Sammlung von 36 Kriegslisten. Die letzte lautet: 走为上计, *Weglaufen ist die beste List*. Bis heute sagt man das scherzhaft, wenn man sich aus einer unangenehmen Lage zurückzieht.
+    heute: |
+      计划 *Plan*, 设计 *Design* und 估计 *schätzen, vermutlich* sind Alltagswörter. 统计 ist *Statistik*, 计算机 der *Computer*. Und ein 计程车 ist in Taiwan das *Taxi*, wörtlich *Wagen, der die Strecke berechnet*.
+    gruppen:
+      - t: "Rechnen"
+        w:
+          - [计算, "berechnen"]
+          - [计算机, "Computer"]
+          - [统计, "Statistik"]
+          - [会计, "Buchhalter"]
+        b:
+          - [请帮我计算一下总价。, "Bitte rechne mir den Gesamtpreis aus."]
+      - t: "Planen"
+        w:
+          - [计划, "Plan; planen"]
+          - [设计, "entwerfen; Design"]
+          - [估计, "schätzen, vermutlich"]
+        b:
+          - [估计他今天不来了。, "Vermutlich kommt er heute nicht mehr."]
+      - t: "List"
+        w:
+          - [三十六计, "die 36 Strategeme"]
+          - [诡计, "Trick, Intrige"]
+        b:
+          - [三十六计，走为上计。, "Von den 36 Listen ist Weglaufen die beste."]
+
+  - z: 设
+    py: shè
+    grund: "einrichten, aufstellen"
+    teile: "讠 (Rede) + 殳 (Werkzeug)"
+    bild: |
+      Links 讠 *Rede*, rechts 殳, eine Hand mit einem Werkzeug. Mit Worten anordnen und mit der Hand aufbauen: *einrichten, aufstellen*. Wer etwas einrichtet, hat es sich vorher *ausgedacht*, deshalb heißt 设 auch *annehmen*.
+    geschichte: |
+      Für Gäste wurde früher eine Tafel aufgestellt: 设宴 *ein Festmahl geben*. Für Verstorbene 设灵堂, *eine Trauerhalle einrichten*. In der Mathematik schreibt man bis heute 设x为…, *sei x…*.
+    heute: |
+      设计 *Design* und 设备 *Ausrüstung* sind die häufigsten Wörter. 建设 heißt *aufbauen*, 假设 *annehmen*. Am Handy findest du 设置 *Einstellungen*. Im Netz ist 人设 das *Image*, das jemand von sich pflegt. Fällt es in sich zusammen, heißt das 人设崩了.
+    merke: "设置 = Einstellungen (Handy, App)."
+    gruppen:
+      - t: "Einrichten"
+        w:
+          - [设备, "Ausrüstung, Geräte"]
+          - [设施, "Einrichtungen, Anlagen"]
+          - [设置, "Einstellungen; einrichten"]
+          - [设立, "gründen"]
+        b:
+          - [在设置里可以改语言。, "In den Einstellungen kann man die Sprache ändern."]
+      - t: "Entwerfen und aufbauen"
+        w:
+          - [设计, "entwerfen; Design"]
+          - [设计师, "Designer"]
+          - [建设, "aufbauen"]
+        b:
+          - [这座楼是谁设计的？, "Wer hat dieses Gebäude entworfen?"]
+      - t: "Annehmen"
+        w:
+          - [假设, "annehmen; Hypothese"]
+          - [人设, "Image, Persona"]
+        b:
+          - [假设明天下雨，我们怎么办？, "Angenommen, es regnet morgen, was machen wir dann?"]

@@ -1,0 +1,417 @@
+thema: "Ordnung und Regeln"
+thema_zh: 规矩
+zeichen:
+  - z: 定
+    py: dìng
+    grund: "festlegen, bestimmt; ruhig"
+    teile: "宀 (Dach) + 正 (gerade, Laut)"
+    bild: |
+      Unter dem Dach 宀 steht 正, ursprünglich ein Fuß, der an einem Ziel ankommt. Wer unter seinem eigenen Dach angekommen ist, ist *zur Ruhe gekommen*. Daraus wurde *festlegen, feststehen*: Was 定 ist, bewegt sich nicht mehr.
+    geschichte: |
+      Neue Dynastien „legten die Hauptstadt fest“, 定都. Die Idee dahinter: Erst wenn der Herrscher festen Sitz hat, kommt das Land zur Ruhe, 安定.
+    heute: |
+      Im Alltag hörst du 一定 *bestimmt, unbedingt* ständig: 我一定来 *ich komme ganz sicher*. 决定 *entscheiden* und 规定 *Vorschrift* sind Kernwörter für HSK 4. Wer im Restaurant einen Tisch reserviert, sagt 订, aber viele schreiben inzwischen auch 定.
+    merke: "一定 = sicher, unbedingt; 不一定 = nicht unbedingt."
+    gruppen:
+      - t: "Entscheiden und festlegen"
+        w:
+          - [决定, "entscheiden; Entscheidung"]
+          - [确定, "festlegen, sicher sein"]
+          - [规定, "festlegen; Vorschrift"]
+          - [约定, "vereinbaren"]
+          - [否定, "verneinen"]
+        b:
+          - [我决定明年去中国学习。, "Ich habe beschlossen, nächstes Jahr in China zu studieren."]
+      - t: "Sicher und stabil"
+        w:
+          - [一定, "bestimmt, unbedingt"]
+          - [肯定, "sicher; bejahen"]
+          - [稳定, "stabil"]
+          - [安定, "ruhig, geordnet"]
+          - [固定, "fest, festgelegt"]
+        b:
+          - [他今天不一定来。, "Er kommt heute nicht unbedingt."]
+      - t: "Im Voraus"
+        w:
+          - [预定, "reservieren"]
+          - [定期, "regelmäßig, befristet"]
+          - [不定, "unbestimmt"]
+        b:
+          - [我们定期检查身体。, "Wir lassen uns regelmäßig untersuchen."]
+
+  - z: 制
+    py: zhì
+    grund: "herstellen; System, Regel; beschränken"
+    teile: "Baum mit Ästen + 刂 (Messer)"
+    bild: |
+      Links ein Baum mit vielen Ästen, rechts das Messer 刂. Wer Äste zurechtschneidet, *stellt etwas her* und *bringt es in Form*. Aus dem Zuschneiden wurde das *Begrenzen* und schließlich die *Regel, das System*, das alles in Form hält.
+    geschichte: |
+      Früher gab es zwei Zeichen: 制 *regeln* und 製 *herstellen*, mit 衣 Kleid darunter, weil man vor allem Kleidung zuschnitt. Die Kurzschrift hat beide wieder zu 制 vereint. Ein berühmtes System ist das 郡县制 des ersten Kaisers: Statt Fürstentümern gab es Bezirke mit Beamten, die der Hof einsetzte.
+    heute: |
+      Auf vielen Produkten steht 中国制造 *Made in China*. In Nachrichten liest du 制度 *System*, 控制 *kontrollieren* und 限制 *beschränken*. Und wer etwas selbst macht, nennt es 自制: 自制面包 *selbst gebackenes Brot*.
+    gruppen:
+      - t: "Herstellen"
+        w:
+          - [制造, "herstellen, produzieren"]
+          - [制作, "anfertigen"]
+          - [自制, "selbst gemacht"]
+          - [中国制造, "Made in China"]
+        b:
+          - [这个蛋糕是我自制的。, "Diesen Kuchen habe ich selbst gemacht."]
+      - t: "Regel und System"
+        w:
+          - [制度, "System, Ordnung"]
+          - [制定, "ausarbeiten, festlegen"]
+          - [体制, "System, Struktur"]
+          - [机制, "Mechanismus"]
+        b:
+          - [公司制定了新的规定。, "Die Firma hat neue Regeln aufgestellt."]
+      - t: "Beschränken"
+        w:
+          - [控制, "kontrollieren"]
+          - [限制, "beschränken"]
+          - [抵制, "boykottieren"]
+        b:
+          - [他控制不了自己的情绪。, "Er kann seine Gefühle nicht kontrollieren."]
+
+  - z: 规
+    py: guī
+    grund: "Zirkel; Regel"
+    teile: "夫 (Mann) + 见 (sehen)"
+    bild: |
+      Links 夫, ein erwachsener Mann, rechts 见 *sehen*. Ursprünglich bedeutete 规 den *Zirkel*, mit dem Handwerker Kreise zogen. Ein erfahrener Mann, der genau hinsieht, arbeitet nach Maß. Aus dem Werkzeug wurde die *Regel*.
+    geschichte: |
+      Der Philosoph 孟子 sagte: 不以规矩，不能成方圆, *ohne Zirkel und Winkel kann man keine Kreise und Quadrate zeichnen*. 规 war der Zirkel, 矩 der Winkel. Daraus wurde 规矩, *Regeln, gutes Benehmen*. Wer sich gut benimmt, ist 规规矩矩.
+    heute: |
+      Ohne Regeln läuft nichts: 规定 *Vorschrift*, 规则 *Spielregel*, 规律 *Gesetzmäßigkeit*. 正规 heißt *offiziell, seriös*, etwa eine 正规的公司. Und 潜规则 sind die *ungeschriebenen Regeln*, nach denen vieles wirklich läuft.
+    merke: "规矩 guīju: Zirkel + Winkel = Regeln, Manieren."
+    gruppen:
+      - t: "Regeln"
+        w:
+          - [规定, "Vorschrift; festlegen"]
+          - [规则, "Regel, Spielregel"]
+          - [规矩, "Regeln, Manieren"]
+          - [规律, "Gesetzmäßigkeit, Rhythmus"]
+        b:
+          - [他的生活很有规律。, "Er lebt sehr regelmäßig."]
+      - t: "Planen und Umfang"
+        w:
+          - [规划, "planen; Planung"]
+          - [规模, "Umfang, Größe"]
+          - [正规, "offiziell, seriös"]
+        b:
+          - [这家公司规模不大。, "Diese Firma ist nicht sehr groß."]
+      - t: "Rat"
+        w:
+          - [规劝, "ermahnen, zureden"]
+          - [常规, "Routine, üblich"]
+        b:
+          - [这是常规检查，不用担心。, "Das ist eine Routineuntersuchung, keine Sorge."]
+
+  - z: 标
+    py: biāo
+    grund: "Zeichen, Markierung; Maßstab"
+    teile: "木 (Baum) + 示 (zeigen); Langform 標"
+    bild: |
+      In der Langform 標 steht 木 *Baum* neben 票 als Lautgeber. Gemeint war die *Baumspitze*, das Höchste, das man von weitem sieht. Was man von weitem sieht, taugt als *Zeichen* und *Markierung*. Die Kurzform setzt 示 *zeigen* ein: ein Baum, der etwas zeigt.
+    geschichte: |
+      In der chinesischen Medizin unterscheidet man 标 und 本: 标 sind die sichtbaren Spitzen, also die Symptome, 本 die Wurzel, also die Ursache. 治标不治本 heißt *die Symptome behandeln, nicht die Ursache*. Der Ausdruck wird auch für Politik und Firmen benutzt.
+    heute: |
+      标准 *Standard* ist ein Schlüsselwort: 标准间 ist das *Standardzimmer* im Hotel, und wer gut spricht, hat ein 标准的普通话. Dazu 目标 *Ziel*, 标题 *Überschrift* und 商标 *Marke*. Satzzeichen heißen 标点符号.
+    merke: "治标不治本: nur die Spitze behandeln, nicht die Wurzel."
+    gruppen:
+      - t: "Maßstab"
+        w:
+          - [标准, "Standard; korrekt"]
+          - [目标, "Ziel"]
+          - [指标, "Kennzahl, Quote"]
+        b:
+          - [他的普通话很标准。, "Sein Hochchinesisch ist sehr korrekt."]
+      - t: "Zeichen und Markierung"
+        w:
+          - [标志, "Zeichen, Logo"]
+          - [商标, "Marke"]
+          - [标题, "Überschrift"]
+          - [标点, "Satzzeichen"]
+        b:
+          - [这篇文章的标题很有意思。, "Die Überschrift dieses Artikels ist interessant."]
+      - t: "Markieren"
+        w:
+          - [标记, "markieren; Markierung"]
+          - [标签, "Etikett, Tag"]
+        b:
+          - [请把重要的地方标出来。, "Bitte markiere die wichtigen Stellen."]
+
+  - z: 式
+    py: shì
+    grund: "Form, Stil, Muster"
+    teile: "工 (Werkzeug) + 弋 (Pflock, Laut)"
+    bild: |
+      Unten 工, ein Werkzeug für genaues Arbeiten, darüber 弋 als Lautgeber. 式 war die *Vorlage, nach der man arbeitet*: das Muster, die Norm. Heute ist es jede *Form* und jeder *Stil*.
+    geschichte: |
+      Für alte Zeremonien gab es genaue 仪式, also *Abläufe*. Wer sie korrekt beherrschte, galt als gebildet. Auch heute enden viele Feiern auf 式: 开幕式 *Eröffnungsfeier*, 闭幕式 *Abschlussfeier*, und das Fahnenhissen ist ein 升旗仪式.
+    heute: |
+      式 hängt sich gern an: 中式 *chinesischer Stil*, 西式 *westlicher Stil*, 日式 *japanisch*. 正式 heißt *offiziell, förmlich*, 方式 *Art und Weise*, 公式 *Formel*. Im Netz gibt es sogar 凡尔赛式, *Prahlen, getarnt als Klage*.
+    gruppen:
+      - t: "Form und Art"
+        w:
+          - [方式, "Art und Weise"]
+          - [形式, "Form"]
+          - [样式, "Muster, Modell"]
+          - [公式, "Formel"]
+        b:
+          - [每个人的学习方式不一样。, "Jeder lernt auf seine eigene Art."]
+      - t: "Stil"
+        w:
+          - [中式, "chinesischer Stil"]
+          - [西式, "westlicher Stil"]
+          - [新式, "neuartig"]
+        b:
+          - [我喜欢吃西式早餐。, "Ich frühstücke gern westlich."]
+      - t: "Feierlich"
+        w:
+          - [正式, "offiziell, förmlich"]
+          - [仪式, "Zeremonie"]
+          - [开幕式, "Eröffnungsfeier"]
+        b:
+          - [明天的会很正式，别穿太随便。, "Das Treffen morgen ist sehr förmlich, zieh dich nicht zu lässig an."]
+
+  - z: 程
+    py: chéng
+    grund: "Maß; Ablauf, Strecke"
+    teile: "禾 (Getreide) + 呈 (Laut)"
+    bild: |
+      Links 禾, das Getreide, rechts 呈 als Lautgeber. 程 war ursprünglich ein *Maß* für Getreide. Wer misst, folgt einer festen Ordnung, und so wurde aus 程 der *Ablauf*, das *Programm* und auch die *Strecke*, die man in festen Etappen zurücklegt.
+    geschichte: |
+      Für Reisende gab es früher Poststationen in festen Abständen. Eine Tagesetappe hieß 一程. Daher kommen 路程 *Wegstrecke* und 旅程 *Reise*. Bei Abschieden sagt man noch heute 送你一程, *ich begleite dich ein Stück*.
+    heute: |
+      程序 ist ein *Ablauf* und das *Computerprogramm*, 程序员 der *Programmierer*. Selbstironisch nennen sich Programmierer 码农, *Code-Bauern*. Dazu kommen 过程 *Prozess*, 课程 *Kurs* und 工程 *Projekt, Ingenieurwesen*.
+    gruppen:
+      - t: "Ablauf"
+        w:
+          - [过程, "Prozess, Verlauf"]
+          - [程序, "Ablauf; Programm"]
+          - [日程, "Tagesplan"]
+          - [课程, "Kurs, Lehrplan"]
+        b:
+          - [学习汉语是一个很长的过程。, "Chinesisch lernen ist ein langer Prozess."]
+      - t: "Strecke"
+        w:
+          - [路程, "Wegstrecke"]
+          - [旅程, "Reise"]
+          - [行程, "Reiseplan"]
+        b:
+          - [祝你旅程愉快！, "Gute Reise!"]
+      - t: "Technik und Maß"
+        w:
+          - [工程, "Projekt; Ingenieurwesen"]
+          - [工程师, "Ingenieur"]
+          - [程序员, "Programmierer"]
+          - [程度, "Grad, Ausmaß"]
+        b:
+          - [他是一名软件工程师。, "Er ist Software-Ingenieur."]
+
+  - z: 统
+    py: tǒng
+    grund: "verbinden, vereinen; System"
+    teile: "纟 (Seide) + 充 (Laut)"
+    bild: |
+      Links 纟 *Seidenfaden*, rechts 充 als Lautgeber. 统 war der *Anfang des Seidenfadens* im Kokon: Wer ihn findet, kann den ganzen Faden abwickeln. Daraus wurde der *Leitfaden*, der alles verbindet, und dann *vereinen, lenken*.
+    geschichte: |
+      221 v. Chr. vereinte 秦始皇 die streitenden Reiche: 统一. Er vereinheitlichte Schrift, Maße, Münzen und sogar die Achsbreite der Wagen. Seitdem gilt 统一 in China als hoher Wert. 传统 heißt wörtlich *weitergegebener Faden*, also *Tradition*.
+    heute: |
+      传统 *Tradition* und 系统 *System* sind die häufigsten Wörter. 总统 ist ein *Präsident* in anderen Ländern, 统计 *Statistik*. Und 统统 heißt umgangssprachlich *alles, ausnahmslos*: 统统拿走 *nimm alles mit*.
+    gruppen:
+      - t: "Tradition"
+        w:
+          - [传统, "Tradition; traditionell"]
+          - [血统, "Abstammung"]
+        b:
+          - [春节是中国最重要的传统节日。, "Das Frühlingsfest ist das wichtigste traditionelle Fest Chinas."]
+      - t: "Vereinen und System"
+        w:
+          - [统一, "vereinen; einheitlich"]
+          - [系统, "System"]
+          - [统计, "Statistik; zählen"]
+        b:
+          - [电脑系统出了问题。, "Mit dem Computersystem stimmt etwas nicht."]
+      - t: "Lenken"
+        w:
+          - [总统, "Präsident"]
+          - [统治, "herrschen"]
+          - [统统, "alles, ausnahmslos"]
+        b:
+          - [这些东西你统统拿走吧。, "Nimm das alles mit."]
+
+  - z: 度
+    py: dù
+    grund: "Grad, Maß; verbringen"
+    teile: "广 (Haus) + 廿 + 又 (Hand)"
+    bild: |
+      Im Inneren steckt 又, die Hand. Man maß früher mit der Hand: Spannen und Ellen. 度 ist also das *Messen* und dann das *Maß*, der *Grad*. Später kam die Bedeutung *Zeit verbringen* dazu: Auch Zeit wird gemessen.
+    geschichte: |
+      Der erste Kaiser vereinheitlichte die 度量衡, *Längen, Hohlmaße und Gewichte*. Das Wort für *Ausmaß, Haltung* stammt aus dieser Welt: Ein Mensch mit 风度 hat das richtige Maß im Auftreten. Als zweite Lesung gibt es duó, *abschätzen*: 揣度 *mutmaßen*.
+    heute: |
+      Fieber misst man in Grad: 我发烧三十八度. Dazu 温度 *Temperatur*, 速度 *Geschwindigkeit*, 态度 *Haltung*. 度假 heißt *Urlaub machen*, und 百度 ist die größte chinesische Suchmaschine. Ihr Name stammt aus einem Song-Gedicht: 众里寻他千百度, *in der Menge suchte ich sie hundertmal und tausendmal*.
+    merke: "Zahl + 度 = Grad (Temperatur, Winkel)."
+    gruppen:
+      - t: "Maß und Grad"
+        w:
+          - [温度, "Temperatur"]
+          - [速度, "Geschwindigkeit"]
+          - [程度, "Grad, Ausmaß"]
+          - [角度, "Winkel, Blickwinkel"]
+        b:
+          - [今天的温度是二十五度。, "Heute sind es fünfundzwanzig Grad."]
+      - t: "Haltung"
+        w:
+          - [态度, "Haltung, Einstellung"]
+          - [风度, "Auftreten, Haltung"]
+          - [制度, "System"]
+        b:
+          - [他的工作态度很好。, "Er hat eine gute Arbeitseinstellung."]
+      - t: "Zeit verbringen"
+        w:
+          - [度假, "Urlaub machen"]
+          - [年度, "Jahr, jährlich"]
+          - [度过, "verbringen"]
+        b:
+          - [我们去海边度假吧。, "Lass uns am Meer Urlaub machen."]
+
+  - z: 局
+    py: jú
+    grund: "Spielbrett, Lage; Amt"
+    teile: "尸 (Körper) + 句 (Laut, verkürzt)"
+    bild: |
+      Unter 尸 steht eine verkürzte Form von 句. Man deutet das Zeichen als *eingeengter Raum*. Daraus wurde das *Spielbrett* für Go und Schach: ein begrenzter Raum mit festen Regeln. Von dort ging die Bedeutung zur *Lage* und zum *Amt*, einer Behörde mit eigenem Zuständigkeitsbereich.
+    geschichte: |
+      Eine Partie Go heißt 一局棋. Weil man im Spiel die ganze Lage überblicken muss, spricht man vom 大局, dem *großen Ganzen*: 顾全大局 *das Ganze im Blick behalten*. In der Kaiserzeit wurden Ämter für einzelne Aufgaben eingerichtet. Daher stammen Namen wie 邮局 *Post* und 公安局 *Polizeibehörde*.
+    heute: |
+      Neben 邮局 kennst du vielleicht 结局 *Ende einer Geschichte*. 饭局 ist ein *Geschäftsessen*, bei dem es um mehr als das Essen geht. 骗局 ist ein *Betrug*, und im Sport ist 局 der *Satz*: 第一局 *erster Satz*.
+    gruppen:
+      - t: "Behörde"
+        w:
+          - [邮局, "Post"]
+          - [公安局, "Polizeibehörde"]
+          - [局长, "Amtsleiter"]
+        b:
+          - [邮局几点开门？, "Wann macht die Post auf?"]
+      - t: "Lage"
+        w:
+          - [局面, "Lage, Situation"]
+          - [结局, "Ausgang, Ende"]
+          - [大局, "das große Ganze"]
+          - [格局, "Struktur, Horizont"]
+        b:
+          - [这部电影的结局很感人。, "Das Ende dieses Films ist sehr bewegend."]
+      - t: "Treffen und Spiel"
+        w:
+          - [饭局, "Geschäftsessen"]
+          - [骗局, "Betrug"]
+          - [一局, "eine Partie, ein Satz"]
+        b:
+          - [我们再下一局棋吧。, "Lass uns noch eine Partie spielen."]
+
+  - z: 位
+    py: wèi
+    grund: "Platz, Stellung; höfliches Zählwort"
+    teile: "亻 (Mensch) + 立 (stehen)"
+    bild: |
+      Ein Mensch 亻 neben 立 *stehen*. Am Kaiserhof hatte jeder Beamte seinen festen *Platz*, an dem er stand. 位 ist also der *Platz*, den jemand einnimmt, und dann die *Stellung*.
+    geschichte: |
+      Der Thron hieß 皇位, und wer ihn bestieg, kam 即位 *zur Herrschaft*. Wer zurücktrat, 让位 *gab den Platz ab*. Diese Wörter leben noch heute im übertragenen Sinn: 地位 ist die *gesellschaftliche Stellung*.
+    heute: |
+      Als Zählwort für Personen ist 位 höflicher als 个: 这位先生 *dieser Herr*, 几位? fragt der Kellner, *wie viele Personen?* 各位 heißt *meine Damen und Herren*. Dazu kommen 座位 *Sitzplatz*, 单位 *Arbeitsstelle* und 学位 *akademischer Grad*.
+    merke: "几位? = Wie viele Personen? (höflich)"
+    gruppen:
+      - t: "Platz"
+        w:
+          - [位置, "Lage, Position"]
+          - [座位, "Sitzplatz"]
+          - [车位, "Parkplatz"]
+        b:
+          - [这个座位有人吗？, "Ist dieser Platz besetzt?"]
+      - t: "Stellung"
+        w:
+          - [地位, "Stellung, Status"]
+          - [单位, "Arbeitsstelle; Einheit"]
+          - [学位, "akademischer Grad"]
+          - [岗位, "Arbeitsplatz, Posten"]
+        b:
+          - [你在哪个单位工作？, "Bei welcher Stelle arbeitest du?"]
+      - t: "Höflich zählen"
+        w:
+          - [各位, "alle Anwesenden"]
+          - [这位, "diese Person"]
+          - [几位, "wie viele Personen"]
+        b:
+          - [各位，请安静一下。, "Alle mal bitte kurz ruhig."]
+
+  - z: 格
+    py: gé
+    grund: "Gitter, Kästchen; Norm, Art"
+    teile: "木 (Holz) + 各 (Laut)"
+    bild: |
+      Links 木 *Holz*, rechts 各 als Lautgeber. 格 war ein *Holzrahmen*, ein *Gitter*. In einem Gitter hat jedes Feld seine feste Größe. Daraus wurden das *Kästchen* und die *Norm*, das feste Maß.
+    geschichte: |
+      Die konfuzianische Lehre sprach von 格物, *die Dinge erforschen*. Gemeint war: Wer die Welt verstehen will, muss die Dinge einzeln durchgehen, Feld für Feld. Später übersetzte man damit sogar die westliche Physik, 格致.
+    heute: |
+      价格 *Preis*, 性格 *Charakter* und 表格 *Formular* sind Alltagswörter. In der Schule zählt 及格, *die Prüfung bestehen*. 严格 heißt *streng*, 风格 *Stil*. Ein Karohemd ist ein 格子衬衫, im Netz ein Erkennungszeichen der Programmierer.
+    gruppen:
+      - t: "Norm und Prüfung"
+        w:
+          - [及格, "bestehen"]
+          - [合格, "qualifiziert, in Ordnung"]
+          - [严格, "streng"]
+          - [资格, "Qualifikation"]
+        b:
+          - [这次考试我及格了。, "Diese Prüfung habe ich bestanden."]
+      - t: "Eigenart"
+        w:
+          - [性格, "Charakter"]
+          - [风格, "Stil"]
+          - [人格, "Persönlichkeit"]
+        b:
+          - [她的性格很开朗。, "Sie hat ein fröhliches Wesen."]
+      - t: "Kästchen und Zahlen"
+        w:
+          - [价格, "Preis"]
+          - [表格, "Formular, Tabelle"]
+          - [格子, "Karo, Kästchen"]
+          - [格外, "besonders"]
+        b:
+          - [请填一下这张表格。, "Bitte füllen Sie dieses Formular aus."]
+
+  - z: 必
+    py: bì
+    grund: "müssen, unbedingt"
+    teile: "Bild eines Waffenschafts, ähnlich 心"
+    bild: |
+      必 sieht aus wie 心 *Herz* mit einem Strich darüber, hat damit aber nichts zu tun. Das alte Zeichen zeigte wohl einen *Schaft*, an dem eine Waffe befestigt ist. Der Laut wurde für *unbedingt, müssen* ausgeliehen, und die alte Bedeutung ging verloren.
+    geschichte: |
+      In alten Texten steht 必 für Gewissheit. Konfuzius sagt im 论语: 三人行，必有我师焉, *wenn drei Menschen zusammen gehen, ist bestimmt einer darunter, von dem ich lernen kann*. Der Satz ist bis heute ein beliebtes Zitat.
+    heute: |
+      必须 *müssen* ist das wichtigste Wort. Das Gegenteil heißt aber nicht 不必须, sondern 不必 oder 不用 *nicht nötig*. 何必 fragt rhetorisch *wozu denn?*, 未必 heißt *nicht unbedingt*. An der Uni gibt es 必修课, *Pflichtkurse*.
+    merke: "必须 = muss; 不必 = muss nicht (nicht: 不必须)."
+    gruppen:
+      - t: "Müssen"
+        w:
+          - [必须, "müssen"]
+          - [必要, "notwendig"]
+          - [必然, "zwangsläufig"]
+          - [必修课, "Pflichtkurs"]
+        b:
+          - [明天你必须早点来。, "Morgen musst du früher kommen."]
+      - t: "Nicht nötig"
+        w:
+          - [不必, "nicht nötig"]
+          - [未必, "nicht unbedingt"]
+          - [何必, "wozu denn"]
+        b:
+          - [你何必这么生气呢？, "Wozu regst du dich so auf?"]
+      - t: "Gewiss"
+        w:
+          - [必定, "gewiss"]
+          - [势必, "zwangsläufig"]
+        b:
+          - [三人行，必有我师焉。, "Unter drei Menschen ist bestimmt einer, von dem ich lernen kann."]

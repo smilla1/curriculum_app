@@ -1,0 +1,446 @@
+thema: "Zusammenhang und Logik"
+thema_zh: 逻辑
+zeichen:
+  - z: 然
+    py: rán
+    grund: "so; richtig; brennen"
+    teile: "月 (Fleisch) + 犬 (Hund) + 灬 (Feuer)"
+    bild: |
+      Oben links 月, hier *Fleisch*, daneben 犬 *Hund*, unten 灬 *Feuer*. Hundefleisch über dem Feuer: 然 heißt ursprünglich *braten, brennen*. Der Laut wurde für *so, richtig* ausgeliehen, und für *brennen* schrieb man 燃 mit noch einem Feuer daneben.
+    geschichte: |
+      In der klassischen Sprache hängte man 然 an Eigenschaften: 自然 *von selbst so*, also *Natur*. Der 道德经 sagt: 道法自然, *das Dao folgt der Natur*. In der modernen Sprache steckt 然 in fast allen Bindewörtern.
+    heute: |
+      然 ist der Baustein vieler Bindewörter: 当然 *natürlich*, 虽然 *obwohl*, 然后 *danach*, 突然 *plötzlich*. 竟然 und 居然 drücken *Überraschung* aus, 果然 *wie erwartet*. 既然 heißt *da nun einmal*.
+    merke: "竟然 / 居然 = überraschend; 果然 = wie erwartet."
+    gruppen:
+      - t: "Abfolge"
+        w:
+          - [然后, "danach"]
+          - [突然, "plötzlich"]
+          - [仍然, "immer noch"]
+        b:
+          - [我们先吃饭，然后去看电影。, "Erst essen wir, dann gehen wir ins Kino."]
+      - t: "Begründung"
+        w:
+          - [当然, "natürlich"]
+          - [虽然, "obwohl"]
+          - [既然, "da nun einmal"]
+          - [自然, "Natur; natürlich"]
+        b:
+          - [既然你来了，就一起吃吧。, "Wo du schon mal da bist, iss doch mit."]
+      - t: "Überraschung"
+        w:
+          - [竟然, "überraschenderweise"]
+          - [居然, "tatsächlich, unglaublich"]
+          - [果然, "wie erwartet"]
+          - [不然, "sonst"]
+        b:
+          - [他居然忘了我的生日。, "Er hat doch tatsächlich meinen Geburtstag vergessen."]
+
+  - z: 无
+    py: wú
+    grund: "nicht haben, ohne"
+    teile: "Langform 無: Tänzer mit Quasten"
+    bild: |
+      Die Langform 無 zeigt einen Menschen, der mit Quasten in den Händen *tanzt*. Der Laut wurde für *nicht haben* ausgeliehen. Für den Tanz schrieb man 舞 mit Füßen darunter. Die Kurzform 无 ist eine alte, einfachere Variante.
+    geschichte: |
+      无 ist ein Grundbegriff des Taoismus. 老子 lehrt 无为, *Nicht-Handeln*: nicht gegen den Lauf der Dinge kämpfen. Im Buddhismus steht 无 für die *Leere*. Und 无为而治 hieß: *Regieren, ohne einzugreifen*.
+    heute: |
+      无聊 heißt *langweilig*, 无论 *egal ob*. 无所谓 sagt man, wenn *es einem egal ist*. 无线 ist *kabellos*: 无线网 *WLAN*. Und 无法 heißt *unmöglich, nicht in der Lage*.
+    merke: "无所谓 = ist mir egal."
+    gruppen:
+      - t: "Ohne"
+        w:
+          - [无线, "kabellos"]
+          - [无数, "unzählig"]
+          - [毫无, "überhaupt kein"]
+          - [无法, "nicht können"]
+        b:
+          - [我无法相信这件事。, "Ich kann das nicht glauben."]
+      - t: "Gleichgültig"
+        w:
+          - [无聊, "langweilig"]
+          - [无所谓, "egal"]
+          - [无论, "egal ob"]
+          - [无关, "unabhängig, ohne Bezug"]
+        b:
+          - [周末在家太无聊了。, "Am Wochenende zu Hause ist es so langweilig."]
+      - t: "Philosophie"
+        w:
+          - [无为, "Nicht-Handeln"]
+          - [虚无, "Nichts"]
+        b:
+          - [老子主张无为。, "Laozi vertrat das Nicht-Handeln."]
+
+  - z: 合
+    py: hé
+    grund: "schließen; passen; zusammen"
+    teile: "Deckel über einem Gefäß 口"
+    bild: |
+      Oben ein *Deckel*, unten ein Gefäß 口. Der Deckel *schließt* das Gefäß. Was zusammenpasst, *passt*. Daraus wurden *zusammen* und *gemeinsam*.
+    geschichte: |
+      Eine bekannte Zeile aus dem Roman 三国演义 beginnt: 天下大势，分久必合，合久必分, *das Reich: lange geteilt, wird es vereint, lange vereint, zerfällt es*. Der Satz fasst die chinesische Geschichte zusammen.
+    heute: |
+      合适 heißt *passend*, 合作 *zusammenarbeiten*. 合同 ist ein *Vertrag*. Ein Gruppenfoto heißt 合影, eine *WG* 合租. Und 符合 bedeutet *entsprechen*.
+    gruppen:
+      - t: "Passen"
+        w:
+          - [合适, "passend"]
+          - [符合, "entsprechen"]
+          - [合格, "qualifiziert"]
+        b:
+          - [这件衣服很合适。, "Dieses Kleidungsstück passt sehr gut."]
+      - t: "Zusammen"
+        w:
+          - [合作, "zusammenarbeiten"]
+          - [合同, "Vertrag"]
+          - [结合, "verbinden"]
+          - [综合, "umfassend"]
+        b:
+          - [我们合作得很好。, "Wir arbeiten gut zusammen."]
+      - t: "Gemeinsam"
+        w:
+          - [合影, "Gruppenfoto"]
+          - [合租, "zusammen mieten, WG"]
+          - [合唱, "Chor"]
+        b:
+          - [来，我们合个影吧。, "Komm, lass uns ein Gruppenfoto machen."]
+
+  - z: 结
+    py: jié
+    grund: "knoten; abschließen; fest (jiē)"
+    teile: "纟 (Seide) + 吉 (Glück, Laut)"
+    bild: |
+      Links 纟 *Seidenfaden*, rechts 吉 *Glück* als Lautgeber. 结 ist der *Knoten*. Ein Knoten verbindet und schließt ab. Daraus wurden *heiraten*, *abschließen* und *Ergebnis*.
+    geschichte: |
+      Vor der Schrift sollen Menschen mit Knoten an Schnüren Dinge festgehalten haben, 结绳记事. Und der rote 中国结, der *chinesische Knoten*, hängt zum Neujahr an vielen Türen. Er steht für Glück und Zusammenhalt.
+    heute: |
+      结婚 heißt *heiraten*, 结束 *beenden*, 结果 *Ergebnis*. 总结 ist eine *Zusammenfassung*. Im Restaurant: 结账 *bezahlen*. Mit jiē gelesen: 结实 *robust, kräftig*.
+    merke: "jié = knoten, abschließen; jiē in 结实 (robust)."
+    gruppen:
+      - t: "Verbinden"
+        w:
+          - [结婚, "heiraten"]
+          - [团结, "Zusammenhalt"]
+          - [结合, "verbinden"]
+          - [中国结, "chinesischer Knoten"]
+        b:
+          - [他们结婚十年了。, "Sie sind seit zehn Jahren verheiratet."]
+      - t: "Abschließen"
+        w:
+          - [结束, "beenden"]
+          - [结果, "Ergebnis"]
+          - [总结, "Zusammenfassung"]
+          - [结账, "bezahlen (Rechnung)"]
+        b:
+          - [服务员，结账！, "Bedienung, bitte zahlen!"]
+      - t: "Fest (jiē)"
+        w:
+          - [结实, "robust"]
+          - [结构, "Struktur"]
+        b:
+          - [这个箱子很结实。, "Dieser Koffer ist sehr robust."]
+
+  - z: 当
+    py: dāng
+    grund: "als, wenn; sein als; sollen"
+    teile: "Langform 當: 尚 (Laut) + 田 (Feld)"
+    bild: |
+      In der Langform 當 steht unten 田 *Feld*, oben 尚 als Lautgeber. 当 hieß *zwei Felder, die einander entsprechen*. Was sich entspricht, *steht für etwas*. Daraus wurden *als … dienen*, *zu der Zeit* und *sollen*.
+    geschichte: |
+      Ein Sprichwort sagt: 当局者迷，旁观者清, *wer im Spiel steckt, ist verwirrt, der Zuschauer sieht klar*. 当局 ist hier *beim Spiel sein*. Heute heißt 当局 auch *die Behörden*.
+    heute: |
+      当然 *natürlich* und 当时 *damals* sind Grundwörter. 当地 heißt *vor Ort*, 当心 *Vorsicht*. Mit dàng: 上当 *hereinfallen*, 适当 *angemessen*. 当老师 heißt *als Lehrer arbeiten*.
+    merke: "dāng = als, sein; dàng in 上当, 适当."
+    gruppen:
+      - t: "Zeit und Ort"
+        w:
+          - [当时, "damals"]
+          - [当地, "vor Ort, lokal"]
+          - [当年, "damals; im selben Jahr"]
+          - [当面, "persönlich, von Angesicht"]
+        b:
+          - [当时我才十岁。, "Damals war ich erst zehn."]
+      - t: "Sein, dienen als"
+        w:
+          - [当老师, "als Lehrer arbeiten"]
+          - [当然, "natürlich"]
+          - [应当, "sollen"]
+          - [当心, "Vorsicht"]
+        b:
+          - [她想当医生。, "Sie möchte Ärztin werden."]
+      - t: "Angemessen (dàng)"
+        w:
+          - [上当, "hereinfallen"]
+          - [适当, "angemessen"]
+          - [当作, "betrachten als"]
+        b:
+          - [小心，别上当！, "Pass auf, fall nicht darauf rein!"]
+
+  - z: 反
+    py: fǎn
+    grund: "umdrehen; gegen; umgekehrt"
+    teile: "厂 (Felswand) + 又 (Hand)"
+    bild: |
+      Unter einer Felswand 厂 greift eine Hand 又. Man deutet es als Hand, die sich an einer Felswand *hochzieht* oder etwas *umdreht*. Daraus wurden *umkehren*, *gegen* und *umgekehrt*.
+    geschichte: |
+      Der 道德经 sagt: 反者道之动, *die Umkehr ist die Bewegung des Dao*. Alles schlägt irgendwann in sein Gegenteil um. Und der Ausdruck 反省 *über sich nachdenken* gehört zum konfuzianischen Selbststudium.
+    heute: |
+      反对 heißt *dagegen sein*, 相反 *Gegenteil*. 反正 bedeutet *ohnehin, sowieso*. 反应 ist die *Reaktion*, 反复 *wiederholt*. Und 反而 heißt *stattdessen, im Gegenteil*.
+    merke: "反正 = sowieso, jedenfalls."
+    gruppen:
+      - t: "Gegen"
+        w:
+          - [反对, "dagegen sein"]
+          - [违反, "verstoßen gegen"]
+          - [反抗, "Widerstand leisten"]
+        b:
+          - [我反对这个计划。, "Ich bin gegen diesen Plan."]
+      - t: "Umgekehrt"
+        w:
+          - [相反, "Gegenteil"]
+          - [反而, "stattdessen, im Gegenteil"]
+          - [反正, "sowieso"]
+        b:
+          - [反正我也没事，我陪你去吧。, "Ich habe sowieso nichts vor, ich begleite dich."]
+      - t: "Rückwirkung"
+        w:
+          - [反应, "Reaktion"]
+          - [反映, "widerspiegeln"]
+          - [反复, "wiederholt"]
+          - [反省, "über sich nachdenken"]
+        b:
+          - [他的反应很快。, "Er reagiert sehr schnell."]
+
+  - z: 如
+    py: rú
+    grund: "wie; wenn"
+    teile: "女 (Frau) + 口 (Mund)"
+    bild: |
+      Links 女 *Frau*, rechts 口 *Mund*. Man deutet es so: eine Frau, die den Worten folgt, also *gemäß, entsprechend*. Was einem anderen entspricht, ist *wie* es. Und wenn eine Bedingung zutrifft: *wenn*.
+    geschichte: |
+      Im Buddhismus ist 如来 der Name des Buddha: *der so Gekommene*. In der Kalligrafie sieht man oft 如意, *nach Wunsch*, auch als Glücksbringer in Zepterform. Und 一路顺风，万事如意 ist ein typischer Neujahrswunsch.
+    heute: |
+      如果 heißt *wenn, falls*, 比如 *zum Beispiel*. 不如 bedeutet *nicht so gut wie*. 如何 ist *wie*, 如今 *heutzutage*. Und 如此 heißt *so, derart*.
+    merke: "A不如B = A ist nicht so gut wie B."
+    gruppen:
+      - t: "Wenn"
+        w:
+          - [如果, "wenn, falls"]
+          - [假如, "angenommen"]
+          - [如何, "wie"]
+        b:
+          - [如果明天下雨，我们就不去了。, "Wenn es morgen regnet, gehen wir nicht."]
+      - t: "Wie"
+        w:
+          - [比如, "zum Beispiel"]
+          - [例如, "zum Beispiel"]
+          - [不如, "nicht so gut wie"]
+          - [如此, "so, derart"]
+        b:
+          - [坐车不如走路快。, "Mit dem Auto ist man nicht so schnell wie zu Fuß."]
+      - t: "Wunsch und Zeit"
+        w:
+          - [如意, "nach Wunsch"]
+          - [万事如意, "möge alles nach Wunsch gehen"]
+          - [如今, "heutzutage"]
+        b:
+          - [祝你新年快乐，万事如意！, "Frohes neues Jahr, möge alles nach Wunsch gehen!"]
+
+  - z: 及
+    py: jí
+    grund: "erreichen; rechtzeitig; und"
+    teile: "人 (Mensch) + 又 (Hand)"
+    bild: |
+      Ein Mensch 人, hinter ihm eine Hand 又, die ihn *einholt* und packt. 及 heißt *erreichen*. Wer etwas noch erreicht, ist *rechtzeitig*. Und was hinzukommt, ist *und auch*.
+    geschichte: |
+      Konfuzius sagt: 过犹不及, *zu viel ist so schlecht wie zu wenig*. Die Mitte zu treffen war sein Ideal. Und 普及 heißt *verbreiten, allgemein zugänglich machen*, etwa die Schulbildung.
+    heute: |
+      及时 heißt *rechtzeitig*, 来得及 *es noch schaffen*, 来不及 *es nicht mehr schaffen*. 以及 ist ein schriftliches *und*. 及格 heißt *bestehen*. Und 埃及 ist *Ägypten*.
+    merke: "来得及 = schafft man noch; 来不及 = zu spät."
+    gruppen:
+      - t: "Rechtzeitig"
+        w:
+          - [及时, "rechtzeitig"]
+          - [来得及, "es noch schaffen"]
+          - [来不及, "es nicht mehr schaffen"]
+        b:
+          - [快走吧，还来得及。, "Los, wir schaffen es noch."]
+      - t: "Erreichen"
+        w:
+          - [及格, "bestehen"]
+          - [普及, "verbreiten"]
+          - [过犹不及, "zu viel ist wie zu wenig"]
+        b:
+          - [手机已经很普及了。, "Handys sind schon weit verbreitet."]
+      - t: "Und"
+        w:
+          - [以及, "sowie"]
+          - [埃及, "Ägypten"]
+        b:
+          - [我想去埃及看金字塔。, "Ich möchte nach Ägypten, die Pyramiden ansehen."]
+
+  - z: 切
+    py: qiē
+    grund: "schneiden; alles, eng (qiè)"
+    teile: "七 (Laut) + 刀 (Messer)"
+    bild: |
+      Links 七, das hier nur den Laut gibt, rechts 刀 *Messer*. 切 ist *schneiden*. Mit qiè gelesen heißt es *eng anliegen*, so wie ein Schnitt genau sitzt. Daraus kommen *dringend* und *alles*.
+    geschichte: |
+      Der Ausdruck 切磋 stammt aus dem 诗经: *Knochen schneiden und Elfenbein feilen*. Gemeint ist das gemeinsame Üben und Verbessern. Wenn zwei Kampfkünstler sich messen, sagen sie höflich 切磋一下.
+    heute: |
+      切菜 heißt *Gemüse schneiden*, 切开 *aufschneiden*. Mit qiè: 一切 *alles*, 亲切 *herzlich*, 密切 *eng*. 切记 heißt *unbedingt merken*.
+    merke: "qiē = schneiden; qiè = alles, eng (一切, 亲切)."
+    gruppen:
+      - t: "Schneiden"
+        w:
+          - [切菜, "Gemüse schneiden"]
+          - [切开, "aufschneiden"]
+          - [切磋, "sich austauschen, sich messen"]
+        b:
+          - [我来切菜，你来炒菜。, "Ich schneide das Gemüse, du brätst."]
+      - t: "Alles (qiè)"
+        w:
+          - [一切, "alles"]
+          - [切记, "unbedingt merken"]
+        b:
+          - [祝你一切顺利！, "Ich wünsche dir, dass alles gut läuft!"]
+      - t: "Eng (qiè)"
+        w:
+          - [亲切, "herzlich"]
+          - [密切, "eng"]
+          - [迫切, "dringend"]
+        b:
+          - [老师对我们很亲切。, "Der Lehrer ist sehr herzlich zu uns."]
+
+  - z: 总
+    py: zǒng
+    grund: "insgesamt; immer; Haupt-"
+    teile: "Langform 總: 糸 (Seide) + 悤 (Laut)"
+    bild: |
+      In der Langform 總 steht links 糸 *Seidenfaden*. Viele Fäden werden *zusammengebunden*: 总. Was zusammengebunden ist, ist *insgesamt*. Und was immer zusammenhält, ist *stets*. Die Kurzform behält nur 心 und zwei Striche.
+    geschichte: |
+      Ein beliebter Ausdruck für den Chef ist 老总. Ursprünglich hieß so ein *Oberbefehlshaber* in der Armee. Heute nennt man jeden Firmenchef so, und ihm sagt man 王总 oder 李总.
+    heute: |
+      总是 heißt *immer*, 总共 *insgesamt*. 总结 ist die *Zusammenfassung*. 总之 bedeutet *kurzum*. Vor Nachnamen: 张总 *Chef Zhang*. 总部 ist der *Hauptsitz*.
+    gruppen:
+      - t: "Immer"
+        w:
+          - [总是, "immer"]
+          - [总算, "endlich"]
+        b:
+          - [他总是迟到。, "Er kommt immer zu spät."]
+      - t: "Insgesamt"
+        w:
+          - [总共, "insgesamt"]
+          - [总结, "Zusammenfassung"]
+          - [总之, "kurzum"]
+        b:
+          - [总共多少钱？, "Wie viel kostet das insgesamt?"]
+      - t: "Haupt-"
+        w:
+          - [总部, "Hauptsitz"]
+          - [总经理, "Geschäftsführer"]
+          - [总统, "Präsident"]
+          - [老总, "Chef"]
+        b:
+          - [公司的总部在北京。, "Der Hauptsitz der Firma ist in Peking."]
+
+  - z: 应
+    py: yīng
+    grund: "sollen; antworten (yìng)"
+    teile: "广 (Dach) + Laut; Langform 應 mit 心 (Herz)"
+    bild: |
+      In der Langform 應 steht unten 心 *Herz*. Darüber ein Vogel unter einem Dach als Lautgeber. 应 ist eine Antwort aus dem Herzen: *antworten*. Was das Herz als richtig erkennt, *soll* man tun.
+    geschichte: |
+      Der Begriff 感应 *Wechselwirkung* war in der alten Philosophie wichtig: Himmel und Mensch beeinflussen sich. Ein guter Herrscher bringt gutes Wetter, ein schlechter Unglück. Dieses Denken prägte jahrhundertelang die Politik.
+    heute: |
+      应该 heißt *sollen*. Mit yìng: 反应 *Reaktion*, 适应 *sich anpassen*, 答应 *zusagen*. 应用 ist *Anwendung*, eine App heißt 应用程序. Und wer sich bewirbt, 应聘.
+    merke: "yīng = sollen (应该); yìng = antworten, reagieren."
+    gruppen:
+      - t: "Sollen"
+        w:
+          - [应该, "sollen"]
+          - [应当, "sollen"]
+        b:
+          - [你应该早点儿休息。, "Du solltest früher schlafen gehen."]
+      - t: "Reagieren (yìng)"
+        w:
+          - [反应, "Reaktion"]
+          - [适应, "sich anpassen"]
+          - [答应, "zusagen"]
+          - [回应, "antworten"]
+        b:
+          - [我已经适应这里的生活了。, "Ich habe mich schon an das Leben hier gewöhnt."]
+      - t: "Anwenden (yìng)"
+        w:
+          - [应用, "Anwendung"]
+          - [应聘, "sich bewerben"]
+          - [供应, "liefern, versorgen"]
+        b:
+          - [他去一家公司应聘了。, "Er hat sich bei einer Firma beworben."]
+
+  - z: 使
+    py: shǐ
+    grund: "benutzen; veranlassen; Bote"
+    teile: "亻 (Mensch) + 吏 (Beamter)"
+    bild: |
+      Links 亻 *Mensch*, rechts 吏 *Beamter*. Ein Mensch, den man als Beamten aussendet: der *Bote*. Wer einen Boten schickt, *lässt* ihn etwas tun. Daraus wurden *veranlassen* und *benutzen*.
+    geschichte: |
+      Der Gesandte 张骞 reiste im 2. Jahrhundert v. Chr. als 使者 in den Westen. Er wurde jahrelang gefangen, kam aber zurück und öffnete den Weg für die Seidenstraße. Heute heißt ein Botschafter 大使, die Botschaft 大使馆.
+    heute: |
+      使用 heißt *benutzen*, 即使 *selbst wenn*. 使 wie 让 bedeutet *veranlassen*: 使人高兴 *macht Menschen froh*. 天使 ist ein *Engel*. 使劲 heißt *sich anstrengen, kräftig*.
+    gruppen:
+      - t: "Benutzen"
+        w:
+          - [使用, "benutzen"]
+          - [使劲, "kräftig, mit aller Kraft"]
+        b:
+          - [这个软件很容易使用。, "Diese Software ist leicht zu bedienen."]
+      - t: "Veranlassen"
+        w:
+          - [使, "veranlassen"]
+          - [促使, "bewirken"]
+          - [即使, "selbst wenn"]
+        b:
+          - [即使下雨，我也去。, "Selbst wenn es regnet, gehe ich."]
+      - t: "Bote"
+        w:
+          - [大使, "Botschafter"]
+          - [大使馆, "Botschaft"]
+          - [天使, "Engel"]
+        b:
+          - [德国大使馆在哪儿？, "Wo ist die deutsche Botschaft?"]
+
+  - z: 致
+    py: zhì
+    grund: "senden; verursachen; fein"
+    teile: "至 (ankommen) + 攵 (Hand)"
+    bild: |
+      Links 至 *ankommen*, rechts 攵, eine Hand mit Stock. Etwas *ans Ziel bringen*: 致. Daraus wurden *senden* und *verursachen*. Was mit aller Sorgfalt ans Ziel gebracht wird, ist *fein*.
+    geschichte: |
+      Briefe begannen früher mit 致, *an*: 致某某先生. Ein berühmtes Gedicht der Gegenwart heißt 致橡树, *An die Eiche*, von 舒婷. Darin wünscht sich eine Frau, ihrem Geliebten ebenbürtig zur Seite zu stehen, nicht als rankende Pflanze.
+    heute: |
+      一致 heißt *übereinstimmend*, 导致 *zur Folge haben*. 大致 ist *ungefähr*. 精致 und 细致 sind *fein, sorgfältig*. 兴致 ist die *Lust* auf etwas. Und auf Festen liest man 致辞, die *Ansprache*.
+    gruppen:
+      - t: "Senden und danken"
+        w:
+          - [致谢, "danken"]
+          - [致辞, "Ansprache halten"]
+          - [以致, "sodass"]
+        b:
+          - [校长在毕业典礼上致辞。, "Der Rektor hält bei der Abschlussfeier eine Rede."]
+      - t: "Folge und Übereinstimmung"
+        w:
+          - [导致, "zur Folge haben"]
+          - [一致, "übereinstimmend"]
+          - [大致, "ungefähr"]
+        b:
+          - [大家的意见很一致。, "Alle sind sich einig."]
+      - t: "Fein"
+        w:
+          - [精致, "fein gearbeitet"]
+          - [细致, "sorgfältig"]
+          - [兴致, "Lust, Laune"]
+        b:
+          - [这个盒子做得很精致。, "Diese Schachtel ist sehr fein gearbeitet."]
