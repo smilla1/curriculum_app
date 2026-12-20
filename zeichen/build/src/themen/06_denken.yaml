@@ -1,0 +1,393 @@
+thema: "Denken, Fühlen, Sprechen"
+thema_zh: 想和说
+zeichen:
+  - z: 想
+    py: xiǎng
+    grund: "denken; möchten; vermissen"
+    teile: "相 (Laut, betrachten) + 心 (Herz)"
+    bild: |
+      Oben 相, *betrachten*: ein Auge 目, das einen Baum 木 ansieht. Darunter das Herz 心. Wer etwas vor seinem inneren Auge betrachtet, *denkt* daran. 相 gibt zugleich den Laut: xiāng → xiǎng.
+    geschichte: |
+      Weil das Herz im alten China als Sitz des Denkens galt, steht es unter vielen Denkwörtern: 想 denken, 念 sich erinnern, 思 nachdenken, 忘 vergessen. Wer etwas vergisst, dem ist es 亡 *verloren gegangen* aus dem Herzen.
+    heute: |
+      想 hat drei Alltagsbedeutungen: *denken* (我想是这样), *möchten* (我想喝咖啡) und *vermissen* (我想你). Der Satz 我想你了 ist eine der schönsten kurzen Liebeserklärungen: *Ich vermisse dich.*
+    gruppen:
+      - t: "Denken"
+        w:
+          - [想法, "Idee, Gedanke"]
+          - [思想, "Denken, Ideologie"]
+          - [想象, "sich vorstellen"]
+          - [感想, "Eindruck"]
+        b:
+          - [你有什么想法？, "Was denkst du darüber?"]
+      - t: "Wünschen"
+        w:
+          - [理想, "Ideal, Traum"]
+          - [梦想, "Traum"]
+          - [想要, "haben wollen"]
+        b:
+          - [我的梦想是去中国旅行。, "Mein Traum ist es, durch China zu reisen."]
+      - t: "Vermissen und Erinnern"
+        w:
+          - [想念, "vermissen"]
+          - [想家, "Heimweh haben"]
+          - [想起, "sich erinnern an"]
+        b:
+          - [我很想念我的家人。, "Ich vermisse meine Familie sehr."]
+
+  - z: 知
+    py: zhī
+    grund: "wissen"
+    teile: "矢 (Pfeil) + 口 (Mund)"
+    bild: |
+      Ein Pfeil 矢 und ein Mund 口. Eine verbreitete Deutung: Wer weiß, spricht so schnell und treffsicher, wie ein Pfeil fliegt. Setzt man 日 darunter, entsteht 智, *Weisheit*: Wissen, das Tag für Tag gewachsen ist.
+    geschichte: |
+      Konfuzius sagte: 知之为知之，不知为不知，是知也. *Wissen, was man weiß, und wissen, was man nicht weiß: Das ist Wissen.* Der Satz steht in den 论语 und wird bis heute zitiert, wenn jemand ehrlich Unwissen zugibt.
+    heute: |
+      知道 *wissen* gehört zu den ersten Wörtern, die man lernt. 知识 ist Wissen im Sinne von Kenntnissen, und 知乎 heißt eine große chinesische Frage-Antwort-Plattform: *Weißt du schon?*
+    gruppen:
+      - t: "Wissen"
+        w:
+          - [知道, "wissen"]
+          - [知识, "Wissen, Kenntnisse"]
+          - [不知不觉, "unbemerkt, ehe man sich versieht"]
+        b:
+          - [我不知道他住在哪儿。, "Ich weiß nicht, wo er wohnt."]
+      - t: "Mitteilen"
+        w:
+          - [通知, "benachrichtigen; Mitteilung"]
+          - [告知, "informieren"]
+        b:
+          - [请通知大家明天开会。, "Bitte sag allen Bescheid, dass morgen Besprechung ist."]
+
+  - z: 意
+    py: yì
+    grund: "Bedeutung, Absicht"
+    teile: "音 (Klang) + 心 (Herz)"
+    bild: |
+      Oben 音, der *Klang*, unten 心, das Herz: der Klang, der aus dem Herzen kommt. Was jemand meint, ist das, was in seinem Herzen klingt. Daher *Absicht, Bedeutung, Sinn*.
+    geschichte: |
+      In der Ästhetik ist 意境 ein Schlüsselbegriff: die Stimmung, die ein Gedicht oder Bild jenseits der Worte erzeugt. Ein gutes Landschaftsbild soll nicht nur Berge zeigen, sondern 意 vermitteln, eine Empfindung.
+    heute: |
+      Ein beliebter Scherz spielt mit den vielen Bedeutungen von 意思: Ein Beamter sagt 你这是什么意思？ und meint je nach Ton *Was soll das?*, *Was bedeutet das?* oder *Was ist das für ein Geschenk?*. Und 不好意思 ist die Allzweck-Entschuldigung: *Entschuldigung, peinlich, danke*.
+    gruppen:
+      - t: "Bedeutung"
+        w:
+          - [意思, "Bedeutung; Absicht"]
+          - [有意思, "interessant"]
+          - [意义, "Sinn, Bedeutung"]
+          - [不好意思, "Entschuldigung; peinlich"]
+        b:
+          - [这个词是什么意思？, "Was bedeutet dieses Wort?"]
+      - t: "Wille und Zustimmung"
+        w:
+          - [同意, "zustimmen"]
+          - [愿意, "bereit sein, gern wollen"]
+          - [满意, "zufrieden"]
+          - [主意, "Idee"]
+        b:
+          - [你对这个结果满意吗？, "Bist du mit dem Ergebnis zufrieden?"]
+      - t: "Aufmerksamkeit"
+        w:
+          - [注意, "achten auf"]
+          - [故意, "absichtlich"]
+          - [意外, "unerwartet; Unfall"]
+        b:
+          - [注意安全！, "Pass auf dich auf!"]
+      - t: "Geschäft"
+        w:
+          - [生意, "Geschäft, Handel"]
+          - [做生意, "Geschäfte machen"]
+        b:
+          - [他在上海做生意。, "Er macht in Shanghai Geschäfte."]
+
+  - z: 情
+    py: qíng
+    grund: "Gefühl; Lage"
+    teile: "忄 (Herz) + 青 (Laut)"
+    bild: |
+      Links das Herz 忄, rechts 青 qīng als Lautgeber. 情 ist das *Gefühl*, und im übertragenen Sinn die *Lage* der Dinge.
+      青 ist eine besonders nützliche Lautkomponente. Fast alle Zeichen damit klingen qing oder jing: 请 bitten, 清 klar, 晴 sonnig, 情 Gefühl, 睛 Auge, 精 fein. Das Bedeutungselement links verrät den Sinn: Rede, Wasser, Sonne, Herz, Auge, Reis.
+    geschichte: |
+      Im Konfuzianismus musste 情 *das Gefühl* gezügelt werden, im Daoismus floss es frei. Die große Liebesliteratur, etwa der Roman 红楼梦, kreist um diesen Konflikt zwischen Gefühl und gesellschaftlicher Pflicht.
+    heute: |
+      Der Valentinstag heißt 情人节, das *Fest der Liebenden*. 心情 ist die Laune, 表情 der Gesichtsausdruck, in Chats auch das Emoji. Und 事情 ist schlicht die *Sache*, um die es geht.
+    merke: "Lautreihe mit 青: 请 qǐng, 清 qīng, 晴 qíng, 情 qíng, 睛 jīng, 精 jīng."
+    gruppen:
+      - t: "Gefühl"
+        w:
+          - [感情, "Gefühl, Zuneigung"]
+          - [爱情, "Liebe"]
+          - [心情, "Stimmung"]
+          - [热情, "herzlich, begeistert"]
+          - [同情, "Mitgefühl"]
+        b:
+          - [今天天气好，我心情也很好。, "Heute ist das Wetter schön, und ich bin auch gut gelaunt."]
+      - t: "Sache und Lage"
+        w:
+          - [事情, "Sache, Angelegenheit"]
+          - [情况, "Lage, Situation"]
+          - [表情, "Gesichtsausdruck; Emoji"]
+        b:
+          - [现在的情况怎么样？, "Wie ist die Lage jetzt?"]
+      - t: "Liebende"
+        w:
+          - [情人, "Geliebte(r)"]
+          - [情人节, "Valentinstag"]
+        b:
+          - [情人节你打算送她什么？, "Was willst du ihr zum Valentinstag schenken?"]
+
+  - z: 感
+    py: gǎn
+    grund: "fühlen, empfinden"
+    teile: "咸 (Laut) + 心 (Herz)"
+    bild: |
+      Oben 咸 xián als Lautgeber, darunter das Herz 心. Was das Herz berührt, *empfindet* man. Ohne Herz bedeutet 咸 heute *salzig*.
+    geschichte: |
+      In der alten Medizin hieß *sich eine Krankheit holen* ebenfalls 感: Man *empfing* einen schädlichen Wind von außen. Daher steht 感 auch in 感冒, der *Erkältung*.
+    heute: |
+      感谢 ist das förmliche *danke*: 感谢您的帮助. 感觉 heißt *Gefühl, Eindruck*, und 有感觉 kann auch heißen *sich zu jemandem hingezogen fühlen*.
+    gruppen:
+      - t: "Fühlen"
+        w:
+          - [感觉, "Gefühl; spüren"]
+          - [感情, "Gefühl, Zuneigung"]
+          - [感受, "Empfindung; erleben"]
+          - [感想, "Eindruck"]
+        b:
+          - [我感觉有点儿冷。, "Mir ist ein bisschen kalt."]
+      - t: "Danken und gerührt sein"
+        w:
+          - [感谢, "danken"]
+          - [感动, "gerührt sein"]
+          - [感激, "dankbar sein"]
+        b:
+          - [非常感谢你的帮助！, "Vielen Dank für deine Hilfe!"]
+      - t: "Krankheit"
+        w:
+          - [感冒, "Erkältung; sich erkälten"]
+        b:
+          - [我感冒了，不能去上班。, "Ich bin erkältet und kann nicht zur Arbeit."]
+
+  - z: 爱
+    py: ài
+    grund: "lieben"
+    teile: "Langform 愛 mit 心 (Herz) in der Mitte; Kurzform 爱 mit 友 (Freund)"
+    bild: |
+      In der Langform 愛 steckt mitten im Zeichen ein Herz 心. Die Kurzform 爱 hat das Herz durch 友, den *Freund*, ersetzt.
+    geschichte: |
+      Die Vereinfachung ist ein beliebter Kritikpunkt: 爱无心, *Liebe ohne Herz*. Befürworter halten dagegen, in der Kurzform stecke die Freundschaft, und die sei ja auch nicht das Schlechteste. In Taiwan und Hongkong schreibt man weiter 愛.
+    heute: |
+      我爱你 ist direkt und wird im Alltag eher selten gesagt; viele drücken Zuneigung lieber durch Taten aus. 爱好 ist ein *Hobby*: etwas, das man liebt und für gut hält. 可爱 heißt *süß, niedlich*.
+    gruppen:
+      - t: "Lieben"
+        w:
+          - [爱情, "Liebe (romantisch)"]
+          - [恋爱, "verliebt sein, eine Beziehung haben"]
+          - [亲爱的, "Liebe(r), Schatz"]
+          - [爱人, "Ehepartner"]
+        b:
+          - [他们谈恋爱三年了。, "Die beiden sind seit drei Jahren zusammen."]
+      - t: "Mögen"
+        w:
+          - [爱好, "Hobby"]
+          - [可爱, "süß, niedlich"]
+          - [热爱, "leidenschaftlich lieben"]
+        b:
+          - [你有什么爱好？, "Was sind deine Hobbys?"]
+      - t: "Fürsorge"
+        w:
+          - [爱心, "Liebe, Herzensgüte"]
+          - [爱护, "schützen, pfleglich behandeln"]
+        b:
+          - [我们要爱护环境。, "Wir sollten die Umwelt schützen."]
+
+  - z: 觉
+    py: jué
+    grund: "fühlen, merken; Schlaf (jiào)"
+    teile: "Langform 覺: Oberteil von 學 + 見 (sehen)"
+    bild: |
+      Oben das Dach aus 學, *lernen*, unten 見, *sehen*. Wer etwas gesehen und begriffen hat, ist *erwacht*: Er *bemerkt* etwas. Daher die zwei Lesungen: jué *merken, fühlen* und jiào *Schlaf*, also das, woraus man erwacht.
+    geschichte: |
+      Im Buddhismus steht 觉{jué} für das *Erwachen*, die Erleuchtung. Buddha heißt auf Chinesisch auch 觉者, *der Erwachte*.
+    heute: |
+      觉得 *finden, meinen* ist eines der häufigsten Verben im Gespräch: 我觉得很好. Und 睡觉 *schlafen* hörst du jeden Abend, hier mit jiào.
+    merke: "jué = fühlen, merken (觉得, 感觉); jiào = Schlaf (睡觉, 午觉)."
+    gruppen:
+      - t: "Fühlen und Meinen"
+        w:
+          - [觉得, "finden, meinen"]
+          - [感觉, "Gefühl; spüren"]
+          - [发觉, "bemerken"]
+          - [自觉, "bewusst; von selbst"]
+        b:
+          - [我觉得这个主意不错。, "Ich finde die Idee nicht schlecht."]
+      - t: "Schlaf (jiào)"
+        w:
+          - [睡觉, "schlafen", "jiào"]
+          - [午觉, "Mittagsschlaf", "jiào"]
+        b:
+          - [我每天中午睡一个小时午觉。, "Ich mache jeden Mittag eine Stunde Mittagsschlaf."]
+
+  - z: 认
+    py: rèn
+    grund: "erkennen, anerkennen"
+    teile: "讠 (Rede) + 人 (Mensch); Langform 認"
+    bild: |
+      Die Kurzform ist leicht zu merken: Rede 讠 und Mensch 人. Wer einen Menschen anspricht, weil er ihn wiedererkennt, *kennt* ihn. In der Langform 認 steht rechts 忍 als Lautgeber.
+    geschichte: |
+      讠, die Kurzform von 言 *Rede*, steht links in sehr vielen Zeichen rund um Sprache: 说, 话, 语, 词, 读, 请, 谢, 认, 让. Auch das ist eine der hilfreichsten Komponenten beim Lesen.
+    heute: |
+      认识 heißt *kennen* und *kennenlernen*: 认识你很高兴 *freut mich, dich kennenzulernen*. 认真 ist *gewissenhaft*, ein großes Lob für Schüler und Mitarbeiter.
+    gruppen:
+      - t: "Kennen"
+        w:
+          - [认识, "kennen, kennenlernen"]
+          - [认出, "wiedererkennen"]
+          - [认得, "kennen, erkennen"]
+        b:
+          - [认识你很高兴！, "Freut mich, dich kennenzulernen!"]
+      - t: "Meinen und Zugeben"
+        w:
+          - [认为, "der Meinung sein"]
+          - [承认, "zugeben"]
+          - [否认, "leugnen"]
+          - [确认, "bestätigen"]
+        b:
+          - [我认为你说得对。, "Ich finde, du hast recht."]
+      - t: "Ernsthaft"
+        w:
+          - [认真, "gewissenhaft, ernsthaft"]
+        b:
+          - [她学习很认真。, "Sie lernt sehr gewissenhaft."]
+
+  - z: 说
+    py: shuō
+    grund: "sprechen, sagen"
+    teile: "讠 (Rede) + 兑 (Laut)"
+    bild: |
+      Links die Rede 讠, rechts 兑 als Lautgeber. 兑 zeigt ursprünglich einen Menschen mit geöffnetem Mund, der lacht oder spricht. In der klassischen Sprache schrieb man mit 说 auch 悦, *sich freuen*.
+    geschichte: |
+      Der erste Satz der 论语 lautet: 学而时习之，不亦说乎. Hier liest man 说 als yuè, *Freude*: *Lernen und es immer wieder üben, ist das nicht eine Freude?*
+    heute: |
+      Ein typisches Füllwort ist 怎么说呢, *wie soll ich sagen*. 听说 heißt *ich habe gehört, man sagt*, und 小说 ist ein *Roman*: ursprünglich *kleines Gerede*, im Gegensatz zu den großen Klassikern.
+    gruppen:
+      - t: "Sprechen"
+        w:
+          - [说话, "sprechen"]
+          - [听说, "gehört haben, man sagt"]
+          - [说明, "erklären; Erklärung"]
+          - [说服, "überzeugen"]
+        b:
+          - [听说你要去中国了？, "Ich habe gehört, du gehst nach China?"]
+      - t: "Geschichten"
+        w:
+          - [小说, "Roman"]
+          - [传说, "Legende"]
+          - [据说, "angeblich"]
+        b:
+          - [我在看一本中文小说。, "Ich lese gerade einen chinesischen Roman."]
+      - t: "Redewendungen"
+        w:
+          - [说不定, "vielleicht, wer weiß"]
+          - [怎么说呢, "wie soll ich sagen"]
+          - [胡说, "Unsinn reden"]
+        b:
+          - [说不定他明天会来。, "Vielleicht kommt er morgen."]
+
+  - z: 话
+    py: huà
+    grund: "Wort, Rede, Sprache"
+    teile: "讠 (Rede) + 舌 (Zunge)"
+    bild: |
+      Rede 讠 und Zunge 舌: Was die Zunge formt, sind *Worte*. Das Zeichen ist eines der anschaulichsten: Ohne Zunge keine Sprache.
+    geschichte: |
+      Für die Hochsprache gab es viele Namen: 官话 *Beamtensprache* (daher das westliche *Mandarin*), später 国语 *Nationalsprache*. In der Volksrepublik heißt sie seit den 1950ern 普通话, *allgemeine Sprache*.
+    heute: |
+      Dialekte heißen nach ihrem Ort: 上海话, 广东话, 四川话. Ein 笑话 ist ein *Witz*, und wer ein Gespräch beginnen will, sagt 说句实话 *ehrlich gesagt*.
+    gruppen:
+      - t: "Sprechen"
+        w:
+          - [说话, "sprechen"]
+          - [对话, "Dialog"]
+          - [电话, "Telefon"]
+          - [实话, "die Wahrheit"]
+        b:
+          - [他说话声音很小。, "Er spricht sehr leise."]
+      - t: "Sprachen und Dialekte"
+        w:
+          - [普通话, "Hochchinesisch"]
+          - [上海话, "Shanghai-Dialekt"]
+          - [广东话, "Kantonesisch"]
+        b:
+          - [你会说广东话吗？, "Kannst du Kantonesisch?"]
+      - t: "Inhalte"
+        w:
+          - [笑话, "Witz"]
+          - [话题, "Gesprächsthema"]
+          - [废话, "Blödsinn, leeres Gerede"]
+        b:
+          - [我们换个话题吧。, "Lass uns das Thema wechseln."]
+
+  - z: 语
+    py: yǔ
+    grund: "Sprache"
+    teile: "讠 (Rede) + 吾 (ich, Laut)"
+    bild: |
+      Rede 讠 und 吾, ein altes Wort für *ich, wir*, als Lautgeber. 语 ist die *Sprache*, mit der wir uns verständigen.
+    geschichte: |
+      Die Gespräche des Konfuzius heißen 论语, *geordnete Gespräche*. Sie wurden von seinen Schülern aufgezeichnet und waren 2000 Jahre lang Pflichtlektüre für jeden Gebildeten.
+    heute: |
+      Sprachen enden auf 语: 汉语 Chinesisch, 英语 Englisch, 德语 Deutsch, 日语 Japanisch. Und 成语 sind die vierzeichigen Redewendungen, die ein gutes Chinesisch würzen.
+    gruppen:
+      - t: "Sprachen"
+        w:
+          - [汉语, "Chinesisch"]
+          - [英语, "Englisch"]
+          - [德语, "Deutsch"]
+          - [外语, "Fremdsprache"]
+        b:
+          - [我学汉语学了两年了。, "Ich lerne seit zwei Jahren Chinesisch."]
+      - t: "Sprache als System"
+        w:
+          - [语言, "Sprache"]
+          - [语法, "Grammatik"]
+          - [词语, "Wörter, Ausdrücke"]
+          - [口语, "gesprochene Sprache"]
+        b:
+          - [汉语的语法不太难。, "Die chinesische Grammatik ist nicht so schwer."]
+      - t: "Redewendungen"
+        w:
+          - [成语, "Redewendung (Chengyu)"]
+          - [语气, "Tonfall"]
+        b:
+          - [他说话的语气有点儿不高兴。, "Sein Tonfall klang etwas verärgert."]
+
+  - z: 记
+    py: jì
+    grund: "sich merken; aufschreiben"
+    teile: "讠 (Rede) + 己 (selbst, Laut)"
+    bild: |
+      Rede 讠 und 己, *selbst*, als Lautgeber: Worte, die man für sich selbst festhält. 记 heißt *sich merken* und *aufschreiben*.
+    geschichte: |
+      Der Geschichtsschreiber 司马迁 verfasste um 90 v. Chr. das 史记, die *Aufzeichnungen des Historikers*. Es ist das Vorbild aller späteren chinesischen Geschichtswerke.
+    heute: |
+      Wer etwas vergessen hat, sagt 我忘记了. Ein 笔记本 ist ein *Notizbuch* und zugleich der *Laptop*. Und der 记者 ist der *Journalist*: der, der aufschreibt.
+    gruppen:
+      - t: "Merken und Vergessen"
+        w:
+          - [记得, "sich erinnern"]
+          - [忘记, "vergessen"]
+          - [记住, "sich einprägen"]
+          - [记忆, "Gedächtnis"]
+        b:
+          - [你还记得我吗？, "Erinnerst du dich noch an mich?"]
+      - t: "Aufschreiben"
+        w:
+          - [日记, "Tagebuch"]
+          - [笔记, "Notizen"]
+          - [笔记本, "Notizbuch; Laptop"]
+          - [记者, "Journalist"]
+          - [登记, "registrieren, einchecken"]
+        b:
+          - [上课的时候要记笔记。, "Im Unterricht sollte man mitschreiben."]

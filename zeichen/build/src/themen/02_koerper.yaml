@@ -1,0 +1,260 @@
+thema: "Körper und Sinne"
+thema_zh: 身体
+zeichen:
+  - z: 口
+    py: kǒu
+    grund: "Mund, Öffnung"
+    teile: "Bild eines offenen Mundes"
+    bild: |
+      Ein offener Mund, im Lauf der Zeit eckig geworden. 口 steht für *Mund* und für jede *Öffnung*: Eingang, Ausgang, Hafen. Als Bestandteil links zeigt 口 meist Sprechen, Essen oder Laute an: 吃, 喝, 叫, 吗, 呢, 唱.
+    geschichte: |
+      Früher zählte man Menschen nach Mündern, die zu füttern waren. Darum heißt *Bevölkerung* 人口, *Menschen-Münder*, und man fragt: 你家有几口人? *Wie viele Personen hat deine Familie?*
+    heute: |
+      An jedem Bahnhof und in jeder U-Bahn liest du 入口 und 出口. 口 ist auch der Geschmack: 口味. Und 口罩, der Mundschutz, gehört in China seit Langem zum Alltag, nicht erst seit der Pandemie.
+    gruppen:
+      - t: "Eingänge und Ausgänge"
+        w:
+          - [入口, "Eingang"]
+          - [出口, "Ausgang; exportieren"]
+          - [门口, "an der Tür, Eingang"]
+          - [路口, "Kreuzung"]
+          - [进口, "importieren; Einfahrt"]
+        b:
+          - [我在地铁站出口等你。, "Ich warte am Ausgang der U-Bahn-Station auf dich."]
+      - t: "Mund und Sprechen"
+        w:
+          - [口语, "gesprochene Sprache"]
+          - [口味, "Geschmack"]
+          - [口罩, "Mundschutz"]
+          - [借口, "Ausrede"]
+        b:
+          - [我的口语还不太好。, "Mein gesprochenes Chinesisch ist noch nicht so gut."]
+      - t: "Menschen zählen"
+        w:
+          - [人口, "Bevölkerung"]
+          - [三口人, "drei Personen (Familie)"]
+        b:
+          - [我家有三口人。, "Meine Familie hat drei Personen."]
+
+  - z: 手
+    py: shǒu
+    grund: "Hand"
+    teile: "Bild einer Hand mit gespreizten Fingern"
+    bild: |
+      Eine Hand mit fünf Fingern, der Mittelfinger als Mittelstrich. Links in Zeichen wird sie zu 扌: Fast alle Zeichen mit 扌 sind Handbewegungen, etwa 打 schlagen, 拿 nehmen, 找 suchen, 推 schieben, 拉 ziehen.
+    geschichte: |
+      手 hängt sich an Wörter für Menschen, die etwas mit den Händen können: 歌手 *Sänger*, 选手 *Wettkämpfer*, 高手 *Könner, Meister*, 新手 *Anfänger*. Ein 二手 Gegenstand ging schon durch eine zweite Hand: *gebraucht*.
+    heute: |
+      Das wichtigste 手-Wort ist 手机, *Hand-Maschine*: das Handy. Bezahlt wird fast nur noch per 手机支付, und 低头族, das *Volk der gesenkten Köpfe*, sind Menschen, die nur aufs Handy schauen.
+    gruppen:
+      - t: "Hand und Körper"
+        w:
+          - [手指, "Finger"]
+          - [手表, "Armbanduhr"]
+          - [握手, "Hände schütteln"]
+          - [洗手间, "Toilette"]
+          - [手套, "Handschuh"]
+        b:
+          - [请问，洗手间在哪儿？, "Entschuldigung, wo ist die Toilette?"]
+      - t: "Geräte und Abläufe"
+        w:
+          - [手机, "Handy"]
+          - [手续, "Formalitäten"]
+          - [手术, "Operation"]
+          - [二手, "gebraucht, aus zweiter Hand"]
+        b:
+          - [办签证的手续很麻烦。, "Die Formalitäten für ein Visum sind umständlich."]
+      - t: "Menschen mit Können"
+        w:
+          - [歌手, "Sänger(in)"]
+          - [选手, "Wettkämpfer, Spieler"]
+          - [高手, "Könner, Profi"]
+          - [新手, "Anfänger"]
+          - [对手, "Gegner"]
+        b:
+          - [他是下棋的高手。, "Er ist ein Meister im Schach."]
+
+  - z: 心
+    py: xīn
+    grund: "Herz; Gefühl, Sinn"
+    teile: "Bild eines Herzens mit Kammern"
+    bild: |
+      Ein Herz mit seinen Kammern, auf den Bronzen noch gut zu erkennen. Links in Zeichen wird es zu 忄, unten bleibt es 心. Zeichen mit Herz haben fast immer mit Gefühlen oder Denken zu tun: 想, 忘, 怕, 情, 快, 慢, 忙.
+    geschichte: |
+      Im alten China dachte man mit dem Herzen, nicht mit dem Kopf: Das Herz galt als Sitz von Gefühl und Verstand. Deshalb steht 心 auch in 想 *denken* und 意 *Absicht*, und deshalb heißt *Psychologie* 心理学.
+    heute: |
+      Ein Satz, den du ständig hörst, ist 小心！ *Vorsicht!*, wörtlich *kleines Herz*. Auf Schildern liest du 小心地滑 *Vorsicht, rutschig*. Und wer sich freut, ist 开心: Das Herz ist offen.
+    merke: "Gefühls-Zeichen erkennst du an 忄 links (情, 怕, 忙) oder 心 unten (想, 忘, 感)."
+    gruppen:
+      - t: "Gefühle"
+        w:
+          - [开心, "fröhlich"]
+          - [伤心, "traurig, verletzt"]
+          - [担心, "sich Sorgen machen"]
+          - [放心, "beruhigt sein"]
+          - [心情, "Stimmung, Laune"]
+        b:
+          - [别担心，我能照顾自己。, "Keine Sorge, ich kann auf mich selbst aufpassen."]
+      - t: "Haltung und Sorgfalt"
+        w:
+          - [小心, "vorsichtig; Vorsicht!"]
+          - [关心, "sich kümmern um"]
+          - [耐心, "geduldig; Geduld"]
+          - [粗心, "unachtsam, schlampig"]
+          - [信心, "Zuversicht"]
+        b:
+          - [小心，地上有水！, "Vorsicht, auf dem Boden ist Wasser!"]
+      - t: "Mitte und Zentrum"
+        w:
+          - [中心, "Zentrum"]
+          - [点心, "Gebäck, Snack"]
+          - [心理, "Psyche, psychologisch"]
+        b:
+          - [我们住在市中心。, "Wir wohnen im Stadtzentrum."]
+
+  - z: 头
+    py: tóu
+    grund: "Kopf; Anfang; Nachsilbe -tou"
+    teile: "Langform 頭: 豆 (Laut) + 頁 (Kopf)"
+    bild: |
+      In der Langform 頭 steht rechts 頁, ein Bild für einen Kopf mit Körper, links 豆 dòu als Lautgeber. Die Kurzform 头 stammt aus der Schreibschrift. 头 heißt *Kopf*, dann alles, was oben oder vorn ist: Anfang, Spitze, Ende.
+    geschichte: |
+      頁 ist bis heute das Kopf-Element in vielen Zeichen, in der Kurzform 页: 题 *Thema*, 顶 *Gipfel*, 颜 *Gesicht, Farbe* und 须 *Bart*. Das Wort 页 selbst bedeutet heute *Buchseite*.
+    heute: |
+      Als tonlose Nachsilbe macht 头 Wörter aus Dingen: 木头 *Holz*, 石头 *Stein*, 馒头 *gedämpftes Brötchen*. Und als Zählwort zählt es große Tiere: 一头牛, *ein Rind*.
+    merke: "Als Nachsilbe tonlos: 木头 mùtou, 石头 shítou."
+    gruppen:
+      - t: "Kopf"
+        w:
+          - [头发, "Haare"]
+          - [头疼, "Kopfschmerzen haben"]
+          - [点头, "nicken"]
+          - [舌头, "Zunge"]
+        b:
+          - [我今天头疼，想早点儿睡觉。, "Ich habe heute Kopfschmerzen und will früh schlafen."]
+      - t: "Dinge (-tou)"
+        w:
+          - [木头, "Holz"]
+          - [石头, "Stein"]
+          - [馒头, "gedämpftes Brötchen"]
+          - [枕头, "Kopfkissen"]
+        b:
+          - [北方人早饭常常吃馒头。, "Nordchinesen essen zum Frühstück oft Mantou."]
+      - t: "Anfang und Ende"
+        w:
+          - [开头, "Anfang"]
+          - [里头, "drinnen"]
+          - [外头, "draußen"]
+        b:
+          - [外头下雨了，带把伞吧。, "Draußen regnet es, nimm einen Schirm mit."]
+
+  - z: 面
+    py: miàn
+    grund: "Gesicht, Seite; Nudeln"
+    teile: "Bild eines Gesichts mit Auge im Rahmen"
+    bild: |
+      In der alten Form umschließt ein Rahmen ein Auge: das *Gesicht*, von vorn gesehen. Daraus wurde *Oberfläche, Seite*: 前面 *vorne*, 后面 *hinten*, 对面 *gegenüber*.
+    geschichte: |
+      Bei der Schriftreform von 1956 wurden 面 *Gesicht* und 麵 *Mehl, Nudeln* zu einem Zeichen zusammengelegt. Deshalb heißt 面条 *Nudeln*, und Chinesen witzeln manchmal, man esse „Gesichter“. In Taiwan schreibt man die Nudeln weiter mit 麵.
+    heute: |
+      面子, *Gesicht*, ist ein Schlüsselbegriff des sozialen Lebens: das Ansehen, das man wahrt oder verliert. 给面子 heißt *jemandem Gesicht geben*, also ihm Respekt erweisen, 丢面子 *das Gesicht verlieren*.
+    gruppen:
+      - t: "Seiten und Richtungen"
+        w:
+          - [前面, "vorne"]
+          - [后面, "hinten"]
+          - [对面, "gegenüber"]
+          - [上面, "oben, darauf"]
+          - [外面, "draußen"]
+        b:
+          - [银行就在超市对面。, "Die Bank ist direkt gegenüber vom Supermarkt."]
+      - t: "Treffen und Gesicht"
+        w:
+          - [见面, "sich treffen"]
+          - [面子, "Gesicht, Ansehen"]
+          - [面试, "Vorstellungsgespräch"]
+          - [面对, "gegenüberstehen, sich stellen"]
+        b:
+          - [我们明天下午三点见面吧。, "Lass uns morgen um drei Uhr nachmittags treffen."]
+      - t: "Mehl und Nudeln"
+        w:
+          - [面条, "Nudeln"]
+          - [面包, "Brot"]
+          - [方便面, "Instantnudeln"]
+        b:
+          - [我早上吃了一碗面条。, "Heute Morgen habe ich eine Schüssel Nudeln gegessen."]
+      - t: "Abstrakt"
+        w:
+          - [方面, "Aspekt, Seite"]
+          - [全面, "umfassend"]
+          - [表面, "Oberfläche"]
+        b:
+          - [这个问题有很多方面。, "Diese Frage hat viele Aspekte."]
+
+  - z: 见
+    py: jiàn
+    grund: "sehen, treffen"
+    teile: "Langform 見: 目 (Auge) auf 儿 (Beinen)"
+    bild: |
+      Ein Mensch, der nur noch aus einem riesigen Auge besteht: 目 auf zwei Beinen. Das ist *sehen*. Die Kurzform 见 ist aus der Schreibschrift entstanden.
+    geschichte: |
+      In der klassischen Sprache bedeutete 见 auch *gesehen werden*, also Passiv. Ein Rest davon ist 见笑 *sich lächerlich machen*, wörtlich *ausgelacht werden*. Höflich sagt man 让您见笑了: *Verzeihen Sie, dass ich mich blamiere.*
+    heute: |
+      Beim Abschied sagt man 再见, *wieder sehen*, oder 回头见 *bis später*, 明天见 *bis morgen*. In Chats schreibt man oft einfach 拜拜 nach dem englischen *bye-bye*.
+    merke: "看 kàn = hinschauen (Tätigkeit), 看见 kànjiàn = etwas sehen (Ergebnis)."
+    gruppen:
+      - t: "Sehen"
+        w:
+          - [看见, "sehen, erblicken"]
+          - [听见, "hören (Ergebnis)"]
+          - [碰见, "zufällig treffen"]
+          - [可见, "man sieht also, offenbar"]
+        b:
+          - [你看见我的手机了吗？, "Hast du mein Handy gesehen?"]
+      - t: "Treffen und Abschied"
+        w:
+          - [见面, "sich treffen"]
+          - [再见, "auf Wiedersehen"]
+          - [明天见, "bis morgen"]
+        b:
+          - [好久不见！, "Lange nicht gesehen!"]
+      - t: "Meinung"
+        w:
+          - [意见, "Meinung; Einwand"]
+          - [不见得, "nicht unbedingt"]
+        b:
+          - [你有什么意见吗？, "Hast du Einwände?"]
+
+  - z: 体
+    py: tǐ
+    grund: "Körper; Form"
+    teile: "Kurzform: 亻 (Mensch) + 本 (Wurzel); Langform 體: 骨 (Knochen) + 豊"
+    bild: |
+      Die Langform 體 hat links 骨, *Knochen*: der Körper als Gerüst. Die Kurzform 体 ist einfacher und leicht zu merken: Der Mensch 亻 und seine Wurzel 本, also das, was ihn ausmacht.
+    geschichte: |
+      体 ist eine alte Volksschreibung, die schon Jahrhunderte vor der Schriftreform in Handschriften üblich war. Neben *Körper* heißt 体 auch *Form, Stil*: Die Schriftstile der Kalligrafie heißen 字体, ein Gedichtstil 诗体.
+    heute: |
+      Auf dem Computer begegnet dir 字体 täglich: *Schriftart*. Und 体育, *Körpererziehung*, ist Sport als Fach und als Bereich: 体育馆 *Sporthalle*, 体育新闻 *Sportnachrichten*.
+    gruppen:
+      - t: "Körper und Sport"
+        w:
+          - [身体, "Körper; Gesundheit"]
+          - [体育, "Sport"]
+          - [体重, "Körpergewicht"]
+          - [体育馆, "Sporthalle"]
+        b:
+          - [祝你身体健康！, "Ich wünsche dir gute Gesundheit!"]
+      - t: "Erleben"
+        w:
+          - [体会, "erfahren, nachempfinden"]
+          - [体验, "Erlebnis; erleben"]
+          - [体现, "verkörpern, zeigen"]
+        b:
+          - [我想体验一下中国的生活。, "Ich möchte das Leben in China einmal selbst erleben."]
+      - t: "Form und Ganzes"
+        w:
+          - [具体, "konkret"]
+          - [字体, "Schriftart"]
+          - [集体, "Kollektiv, Gruppe"]
+        b:
+          - [你能说得具体一点儿吗？, "Kannst du das etwas konkreter sagen?"]

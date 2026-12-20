@@ -1,0 +1,394 @@
+thema: "Natur und Welt"
+thema_zh: 自然
+zeichen:
+  - z: 日
+    py: rì
+    grund: "Sonne, Tag"
+    teile: "Bild der Sonne: Kreis mit Punkt"
+    bild: |
+      Ein Kreis mit einem Punkt in der Mitte, später eckig geworden: die *Sonne*. Weil die Sonne den Tag macht, heißt 日 auch *Tag*. Als Bestandteil steht es in Zeichen für Licht und Zeit: 明 hell, 早 früh, 晚 spät, 时 Zeit, 春 Frühling.
+    geschichte: |
+      日本, *Ursprung der Sonne*, ist der chinesische Name Japans: Von China aus gesehen liegt es im Osten, wo die Sonne aufgeht. In der Schriftsprache steht 日 für den Tag im Datum: 五月一日 *1. Mai*. Im Gespräch sagt man dafür 号: 五月一号.
+    heute: |
+      Der Geburtstag ist der 生日, der *Tag der Geburt*. 日记 ist ein Tagebuch, 日常 der Alltag, und auf Plänen und Formularen steht 日期 für *Datum*.
+    gruppen:
+      - t: "Tage und Feste"
+        w:
+          - [生日, "Geburtstag"]
+          - [节日, "Feiertag, Fest"]
+          - [日期, "Datum"]
+          - [日历, "Kalender"]
+          - [星期日, "Sonntag"]
+        b:
+          - [祝你生日快乐！, "Alles Gute zum Geburtstag!"]
+      - t: "Alltag"
+        w:
+          - [日记, "Tagebuch"]
+          - [日常, "alltäglich"]
+          - [日用品, "Dinge des täglichen Bedarfs"]
+          - [日程, "Zeitplan, Programm"]
+        b:
+          - [我每天晚上用中文写日记。, "Ich schreibe jeden Abend Tagebuch auf Chinesisch."]
+      - t: "Sonne"
+        w:
+          - [日出, "Sonnenaufgang"]
+          - [日本, "Japan"]
+        b:
+          - [我们早上五点起床去山上看日出。, "Wir sind um fünf aufgestanden, um auf dem Berg den Sonnenaufgang zu sehen."]
+
+  - z: 月
+    py: yuè
+    grund: "Mond, Monat"
+    teile: "Bild einer Mondsichel"
+    bild: |
+      Eine Mondsichel, die sich in die Senkrechte gestellt hat. Weil ein Mondzyklus etwa einen Monat dauert, heißt 月 auch *Monat*: 一月 Januar, 十二月 Dezember.
+      Vorsicht: Links in Zeichen ist 月 meistens gar kein Mond, sondern eine verkürzte Form von 肉 *Fleisch*. Deshalb steht es in vielen Körperteilen: 脸 Gesicht, 脚 Fuß, 脑 Gehirn, 肚 Bauch.
+    geschichte: |
+      Der chinesische Kalender richtet sich nach dem Mond. Das Mondfest 中秋节 fällt auf den 15. Tag des 8. Mondmonats, wenn der Vollmond am rundesten ist. Man isst 月饼, Mondkuchen, und denkt an die Familie, denn der runde Mond steht für das Zusammensein.
+    heute: |
+      Ein Gedicht von 李白 kennt jedes Kind: 床前明月光 *Vor meinem Bett das helle Mondlicht*. Es handelt vom Heimweh beim Blick auf den Mond. Und 月光族, wörtlich *Mondlicht-Volk*, sind junge Leute, die ihr Gehalt jeden Monat komplett ausgeben: Hier heißt 月光 *der Monat ist aufgebraucht*.
+    gruppen:
+      - t: "Monate"
+        w:
+          - [一月, "Januar"]
+          - [上个月, "letzten Monat"]
+          - [下个月, "nächsten Monat"]
+          - [每月, "jeden Monat"]
+        b:
+          - [我下个月去北京。, "Ich fahre nächsten Monat nach Peking."]
+      - t: "Mond"
+        w:
+          - [月亮, "Mond"]
+          - [月饼, "Mondkuchen"]
+          - [月光, "Mondlicht"]
+        b:
+          - [今天晚上的月亮又大又圆。, "Heute Abend ist der Mond groß und rund."]
+
+  - z: 天
+    py: tiān
+    grund: "Himmel; Tag"
+    teile: "大 (Mensch mit ausgebreiteten Armen) + 一 (oben)"
+    bild: |
+      Ein Mensch 大 mit ausgebreiteten Armen, über seinem Kopf eine Linie: das, was über dem Menschen ist, der *Himmel*. Auf den ältesten Formen ist es ein großer runder Kopf. Weil der Himmel hell und dunkel wird, heißt 天 auch *Tag*.
+    geschichte: |
+      Der Kaiser hieß 天子, *Sohn des Himmels*. Er regierte mit dem 天命, dem *Mandat des Himmels*: Herrschte er schlecht, kamen Fluten und Hungersnöte, und der Himmel entzog ihm das Mandat. So rechtfertigte man jeden Dynastiewechsel.
+    heute: |
+      Im Alltag ist 天 vor allem der Tag: 今天, 明天, 每天. 天气 ist das Wetter, und 聊天 heißt *plaudern, chatten*. Der Platz des himmlischen Friedens in Peking heißt 天安门广场.
+    gruppen:
+      - t: "Tage"
+        w:
+          - [今天, "heute"]
+          - [明天, "morgen"]
+          - [昨天, "gestern"]
+          - [每天, "jeden Tag"]
+          - [天天, "Tag für Tag"]
+        b:
+          - [我天天学习汉语。, "Ich lerne jeden Tag Chinesisch."]
+      - t: "Himmel und Wetter"
+        w:
+          - [天气, "Wetter"]
+          - [天空, "Himmel"]
+          - [晴天, "sonniger Tag"]
+          - [天上, "am Himmel"]
+        b:
+          - [明天天气怎么样？, "Wie wird das Wetter morgen?"]
+      - t: "Plaudern und Natürlichkeit"
+        w:
+          - [聊天, "plaudern, chatten"]
+          - [天真, "naiv, unschuldig"]
+        b:
+          - [我们一边喝茶一边聊天。, "Wir trinken Tee und plaudern dabei."]
+
+  - z: 地
+    py: dì
+    grund: "Erde, Boden; Ort"
+    teile: "土 (Erde) + 也 (Laut)"
+    bild: |
+      Links 土, ein Erdhügel auf dem Boden, rechts 也 als Lautgeber. 地{dì} ist der *Boden*, die *Erde* und jeder *Ort*. Zusammen mit 天 bildet es das Paar 天地, *Himmel und Erde*, also die ganze Welt.
+    geschichte: |
+      Im alten Weltbild war der Himmel rund und die Erde quadratisch: 天圆地方. Diese Vorstellung findest du in Bauwerken wieder: Der Himmelstempel in Peking ist rund, der Erdaltar eckig. Auch alte Münzen sind rund mit einem quadratischen Loch.
+    heute: |
+      Ohne 地{dì} kommst du in China nicht weit: 地铁 *U-Bahn*, 地图 *Karte*, 地址 *Adresse*. Und als Grammatikwort, gelesen de, verbindet 地{de} ein Adjektiv mit dem Verb: 慢慢地走 *langsam gehen*.
+    merke: "Als Partikel liest man 地 tonlos de: 认真地学习 rènzhēn de xuéxí."
+    gruppen:
+      - t: "Orte und Wege"
+        w:
+          - [地方, "Ort, Stelle"]
+          - [地铁, "U-Bahn"]
+          - [地图, "Landkarte"]
+          - [地址, "Adresse"]
+          - [当地, "örtlich, vor Ort"]
+        b:
+          - [请把你的地址发给我。, "Schick mir bitte deine Adresse."]
+      - t: "Erde"
+        w:
+          - [地球, "Erde (Planet)"]
+          - [土地, "Land, Boden"]
+          - [地震, "Erdbeben"]
+          - [地上, "auf dem Boden"]
+        b:
+          - [别把东西扔在地上。, "Wirf die Sachen nicht auf den Boden."]
+      - t: "Echt und vor Ort"
+        w:
+          - [地道, "echt, authentisch"]
+          - [地区, "Gebiet, Region"]
+        b:
+          - [这家饭馆的菜很地道。, "Das Essen in diesem Restaurant ist sehr authentisch."]
+
+  - z: 水
+    py: shuǐ
+    grund: "Wasser"
+    teile: "Bild eines fließenden Stroms mit Spritzern"
+    bild: |
+      In der Mitte fließt ein Strom, links und rechts spritzen Tropfen. Links in Zeichen wird 水 zu drei Tropfen 氵: 河 Fluss, 海 Meer, 洗 waschen, 游 schwimmen, 汤 Suppe, 酒 Alkohol. Alles, was fließt, hat 氵.
+    geschichte: |
+      Für die Philosophen war Wasser ein Vorbild. 老子 schrieb: 上善若水, *das höchste Gute ist wie Wasser*. Wasser ist weich und nachgiebig, und doch höhlt es den Stein. In der Kunst steht das Paar 山水, *Berge und Wasser*, für Landschaftsmalerei überhaupt.
+    heute: |
+      In Restaurants bekommst du oft heißes Wasser statt kaltem, denn viele Chinesen trinken 热水 aus gesundheitlichen Gründen. 水平 heißt *Niveau*, eigentlich *Wasserwaage*: Wasser ist immer waagerecht.
+    gruppen:
+      - t: "Getränke und Essen"
+        w:
+          - [水果, "Obst"]
+          - [开水, "abgekochtes Wasser"]
+          - [矿泉水, "Mineralwasser"]
+          - [热水, "heißes Wasser"]
+        b:
+          - [请给我一瓶矿泉水。, "Bitte eine Flasche Mineralwasser."]
+      - t: "Übertragen"
+        w:
+          - [水平, "Niveau"]
+          - [薪水, "Gehalt"]
+          - [山水, "Landschaft (Berge und Wasser)"]
+        b:
+          - [他的汉语水平很高。, "Sein Chinesisch ist auf hohem Niveau."]
+      - t: "Wasser im Alltag"
+        w:
+          - [水平线, "Horizont"]
+          - [下水道, "Kanalisation"]
+          - [喝水, "Wasser trinken"]
+        b:
+          - [天气很热，多喝水。, "Es ist heiß, trink viel Wasser."]
+
+  - z: 火
+    py: huǒ
+    grund: "Feuer"
+    teile: "Bild lodernder Flammen"
+    bild: |
+      Flammen, die nach oben schlagen. Links in Zeichen bleibt es 火 (烧 brennen, 炒 braten, 灯 Lampe), unten wird es zu vier Punkten 灬: 热 heiß, 点 Punkt, 照 beleuchten, 煮 kochen.
+    geschichte: |
+      Das erste Wort für Eisenbahn war 火车, *Feuerwagen*, weil die Dampflok mit Feuer fuhr. Der Name blieb, auch im Zeitalter der Schnellzüge. Das Fest der Laternen, 元宵节, beendet mit Feuerwerk und Lichtern die Neujahrszeit.
+    heute: |
+      Im Internet heißt 火 *angesagt, viral*: 这首歌最近很火 *dieser Song ist gerade total angesagt*. 火锅, der Feuertopf, ist eines der beliebtesten Gerichte. Und wer wütend ist, 发火, *lässt Feuer los*.
+    gruppen:
+      - t: "Feuer und Kochen"
+        w:
+          - [火锅, "Feuertopf, Hotpot"]
+          - [火车, "Zug"]
+          - [火车站, "Bahnhof"]
+          - [火柴, "Streichholz"]
+        b:
+          - [我们今天晚上去吃火锅吧！, "Lass uns heute Abend Hotpot essen gehen!"]
+      - t: "Feuer im Gefühl"
+        w:
+          - [发火, "wütend werden"]
+          - [火, "angesagt (Slang)"]
+          - [上火, "Hitze im Körper haben (TCM)"]
+        b:
+          - [这首歌最近很火。, "Dieser Song ist gerade total angesagt."]
+
+  - z: 山
+    py: shān
+    grund: "Berg"
+    teile: "Bild dreier Gipfel"
+    bild: |
+      Drei Gipfel, der mittlere am höchsten. Einfacher geht ein Bildzeichen kaum. Als Bestandteil steht 山 in 岛 Insel (ein Berg im Meer), 岸 Ufer und 峰 Gipfel.
+    geschichte: |
+      Fünf heilige Berge, die 五岳, galten als Säulen der Welt. Der berühmteste ist der 泰山 in Shandong: Kaiser stiegen hinauf, um dort dem Himmel zu opfern. Ein Sprichwort sagt 不识庐山真面目: Man erkennt das wahre Gesicht des Lu-Bergs nicht, solange man mittendrin steht.
+    heute: |
+      爬山, *Berge besteigen*, ist ein beliebter Wochenendausflug. In beliebten Bergen wie dem 黄山 führen Steintreppen bis zum Gipfel, und im Herbst sind die Wege voller Menschen.
+    gruppen:
+      - t: "Berge"
+        w:
+          - [爬山, "bergsteigen, wandern"]
+          - [山上, "auf dem Berg"]
+          - [火山, "Vulkan"]
+          - [山区, "Bergregion"]
+        b:
+          - [周末我们去爬山吧。, "Lass uns am Wochenende wandern gehen."]
+      - t: "Orte und Kunst"
+        w:
+          - [山水画, "Landschaftsmalerei"]
+          - [泰山, "Taishan (Berg)"]
+          - [江山, "Land, Reich (poetisch)"]
+        b:
+          - [他很喜欢中国的山水画。, "Er mag chinesische Landschaftsmalerei sehr."]
+
+  - z: 气
+    py: qì
+    grund: "Luft, Dampf; Atem; Stimmung"
+    teile: "Langform 氣: 气 (Dampf) + 米 (Reis)"
+    bild: |
+      Drei geschwungene Linien zeigen aufsteigenden Dampf oder Wolken. In der Langform 氣 kam 米 *Reis* hinzu: der Dampf über dem kochenden Reis. Daraus wurde *Luft*, *Atem* und die *Lebenskraft* Qi.
+    geschichte: |
+      Qi ist ein Grundbegriff chinesischer Medizin und Philosophie: eine Energie, die durch Körper und Natur fließt. Darauf bauen Akupunktur, 气功 und 太极拳 auf. Viele Alltagswörter tragen diese Vorstellung: Wer wütend ist, 生气, *erzeugt Qi*.
+    heute: |
+      Mit 气 beschreibt man Wetter und Stimmung: 天气 *Wetter*, 空气 *Luft*, 气氛 *Atmosphäre*. Und 客气 ist Höflichkeit: Auf 谢谢 antwortet man 不客气, *nicht so förmlich*.
+    gruppen:
+      - t: "Luft und Wetter"
+        w:
+          - [天气, "Wetter"]
+          - [空气, "Luft"]
+          - [气候, "Klima"]
+          - [气温, "Temperatur"]
+        b:
+          - [这里的空气很新鲜。, "Die Luft hier ist sehr frisch."]
+      - t: "Gefühle"
+        w:
+          - [生气, "wütend sein"]
+          - [脾气, "Temperament"]
+          - [勇气, "Mut"]
+          - [小气, "geizig"]
+        b:
+          - [别生气了，我错了。, "Sei nicht mehr böse, es war mein Fehler."]
+      - t: "Umgang und Atmosphäre"
+        w:
+          - [客气, "höflich, förmlich"]
+          - [不客气, "gern geschehen"]
+          - [气氛, "Atmosphäre, Stimmung"]
+          - [运气, "Glück (Zufall)"]
+        b:
+          - [晚会的气氛很好。, "Die Stimmung auf der Party war sehr gut."]
+
+
+  - zeichen: 电
+    trad: 電
+    py: diàn
+    striche: 5
+    grund: Blitz, Elektrizität
+    teile: 雨 (Regen) + 申 (Blitz)
+    text: 'In der alten Form 電 steht oben 雨, der Regen, und darunter 申, ein Blitz: eine gezackte Linie, die sich nach unten verästelt. Ein Gewitter also. Die Kurzform 电 hat den Regen weggelassen, übrig bleibt der Blitz mit seinem Haken am Ende.
+
+      Vom Blitz ist es nicht weit zur *Elektrizität*. Fast alles, was mit Strom läuft, beginnt deshalb mit 电. Viele Wörter sind wörtlich übersetzt kleine Bilder.
+
+      '
+    geschichte: 'Auf den Orakelknochen der Shang-Zeit (um 1200 v. Chr.) ist der Blitz eine gezackte Linie mit kleinen Verästelungen. Aus diesem Bild wurde das heutige 申. Weil man 申 später für andere Bedeutungen auslieh (heute steckt es zum Beispiel in 申请, *beantragen*), setzte man den Regen 雨 darüber, damit klar blieb: Hier ist der Blitz gemeint. So entstand 電.
+
+      Auch 神, *Gott, Geist*, enthält den Blitz 申: links steht 礻, das Zeichen für Altar und Verehrung. Für die Menschen des Altertums war der Blitz die sichtbarste Kraft des Himmels.
+
+      Im 19. Jahrhundert kamen Telegraf, Telefon und Glühbirne nach China, und man brauchte neue Wörter. Für das Telefon sagte man in Shanghai zuerst 德律风, eine Lautnachahmung von *telephone*. Durchgesetzt hat sich aber 电话, die *Strom-Rede*. Ähnlich hieß das Kino anfangs 影戏, *Schattenspiel*, bevor daraus 电影 wurde.
+
+      '
+    heute: 'Im chinesischen Alltag läuft fast alles elektrisch und digital. In Restaurants und U-Bahnhöfen kann man überall Powerbanks ausleihen (共享充电宝), auf den Straßen fahren Millionen leiser 电动车, und eingekauft wird oft online bei einem 电商.
+
+      Zwei schöne Übertragungen: 充电, *aufladen*, sagt man auch, wenn man sich weiterbildet, etwa mit einem Kurs am Wochenende. Und wenn es zwischen zwei Menschen funkt, sagt man 来电, wörtlich *der Strom kommt*.
+
+      '
+    merke: 'Wörtlich: 电脑 Strom-Gehirn, 电影 Strom-Schatten, 电梯 Strom-Leiter, 电池 Strom-Teich.'
+    gruppen:
+    - titel: Geräte
+      woerter:
+      - - 电脑
+        - Computer
+        - 脑 = Gehirn
+      - - 电视
+        - Fernseher, Fernsehen
+        - 视 = sehen
+      - - 电话
+        - Telefon
+        - 话 = Rede
+      - - 电梯
+        - Aufzug
+        - 梯 = Leiter
+      - - 电灯
+        - elektrisches Licht, Lampe
+        - 灯 = Lampe
+      - - 电池
+        - Batterie
+        - 池 = Teich
+      beispiele:
+      - - 电梯坏了，我们走楼梯吧。
+        - Der Aufzug ist kaputt, lass uns die Treppe nehmen.
+    - titel: Medien
+      woerter:
+      - - 电影
+        - Film, Kino
+        - 影 = Schatten
+      - - 电影院
+        - Kino (Gebäude)
+      - - 电视剧
+        - Fernsehserie
+      - - 电子邮件
+        - E-Mail
+      beispiele:
+      - - 周末我们去电影院看电影吧。
+        - Lass uns am Wochenende ins Kino gehen.
+    - titel: Strom
+      woerter:
+      - - 没电了
+        - Akku leer, kein Strom mehr
+      - - 充电
+        - aufladen
+        - 充 = füllen
+      - - 充电器
+        - Ladegerät
+      - - 停电
+        - Stromausfall
+      - - 电动车
+        - Elektroroller, E-Fahrzeug
+      beispiele:
+      - - 我的手机没电了，可以借你的充电器吗？
+        - Mein Handy-Akku ist leer, kann ich dein Ladegerät leihen?
+    - titel: Zurück zum Blitz
+      woerter:
+      - - 闪电
+        - Blitz
+        - 闪 = aufblitzen
+      beispiele:
+      - - 外面又打雷又闪电。
+        - Draußen donnert und blitzt es.
+    - titel: Heute im Alltag
+      woerter:
+      - - 充电宝
+        - Powerbank
+        - 宝 = Schatz
+      - - 电商
+        - Onlinehändler, E-Commerce
+      - - 来电
+        - es funkt (zwischen zwei Menschen); eingehender Anruf
+      beispiele:
+      - - 周末我去上课充充电。
+        - Am Wochenende gehe ich zu einem Kurs und lade meine Akkus auf.
+      - - 我们俩不来电。
+        - Zwischen uns beiden funkt es nicht.
+  - z: 风
+    py: fēng
+    grund: "Wind; Stil, Sitte"
+    teile: "Langform 風: 凡 (Laut) + 虫"
+    bild: |
+      Die Langform 風 enthält 凡 als Lautgeber und darunter 虫, das Zeichen für Kleingetier. Warum das Insekt im Wind steckt, ist umstritten; eine alte Deutung sagt, mit dem Frühlingswind erwachen die Insekten. Auf den Orakelknochen wurde der Wind noch mit dem Bild eines Phönix 凤 geschrieben.
+    geschichte: |
+      风 heißt nicht nur Wind, sondern auch *Sitte, Stil*: was sich wie der Wind überall verbreitet. Die ältesten Lieder des 诗经 heißen 国风, *Lieder der Länder*. 风水, *Wind und Wasser*, ist die Lehre von der günstigen Lage von Häusern und Gräbern.
+    heute: |
+      风景 ist die Landschaft, 风格 der Stil eines Künstlers oder Designs. 风险 heißt *Risiko*: wörtlich die Gefahr durch Wind, aus der Seefahrt. Und 麦克风 ist das Mikrofon, eine Lautübertragung aus dem Englischen.
+    gruppen:
+      - t: "Wind und Landschaft"
+        w:
+          - [刮风, "es ist windig"]
+          - [大风, "starker Wind"]
+          - [风景, "Landschaft, Aussicht"]
+          - [台风, "Taifun"]
+        b:
+          - [外面刮大风了。, "Draußen weht ein starker Wind."]
+      - t: "Stil und Sitte"
+        w:
+          - [风格, "Stil"]
+          - [风俗, "Sitte, Brauch"]
+          - [风水, "Fengshui"]
+        b:
+          - [每个地方的风俗都不一样。, "Jede Gegend hat andere Bräuche."]
+      - t: "Risiko und Technik"
+        w:
+          - [风险, "Risiko"]
+          - [麦克风, "Mikrofon"]
+        b:
+          - [投资有风险。, "Investieren ist mit Risiko verbunden."]

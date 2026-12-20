@@ -1,0 +1,285 @@
+thema: "Alltag und Leben"
+thema_zh: 生活
+zeichen:
+  - z: 生
+    py: shēng
+    grund: "wachsen, leben, gebären; roh"
+    teile: "Ein Spross 屮 über der Erde 土"
+    bild: |
+      Ein junger Spross, der aus der Erde sprießt: Unten die Erdlinie, darüber die Pflanze. 生 heißt *wachsen*, dann *gebären*, *leben* und auch *roh, unreif*, wie ein Spross, der noch nicht reif ist.
+    geschichte: |
+      Mit 生 bezeichnete man Gelehrte: 先生, *der früher Geborene*, war ursprünglich der Lehrer, der älter und erfahrener ist. Heute ist 先生 die höfliche Anrede *Herr* und auch *Ehemann*. Der Schüler ist entsprechend der 学生, *der Lernend-Lebende*.
+    heute: |
+      生 ist eines der produktivsten Zeichen: 生日 Geburtstag, 生活 Leben, 医生 Arzt, 生意 Geschäft. Und 生词 sind *neue Wörter*: wörtlich *rohe Wörter*, die man noch nicht verdaut hat.
+    gruppen:
+      - t: "Leben"
+        w:
+          - [生活, "Leben, Alltag"]
+          - [人生, "Leben (eines Menschen)"]
+          - [生命, "Leben (biologisch)"]
+          - [卫生间, "Badezimmer, Toilette"]
+        b:
+          - [你习惯这里的生活了吗？, "Hast du dich an das Leben hier gewöhnt?"]
+      - t: "Geburt und Entstehen"
+        w:
+          - [生日, "Geburtstag"]
+          - [出生, "geboren werden"]
+          - [发生, "geschehen"]
+          - [产生, "entstehen, hervorbringen"]
+        b:
+          - [你是哪年出生的？, "In welchem Jahr bist du geboren?"]
+      - t: "Menschen"
+        w:
+          - [学生, "Schüler, Student"]
+          - [先生, "Herr; Ehemann"]
+          - [医生, "Arzt"]
+          - [研究生, "Masterstudent"]
+        b:
+          - [王先生，您好！, "Guten Tag, Herr Wang!"]
+      - t: "Roh und neu"
+        w:
+          - [生词, "neue Vokabeln"]
+          - [陌生, "fremd, unbekannt"]
+          - [生气, "wütend sein"]
+          - [生病, "krank werden"]
+        b:
+          - [这课有很多生词。, "Diese Lektion hat viele neue Vokabeln."]
+
+  - z: 活
+    py: huó
+    grund: "leben, lebendig; Arbeit"
+    teile: "氵 (Wasser) + 舌 (Laut)"
+    bild: |
+      Links das Wasser 氵, rechts ein Lautgeber, der heute wie 舌 aussieht. Ursprünglich beschrieb 活 das Rauschen von fließendem Wasser. Fließendes Wasser ist frisch und lebendig, stehendes Wasser 死水 ist *totes Wasser*. Daraus wurde *leben, lebendig*.
+    geschichte: |
+      Ein Sprichwort sagt 活到老，学到老: *Man lernt, solange man lebt.* Es wird gern älteren Lernenden gesagt, als Ermutigung.
+    heute: |
+      活 heißt auch *Arbeit, Job*: 干活儿 *arbeiten, schuften*, 这个活儿不好干 *der Job ist schwer*. Und 活动 ist eine *Veranstaltung*, im Onlinehandel auch eine *Rabattaktion*.
+    gruppen:
+      - t: "Leben"
+        w:
+          - [生活, "Leben, Alltag"]
+          - [活着, "am Leben sein"]
+          - [复活节, "Ostern"]
+        b:
+          - [活到老，学到老。, "Man lernt nie aus."]
+      - t: "Lebendig"
+        w:
+          - [活泼, "lebhaft"]
+          - [灵活, "flexibel, wendig"]
+          - [活跃, "aktiv, rege"]
+        b:
+          - [这个孩子很活泼。, "Dieses Kind ist sehr lebhaft."]
+      - t: "Tätigkeit"
+        w:
+          - [活动, "Veranstaltung; Aktivität"]
+          - [干活儿, "arbeiten, schuften"]
+        b:
+          - [这个周末学校有什么活动？, "Was für Veranstaltungen hat die Schule dieses Wochenende?"]
+
+  - z: 吃
+    py: chī
+    trad: 吃
+    grund: "essen"
+    teile: "口 (Mund) + 乞 (Laut)"
+    bild: |
+      Links der Mund 口, rechts 乞 qǐ als Lautgeber. Ursprünglich hieß 吃 *stottern*: Der Mund bleibt hängen. Für *essen* schrieb man das ähnlich klingende 喫. Später setzte sich 吃 für beides durch.
+    geschichte: |
+      Essen ist in China so zentral, dass 吃 auch übertragen gebraucht wird: 吃苦 *Bitteres essen* = Härten ertragen, 吃亏 *einen Verlust essen* = den Kürzeren ziehen, 吃醋 *Essig essen* = eifersüchtig sein.
+    heute: |
+      Ein beiläufiger Gruß lautet 吃了吗？ *Hast du schon gegessen?*. Das ist keine Einladung, sondern einfach *Hallo, wie geht's?*. Und 吃货 nennt man liebevoll jemanden, der gern und viel isst: *Feinschmecker, Vielfraß*.
+    gruppen:
+      - t: "Essen"
+        w:
+          - [好吃, "lecker"]
+          - [吃饭, "essen"]
+          - [小吃, "Snacks, Straßenessen"]
+          - [吃货, "Feinschmecker, Vielfraß"]
+        b:
+          - [你吃饭了吗？, "Hast du schon gegessen?"]
+      - t: "Übertragen"
+        w:
+          - [吃惊, "erschrecken, überrascht sein"]
+          - [吃亏, "den Kürzeren ziehen"]
+          - [吃苦, "Härten ertragen"]
+          - [吃醋, "eifersüchtig sein"]
+        b:
+          - [他看到她和别的男生说话就吃醋了。, "Als er sie mit einem anderen Jungen reden sah, wurde er eifersüchtig."]
+
+  - z: 饭
+    py: fàn
+    grund: "Reis, Mahlzeit"
+    teile: "饣 (Essen) + 反 (Laut)"
+    bild: |
+      Links 饣, die schmale Form von 食 *Essen*, rechts 反 fǎn als Lautgeber. Ursprünglich hieß 饭 *gekochte Hirse oder Reis*, also die Hauptspeise. Daraus wurde *Mahlzeit* überhaupt.
+    geschichte: |
+      饣 steht in vielen Zeichen rund ums Essen: 饿 hungrig, 饱 satt, 饺 Teigtasche, 馆 Restaurant (Haus, in dem es Essen gibt). Wer 饣 sieht, kann ans Essen denken.
+    heute: |
+      Die drei Mahlzeiten heißen 早饭, 午饭, 晚饭. Ein Restaurant ist ein 饭馆 oder 饭店, wobei 饭店 auch ein großes *Hotel* sein kann. Und der 铁饭碗, die *eiserne Reisschüssel*, ist ein sicherer Job auf Lebenszeit, etwa im Staatsdienst.
+    gruppen:
+      - t: "Mahlzeiten"
+        w:
+          - [早饭, "Frühstück"]
+          - [午饭, "Mittagessen"]
+          - [晚饭, "Abendessen"]
+          - [米饭, "gekochter Reis"]
+        b:
+          - [我们晚饭吃什么？, "Was essen wir zu Abend?"]
+      - t: "Orte und Dinge"
+        w:
+          - [饭馆, "Restaurant"]
+          - [饭店, "Restaurant; Hotel"]
+          - [饭碗, "Reisschüssel; Job"]
+        b:
+          - [这家饭馆的菜很好吃。, "Das Essen in diesem Restaurant ist sehr lecker."]
+      - t: "Kochen und Essen"
+        w:
+          - [做饭, "kochen"]
+          - [吃饭, "essen"]
+        b:
+          - [今天我来做饭。, "Heute koche ich."]
+
+  - z: 车
+    py: chē
+    grund: "Wagen, Fahrzeug"
+    teile: "Langform 車: Wagen von oben gesehen"
+    bild: |
+      Die Langform 車 zeigt einen Streitwagen von oben: in der Mitte der Wagenkasten, die senkrechte Linie ist die Achse, oben und unten die zwei Räder. Die Kurzform 车 stammt aus der Schreibschrift.
+    geschichte: |
+      Im chinesischen Schach 象棋 gibt es die Figur 车, hier gelesen jū: Sie zieht wie der Turm. Der erste Kaiser 秦始皇 ließ übrigens die Spurbreite aller Wagen vereinheitlichen, 车同轨, damit sie überall dieselben Fahrrinnen nutzen konnten.
+    heute: |
+      Das Taxi heißt 出租车, das Fahrrad 自行车, der Bus 公共汽车 oder kurz 公交车. Wer im Stau steht, 堵车. Und 车 steckt auch in Wörtern für Teile von Zügen: 车厢 *Waggon*.
+    merke: "Im Schach liest man 车 jū."
+    gruppen:
+      - t: "Fahrzeuge"
+        w:
+          - [汽车, "Auto"]
+          - [火车, "Zug"]
+          - [出租车, "Taxi"]
+          - [自行车, "Fahrrad"]
+          - [公交车, "Bus"]
+        b:
+          - [我们坐公交车去吧。, "Lass uns mit dem Bus fahren."]
+      - t: "Fahren und Verkehr"
+        w:
+          - [开车, "Auto fahren"]
+          - [堵车, "Stau"]
+          - [停车, "parken"]
+          - [车站, "Haltestelle, Bahnhof"]
+        b:
+          - [下班的时候常常堵车。, "Zum Feierabend gibt es oft Stau."]
+      - t: "Ein- und Aussteigen"
+        w:
+          - [上车, "einsteigen"]
+          - [下车, "aussteigen"]
+          - [打车, "ein Taxi nehmen"]
+        b:
+          - [我们在下一站下车。, "Wir steigen an der nächsten Haltestelle aus."]
+
+  - z: 门
+    py: mén
+    grund: "Tür, Tor"
+    teile: "Langform 門: zwei Türflügel"
+    bild: |
+      Die Langform 門 zeigt eine zweiflügelige Tür, wie sie an Höfen und Tempeln üblich war. Die Kurzform 门 stammt aus der Schreibschrift. Als Rahmen steckt 门 in vielen Zeichen: 问 fragen (Mund in der Tür), 间 Raum (Sonne durch die Tür), 闪 blitzen (Mensch in der Tür), 闹 lärmen.
+    geschichte: |
+      Der 天安门, das *Tor des himmlischen Friedens*, war das Haupttor der Kaiserstadt. Wer in alten Familien einheiratete, heiratete 门当户对: *Tür passt zu Tür*, also in eine Familie gleichen Standes.
+    heute: |
+      Als Zählwort zählt 门 Kurse und Sprachen: 一门课 *ein Kurs*, 两门外语 *zwei Fremdsprachen*. Und ein 门票 ist die *Eintrittskarte*.
+    gruppen:
+      - t: "Türen"
+        w:
+          - [门口, "Eingang"]
+          - [开门, "die Tür öffnen; öffnen (Laden)"]
+          - [关门, "die Tür schließen"]
+          - [出门, "aus dem Haus gehen"]
+        b:
+          - [我在门口等你。, "Ich warte am Eingang auf dich."]
+      - t: "Eintritt und Fach"
+        w:
+          - [门票, "Eintrittskarte"]
+          - [专门, "speziell, eigens"]
+          - [部门, "Abteilung"]
+          - [热门, "beliebt, gefragt"]
+        b:
+          - [门票多少钱一张？, "Wie viel kostet eine Eintrittskarte?"]
+
+  - z: 买
+    py: mǎi
+    grund: "kaufen"
+    teile: "Langform 買: 罒 (Netz) + 貝 (Muschel, Geld)"
+    bild: |
+      In der Langform 買 fängt ein Netz 罒 eine Muschel 貝. Muscheln waren im frühen China Zahlungsmittel. Wer Muscheln einsammelt, um Waren zu bekommen, *kauft*. Setzt man oben 士 (ursprünglich 出, *hinaus*) dazu, entsteht 卖 *verkaufen*: die Ware geht hinaus.
+    geschichte: |
+      Muschelgeld erklärt viele Zeichen mit 贝: 贵 teuer, 货 Ware, 费 Gebühr, 资 Kapital, 购 kaufen, 财 Reichtum. Fast alles, was mit Geld zu tun hat, enthält eine Muschel.
+    heute: |
+      买 mǎi und 卖 mài unterscheiden sich nur im Ton: 3. Ton kaufen, 4. Ton verkaufen. 买单 heißt *die Rechnung bitte*, und 网购 ist das Online-Shopping, in China der Normalfall.
+    merke: "mǎi 买 (3. Ton) kaufen, mài 卖 (4. Ton) verkaufen."
+    gruppen:
+      - t: "Kaufen"
+        w:
+          - [买东西, "einkaufen"]
+          - [购买, "kaufen (formell)"]
+          - [买单, "zahlen; die Rechnung bitte"]
+        b:
+          - [服务员，买单！, "Bedienung, die Rechnung bitte!"]
+      - t: "Kaufen und Verkaufen"
+        w:
+          - [买卖, "Handel, Geschäft"]
+          - [卖, "verkaufen", "Vergleich"]
+        b:
+          - [这家店卖什么？, "Was verkauft dieser Laden?"]
+
+  - z: 路
+    py: lù
+    grund: "Weg, Straße"
+    teile: "⻊{zú} (Fuß) + 各 (Laut)"
+    bild: |
+      Links der Fuß ⻊{zú}, die schmale Form von 足, rechts 各 als Lautgeber. Der Weg ist das, worauf die Füße gehen. ⻊{zú} steckt auch in 跑 rennen, 跳 springen, 踢 treten.
+    geschichte: |
+      Ein berühmter Satz des Schriftstellers 鲁迅 lautet: 其实地上本没有路，走的人多了，也便成了路. *Eigentlich gibt es auf der Erde keine Wege. Wenn viele Menschen gehen, entsteht ein Weg.*
+    heute: |
+      Buslinien heißen 路: 三路公交车 ist der *Bus Linie 3*. Ein alter Witz: Wer 坐11路 fährt, geht zu Fuß, denn 11 sieht aus wie zwei Beine. Und 一路平安 wünscht man vor einer Reise: *Gute Fahrt!*
+    gruppen:
+      - t: "Wege und Straßen"
+        w:
+          - [马路, "Straße"]
+          - [路口, "Kreuzung"]
+          - [走路, "zu Fuß gehen"]
+          - [迷路, "sich verlaufen"]
+        b:
+          - [我第一次来这里，迷路了。, "Ich bin zum ersten Mal hier und habe mich verlaufen."]
+      - t: "Unterwegs"
+        w:
+          - [路上, "unterwegs"]
+          - [一路平安, "gute Reise"]
+          - [路线, "Route"]
+        b:
+          - [路上小心！, "Pass unterwegs auf dich auf!"]
+
+  - z: 网
+    py: wǎng
+    grund: "Netz; Internet"
+    teile: "Bild eines Netzes; Langform 網"
+    bild: |
+      Ein Fischernetz, aufgespannt zwischen zwei Stangen, mit gekreuzten Maschen. Die Langform 網 fügte den Faden 纟 und einen Lautgeber hinzu. Die Kurzform kehrt zum einfachen Bild zurück.
+    geschichte: |
+      Ein altes Sprichwort sagt 天网恢恢，疏而不漏: *Das Netz des Himmels ist weit, seine Maschen grob, und doch entkommt ihm nichts.* Gemeint ist: Niemand entgeht seiner gerechten Strafe.
+    heute: |
+      Heute ist 网 vor allem das *Internet*: 上网 *online gehen*, 网站 *Website*, 网购 *online einkaufen*, 网红 *Internet-Star*. Ein 网吧 ist ein Internetcafé. Und 网球 ist Tennis: der Ball über dem Netz.
+    gruppen:
+      - t: "Internet"
+        w:
+          - [上网, "ins Internet gehen"]
+          - [网站, "Website"]
+          - [网购, "online einkaufen"]
+          - [网红, "Influencer, Internet-Star"]
+          - [网友, "Netznutzer, Internetbekanntschaft"]
+        b:
+          - [现在很多人都在网上买东西。, "Heute kaufen viele Leute online ein."]
+      - t: "Netze"
+        w:
+          - [网球, "Tennis"]
+          - [网络, "Netzwerk; Internet"]
+        b:
+          - [我每个星期打两次网球。, "Ich spiele zweimal pro Woche Tennis."]

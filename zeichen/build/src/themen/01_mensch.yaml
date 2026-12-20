@@ -1,0 +1,381 @@
+thema: "Mensch und Familie"
+thema_zh: 人和家
+zeichen:
+  - z: 人
+    py: rén
+    grund: "Mensch, Person"
+    teile: "Bild eines Menschen im Profil"
+    bild: |
+      Auf den ältesten Inschriften steht ein Mensch von der Seite gesehen: leicht nach vorn gebeugt, ein Arm hängt herab. Übrig geblieben sind zwei Striche, die wie zwei Beine aussehen. Als Bestandteil steht er links schmal als 亻, etwa in 你, 他, 们 und 住.
+    geschichte: |
+      Der Philosoph 孟子 lehrte, der Mensch sei von Natur aus gut. Ein berühmter Kinderreim, das 三字经, beginnt deshalb mit 人之初，性本善: *Am Anfang ist der Mensch von Natur aus gut.* Generationen von Kindern haben mit diesen Zeilen lesen gelernt.
+    heute: |
+      Die Währung Chinas heißt 人民币, *Geld des Volkes*. Und wer sich in einer Schlange beschwert, hört oft 人太多了: Bei über 1,4 Milliarden Menschen ist das ein Alltagssatz.
+    merke: "人 rén (Mensch) nicht mit 入 rù (hineingehen) verwechseln: Bei 入 ist der linke Strich der kürzere."
+    gruppen:
+      - t: "Menschen"
+        w:
+          - [男人, "Mann"]
+          - [女人, "Frau"]
+          - [别人, "andere Leute"]
+          - [客人, "Gast"]
+          - [个人, "Einzelperson; persönlich"]
+        b:
+          - [别人怎么想，我不在乎。, "Was andere denken, ist mir egal."]
+      - t: "Mensch + Tätigkeit"
+        x: "Mit 人 entstehen Berufs- und Rollenbezeichnungen."
+        w:
+          - [工人, "Arbeiter"]
+          - [主人, "Gastgeber; Besitzer"]
+          - [行人, "Fußgänger"]
+          - [病人, "Patient, Kranker"]
+        b:
+          - [这条路上行人很多。, "Auf dieser Straße sind viele Fußgänger."]
+      - t: "Gesellschaft"
+        w:
+          - [人口, "Bevölkerung"]
+          - [人民币, "Renminbi (Währung)"]
+          - [人生, "Leben (eines Menschen)"]
+          - [人才, "Talent, fähige Leute"]
+        b:
+          - [中国的人口很多。, "China hat eine große Bevölkerung."]
+
+  - z: 子
+    py: zǐ
+    grund: "Kind; Nachsilbe -zi"
+    teile: "Bild eines Wickelkinds mit großem Kopf und ausgestreckten Armen"
+    bild: |
+      Ein Säugling, fest eingewickelt: oben der große Kopf, quer die Arme, die Beine im Tuch. 子 heißt *Kind* und steckt in 好 (Frau + Kind = gut) und 字 (Kind unter dem Dach).
+      Viel häufiger begegnet dir 子 aber als tonlose Nachsilbe zi. Sie macht aus einer Silbe ein deutliches Wort: 桌 → 桌子 *Tisch*, 杯 → 杯子 *Becher*. Im Gesprochenen hilft das, gleich klingende Silben auseinanderzuhalten.
+    geschichte: |
+      In der Antike war 子 ein Ehrentitel für Lehrer und Denker: 孔子 Kǒngzǐ (Konfuzius), 老子 Lǎozǐ, 孟子 Mèngzǐ. Wörtlich also *Meister Kong*, *der alte Meister*.
+    heute: |
+      Ein beliebter Ausdruck ist 一辈子, *ein ganzes Leben lang*. Und wenn Eltern über ihr einziges Kind sprechen, sagen sie oft liebevoll 孩子 oder 儿子 und 女儿.
+    merke: "Als Nachsilbe ist 子 tonlos: 桌子 zhuōzi, 杯子 bēizi. In 孔子 oder 子女 hat es den 3. Ton."
+    gruppen:
+      - t: "Kinder und Familie"
+        w:
+          - [孩子, "Kind"]
+          - [儿子, "Sohn"]
+          - [妻子, "Ehefrau"]
+          - [孙子, "Enkel"]
+        b:
+          - [他们的孩子今年六岁。, "Ihr Kind ist dieses Jahr sechs."]
+      - t: "Dinge im Haus (Nachsilbe -zi)"
+        w:
+          - [桌子, "Tisch"]
+          - [椅子, "Stuhl"]
+          - [杯子, "Becher, Glas"]
+          - [盘子, "Teller"]
+          - [筷子, "Essstäbchen"]
+          - [镜子, "Spiegel"]
+        b:
+          - [请把盘子放在桌子上。, "Stell den Teller bitte auf den Tisch."]
+      - t: "Kleidung und Körper"
+        w:
+          - [帽子, "Mütze, Hut"]
+          - [裤子, "Hose"]
+          - [裙子, "Rock"]
+          - [鼻子, "Nase"]
+          - [肚子, "Bauch"]
+          - [个子, "Körpergröße, Statur"]
+        b:
+          - [我肚子疼。, "Ich habe Bauchschmerzen."]
+      - t: "Essen und Tiere"
+        w:
+          - [饺子, "Teigtaschen, Jiaozi"]
+          - [包子, "gefüllte Dampfbrötchen"]
+          - [猴子, "Affe"]
+          - [兔子, "Hase"]
+        b:
+          - [春节的时候，北方人喜欢吃饺子。, "Zum Frühlingsfest essen Nordchinesen gern Jiaozi."]
+      - t: "Abstraktes"
+        w:
+          - [样子, "Aussehen, Art"]
+          - [句子, "Satz"]
+          - [一辈子, "das ganze Leben"]
+        b:
+          - [我会记住你一辈子。, "Ich werde mich mein Leben lang an dich erinnern."]
+
+  - z: 女
+    py: nǚ
+    grund: "Frau, weiblich"
+    teile: "Bild einer knienden Frau mit gekreuzten Armen"
+    bild: |
+      Auf den Orakelknochen kniet eine Frau, die Arme vor der Brust verschränkt. Das war die übliche Sitzhaltung im alten China, Stühle kamen erst viel später. Als Bestandteil findest du 女 in vielen Wörtern rund um Frauen und Familie: 妈, 姐, 妹, 奶, 她 und in 好.
+    geschichte: |
+      Das Pronomen 她 *sie* ist jung. Bis ins 20. Jahrhundert schrieb man für er und sie gleichermaßen 他. Der Linguist 刘半农 schlug um 1920 vor, für Frauen 女 statt 亻 zu verwenden. Nach heftigen Debatten setzte sich 她 durch.
+    heute: |
+      In der Anrede ist 女士 *Frau/Dame* höflich, 美女 *schöne Frau* hört man heute als lockere Anrede für junge Frauen, etwa im Geschäft. 女朋友 ist die Freundin, und 女生 sagt man für Mädchen und junge Frauen, auch an der Uni.
+    gruppen:
+      - t: "Personen"
+        w:
+          - [女儿, "Tochter"]
+          - [女人, "Frau"]
+          - [女士, "Dame, Frau (Anrede)"]
+          - [女生, "Mädchen, Studentin"]
+          - [女朋友, "Freundin (Beziehung)"]
+        b:
+          - [各位女士们、先生们，晚上好！, "Meine Damen und Herren, guten Abend!"]
+      - t: "女 als Bestandteil"
+        x: "Diese Zeichen haben 女 links: Familie und Frauen."
+        w:
+          - [妈妈, "Mama"]
+          - [姐姐, "ältere Schwester"]
+          - [妹妹, "jüngere Schwester"]
+          - [奶奶, "Oma (väterlicherseits)"]
+        b:
+          - [我姐姐比我大三岁。, "Meine ältere Schwester ist drei Jahre älter als ich."]
+
+  - z: 儿
+    py: ér
+    grund: "Kind, Sohn; Er-Endung"
+    teile: "Langform 兒: Kopf mit offener Fontanelle + Beine"
+    bild: |
+      Die Langform 兒 zeigt ein Kleinkind: oben der Kopf mit der noch offenen Fontanelle, unten die Beine. Die Kurzform behält nur die Beine. 儿 heißt *Kind* (儿童, 儿子) und *Sohn*.
+    geschichte: |
+      In Peking hängt man vielen Wörtern ein r an: 一点儿 yìdiǎnr, 玩儿 wánr, 哪儿 nǎr. Dieses 儿化 kommt aus dem Dialekt der Hauptstadt und klingt für viele Chinesen sofort nach Peking, so wie das rollende R nach Bayern klingt.
+    heute: |
+      Im Süden und in Taiwan sagt man statt 哪儿 lieber 哪里, statt 一点儿 einfach 一点. Beides ist richtig. Im Lehrbuch und im HSK begegnet dir die Form mit 儿 häufig, in Gesprächen mit Leuten aus Shanghai oder Guangzhou eher die ohne.
+    merke: "Als Endung bildet 儿 keine eigene Silbe: 一会儿 = yíhuìr, gesprochen etwa „ji-chuer“."
+    gruppen:
+      - t: "Kinder"
+        w:
+          - [儿子, "Sohn"]
+          - [女儿, "Tochter"]
+          - [儿童, "Kind (formell)"]
+          - [幼儿园, "Kindergarten"]
+        b:
+          - [我女儿在幼儿园。, "Meine Tochter ist im Kindergarten."]
+      - t: "Pekinger Er-Endung"
+        w:
+          - [一会儿, "einen Moment"]
+          - [一点儿, "ein bisschen"]
+          - [哪儿, "wo"]
+          - [玩儿, "spielen, Spaß haben"]
+          - [这儿, "hier"]
+        b:
+          - [你等一会儿，我马上来。, "Warte einen Moment, ich komme gleich."]
+
+  - z: 家
+    py: jiā
+    grund: "Zuhause, Familie"
+    teile: "宀 (Dach) + 豕 (Schwein)"
+    bild: |
+      Unter einem Dach steht ein Schwein. In alten Bauernhäusern lebten die Schweine direkt im oder unter dem Haus, sie waren der wertvollste Besitz der Familie. Wo das Schwein wohnt, ist also das *Zuhause*.
+      家 ist außerdem eine Nachsilbe für Experten: 专家 *Fachmann*, 画家 *Maler*, 作家 *Schriftsteller*. Wer ein Fach „zu Hause“ beherrscht, ist ein 家.
+    geschichte: |
+      Im konfuzianischen Denken ist der Staat eine große Familie: 国家, wörtlich *Land-Familie*. Der Kaiser galt als Vater, die Untertanen als Kinder. Dieses Bild prägt das Wort für Staat bis heute.
+    heute: |
+      Zum Frühlingsfest reisen Hunderte Millionen Menschen nach Hause: 回家过年. Diese Reisewelle heißt 春运 und gilt als größte jährliche Wanderung von Menschen weltweit.
+    gruppen:
+      - t: "Familie und Zuhause"
+        w:
+          - [回家, "nach Hause gehen"]
+          - [家人, "Familienangehörige"]
+          - [家庭, "Familie, Haushalt"]
+          - [家乡, "Heimat(ort)"]
+          - [搬家, "umziehen"]
+        b:
+          - [今年春节我回家过年。, "Dieses Frühlingsfest fahre ich zum Feiern nach Hause."]
+      - t: "Gruppe und Staat"
+        w:
+          - [大家, "alle"]
+          - [国家, "Staat, Land"]
+        b:
+          - [大家好！, "Hallo zusammen!"]
+      - t: "Fachleute (-jia)"
+        w:
+          - [专家, "Experte"]
+          - [作家, "Schriftsteller"]
+          - [画家, "Maler"]
+        b:
+          - [他是一位有名的作家。, "Er ist ein bekannter Schriftsteller."]
+      - t: "Im Haushalt"
+        w:
+          - [家具, "Möbel"]
+          - [家务, "Hausarbeit"]
+          - [家电, "Haushaltsgeräte"]
+        b:
+          - [周末我们一起做家务。, "Am Wochenende machen wir zusammen Hausarbeit."]
+
+  - z: 友
+    py: yǒu
+    grund: "Freund"
+    teile: "又 + 又: zwei rechte Hände"
+    bild: |
+      Auf den Orakelknochen stehen zwei rechte Hände nebeneinander, beide in dieselbe Richtung: Zwei Menschen packen gemeinsam an. Wer dir hilft, ist dein *Freund*.
+    geschichte: |
+      Gleich der erste Abschnitt der 论语, der Gespräche des Konfuzius, enthält den Satz 有朋自远方来，不亦乐乎: *Wenn ein Freund aus der Ferne kommt, ist das nicht eine Freude?* Fast jeder in China kann ihn auswendig, er hängt in Hotels und Restaurants.
+    heute: |
+      Ein 好朋友 ist ein guter Freund. 男朋友 und 女朋友 bedeuten fest Freund und Freundin. In sozialen Medien heißen Kontakte 好友, und 网友 sind Leute, die man im Netz kennt.
+    gruppen:
+      - t: "Freunde"
+        w:
+          - [朋友, "Freund(in)"]
+          - [男朋友, "fester Freund"]
+          - [好友, "guter Freund; Kontakt (online)"]
+          - [网友, "Internetbekanntschaft, Netznutzer"]
+        b:
+          - [我们是十年的老朋友了。, "Wir sind seit zehn Jahren alte Freunde."]
+      - t: "Freundlich"
+        w:
+          - [友好, "freundlich"]
+          - [友谊, "Freundschaft"]
+        b:
+          - [这里的人对外国人很友好。, "Die Leute hier sind sehr freundlich zu Ausländern."]
+
+  - z: 亲
+    py: qīn
+    grund: "verwandt, nah; küssen"
+    teile: "Langform 親: 亲 (Laut) + 見 (sehen)"
+    bild: |
+      In der Langform 親 steht rechts 見, *sehen*: Verwandte sind die Menschen, die man regelmäßig sieht. Die Kurzform hat 見 weggelassen. 亲 heißt *eng verbunden, blutsverwandt*, als Verb auch *küssen*.
+    geschichte: |
+      Die Familie war im alten China streng geordnet. Für jede Art von Verwandten gibt es eigene Wörter, und 亲戚 sind alle Verwandten jenseits der Kernfamilie. Beim Frühlingsfest besucht man sie reihum: 走亲戚.
+    heute: |
+      Onlinehändler auf 淘宝 sprechen ihre Kunden mit 亲 an, etwa *Liebe/r*, sehr freundlich und etwas verkäuferisch. Diese Anrede ist so bekannt geworden, dass man sie scherzhaft auch unter Freunden benutzt.
+    gruppen:
+      - t: "Familie"
+        w:
+          - [父亲, "Vater"]
+          - [母亲, "Mutter"]
+          - [亲戚, "Verwandte"]
+          - [亲人, "Angehörige, nahe Verwandte"]
+        b:
+          - [春节的时候我们去看亲戚。, "Zum Frühlingsfest besuchen wir die Verwandten."]
+      - t: "Nah und persönlich"
+        w:
+          - [亲爱的, "Liebe(r), Schatz"]
+          - [亲切, "herzlich, liebenswürdig"]
+          - [亲自, "persönlich, selbst"]
+          - [亲眼, "mit eigenen Augen"]
+        b:
+          - [经理亲自来机场接我们。, "Der Manager hat uns persönlich vom Flughafen abgeholt."]
+
+  - z: 老
+    py: lǎo
+    grund: "alt; sehr; vertraut"
+    teile: "Bild eines alten Menschen mit langem Haar und Stock"
+    bild: |
+      Ein gebeugter alter Mensch mit langem Haar, der sich auf einen Stock stützt. Im Chinesischen ist *alt* nicht abwertend, sondern drückt Respekt und Vertrautheit aus.
+    geschichte: |
+      Alter bedeutete Erfahrung und Autorität. Deshalb steht 老 in 老师 (Lehrer) und in 老板 (Chef), auch wenn die Person jung ist. Der Philosoph 老子 heißt wörtlich *der alte Meister*.
+    heute: |
+      Vor dem Nachnamen zeigt 老 Vertrautheit: Kollegen nennen einen älteren Herrn Wang einfach 老王. 老外 ist der lockere Ausdruck für Ausländer, ebenso freundlich wie leicht frech. Und 老是 heißt *ständig*: 他老是迟到 *er kommt ständig zu spät*.
+    gruppen:
+      - t: "Alt und vertraut"
+        w:
+          - [老人, "alter Mensch"]
+          - [老朋友, "alter Freund"]
+          - [古老, "uralt"]
+          - [老家, "Heimatort"]
+        b:
+          - [我老家在南方。, "Meine Heimat ist im Süden."]
+      - t: "Respekt (unabhängig vom Alter)"
+        w:
+          - [老师, "Lehrer(in)"]
+          - [老板, "Chef, Inhaber"]
+          - [老百姓, "das einfache Volk"]
+          - [老外, "Ausländer (locker)"]
+        b:
+          - [老板，这个多少钱？, "Chef, was kostet das?"]
+      - t: "Tiere und Adverbien"
+        w:
+          - [老虎, "Tiger"]
+          - [老鼠, "Maus, Ratte"]
+          - [老是, "ständig, immer wieder"]
+          - [老实, "ehrlich, brav"]
+        b:
+          - [他老是忘记带钥匙。, "Er vergisst ständig, den Schlüssel mitzunehmen."]
+
+  - z: 师
+    py: shī
+    grund: "Lehrer, Meister"
+    teile: "Langform 師"
+    bild: |
+      Die Langform 師 bezeichnete ursprünglich eine Truppeneinheit: In der Zhou-Zeit war ein 师 ein Verband von 2500 Soldaten. Aus dem Anführer einer Truppe wurde der Lehrer und Meister, der andere anleitet.
+    geschichte: |
+      Der Gelehrte 韩愈 schrieb in der Tang-Zeit den berühmten Aufsatz 师说 über das Lehren. Darin heißt es, ein Lehrer sei jemand, der *den Weg weitergibt, Wissen vermittelt und Zweifel klärt*. In der Armee lebt die alte Bedeutung weiter: 师 ist bis heute eine Division.
+    heute: |
+      Mit 师傅 sprichst du Handwerker, Köche und Taxifahrer respektvoll an: 师傅，去火车站. Für Berufe mit Ausbildung hängt man 师 an: 律师 *Anwalt*, 工程师 *Ingenieur*, 设计师 *Designer*.
+    gruppen:
+      - t: "Lehrer"
+        w:
+          - [老师, "Lehrer(in)"]
+          - [教师, "Lehrkraft (Beruf)"]
+          - [师生, "Lehrer und Schüler"]
+        b:
+          - [王老师教我们汉语。, "Lehrerin Wang unterrichtet uns Chinesisch."]
+      - t: "Berufe (-shi)"
+        w:
+          - [师傅, "Meister; Anrede für Fahrer, Handwerker"]
+          - [律师, "Rechtsanwalt"]
+          - [工程师, "Ingenieur"]
+          - [厨师, "Koch"]
+        b:
+          - [师傅，请在前面停一下。, "Fahrer, halten Sie bitte da vorne kurz an."]
+
+  - z: 主
+    py: zhǔ
+    grund: "Herr, Haupt-"
+    teile: "Bild einer Öllampe: 丶 ist die Flamme"
+    bild: |
+      Oben der Punkt ist eine Flamme, darunter der Lampenständer. Die Lampe stand in der Mitte des Raums, und wer das Licht hütete, war der Hausherr. Daraus wurde *Herr, Besitzer* und *das Wichtigste, Haupt-*. Für den Docht gibt es heute ein eigenes Zeichen mit Feuer: 炷.
+    geschichte: |
+      主 ist eine Lautkomponente in vielen Zeichen: 住 *wohnen*, 注 *gießen, achten auf*, 柱 *Säule*, 驻 *stationieren*. Alle werden zhù gelesen. Wenn du 主 in einem Zeichen siehst, ist zhu ein guter Tipp für die Aussprache.
+    heute: |
+      Der 主人 ist der Gastgeber. Wer eine gute Idee hat, hat einen 主意. Und 主播 sind Livestreamer: Der Handel per Livestream ist in China ein Milliardengeschäft.
+    gruppen:
+      - t: "Wichtigste, Haupt-"
+        w:
+          - [主要, "hauptsächlich, wichtigste"]
+          - [主意, "Idee, Einfall"]
+          - [主动, "von sich aus, aktiv"]
+          - [主题, "Thema"]
+        b:
+          - [这是个好主意！, "Das ist eine gute Idee!"]
+      - t: "Herr und Leitung"
+        w:
+          - [主人, "Gastgeber, Besitzer"]
+          - [主任, "Leiter(in), Vorsteher"]
+          - [主持, "moderieren, leiten"]
+          - [民主, "Demokratie"]
+        b:
+          - [她主动帮我搬家。, "Sie hat mir von sich aus beim Umzug geholfen."]
+
+  - z: 自
+    py: zì
+    grund: "selbst; von, aus"
+    teile: "Bild einer Nase"
+    bild: |
+      自 zeigt eine Nase von vorn. Wenn Chinesen „ich“ meinen, zeigen sie mit dem Finger auf die eigene Nase, nicht auf die Brust. So wurde aus der Nase *selbst*.
+    geschichte: |
+      Weil 自 seine Bedeutung *Nase* verlor, bekam die Nase ein neues Zeichen: 鼻 = 自 + 畀 (Lautgeber). Die alte Nase steckt also noch oben im neuen Zeichen.
+    heute: |
+      Typische Wörter der Gegenwart: 自拍 *Selfie*, 自助 *Selbstbedienung* (自助餐 ist ein Buffet), 自媒体 *Selbstmedien*, also Blogger und Influencer.
+    merke: "Zeig beim Sprechen von dir selbst ruhig auf deine Nase. In China wird das sofort verstanden."
+    gruppen:
+      - t: "Selbst"
+        w:
+          - [自己, "selbst"]
+          - [自信, "selbstbewusst"]
+          - [自由, "frei; Freiheit"]
+          - [自私, "egoistisch"]
+          - [自拍, "Selfie"]
+        b:
+          - [你要相信自己。, "Du musst an dich selbst glauben."]
+      - t: "Von allein, automatisch"
+        w:
+          - [自然, "Natur; natürlich"]
+          - [自动, "automatisch"]
+          - [自行车, "Fahrrad"]
+          - [自助餐, "Buffet"]
+        b:
+          - [我每天骑自行车上班。, "Ich fahre jeden Tag mit dem Fahrrad zur Arbeit."]
+      - t: "Herkunft: von, aus"
+        w:
+          - [来自, "kommen aus"]
+          - [自从, "seit"]
+        b:
+          - [我来自德国。, "Ich komme aus Deutschland."]

@@ -1,0 +1,394 @@
+thema: "Tun und Machen"
+thema_zh: 做事
+zeichen:
+  - z: 打
+    py: dǎ
+    grund: "schlagen; Allzweckverb"
+    teile: "扌 (Hand) + 丁 (Nagel, Laut)"
+    bild: |
+      Links die Hand 扌, rechts 丁, ursprünglich ein Nagel von oben und von der Seite. Eine Hand, die einen Nagel einschlägt: *schlagen*. 丁 dīng gibt zugleich den Laut, der sich zu dǎ verändert hat.
+    geschichte: |
+      Schon vor tausend Jahren beklagten Gelehrte, dass 打 für fast alles benutzt werde. Der Song-Gelehrte 欧阳修 sammelte Beispiele wie 打车, 打水 und 打伞 und wunderte sich, was das alles mit Schlagen zu tun habe. Seitdem ist 打 nur noch vielseitiger geworden.
+    heute: |
+      打 ist das Allzweckverb des Alltags: 打电话 *telefonieren*, 打车 *ein Taxi nehmen*, 打折 *Rabatt geben*, 打工 *jobben*, 打游戏 *zocken*. Und 打卡 heißt erst *stempeln*, im Netz aber *einen angesagten Ort besuchen und ein Foto posten*.
+    merke: "Wenn dir ein Verb fehlt: Probier 打. Oft passt es."
+    gruppen:
+      - t: "Schlagen und Spielen"
+        w:
+          - [打篮球, "Basketball spielen"]
+          - [打游戏, "Videospiele spielen"]
+          - [打架, "sich prügeln"]
+          - [打针, "eine Spritze geben/bekommen"]
+        b:
+          - [下课以后我们去打篮球。, "Nach dem Unterricht spielen wir Basketball."]
+      - t: "Kommunizieren"
+        w:
+          - [打电话, "telefonieren"]
+          - [打招呼, "grüßen"]
+          - [打听, "sich erkundigen"]
+          - [打扰, "stören"]
+        b:
+          - [不好意思，打扰一下。, "Entschuldigung, darf ich kurz stören?"]
+      - t: "Alltag"
+        w:
+          - [打车, "ein Taxi nehmen"]
+          - [打折, "Rabatt geben"]
+          - [打扫, "putzen, aufräumen"]
+          - [打工, "jobben"]
+          - [打卡, "stempeln; einen Ort besuchen und posten"]
+        b:
+          - [这件衣服打八折。, "Auf dieses Kleidungsstück gibt es 20 % Rabatt."]
+      - t: "Planen"
+        w:
+          - [打算, "vorhaben, planen"]
+          - [打扮, "sich zurechtmachen"]
+          - [打开, "öffnen"]
+        b:
+          - [你暑假打算去哪儿？, "Wo willst du in den Sommerferien hin?"]
+
+  - z: 发
+    py: fā
+    grund: "senden, ausgeben; entstehen"
+    teile: "Langform 發 (Bogen schießen) und 髮 (Haar)"
+    bild: |
+      In 發 steckt 弓, der Bogen: *abschießen, aussenden*. Bei der Schriftreform wurde 發 mit 髮 *Haar* zusammengelegt, beide heißen nun 发. Darum steht dasselbe Zeichen in 发短信 *SMS senden* und in 头发 *Haare*, dort aber im 4. Ton: fà.
+    geschichte: |
+      发 klingt fast wie 八 bā, *acht*. Deshalb gilt die 8 als Glückszahl: Sie verheißt 发财, *reich werden*. Die Olympischen Spiele in Peking begannen am 8.8.2008 um 8 Uhr 8 abends.
+    heute: |
+      Zum Neujahr wünscht man sich 恭喜发财 *viel Reichtum*. Im Alltag sendest du ständig etwas: 发微信, 发邮件, 发朋友圈 *in den Moments posten*. 发烧 heißt *Fieber haben*, und 发现 *entdecken*.
+    merke: "fā = senden, entstehen; fà = Haar (头发)."
+    gruppen:
+      - t: "Senden und Ausgeben"
+        w:
+          - [发短信, "SMS schicken"]
+          - [发邮件, "E-Mail schicken"]
+          - [发票, "Rechnung, Quittung"]
+          - [发言, "das Wort ergreifen"]
+        b:
+          - [我把照片发给你。, "Ich schicke dir die Fotos."]
+      - t: "Entstehen und Entdecken"
+        w:
+          - [发现, "entdecken"]
+          - [发生, "geschehen"]
+          - [发展, "entwickeln"]
+          - [发明, "erfinden"]
+        b:
+          - [昨天这里发生了什么事？, "Was ist hier gestern passiert?"]
+      - t: "Körper und Gefühl"
+        w:
+          - [发烧, "Fieber haben"]
+          - [发火, "wütend werden"]
+          - [头发, "Haare", "fà"]
+          - [理发, "Haare schneiden", "fà"]
+        b:
+          - [孩子发烧了，我得带他去医院。, "Das Kind hat Fieber, ich muss mit ihm ins Krankenhaus."]
+      - t: "Aufbruch und Reichtum"
+        w:
+          - [出发, "aufbrechen"]
+          - [发财, "reich werden"]
+          - [恭喜发财, "Viel Reichtum! (Neujahrsgruß)"]
+        b:
+          - [新年快乐，恭喜发财！, "Frohes neues Jahr und viel Reichtum!"]
+
+  - z: 动
+    py: dòng
+    grund: "sich bewegen"
+    teile: "Langform 動: 重 (Laut) + 力 (Kraft)"
+    bild: |
+      In 動 gibt 重 den Laut, rechts steht 力, die *Kraft*. Wer Kraft einsetzt, bewegt etwas. Die Kurzform 动 ersetzt 重 durch das einfache 云.
+    geschichte: |
+      力 ist ursprünglich ein Pflug: das Werkzeug, mit dem man Kraft aufwendet. Es steht in vielen Zeichen für Anstrengung: 加 hinzufügen, 办 erledigen, 努力 sich anstrengen, 男 Mann (Kraft auf dem Feld).
+    heute: |
+      Im Alltag geht es um Bewegung: 运动 *Sport*, 动物 *Tier* (*das Bewegte*), 动画片 *Zeichentrickfilm*. Und gerührt ist man, wenn das Herz sich bewegt: 感动.
+    gruppen:
+      - t: "Bewegung und Sport"
+        w:
+          - [运动, "Sport; sich bewegen"]
+          - [活动, "Aktivität, Veranstaltung"]
+          - [动作, "Bewegung, Handlung"]
+          - [行动, "handeln"]
+        b:
+          - [你喜欢什么运动？, "Welchen Sport magst du?"]
+      - t: "Lebewesen und Bilder"
+        w:
+          - [动物, "Tier"]
+          - [动物园, "Zoo"]
+          - [动画片, "Zeichentrickfilm"]
+        b:
+          - [孩子们最喜欢去动物园。, "Die Kinder gehen am liebsten in den Zoo."]
+      - t: "Das Herz bewegt sich"
+        w:
+          - [感动, "gerührt sein"]
+          - [激动, "aufgeregt sein"]
+          - [主动, "von sich aus"]
+          - [自动, "automatisch"]
+        b:
+          - [这个电影让我很感动。, "Dieser Film hat mich sehr berührt."]
+      - t: "动 hinter dem Verb"
+        w:
+          - [拿不动, "zu schwer zum Tragen"]
+          - [走不动, "nicht mehr laufen können"]
+        b:
+          - [箱子太重了，我拿不动。, "Der Koffer ist zu schwer, ich kann ihn nicht tragen."]
+
+  - z: 作
+    py: zuò
+    grund: "machen, schaffen"
+    teile: "亻 (Mensch) + 乍 (Laut)"
+    bild: |
+      Der Mensch 亻 und 乍 als Lautgeber: Ein Mensch, der etwas *macht, schafft*. Ohne 亻 war 乍 ursprünglich schon das Wort für *machen*; der Mensch kam später dazu.
+    geschichte: |
+      作 und 做 klingen gleich und bedeuten fast dasselbe. Als Faustregel: 作 steht in festen, eher abstrakten Wörtern (工作, 作业, 作家), 做 in konkreten Tätigkeiten (做饭, 做菜, 做作业). Selbst Muttersprachler schlagen hier manchmal nach.
+    heute: |
+      工作 ist *Arbeit*, 作业 die *Hausaufgabe*, 作品 ein *Werk*. Und wenn sich jemand affig benimmt, sagt man im Netz 作 oder 作精: *Drama-Queen*.
+    merke: "作 in festen Wörtern, 做 bei konkreten Tätigkeiten: 做饭, 做作业."
+    gruppen:
+      - t: "Arbeit"
+        w:
+          - [工作, "Arbeit; arbeiten"]
+          - [合作, "zusammenarbeiten"]
+          - [作业, "Hausaufgabe"]
+        b:
+          - [你在哪儿工作？, "Wo arbeitest du?"]
+      - t: "Werke und Urheber"
+        w:
+          - [作家, "Schriftsteller"]
+          - [作者, "Autor"]
+          - [作品, "Werk"]
+          - [作文, "Aufsatz"]
+        b:
+          - [这本书的作者是谁？, "Wer ist der Autor dieses Buches?"]
+      - t: "Wirkung und Rolle"
+        w:
+          - [作用, "Wirkung"]
+          - [作为, "als (in der Rolle von)"]
+          - [动作, "Bewegung, Handlung"]
+        b:
+          - [这个药没有什么作用。, "Diese Medizin wirkt nicht wirklich."]
+
+  - z: 用
+    py: yòng
+    grund: "benutzen, gebrauchen"
+    teile: "vermutlich Bild eines Eimers oder Gefäßes"
+    bild: |
+      Die Herkunft ist umstritten. Eine verbreitete Deutung sieht in der alten Form einen Holzeimer mit Henkel: ein Gefäß, das man täglich *benutzt*. Heute ist 用 das Grundwort für *verwenden*.
+    geschichte: |
+      Eine berühmte Formel des 19. Jahrhunderts lautet 中学为体，西学为用: *chinesisches Wissen als Grundlage, westliches Wissen zum Gebrauch*. Damit wollte man westliche Technik übernehmen, ohne die eigene Kultur aufzugeben.
+    heute: |
+      用 hörst du ständig: 用筷子 *mit Stäbchen*, 不用 *nicht nötig*, 没用 *nutzlos*. 用户 ist der *Nutzer*, etwa einer App. Und 信用卡 ist die *Kreditkarte*: die *Vertrauens-Gebrauchs-Karte*.
+    gruppen:
+      - t: "Benutzen"
+        w:
+          - [使用, "benutzen, verwenden"]
+          - [利用, "ausnutzen, nutzen"]
+          - [用户, "Nutzer"]
+          - [信用卡, "Kreditkarte"]
+        b:
+          - [这里可以用信用卡吗？, "Kann man hier mit Kreditkarte zahlen?"]
+      - t: "Nützlich oder nicht"
+        w:
+          - [有用, "nützlich"]
+          - [没用, "nutzlos"]
+          - [不用, "nicht nötig"]
+          - [实用, "praktisch"]
+        b:
+          - [不用谢！, "Keine Ursache!"]
+      - t: "Kosten und Wirkung"
+        w:
+          - [费用, "Kosten"]
+          - [作用, "Wirkung"]
+          - [日用品, "Dinge des täglichen Bedarfs"]
+        b:
+          - [旅行的费用一共多少？, "Wie viel kostet die Reise insgesamt?"]
+
+  - z: 办
+    py: bàn
+    grund: "erledigen, machen"
+    teile: "Langform 辦: 力 (Kraft) zwischen zwei 辛"
+    bild: |
+      In 辦 steht die Kraft 力 zwischen zwei 辛, einem Zeichen für Mühe. Wer sich mitten in Schwierigkeiten mit Kraft einsetzt, *erledigt* etwas. Die Kurzform 办 behält 力 und ersetzt die beiden 辛 durch zwei Punkte.
+    geschichte: |
+      Eng verwandt ist 辨 *unterscheiden* (mit Messer) und 辩 *debattieren* (mit Rede). Alle drei teilen das Gerüst der zwei 辛 und den Laut biàn/bàn.
+    heute: |
+      怎么办？ *Was tun?* ist eine der häufigsten Fragen überhaupt. In Ämtern 办 man alles: 办签证 *ein Visum beantragen*, 办手续 *Formalitäten erledigen*. Das Büro heißt 办公室.
+    gruppen:
+      - t: "Erledigen"
+        w:
+          - [办法, "Methode, Ausweg"]
+          - [怎么办, "was tun?"]
+          - [办理, "erledigen, bearbeiten"]
+          - [办签证, "ein Visum beantragen"]
+        b:
+          - [我的护照丢了，怎么办？, "Mein Pass ist weg, was soll ich tun?"]
+      - t: "Büro und Veranstaltung"
+        w:
+          - [办公室, "Büro"]
+          - [举办, "veranstalten"]
+          - [主办, "ausrichten"]
+        b:
+          - [下个月学校举办运动会。, "Nächsten Monat veranstaltet die Schule ein Sportfest."]
+
+  - z: 工
+    py: gōng
+    grund: "Arbeit, Handwerk"
+    teile: "Bild eines Werkzeugs (Winkelmaß oder Stampfer)"
+    bild: |
+      工 zeigt ein Werkzeug, wahrscheinlich ein Winkelmaß oder einen Stampfer zum Verdichten von Erde. Wer es benutzt, *arbeitet*. Als Bestandteil steht 工 für Arbeit und Können: 功 Verdienst, 红 rot (Laut), 空 leer (Laut).
+    geschichte: |
+      Die alte Gesellschaft kannte vier Stände: 士农工商, *Gelehrte, Bauern, Handwerker, Händler*. Handwerker standen an dritter Stelle, Händler an letzter, ganz anders als heute, wo 工程师 und Unternehmer hoch angesehen sind.
+    heute: |
+      Der *Arbeiter* heißt 工人, die Fabrik 工厂. Studenten jobben, sie 打工. Und 工资 ist das *Gehalt*, das am Monatsende hoffentlich nicht gleich wieder weg ist.
+    gruppen:
+      - t: "Arbeit"
+        w:
+          - [工作, "Arbeit; arbeiten"]
+          - [工资, "Lohn, Gehalt"]
+          - [打工, "jobben"]
+          - [员工, "Mitarbeiter"]
+        b:
+          - [他在一家公司打工。, "Er jobbt in einer Firma."]
+      - t: "Industrie und Technik"
+        w:
+          - [工人, "Arbeiter"]
+          - [工厂, "Fabrik"]
+          - [工业, "Industrie"]
+          - [工程师, "Ingenieur"]
+          - [工具, "Werkzeug"]
+        b:
+          - [我爸爸是一名工程师。, "Mein Vater ist Ingenieur."]
+      - t: "Handarbeit"
+        w:
+          - [手工, "Handarbeit; handgemacht"]
+          - [人工, "künstlich; Arbeitskraft"]
+        b:
+          - [这个杯子是手工做的。, "Dieser Becher ist handgemacht."]
+
+  - z: 成
+    py: chéng
+    grund: "werden; vollenden"
+    teile: "Axt 戊 + 丁 (Laut)"
+    bild: |
+      Die alte Form zeigt eine Axt mit 丁 als Lautgeber. Die Waffe stand für eine abgeschlossene Eroberung: *vollenden, zustande bringen*. Daraus wurde *werden*.
+    geschichte: |
+      Mit 成 beginnt das Wort für die festen Redewendungen der Schriftsprache: 成语, *fertige Wörter*. Meist vier Zeichen lang, oft mit einer Geschichte aus alten Büchern, etwa 画蛇添足, *der Schlange Füße malen*: etwas Unnötiges hinzufügen und es damit verderben.
+    heute: |
+      成功 ist der *Erfolg*, 成绩 die *Note*, die Schüler und Eltern nervös macht. 成 heißt auch *in Ordnung*: 成！ *geht klar!*. Und 八成 bedeutet *zu 80 %*, also *höchstwahrscheinlich*.
+    gruppen:
+      - t: "Vollenden"
+        w:
+          - [完成, "fertigstellen"]
+          - [成功, "Erfolg; gelingen"]
+          - [成绩, "Leistung, Note"]
+          - [成果, "Ergebnis"]
+        b:
+          - [我终于完成作业了。, "Ich bin endlich mit den Hausaufgaben fertig."]
+      - t: "Werden"
+        w:
+          - [成为, "werden"]
+          - [变成, "sich verwandeln in"]
+          - [成长, "heranwachsen"]
+          - [成熟, "reif"]
+        b:
+          - [她想成为一名医生。, "Sie möchte Ärztin werden."]
+      - t: "Teile und Anteile"
+        w:
+          - [成语, "Redewendung (Chengyu)"]
+          - [组成, "bilden, bestehen aus"]
+          - [八成, "höchstwahrscheinlich"]
+          - [赞成, "zustimmen"]
+        b:
+          - [我赞成你的看法。, "Ich stimme deiner Meinung zu."]
+
+  - z: 加
+    py: jiā
+    grund: "hinzufügen, plus"
+    teile: "力 (Kraft) + 口 (Mund)"
+    bild: |
+      力, die Kraft, und 口, der Mund: Worte, die zusätzlich Kraft geben. Ursprünglich hieß 加 *noch etwas draufsetzen*, oft im negativen Sinn: übertreiben. Heute ist es *hinzufügen*, in der Mathematik *plus*: 一加一等于二.
+    geschichte: |
+      加油 heißt wörtlich *Öl nachgießen*. Woher der Anfeuerungsruf kommt, ist nicht sicher; eine Erklärung führt ihn auf das Nachfüllen von Lampenöl zurück, eine andere auf das Auftanken von Motoren. Im Englischen Hongkongs wurde daraus *add oil*, das 2018 sogar ins Oxford English Dictionary aufgenommen wurde.
+    heute: |
+      加油！ hörst du bei jedem Wettkampf und vor jeder Prüfung: *Gib alles! Du schaffst das!*. 加班 sind die gefürchteten Überstunden. Und 加微信 heißt *auf WeChat hinzufügen*, der übliche Weg, Kontakte auszutauschen.
+    gruppen:
+      - t: "Hinzufügen"
+        w:
+          - [增加, "zunehmen, erhöhen"]
+          - [参加, "teilnehmen"]
+          - [加微信, "auf WeChat hinzufügen"]
+          - [更加, "noch mehr"]
+        b:
+          - [我们加个微信吧。, "Lass uns auf WeChat verbinden."]
+      - t: "Mehr Einsatz"
+        w:
+          - [加油, "Gib alles!; tanken"]
+          - [加班, "Überstunden machen"]
+          - [加油站, "Tankstelle"]
+        b:
+          - [明天考试，加油！, "Morgen ist die Prüfung, viel Erfolg!"]
+
+  - z: 放
+    py: fàng
+    grund: "loslassen; hinstellen"
+    teile: "方 (Laut) + 攵 (Hand mit Stock)"
+    bild: |
+      Rechts 攵, eine Hand mit einem Stock oder einer Rute, links 方 als Lautgeber. Ursprünglich hieß 放 *vertreiben, verbannen*: jemanden mit dem Stock fortschicken. Daraus wurde *loslassen, freilassen* und *hinstellen*.
+    geschichte: |
+      攵 steht in vielen Zeichen für Handlungen mit Nachdruck: 教 lehren, 收 einsammeln, 改 ändern, 败 besiegen. Es zeigt eine Hand, die zuschlägt oder antreibt.
+    heute: |
+      放假 heißt *Ferien haben*: Die Schule *lässt los*. 放心 *beruhigt sein*: das Herz loslassen. Und 放 ist das Verb im 把-Satz: 把书放在桌子上 *das Buch auf den Tisch legen*.
+    gruppen:
+      - t: "Hinstellen und Hinlegen"
+        w:
+          - [放在, "legen/stellen auf"]
+          - [放好, "ordentlich hinlegen"]
+          - [放盐, "Salz hinzugeben"]
+        b:
+          - [你把钥匙放在哪儿了？, "Wo hast du den Schlüssel hingelegt?"]
+      - t: "Loslassen und Freigeben"
+        w:
+          - [放假, "Ferien haben"]
+          - [放心, "beruhigt sein"]
+          - [放松, "entspannen"]
+          - [放弃, "aufgeben"]
+          - [开放, "offen; sich öffnen"]
+        b:
+          - [别放弃，你一定能学好。, "Gib nicht auf, du schaffst das bestimmt."]
+      - t: "Abspielen"
+        w:
+          - [播放, "abspielen, senden"]
+          - [放音乐, "Musik anmachen"]
+        b:
+          - [放点儿音乐吧。, "Mach ein bisschen Musik an."]
+
+  - z: 提
+    py: tí
+    grund: "hochheben, tragen; erwähnen"
+    teile: "扌 (Hand) + 是 (Laut)"
+    bild: |
+      Links die Hand 扌, rechts 是 als Lautgeber. 提 heißt *etwas am Griff hochheben und tragen*, wie eine Tasche oder einen Eimer. Daraus wurde *zur Sprache bringen*: ein Thema hochheben.
+    geschichte: |
+      In der Kalligrafie heißt der kurze Aufwärtsstrich, etwa links unten in 打 oder 地{dì}, ebenfalls 提: die Bewegung, mit der der Pinsel nach oben gezogen wird.
+    heute: |
+      提高 *verbessern* ist das Lieblingswort jeder Lernplattform: 提高汉语水平. 提前 ist *vorher, früher*, 提醒 *erinnern, hinweisen*. Und 别提了！ heißt *frag lieber nicht!*.
+    gruppen:
+      - t: "Hochheben"
+        w:
+          - [提高, "verbessern, erhöhen"]
+          - [提包, "Handtasche"]
+          - [提起, "hochheben; erwähnen"]
+        b:
+          - [我想提高我的口语水平。, "Ich möchte mein gesprochenes Chinesisch verbessern."]
+      - t: "Zur Sprache bringen"
+        w:
+          - [提问, "Fragen stellen"]
+          - [提醒, "erinnern, hinweisen"]
+          - [提出, "vorbringen"]
+          - [别提了, "frag lieber nicht"]
+        b:
+          - [请提醒我明天带护照。, "Erinnere mich bitte daran, morgen den Pass mitzunehmen."]
+      - t: "Vorher"
+        w:
+          - [提前, "vorher, früher"]
+          - [提供, "anbieten, bereitstellen"]
+        b:
+          - [我们提前十分钟到吧。, "Lass uns zehn Minuten früher da sein."]

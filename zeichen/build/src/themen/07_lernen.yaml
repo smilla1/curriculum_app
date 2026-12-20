@@ -1,0 +1,221 @@
+thema: "Lernen und Schrift"
+thema_zh: 学习
+zeichen:
+  - z: 学
+    py: xué
+    grund: "lernen"
+    teile: "Langform 學: zwei Hände + 爻 (Knoten, Zählstäbe) über einem Dach mit 子 (Kind)"
+    bild: |
+      In der Langform 學 halten oben zwei Hände 爻, gekreuzte Stäbchen oder Knoten, mit denen man zählte und rechnete. Darunter ein Dach und ein Kind 子: ein Kind im Haus, dem jemand das Zählen beibringt. Die Kurzform 学 hat die Hände und Stäbchen zu drei Strichen verkürzt.
+    geschichte: |
+      学 und 教 *lehren* sind eng verwandt und hatten ursprünglich dasselbe Bildelement. Lernen und Lehren galten als zwei Seiten einer Sache: 教学相长, *Lehren und Lernen fördern einander*.
+    heute: |
+      学 bildet Schulen und Fächer: 小学 Grundschule, 中学 Mittelschule, 大学 Universität, 数学 Mathematik, 科学 Wissenschaft. Wer etwas sehr gut kann, ist ein 学霸, *Lern-Tyrann*: ein Streber im besten Sinne.
+    gruppen:
+      - t: "Lernen"
+        w:
+          - [学习, "lernen"]
+          - [学生, "Schüler, Student"]
+          - [同学, "Mitschüler"]
+          - [留学, "im Ausland studieren"]
+        b:
+          - [我想去中国留学。, "Ich möchte in China studieren."]
+      - t: "Schulen"
+        w:
+          - [学校, "Schule"]
+          - [小学, "Grundschule"]
+          - [中学, "Mittelschule"]
+          - [大学, "Universität"]
+          - [学期, "Semester"]
+        b:
+          - [我女儿今年上小学。, "Meine Tochter kommt dieses Jahr in die Grundschule."]
+      - t: "Fächer und Wissen"
+        w:
+          - [数学, "Mathematik"]
+          - [科学, "Wissenschaft"]
+          - [文学, "Literatur"]
+          - [学问, "Gelehrsamkeit"]
+        b:
+          - [我数学一直不太好。, "In Mathe war ich nie besonders gut."]
+
+  - z: 习
+    py: xí
+    grund: "üben"
+    teile: "Langform 習: 羽 (Flügel) + 白"
+    bild: |
+      Die Langform 習 zeigt oben zwei Flügel 羽. Das älteste Wörterbuch erklärt: 習，数飞也, *üben heißt, immer wieder zu fliegen*. Ein junger Vogel schlägt so oft mit den Flügeln, bis er fliegen kann. Die Kurzform 习 behält nur einen halben Flügel.
+    geschichte: |
+      Gleich der erste Satz der 论语 handelt davon: 学而时习之, *lernen und es zur rechten Zeit wiederholen*. Lernen allein reicht nicht, erst die Übung macht es zum eigenen Können.
+    heute: |
+      学习 verbindet beides: *lernen und üben*. 复习 heißt *wiederholen*, 预习 *vorbereiten*, und 习惯 ist eine *Gewohnheit*: das, was durch Übung selbstverständlich wurde.
+    gruppen:
+      - t: "Üben"
+        w:
+          - [学习, "lernen"]
+          - [练习, "üben; Übung"]
+          - [复习, "wiederholen"]
+          - [预习, "vorbereiten (Lektion)"]
+        b:
+          - [考试以前要好好复习。, "Vor der Prüfung muss man gut wiederholen."]
+      - t: "Gewohnheit und Praxis"
+        w:
+          - [习惯, "Gewohnheit; sich gewöhnen"]
+          - [实习, "Praktikum"]
+        b:
+          - [我已经习惯吃辣的了。, "Ich habe mich schon an scharfes Essen gewöhnt."]
+
+  - z: 字
+    py: zì
+    grund: "Schriftzeichen"
+    teile: "宀 (Dach) + 子 (Kind)"
+    bild: |
+      Ein Kind 子 unter einem Dach 宀. Ursprünglich hieß 字 *ein Kind gebären und aufziehen*. Übertragen auf die Schrift: Aus einfachen Bildzeichen wurden durch Zusammensetzen neue Zeichen *geboren*. So wurde 字 zum Wort für *Schriftzeichen*.
+    geschichte: |
+      Das erste große Zeichenlexikon, das 说文解字 (um 100 n. Chr.), unterscheidet 文, einfache Bildzeichen wie 人 oder 木, und 字, daraus zusammengesetzte wie 休 (Mensch an Baum = ruhen). Es erklärt rund 9000 Zeichen nach ihrem Aufbau.
+    heute: |
+      Ein Zeichenlexikon heißt 字典, ein Wörterbuch 词典. 名字 ist der *Name*, und 汉字 sind die *chinesischen Zeichen*. Wer schön schreibt, hat 一手好字, *eine gute Handschrift*.
+    gruppen:
+      - t: "Zeichen und Schrift"
+        w:
+          - [汉字, "chinesische Schriftzeichen"]
+          - [写字, "schreiben"]
+          - [字典, "Zeichenlexikon"]
+          - [数字, "Zahl, Ziffer; digital"]
+          - [字幕, "Untertitel"]
+        b:
+          - [你会写多少个汉字？, "Wie viele Zeichen kannst du schreiben?"]
+      - t: "Namen"
+        w:
+          - [名字, "Name"]
+          - [签字, "unterschreiben"]
+        b:
+          - [请在这儿签字。, "Bitte hier unterschreiben."]
+
+  - z: 文
+    py: wén
+    grund: "Schrift, Kultur"
+    teile: "Bild eines Menschen mit Tätowierung auf der Brust"
+    bild: |
+      Die alte Form zeigt einen stehenden Menschen von vorn, auf der Brust ein Muster: eine Tätowierung. Aus *Muster, Zeichnung* wurde *Schrift* und schließlich *Kultur, Bildung*. Das Gegenteil von 文 ist 武, das Militärische.
+    geschichte: |
+      文 und 武, *zivil und militärisch*, sind ein altes Gegensatzpaar. Kaiser wurden als 文 oder 武 gerühmt, und ein Ideal war, beides zu beherrschen: 文武双全.
+    heute: |
+      文 steht für Sprachen in ihrer geschriebenen Form: 中文 Chinesisch, 英文 Englisch, 德文 Deutsch. 文化 ist *Kultur*, 文件 eine *Datei* oder ein *Dokument*, und 文明 heißt *zivilisiert*: Auf Plakaten liest du 文明出行 *benimm dich unterwegs*.
+    gruppen:
+      - t: "Sprachen und Texte"
+        w:
+          - [中文, "Chinesisch"]
+          - [英文, "Englisch"]
+          - [文章, "Artikel, Aufsatz"]
+          - [作文, "Aufsatz"]
+          - [论文, "Abschlussarbeit"]
+        b:
+          - [这篇文章写得很好。, "Dieser Artikel ist sehr gut geschrieben."]
+      - t: "Kultur"
+        w:
+          - [文化, "Kultur"]
+          - [文学, "Literatur"]
+          - [文明, "Zivilisation; zivilisiert"]
+        b:
+          - [我对中国文化很感兴趣。, "Ich interessiere mich sehr für chinesische Kultur."]
+      - t: "Büro"
+        w:
+          - [文件, "Datei, Dokument"]
+          - [文具, "Schreibwaren"]
+        b:
+          - [请把文件发到我的邮箱。, "Schick die Datei bitte an meine E-Mail-Adresse."]
+
+  - z: 书
+    py: shū
+    grund: "Buch; schreiben"
+    teile: "Langform 書: 聿 (Hand mit Pinsel) + 曰"
+    bild: |
+      In der Langform 書 hält oben eine Hand einen Pinsel 聿, darunter steht 曰, ein Mund, der spricht. Was gesprochen wird, schreibt der Pinsel auf: *schreiben*, dann *Buch*. Die Kurzform 书 stammt aus der Schreibschrift.
+    geschichte: |
+      Die chinesische Kalligrafie heißt 书法, *die Methode des Schreibens*. Sie gilt neben Malerei, Dichtung und Musik als höchste Kunst. Der berühmteste Kalligraf ist 王羲之 aus dem 4. Jahrhundert.
+    heute: |
+      书 brauchst du im Alltag ständig: 看书 *lesen*, 书店 *Buchhandlung*, 图书馆 *Bibliothek*. Eine 秘书 ist eine *Sekretärin*, und 书包 die Schultasche.
+    gruppen:
+      - t: "Bücher"
+        w:
+          - [看书, "lesen"]
+          - [书店, "Buchhandlung"]
+          - [图书馆, "Bibliothek"]
+          - [书包, "Schultasche"]
+          - [书架, "Bücherregal"]
+        b:
+          - [我周末常常去图书馆看书。, "Am Wochenende gehe ich oft in die Bibliothek zum Lesen."]
+      - t: "Schreiben"
+        w:
+          - [书法, "Kalligrafie"]
+          - [秘书, "Sekretär(in)"]
+          - [证书, "Zeugnis, Zertifikat"]
+        b:
+          - [她在学中国书法。, "Sie lernt chinesische Kalligrafie."]
+
+  - z: 教
+    py: jiāo
+    grund: "lehren, unterrichten"
+    teile: "孝 (Kind und Zählstäbe) + 攵 (Hand mit Stock)"
+    bild: |
+      Links ein Kind 子 mit Zählstäbchen darüber, rechts 攵, eine Hand mit einem Stock. Die Lehrerhand mit der Rute: So wurde im alten China unterrichtet. 教 heißt *lehren*.
+    geschichte: |
+      Als Verb liest man jiāo (教汉语 *Chinesisch unterrichten*), in Wörtern meist jiào: 教育 *Bildung*, 教室 *Klassenzimmer*, 宗教 *Religion*. Konfuzius gilt als erster Lehrer Chinas, der Schüler unabhängig von ihrer Herkunft aufnahm: 有教无类, *Unterricht ohne Unterschied der Klassen*.
+    heute: |
+      Der Lehrertag ist am 10. September, der 教师节: Schüler schenken ihren Lehrern Blumen und Karten. 教练 ist der *Trainer*, und 请教 heißt höflich *um Rat fragen*.
+    merke: "jiāo als Verb (教我), jiào in Wörtern (教室, 教育)."
+    gruppen:
+      - t: "Unterrichten"
+        w:
+          - [教书, "unterrichten (als Beruf)"]
+          - [请教, "um Rat fragen"]
+          - [教练, "Trainer"]
+        b:
+          - [王老师教我们汉语。, "Lehrerin Wang unterrichtet uns Chinesisch."]
+      - t: "Schule und Bildung"
+        w:
+          - [教室, "Klassenzimmer"]
+          - [教育, "Bildung, Erziehung"]
+          - [教授, "Professor"]
+          - [教材, "Lehrmaterial"]
+        b:
+          - [我们的教室在三楼。, "Unser Klassenzimmer ist im zweiten Stock."]
+      - t: "Lehre und Glaube"
+        w:
+          - [宗教, "Religion"]
+          - [教训, "Lektion, Lehre"]
+        b:
+          - [这次的错误是一个教训。, "Dieser Fehler war eine Lektion."]
+
+  - z: 问
+    py: wèn
+    grund: "fragen"
+    teile: "门 (Tür, Laut) + 口 (Mund)"
+    bild: |
+      Ein Mund 口 in einer Tür 门: Jemand steht an der Tür und *fragt* nach. 门 mén gibt zugleich den Laut, verwandt mit wèn. Dasselbe Prinzip hat 闻 *hören, riechen*: ein Ohr in der Tür.
+    geschichte: |
+      In der alten Höflichkeit war 问 auch *grüßen, sich nach dem Befinden erkundigen*. Daher kommt 问好 *grüßen lassen* und 问候 *Grüße*.
+    heute: |
+      Jede höfliche Frage beginnt mit 请问, *darf ich fragen*. 问题 ist die *Frage* und das *Problem*, und 没问题 ist das berühmte *kein Problem*. 访问 heißt *besuchen*, auch eine Webseite.
+    gruppen:
+      - t: "Fragen"
+        w:
+          - [请问, "Entschuldigung, darf ich fragen"]
+          - [问题, "Frage; Problem"]
+          - [没问题, "kein Problem"]
+          - [提问, "Fragen stellen"]
+        b:
+          - [请问，地铁站怎么走？, "Entschuldigung, wie komme ich zur U-Bahn?"]
+      - t: "Grüße und Besuche"
+        w:
+          - [问好, "grüßen lassen"]
+          - [问候, "Grüße; grüßen"]
+          - [访问, "besuchen"]
+        b:
+          - [替我向你父母问好。, "Grüß deine Eltern von mir."]
+      - t: "Wissen"
+        w:
+          - [学问, "Gelehrsamkeit"]
+          - [疑问, "Zweifel"]
+        b:
+          - [他是一个很有学问的人。, "Er ist ein sehr gebildeter Mensch."]

@@ -1,0 +1,445 @@
+thema: "Zeit, Maß und Größe"
+thema_zh: 时间和数量
+zeichen:
+  - z: 时
+    py: shí
+    grund: "Zeit, Stunde"
+    teile: "日 (Sonne) + 寸 (Laut); Langform 時: 日 + 寺"
+    bild: |
+      Die Sonne 日 links zeigt, worum es geht: Zeit misst man am Sonnenstand. In der Langform 時 steht rechts 寺 als Lautgeber, die Kurzform setzt nur dessen unteren Teil 寸 ein.
+    geschichte: |
+      Der alte Tag hatte zwölf Doppelstunden, die 时辰, benannt nach den zwölf Tierkreiszeichen. 子时 war die Stunde der Ratte, von 23 bis 1 Uhr. Daher stammt 小时, die *kleine Doppelstunde*: unsere heutige Stunde.
+    heute: |
+      Ohne 时 geht es nicht: 时间 *Zeit*, 时候 *Zeitpunkt*, 小时 *Stunde*. 准时 heißt *pünktlich*, und 时尚 ist die *Mode*, das, was gerade zeitgemäß ist.
+    gruppen:
+      - t: "Zeit"
+        w:
+          - [时间, "Zeit"]
+          - [时候, "Zeitpunkt"]
+          - [小时, "Stunde"]
+          - [同时, "gleichzeitig"]
+        b:
+          - [你有时间吗？, "Hast du Zeit?"]
+      - t: "Pünktlich und rechtzeitig"
+        w:
+          - [准时, "pünktlich"]
+          - [按时, "termingerecht"]
+          - [及时, "rechtzeitig"]
+          - [随时, "jederzeit"]
+        b:
+          - [有问题可以随时问我。, "Wenn du Fragen hast, kannst du mich jederzeit fragen."]
+      - t: "Zeiten und Epochen"
+        w:
+          - [平时, "normalerweise"]
+          - [当时, "damals"]
+          - [暂时, "vorläufig"]
+          - [时代, "Zeitalter"]
+          - [时尚, "Mode; modisch"]
+        b:
+          - [我平时七点起床。, "Normalerweise stehe ich um sieben auf."]
+
+  - z: 年
+    py: nián
+    grund: "Jahr"
+    teile: "Ein Mensch, der Getreide 禾 trägt"
+    bild: |
+      Auf den Orakelknochen trägt ein Mensch 人 ein Bündel Getreide 禾 auf dem Rücken: die *Ernte*. Weil man einmal im Jahr erntete, wurde daraus *Jahr*.
+    geschichte: |
+      Eine Legende erzählt von 年, einem Ungeheuer, das jedes Neujahr aus dem Meer kam und Menschen fraß. Es fürchtete sich vor Rot, Feuer und Lärm. Darum hängt man zum 过年 rote Spruchbänder auf und zündet Feuerwerk.
+    heute: |
+      Neujahr heißt 新年, das Frühlingsfest 春节. Wer jung ist, ist 年轻, *leicht an Jahren*. Und 年级 ist die *Klassenstufe*: 我上三年级 *ich bin in der dritten Klasse*.
+    gruppen:
+      - t: "Jahre"
+        w:
+          - [今年, "dieses Jahr"]
+          - [去年, "letztes Jahr"]
+          - [明年, "nächstes Jahr"]
+          - [每年, "jedes Jahr"]
+        b:
+          - [明年我想去中国旅行。, "Nächstes Jahr möchte ich durch China reisen."]
+      - t: "Alter"
+        w:
+          - [年轻, "jung"]
+          - [年龄, "Alter"]
+          - [年纪, "Alter (Person)"]
+          - [青少年, "Jugendliche"]
+        b:
+          - [你看起来很年轻。, "Du siehst sehr jung aus."]
+      - t: "Neujahr"
+        w:
+          - [新年, "Neujahr"]
+          - [过年, "Neujahr feiern"]
+          - [拜年, "Neujahrsglückwünsche überbringen"]
+        b:
+          - [新年快乐！, "Frohes neues Jahr!"]
+      - t: "Stufen und Epochen"
+        w:
+          - [年级, "Klassenstufe"]
+          - [年代, "Jahrzehnt"]
+        b:
+          - [这是八十年代的歌。, "Das ist ein Lied aus den Achtzigern."]
+
+  - z: 分
+    py: fēn
+    grund: "teilen; Minute, Punkt, Cent"
+    teile: "八 (auseinander) + 刀 (Messer)"
+    bild: |
+      Oben 八, zwei Striche, die auseinandergehen, darunter das Messer 刀. Ein Messer schneidet etwas in zwei Teile: *teilen*. 八 hatte ursprünglich genau diese Bedeutung, bevor es zur Zahl acht wurde.
+    geschichte: |
+      Aus dem Teilen wurden die kleinen Einheiten: 分 ist eine *Minute* (ein Teil der Stunde), ein *Punkt* in der Prüfung und ein *Fen*, der Hundertstel-Yuan. 十分 heißt *zehn Teile von zehn*, also *völlig, sehr*.
+    heute: |
+      Uhrzeiten: 三点十分 *zehn nach drei*. Prüfungen: 我考了九十分 *ich habe 90 Punkte*. Und 分手 heißt *Schluss machen*: die Hände trennen sich.
+    merke: "fèn (4. Ton) in 部分, 成分: Anteil."
+    gruppen:
+      - t: "Teilen"
+        w:
+          - [分开, "trennen"]
+          - [分手, "Schluss machen"]
+          - [分享, "teilen (z. B. online)"]
+          - [分别, "sich trennen; jeweils"]
+        b:
+          - [谢谢你和我分享。, "Danke, dass du das mit mir teilst."]
+      - t: "Minuten und Punkte"
+        w:
+          - [分钟, "Minute"]
+          - [三点十分, "zehn nach drei"]
+          - [一百分, "100 Punkte"]
+        b:
+          - [我等了你二十分钟了。, "Ich warte schon zwanzig Minuten auf dich."]
+      - t: "Anteile"
+        w:
+          - [部分, "Teil"]
+          - [十分, "äußerst, sehr"]
+          - [百分之, "Prozent"]
+        b:
+          - [百分之八十的学生通过了考试。, "80 % der Schüler haben die Prüfung bestanden."]
+
+  - z: 点
+    py: diǎn
+    grund: "Punkt; Uhr; ein bisschen; bestellen"
+    teile: "占 (Laut) + 灬 (Feuer); Langform 點: 黑 + 占"
+    bild: |
+      In der Langform 點 steht links 黑 *schwarz*: ein schwarzer Fleck, ein *Punkt*. Die Kurzform behält den Lautgeber 占 und darunter vier Punkte 灬. Passenderweise ist das Zeichen für *Punkt* selbst voller Punkte.
+    geschichte: |
+      Vor der Uhr schlug man Gongs, um die Nachtwachen anzuzeigen. Von diesen Schlägen, 点, kommt die Uhrzeit: 三点 *drei Uhr*. Und weil man auf der Speisekarte auf ein Gericht tippt, heißt bestellen 点菜.
+    heute: |
+      Mit 点 machst du alles: 点菜 *bestellen*, 点赞 *liken*, 点头 *nicken*. 一点儿 heißt *ein bisschen*, und 有点儿 *etwas, ein wenig* vor Adjektiven: 有点儿累.
+    gruppen:
+      - t: "Uhrzeit"
+        w:
+          - [点钟, "Uhr (Zeit)"]
+          - [几点, "wie spät"]
+          - [早点儿, "etwas früher"]
+        b:
+          - [现在几点了？, "Wie spät ist es jetzt?"]
+      - t: "Ein bisschen"
+        w:
+          - [一点儿, "ein bisschen"]
+          - [有点儿, "etwas, ein wenig"]
+          - [差点儿, "beinahe"]
+        b:
+          - [我今天有点儿累。, "Ich bin heute etwas müde."]
+      - t: "Tippen und Wählen"
+        w:
+          - [点菜, "bestellen"]
+          - [点赞, "liken"]
+          - [点头, "nicken"]
+          - [点心, "Gebäck, Dim Sum"]
+        b:
+          - [我们先点菜吧。, "Lass uns zuerst bestellen."]
+      - t: "Merkmale"
+        w:
+          - [特点, "Merkmal"]
+          - [优点, "Vorteil, Stärke"]
+          - [缺点, "Nachteil, Schwäche"]
+          - [重点, "Schwerpunkt"]
+        b:
+          - [每个人都有优点和缺点。, "Jeder hat Stärken und Schwächen."]
+
+  - z: 前
+    py: qián
+    grund: "vorne; vorher"
+    teile: "alte Form: ein Fuß 止 auf einem Boot 舟"
+    bild: |
+      Die alte Form 歬 zeigt einen Fuß 止 auf einem Boot 舟: Man bewegt sich vorwärts, ohne zu laufen. Daraus wurde *vorwärts, vorne*. Das heutige Zeichen hat noch das Boot 月 (aus 舟) und ein Messer 刂, das später dazukam.
+    geschichte: |
+      Im Chinesischen liegt die Vergangenheit *vorne*: 以前 *früher*, 前天 *vorgestern*. Die Zukunft liegt *hinten*: 以后 *später*. Man blickt also auf das, was man schon gesehen hat.
+    heute: |
+      前 ist Ort und Zeit: 前面 *vorne*, 以前 *früher*, 提前 *vorher*. Und 前途 ist die *Zukunft, Perspektive*: der Weg, der vor einem liegt.
+    gruppen:
+      - t: "Vorne"
+        w:
+          - [前面, "vorne"]
+          - [前边, "vorne"]
+          - [门前, "vor der Tür"]
+        b:
+          - [前面就是我家。, "Da vorne ist mein Zuhause."]
+      - t: "Früher"
+        w:
+          - [以前, "früher, vor"]
+          - [前天, "vorgestern"]
+          - [从前, "früher, es war einmal"]
+          - [目前, "derzeit"]
+        b:
+          - [以前我不喜欢吃辣的。, "Früher mochte ich kein scharfes Essen."]
+      - t: "Voraus"
+        w:
+          - [提前, "vorher, im Voraus"]
+          - [前途, "Zukunft, Perspektive"]
+        b:
+          - [这个专业很有前途。, "Dieser Studiengang hat gute Zukunftsaussichten."]
+
+  - z: 后
+    py: hòu
+    grund: "hinten; danach"
+    teile: "后 (Herrscherin) und Langform 後 (hinten)"
+    bild: |
+      Hier stecken zwei Zeichen in einem. 后 hieß ursprünglich *Herrscher*, dann *Kaiserin*: 皇后. 後 hieß *hinten, danach*: ein Weg 彳 und ein Fuß 夂, der hinterherläuft. Bei der Schriftreform wurde 後 durch das gleich klingende 后 ersetzt.
+    geschichte: |
+      In Taiwan unterscheidet man weiter: 皇后 *Kaiserin*, aber 以後 *später*. In der Volksrepublik steht für beides 后, und aus dem Zusammenhang wird klar, was gemeint ist.
+    heute: |
+      后 brauchst du für Abfolgen: 然后 *danach*, 以后 *später*, 最后 *schließlich*. 后悔 heißt *bereuen*, wörtlich *hinterher reuen*.
+    gruppen:
+      - t: "Hinten"
+        w:
+          - [后面, "hinten"]
+          - [后边, "hinten"]
+          - [背后, "hinter dem Rücken"]
+        b:
+          - [洗手间在后面。, "Die Toilette ist hinten."]
+      - t: "Danach"
+        w:
+          - [然后, "danach"]
+          - [以后, "später, nach"]
+          - [后来, "später (in der Vergangenheit)"]
+          - [最后, "zuletzt, schließlich"]
+        b:
+          - [我们先吃饭，然后去看电影。, "Wir essen erst und gehen dann ins Kino."]
+      - t: "Folgen"
+        w:
+          - [后悔, "bereuen"]
+          - [后果, "Folgen"]
+          - [落后, "rückständig"]
+          - [皇后, "Kaiserin"]
+        b:
+          - [我很后悔没有早点儿学汉语。, "Ich bereue sehr, nicht früher Chinesisch gelernt zu haben."]
+
+  - z: 长
+    py: cháng
+    grund: "lang; wachsen (zhǎng)"
+    teile: "Langform 長: alter Mensch mit langem Haar"
+    bild: |
+      Die Langform 長 zeigt einen Menschen mit langem, wehendem Haar, oft mit Stock. Daraus kamen zwei Bedeutungen: cháng *lang* (das Haar) und zhǎng *wachsen, älter sein, Anführer* (der Alte).
+    geschichte: |
+      Die Große Mauer heißt 长城, die *lange Mauer*, der Jangtse 长江, der *lange Fluss*. Und 长寿, *langes Leben*, ist einer der häufigsten Glückwünsche auf Geburtstagstorten älterer Menschen.
+    heute: |
+      Mit zhǎng: 长大 *erwachsen werden*, 校长 *Schulleiter*, 家长 *Eltern* (im Schulkontext). Mit cháng: 长短 *Länge*, 长途 *Langstrecke*.
+    merke: "cháng = lang (长城); zhǎng = wachsen, Leiter (长大, 校长)."
+    gruppen:
+      - t: "Lang (cháng)"
+        w:
+          - [长城, "Große Mauer"]
+          - [长江, "Jangtse"]
+          - [长途, "Langstrecke"]
+          - [延长, "verlängern"]
+        b:
+          - [你去过长城吗？, "Warst du schon an der Großen Mauer?"]
+      - t: "Wachsen und Leiten (zhǎng)"
+        w:
+          - [长大, "erwachsen werden"]
+          - [成长, "heranwachsen"]
+          - [校长, "Schulleiter"]
+          - [家长, "Eltern (eines Schülers)"]
+        b:
+          - [我在这个城市长大。, "Ich bin in dieser Stadt aufgewachsen."]
+
+  - z: 多
+    py: duō
+    grund: "viel"
+    teile: "Zwei übereinanderliegende 夕"
+    bild: |
+      Heute sieht man zwei 夕 *Abende* übereinander. Ursprünglich waren es wohl zwei Stücke Fleisch auf einem Opfertisch: Fleisch im Überfluss bedeutete *viel*.
+    geschichte: |
+      Ein beliebtes Sprichwort lautet 多一事不如少一事: *Eine Sache mehr ist schlechter als eine Sache weniger*, also *lieber nicht einmischen*. Es beschreibt eine Lebensklugheit, die viele Chinesen kennen.
+    heute: |
+      多 fragt nach Mengen: 多少 *wie viel*, 多大 *wie alt*, 多长时间 *wie lange*. 差不多 heißt *ungefähr, fast gleich*, das Lieblingswort aller Pragmatiker.
+    gruppen:
+      - t: "Viel"
+        w:
+          - [很多, "viele"]
+          - [许多, "viele"]
+          - [多数, "Mehrheit"]
+          - [多余, "überflüssig"]
+        b:
+          - [这里有很多好吃的饭馆。, "Hier gibt es viele leckere Restaurants."]
+      - t: "Wie viel?"
+        w:
+          - [多少, "wie viel"]
+          - [多大, "wie alt; wie groß"]
+          - [多久, "wie lange"]
+          - [多么, "wie (Ausruf)"]
+        b:
+          - [你今年多大？, "Wie alt bist du?"]
+      - t: "Ungefähr"
+        w:
+          - [差不多, "ungefähr, fast"]
+          - [多亏, "zum Glück dank"]
+        b:
+          - [我们俩差不多高。, "Wir beide sind ungefähr gleich groß."]
+
+  - z: 少
+    py: shǎo
+    grund: "wenig; jung (shào)"
+    teile: "小 (klein) + 丿"
+    bild: |
+      Oben 小, kleine Körner oder Sandkörner, unten ein weiterer Strich. Wenig und klein gehören zusammen: 少 ist *wenig*. Im 4. Ton, shào, heißt es *jung*.
+    geschichte: |
+      少年 ist der *Jugendliche*: Ein Mensch mit wenigen Jahren. Ein Spruch mahnt: 少壮不努力，老大徒伤悲. *Wer sich in der Jugend nicht anstrengt, wird im Alter vergeblich klagen.*
+    heute: |
+      少 brauchst du bei Mengen und Preisen: 多少钱？ *Wie viel kostet das?*. 至少 heißt *mindestens*, 减少 *verringern*. Beim Bestellen hilft 少放辣 *weniger scharf bitte*.
+    merke: "shǎo = wenig; shào = jung (少年)."
+    gruppen:
+      - t: "Wenig"
+        w:
+          - [多少, "wie viel"]
+          - [至少, "mindestens"]
+          - [减少, "verringern"]
+          - [缺少, "fehlen, mangeln"]
+          - [不少, "nicht wenig, ziemlich viel"]
+        b:
+          - [至少要等一个小时。, "Man muss mindestens eine Stunde warten."]
+      - t: "Jung (shào)"
+        w:
+          - [少年, "Jugendlicher"]
+          - [青少年, "Jugendliche"]
+        b:
+          - [很多青少年喜欢玩手机游戏。, "Viele Jugendliche spielen gern Handyspiele."]
+
+  - z: 大
+    py: dà
+    grund: "groß"
+    teile: "Ein Mensch mit ausgebreiteten Armen und Beinen"
+    bild: |
+      Ein Mensch von vorn, die Arme weit ausgebreitet, breitbeinig: *groß*. Kinder zeigen mit dieser Geste, wie groß etwas ist. 大 steckt in 天 (Himmel über dem Menschen) und 太 (zu groß, zu sehr).
+    geschichte: |
+      Viele Wörter für das Wichtige beginnen mit 大: 大学 *Universität* (das große Lernen), 大夫 *Arzt* (dàifu, alte Lesung), 大使馆 *Botschaft*. In Ortsnamen steht 大 für Bedeutung: 大连, 大理.
+    heute: |
+      多大？ fragt nach dem Alter von Erwachsenen. 大家 heißt *alle*, 大概 *ungefähr*, und 大姐 oder 大哥 sind freundliche Anreden für Ältere, die man nicht kennt.
+    gruppen:
+      - t: "Groß"
+        w:
+          - [大小, "Größe"]
+          - [巨大, "riesig"]
+          - [扩大, "erweitern, vergrößern"]
+          - [伟大, "großartig"]
+        b:
+          - [这件衣服大小正合适。, "Dieses Kleidungsstück hat genau die richtige Größe."]
+      - t: "Wichtige Orte und Menschen"
+        w:
+          - [大学, "Universität"]
+          - [大使馆, "Botschaft"]
+          - [大夫, "Arzt (dàifu)"]
+          - [大家, "alle"]
+        b:
+          - [德国大使馆在哪儿？, "Wo ist die deutsche Botschaft?"]
+      - t: "Ungefähr"
+        w:
+          - [大概, "ungefähr, wahrscheinlich"]
+          - [大约, "etwa"]
+          - [大部分, "größtenteils"]
+        b:
+          - [从这儿到机场大概要一个小时。, "Von hier zum Flughafen braucht man etwa eine Stunde."]
+
+  - z: 小
+    py: xiǎo
+    grund: "klein"
+    teile: "Drei kleine Striche: Körner oder Sandkörner"
+    bild: |
+      Drei kleine Striche, wie Körnchen oder Sand. Was so klein ist, dass man es kaum sieht, ist *klein*. 小 steckt in 少 *wenig* und 尖 *spitz*: oben klein, unten groß.
+    geschichte: |
+      Vor Nachnamen zeigt 小 Vertrautheit unter Jüngeren: 小王, 小李. Bei Älteren sagt man 老王. Wer in eine neue Firma kommt, ist oft erst einmal 小 und wird mit den Jahren zum 老.
+    heute: |
+      小心 heißt *Vorsicht*, 小时 *Stunde*, 小说 *Roman*. Und 小姐姐, *kleine große Schwester*, ist im Internet die Anrede für eine hübsche junge Frau.
+    gruppen:
+      - t: "Klein und jung"
+        w:
+          - [小孩儿, "kleines Kind"]
+          - [小学, "Grundschule"]
+          - [小时候, "als Kind"]
+          - [小伙子, "junger Mann"]
+        b:
+          - [我小时候住在农村。, "Als Kind habe ich auf dem Land gelebt."]
+      - t: "Vorsicht und Kleinigkeiten"
+        w:
+          - [小心, "vorsichtig; Vorsicht!"]
+          - [小吃, "Snack"]
+          - [小气, "geizig"]
+          - [小偷, "Dieb"]
+        b:
+          - [小心小偷！, "Vorsicht vor Taschendieben!"]
+      - t: "Zeit und Texte"
+        w:
+          - [小时, "Stunde"]
+          - [小说, "Roman"]
+          - [小姐, "Fräulein; Frau (Anrede)"]
+        b:
+          - [我每天学习两个小时。, "Ich lerne jeden Tag zwei Stunden."]
+
+  - z: 高
+    py: gāo
+    grund: "hoch, groß (Person)"
+    teile: "Bild eines hohen Turms oder Pavillons"
+    bild: |
+      Ein mehrstöckiges Gebäude: oben das spitze Dach, darunter Stockwerke und ein Eingang. Ein Turm ist *hoch*. Das Zeichen sieht fast aus wie eine Pagode im Querschnitt.
+    geschichte: |
+      高考 ist die nationale Hochschulaufnahmeprüfung: zwei bis drei Tage im Juni, an denen rund 13 Millionen Schüler ihr Schicksal entscheiden. Der Verkehr wird umgeleitet, Baustellen ruhen, und Eltern warten vor den Prüfungsräumen.
+    heute: |
+      高兴 *froh* lernt man ganz am Anfang. 高铁, der Hochgeschwindigkeitszug, verbindet heute fast alle großen Städte. Und 高手 ist ein *Könner*.
+    gruppen:
+      - t: "Hoch"
+        w:
+          - [提高, "verbessern, erhöhen"]
+          - [高级, "fortgeschritten; gehoben"]
+          - [高速, "Hochgeschwindigkeit"]
+          - [高铁, "Hochgeschwindigkeitszug"]
+        b:
+          - [从北京坐高铁去上海只要五个小时左右。, "Mit dem Schnellzug braucht man von Peking nach Shanghai nur etwa fünf Stunden."]
+      - t: "Gefühl"
+        w:
+          - [高兴, "froh"]
+        b:
+          - [认识你我很高兴。, "Ich freue mich, dich kennenzulernen."]
+      - t: "Schule und Größe"
+        w:
+          - [高中, "Oberschule"]
+          - [高考, "Hochschulaufnahmeprüfung"]
+          - [个子高, "groß gewachsen"]
+        b:
+          - [他个子很高。, "Er ist sehr groß."]
+
+  - z: 新
+    py: xīn
+    grund: "neu"
+    teile: "辛 (Laut) + 木 (Holz) + 斤 (Axt)"
+    bild: |
+      Links Holz 木 mit 辛 als Lautgeber, rechts eine Axt 斤. Ursprünglich hieß 新 *frisch geschlagenes Holz*: Mit der Axt gehauenes Holz ist *neu*. Für das Brennholz schrieb man später 薪 mit Gras oben.
+    geschichte: |
+      薪 *Brennholz* steckt heute in 薪水 *Gehalt*: früher das Geld für Brennholz und Wasser. Das neue Zeichen hat also das alte Holz mitgenommen.
+    heute: |
+      新年 ist Neujahr, 新闻 die *Nachrichten*: neu Gehörtes. 新鲜 heißt *frisch*, bei Gemüse ebenso wie bei Ideen. Und 新手 ist ein *Anfänger*.
+    gruppen:
+      - t: "Neu"
+        w:
+          - [新年, "Neujahr"]
+          - [新闻, "Nachrichten"]
+          - [重新, "noch einmal, von vorn"]
+          - [最新, "neueste"]
+        b:
+          - [你看今天的新闻了吗？, "Hast du die heutigen Nachrichten gesehen?"]
+      - t: "Frisch"
+        w:
+          - [新鲜, "frisch"]
+          - [新手, "Anfänger"]
+          - [创新, "Innovation"]
+        b:
+          - [这些水果很新鲜。, "Dieses Obst ist sehr frisch."]

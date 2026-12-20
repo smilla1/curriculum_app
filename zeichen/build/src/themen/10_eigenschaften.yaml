@@ -1,0 +1,376 @@
+thema: "Eigenschaften und Urteile"
+thema_zh: 好坏
+zeichen:
+  - z: 好
+    py: hǎo
+    grund: "gut; mögen (hào)"
+    teile: "女 (Frau) + 子 (Kind)"
+    bild: |
+      Eine Frau 女 mit einem Kind 子: Das Bild einer Mutter mit ihrem Kind stand für das, was *gut* ist. Im 4. Ton, hào, heißt 好 *gern haben, mögen*: 爱好 *Hobby*, 好奇 *neugierig*.
+    geschichte: |
+      Ein alter Glückwunsch für Brautpaare lautet 早生贵子, *bald einen Sohn bekommen*. Familie und Nachwuchs galten als das höchste Glück, und genau das steckt im Zeichen für *gut*.
+    heute: |
+      你好 ist der Gruß schlechthin, 好的 heißt *okay*. Hinter Verben zeigt 好, dass etwas fertig und gut erledigt ist: 做好了 *fertig*, 准备好了 *bereit*. Und 好久不见 bedeutet *lange nicht gesehen*.
+    merke: "hǎo = gut; hào = mögen (爱好, 好奇)."
+    gruppen:
+      - t: "Gut"
+        w:
+          - [你好, "hallo"]
+          - [好吃, "lecker"]
+          - [好看, "schön, sehenswert"]
+          - [友好, "freundlich"]
+          - [良好, "gut (formell)"]
+        b:
+          - [这个电影很好看。, "Dieser Film ist sehr gut."]
+      - t: "Gerade richtig"
+        w:
+          - [正好, "gerade richtig, zufällig"]
+          - [只好, "nichts anderes übrig bleiben"]
+          - [最好, "am besten"]
+          - [好处, "Vorteil"]
+        b:
+          - [没有车了，我们只好走路回家。, "Es fuhr kein Bus mehr, wir mussten zu Fuß nach Hause."]
+      - t: "Mögen (hào)"
+        w:
+          - [爱好, "Hobby"]
+          - [好奇, "neugierig"]
+        b:
+          - [孩子对什么都很好奇。, "Kinder sind auf alles neugierig."]
+      - t: "Fertig und bereit"
+        w:
+          - [做好, "fertigmachen"]
+          - [准备好, "vorbereitet, bereit"]
+          - [好像, "scheinen, als ob"]
+        b:
+          - [饭做好了，快来吃吧！, "Das Essen ist fertig, kommt schnell essen!"]
+
+  - z: 正
+    py: zhèng
+    grund: "gerade, richtig; gerade dabei"
+    teile: "一 (Ziel) + 止 (Fuß)"
+    bild: |
+      Ein Fuß 止, der geradewegs auf ein Ziel 一 zumarschiert. Ursprünglich bedeutete das einen Feldzug gegen eine Stadt, später schrieb man dafür 征. 正 blieb für *gerade, aufrecht, richtig*.
+    geschichte: |
+      Chinesen zählen mit 正 wie wir mit Strichlisten: Das Zeichen hat genau fünf Striche. Bei Wahlen an der Tafel oder beim Zählen von Stimmen schreibt man für jede Stimme einen Strich, bis ein 正 voll ist.
+    heute: |
+      正在 zeigt die laufende Handlung: 我正在吃饭 *ich esse gerade*. 正常 heißt *normal*, 真正 *wahr, echt*. Und 反正 bedeutet *sowieso*.
+    gruppen:
+      - t: "Gerade dabei"
+        w:
+          - [正在, "gerade dabei sein"]
+          - [正好, "gerade richtig"]
+        b:
+          - [他正在开会，请等一下。, "Er ist gerade in einer Besprechung, bitte warten Sie kurz."]
+      - t: "Richtig und normal"
+        w:
+          - [正确, "richtig, korrekt"]
+          - [正常, "normal"]
+          - [真正, "echt, wahr"]
+          - [正式, "offiziell, formell"]
+        b:
+          - [你的回答是正确的。, "Deine Antwort ist richtig."]
+      - t: "Sowieso"
+        w:
+          - [反正, "sowieso"]
+          - [改正, "korrigieren"]
+        b:
+          - [反正我明天没事，我陪你去吧。, "Ich habe morgen sowieso nichts vor, ich komme mit."]
+
+  - z: 真
+    py: zhēn
+    grund: "wahr, echt; wirklich"
+    teile: "Herkunft umstritten"
+    bild: |
+      Woher 真 kommt, ist unter Fachleuten umstritten. Heute erkennt man darin 直 *gerade, aufrecht* über einem Sockel. Als Merkhilfe passt das gut: Was gerade und aufrecht ist, ist *wahr*.
+    geschichte: |
+      In der daoistischen Lehre ist der 真人 der *wahre Mensch*: jemand, der in Einklang mit dem 道 lebt. Der Begriff stammt aus dem Buch 庄子 und wurde später Ehrentitel daoistischer Meister.
+    heute: |
+      真 ist ein beliebter Verstärker: 真好 *echt gut*, 真的吗？ *wirklich?*. 认真 heißt *gewissenhaft*, und 天真 *naiv, unschuldig*, wörtlich *himmlisch wahr*.
+    gruppen:
+      - t: "Wirklich"
+        w:
+          - [真的, "wirklich"]
+          - [真正, "echt, wahr"]
+          - [真实, "real, authentisch"]
+          - [当真, "ernst nehmen"]
+        b:
+          - [真的吗？我不相信。, "Wirklich? Das glaube ich nicht."]
+      - t: "Charakter"
+        w:
+          - [认真, "gewissenhaft"]
+          - [天真, "naiv, unschuldig"]
+        b:
+          - [他工作很认真。, "Er arbeitet sehr gewissenhaft."]
+      - t: "Technik"
+        w:
+          - [传真, "Fax"]
+          - [逼真, "lebensecht"]
+        b:
+          - [这幅画画得很逼真。, "Dieses Bild ist sehr lebensecht gemalt."]
+
+  - z: 实
+    py: shí
+    grund: "wirklich, real; fest"
+    teile: "Langform 實: 宀 (Dach) + 貫 (aufgefädelte Münzen)"
+    bild: |
+      In der Langform 實 stehen unter einem Dach 宀 aufgefädelte Münzen 貫: Ein Haus voller Geld ist *voll, solide, wirklich*. Die Kurzform 实 ersetzt das Geld durch 头.
+    geschichte: |
+      Ein berühmter Leitspruch der Reformzeit lautet 实事求是, *die Wahrheit in den Tatsachen suchen*. Er stammt aus einem alten Geschichtsbuch und wurde ab 1978 zur Losung pragmatischer Politik.
+    heute: |
+      其实 *eigentlich* ist ein ständiger Begleiter im Gespräch: 其实我不太喜欢 *eigentlich mag ich es nicht so*. 实在 heißt *wirklich, echt*, und 实习 ist das *Praktikum*.
+    gruppen:
+      - t: "Eigentlich und wirklich"
+        w:
+          - [其实, "eigentlich"]
+          - [实在, "wirklich; ehrlich"]
+          - [确实, "tatsächlich"]
+          - [事实, "Tatsache"]
+        b:
+          - [其实我早就知道了。, "Eigentlich wusste ich es schon lange."]
+      - t: "Praxis"
+        w:
+          - [实习, "Praktikum"]
+          - [实际, "Realität; praktisch"]
+          - [实现, "verwirklichen"]
+          - [实用, "praktisch, nützlich"]
+        b:
+          - [我希望我的梦想能实现。, "Ich hoffe, mein Traum geht in Erfüllung."]
+      - t: "Ehrlich und fest"
+        w:
+          - [老实, "ehrlich, brav"]
+          - [诚实, "ehrlich"]
+          - [结实, "stabil, kräftig"]
+        b:
+          - [这张桌子很结实。, "Dieser Tisch ist sehr stabil."]
+
+  - z: 重
+    py: zhòng
+    grund: "schwer, wichtig; wieder (chóng)"
+    teile: "Ein Mensch, der einen schweren Sack trägt"
+    bild: |
+      Die alte Form zeigt einen Menschen, der einen prallen Sack 東 trägt, darunter der Boden. Was man so trägt, ist *schwer*. Im 2. Ton, chóng, heißt 重 *wiederholt, noch einmal*: Schicht auf Schicht.
+    geschichte: |
+      重阳节, das Fest des *doppelten Yang*, fällt auf den 9. Tag des 9. Mondmonats: Die Neun gilt als Yang-Zahl, und hier kommt sie doppelt vor. Man steigt auf Berge und ehrt alte Menschen.
+    heute: |
+      重要 heißt *wichtig*, 重视 *Wert legen auf*. 体重 ist das *Körpergewicht*, und 重新 bedeutet *noch einmal von vorn*: 重新开始.
+    merke: "zhòng = schwer, wichtig; chóng = wieder (重新, 重复)."
+    gruppen:
+      - t: "Wichtig"
+        w:
+          - [重要, "wichtig"]
+          - [重视, "Wert legen auf"]
+          - [重点, "Schwerpunkt"]
+          - [尊重, "respektieren"]
+        b:
+          - [身体健康最重要。, "Gesundheit ist das Wichtigste."]
+      - t: "Schwer"
+        w:
+          - [体重, "Körpergewicht"]
+          - [严重, "ernst, schwerwiegend"]
+          - [重量, "Gewicht"]
+        b:
+          - [他的病很严重。, "Seine Krankheit ist ernst."]
+      - t: "Wieder (chóng)"
+        w:
+          - [重新, "erneut, von vorn"]
+          - [重复, "wiederholen"]
+        b:
+          - [请你重复一遍。, "Bitte wiederhole das noch einmal."]
+
+  - z: 明
+    py: míng
+    grund: "hell, klar; nächst"
+    teile: "日 (Sonne) + 月 (Mond)"
+    bild: |
+      Sonne und Mond nebeneinander: die beiden hellsten Dinge am Himmel. *Hell, klar*. Eine alte Variante zeigt statt der Sonne ein Fenster 囧 mit dem Mond: Mondlicht, das durchs Fenster fällt.
+    geschichte: |
+      Die 明-Dynastie (1368–1644) baute die Große Mauer in ihrer heutigen Form und die Verbotene Stadt. Ihr berühmter Seefahrer 郑和 segelte mit riesigen Flotten bis nach Ostafrika.
+      Das alte Fensterzeichen 囧 erlebt heute ein Comeback: Im Internet steht es für ein *verlegenes Gesicht*, weil es aussieht wie ein Smiley mit hängenden Mundwinkeln.
+    heute: |
+      明天 ist *morgen*: der nächste helle Tag. 明白 heißt *verstehen*, 聪明 *klug*. Und 明星 ist ein *Star*, wörtlich *heller Stern*.
+    gruppen:
+      - t: "Hell und klar"
+        w:
+          - [明白, "verstehen; klar"]
+          - [说明, "erklären"]
+          - [明显, "offensichtlich"]
+          - [证明, "beweisen"]
+        b:
+          - [你明白我的意思吗？, "Verstehst du, was ich meine?"]
+      - t: "Zeit"
+        w:
+          - [明天, "morgen"]
+          - [明年, "nächstes Jahr"]
+        b:
+          - [明天见！, "Bis morgen!"]
+      - t: "Kluge und Berühmte"
+        w:
+          - [聪明, "klug"]
+          - [明星, "Star"]
+          - [发明, "erfinden"]
+          - [文明, "Zivilisation"]
+        b:
+          - [她是一个很聪明的孩子。, "Sie ist ein sehr kluges Kind."]
+
+  - z: 同
+    py: tóng
+    grund: "gleich; zusammen"
+    teile: "凡 + 口"
+    bild: |
+      Ein Rahmen, in dem ein Mund 口 steht: viele Menschen, die mit einer Stimme sprechen. Daraus wurde *gleich, gemeinsam*.
+    geschichte: |
+      Das konfuzianische Ideal der 大同, der *großen Gleichheit*, beschreibt eine Welt, in der alle füreinander sorgen. Viele Reformer und Revolutionäre beriefen sich darauf, und viele Straßen und Schulen heißen 大同.
+    heute: |
+      同学 und 同事 sind die Menschen, mit denen man lernt und arbeitet. 同意 heißt *zustimmen*, und 胡同 sind die schmalen Gassen im alten Peking, heute ein beliebtes Ausflugsziel.
+    gruppen:
+      - t: "Gemeinsam"
+        w:
+          - [同学, "Mitschüler"]
+          - [同事, "Kollege"]
+          - [共同, "gemeinsam"]
+          - [同时, "gleichzeitig"]
+        b:
+          - [他是我的大学同学。, "Er ist mein Studienkollege."]
+      - t: "Gleich und einverstanden"
+        w:
+          - [相同, "gleich"]
+          - [不同, "verschieden"]
+          - [同意, "zustimmen"]
+          - [同情, "Mitgefühl"]
+        b:
+          - [我们的看法不同。, "Wir haben verschiedene Ansichten."]
+      - t: "Orte und Verträge"
+        w:
+          - [胡同, "Gasse (Peking)"]
+          - [合同, "Vertrag"]
+        b:
+          - [我们去胡同里走走吧。, "Lass uns ein bisschen durch die Gassen spazieren."]
+
+  - z: 安
+    py: ān
+    grund: "ruhig, sicher"
+    teile: "宀 (Dach) + 女 (Frau)"
+    bild: |
+      Eine Frau unter einem Dach: Das Haus ist bewohnt und versorgt, alles ist *ruhig und sicher*. Ganz ähnlich ist 好 gebaut: Frau und Kind ergeben *gut*.
+    geschichte: |
+      Die alte Hauptstadt 长安, *ewiger Friede*, war unter der Tang-Dynastie eine der größten Städte der Welt. Heute heißt sie 西安 und ist berühmt für die Terrakotta-Armee.
+    heute: |
+      安全 heißt *Sicherheit*: 注意安全 steht an jeder Baustelle. 安排 bedeutet *arrangieren, planen*, und 晚安 wünscht man vor dem Schlafen: *Gute Nacht*.
+    gruppen:
+      - t: "Ruhe und Frieden"
+        w:
+          - [安静, "ruhig, still"]
+          - [平安, "wohlbehalten"]
+          - [晚安, "gute Nacht"]
+          - [不安, "unruhig, besorgt"]
+        b:
+          - [图书馆里请保持安静。, "In der Bibliothek bitte Ruhe bewahren."]
+      - t: "Sicherheit"
+        w:
+          - [安全, "sicher; Sicherheit"]
+          - [安心, "beruhigt"]
+          - [安慰, "trösten"]
+        b:
+          - [晚上一个人回家要注意安全。, "Pass auf dich auf, wenn du abends allein nach Hause gehst."]
+      - t: "Einrichten"
+        w:
+          - [安排, "arrangieren, planen"]
+          - [安装, "installieren, montieren"]
+        b:
+          - [明天的会议我已经安排好了。, "Die Besprechung morgen habe ich schon organisiert."]
+
+  - z: 全
+    py: quán
+    grund: "ganz, vollständig"
+    teile: "入 (hineinlegen) + 王 (Jade)"
+    bild: |
+      Oben 入, unten 王, hier eine Form von 玉 *Jade*. Reine, makellose Jade, sicher verwahrt: *vollständig, unversehrt*. 全 steht in 安全 *sicher*: ruhig und unversehrt.
+    geschichte: |
+      Ein beliebter Ausdruck für Perfektion ist 十全十美, *zehnfach vollständig, zehnfach schön*. Der Kaiser 乾隆 nannte sich stolz 十全老人, *der Alte der zehn vollständigen Siege*.
+    heute: |
+      全 heißt *ganz, alle*: 全家 *die ganze Familie*, 全国 *das ganze Land*. 完全 ist *völlig*, 全部 *alles*. Und 全聚德 ist der berühmteste Name für Peking-Ente.
+    gruppen:
+      - t: "Ganz"
+        w:
+          - [全部, "alles, gesamt"]
+          - [完全, "völlig"]
+          - [全家, "die ganze Familie"]
+          - [全国, "das ganze Land"]
+          - [全面, "umfassend"]
+        b:
+          - [我完全不明白。, "Ich verstehe überhaupt nichts."]
+      - t: "Sicher"
+        w:
+          - [安全, "sicher"]
+          - [健全, "gesund, intakt"]
+        b:
+          - [这里很安全，你放心吧。, "Hier ist es sicher, keine Sorge."]
+
+  - z: 快
+    py: kuài
+    grund: "schnell; froh"
+    teile: "忄 (Herz) + 夬 (Laut)"
+    bild: |
+      Links das Herz 忄, rechts 夬 als Lautgeber. Ursprünglich hieß 快 *froh, zufrieden*: das Herz ist leicht. Wer froh ist, bewegt sich leicht und schnell, und so wurde daraus *schnell*.
+    geschichte: |
+      Die alte Bedeutung lebt in 快乐 *fröhlich* und 愉快 *angenehm* weiter. Ein bekanntes Glückwunschpaar ist 生日快乐 und 新年快乐.
+    heute: |
+      Im Alltag ist 快 meist *schnell*: 快点儿！ *Beeil dich!*. 快递 ist der *Paketdienst*, in China ein riesiges Geschäft. Und 快要…了 heißt *gleich, bald*: 快要下雨了 *gleich regnet es*.
+    gruppen:
+      - t: "Schnell"
+        w:
+          - [快点儿, "schneller!, beeil dich"]
+          - [赶快, "schnell, sofort"]
+          - [快递, "Paketdienst"]
+          - [快餐, "Fast Food"]
+        b:
+          - [快点儿，要迟到了！, "Beeil dich, wir kommen zu spät!"]
+      - t: "Froh"
+        w:
+          - [快乐, "fröhlich"]
+          - [愉快, "angenehm, froh"]
+          - [凉快, "angenehm kühl"]
+          - [痛快, "erfrischend; hemmungslos"]
+        b:
+          - [祝你周末愉快！, "Schönes Wochenende!"]
+      - t: "Bald"
+        w:
+          - [快要, "gleich, bald"]
+          - [很快, "sehr schnell; bald"]
+        b:
+          - [快要下雨了，我们回家吧。, "Gleich regnet es, lass uns nach Hause gehen."]
+
+  - z: 难
+    py: nán
+    grund: "schwer, schwierig"
+    teile: "又 + 隹 (Vogel); Langform 難"
+    bild: |
+      Rechts 隹, ein Vogel. Ursprünglich war 難 der Name einer Vogelart, das Zeichen wurde dann für das gleich klingende *schwierig* entlehnt. Die Kurzform 难 ersetzt die linke Hälfte durch 又. Merkhilfe: Eine Hand 又 will einen Vogel fangen, *schwierig*.
+    geschichte: |
+      Im 4. Ton, nàn, heißt 难 *Katastrophe, Unglück*: 灾难 *Katastrophe*, 难民 *Flüchtling*. Ein Sprichwort tröstet: 万事开头难, *aller Anfang ist schwer*.
+    heute: |
+      难 vor Verben heißt *schwer zu*: 难吃 *schmeckt nicht*, 难看 *hässlich*, 难听 *klingt schrecklich*. 难过 ist *traurig*, und 难道 leitet eine rhetorische Frage ein: 难道你不知道吗？ *Weißt du das etwa nicht?*.
+    merke: "nán = schwierig; nàn = Unglück (灾难, 难民)."
+    gruppen:
+      - t: "Schwierig"
+        w:
+          - [困难, "Schwierigkeit"]
+          - [难题, "schwierige Frage"]
+          - [万事开头难, "aller Anfang ist schwer"]
+        b:
+          - [汉字不难，只是需要时间。, "Chinesische Zeichen sind nicht schwer, sie brauchen nur Zeit."]
+      - t: "Schwer zu … (unangenehm)"
+        w:
+          - [难吃, "schmeckt schlecht"]
+          - [难看, "hässlich"]
+          - [难听, "klingt schlecht"]
+          - [难受, "sich unwohl fühlen"]
+        b:
+          - [这个菜太难吃了。, "Dieses Gericht schmeckt furchtbar."]
+      - t: "Gefühl und Frage"
+        w:
+          - [难过, "traurig"]
+          - [难道, "etwa? (rhetorisch)"]
+          - [难怪, "kein Wunder"]
+        b:
+          - [难怪你这么累，原来你昨天没睡觉。, "Kein Wunder, dass du so müde bist, du hast gestern ja nicht geschlafen."]
