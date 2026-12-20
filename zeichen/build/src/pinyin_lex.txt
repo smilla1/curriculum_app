@@ -1167,3 +1167,237 @@
 走红	zǒuhóng
 月光族	yuèguāngzú
 月光	yuèguāng
+自制	zìzhì
+中式	zhōngshì
+西式	xīshì
+规劝	guīquàn
+程序员	chéngxùyuán
+公安局	gōng'ānjú
+饭局	fànjú
+骗局	piànjú
+格子	gézi
+必修课	bìxiūkè
+纪念品	jìniànpǐn
+学生证	xuéshengzhèng
+下决心	xià juéxīn
+走为上计	zǒu wéi shàng jì
+诡计	guǐjì
+人设	rénshè
+全球化	quánqiúhuà
+自动化	zìdònghuà
+左转	zuǒzhuǎn
+转发	zhuǎnfā
+转账	zhuǎnzhàng
+转转	zhuànzhuan
+转圈	zhuànquān
+上传	shàngchuán
+水浒传	Shuǐhǔ Zhuàn
+交通灯	jiāotōngdēng
+达人	dárén
+大展宏图	dàzhǎn hóngtú
+留步	liúbù
+留下来	liú xiàlai
+推车	tuīchē
+给力	gěilì
+纷争	fēnzhēng
+百家争鸣	bǎijiā zhēngmíng
+很多功能	hěn duō gōngnéng
+很多人	hěn duō rén
+绝句	juéjù
+一绝	yìjué
+绝了	jué le
+取钱	qǔqián
+取票	qǔpiào
+优惠券	yōuhuìquàn
+势利眼	shìliyǎn
+三种	sān zhǒng
+一种	yì zhǒng
+意大利	Yìdàlì
+紧身	jǐnshēn
+拉紧	lājǐn
+产假	chǎnjià
+小资	xiǎozī
+金子	jīnzi
+金鱼	jīnyú
+黄金周	huángjīnzhōu
+化妆品	huàzhuāngpǐn
+品茶	pǐnchá
+出乎意料	chūhū yìliào
+人民	rénmín
+民宿	mínsù
+领子	lǐngzi
+领证	lǐngzhèng
+半导体	bàndǎotǐ
+放任	fàngrèn
+保安	bǎo'ān
+以防万一	yǐfáng wànyī
+防晒霜	fángshàishuāng
+防水	fángshuǐ
+消防车	xiāofángchē
+可能性	kěnéngxìng
+重要性	zhòngyàoxìng
+妖精	yāojing
+戏精	xìjīng
+财神	cáishén
+女神	nǚshén
+男神	nánshén
+走神	zǒushén
+别理他	bié lǐ tā
+模特	mótè
+美洲	Měizhōu
+成都	Chéngdū
+严师	yánshī
+深呼吸	shēnhūxī
+深色	shēnsè
+深蓝	shēnlán
+深圳	Shēnzhèn
+吃光	chīguāng
+用光	yòngguāng
+光棍节	Guānggùn Jié
+光头	guāngtóu
+专车	zhuānchē
+无为	wúwéi
+虚无	xūwú
+断网	duànwǎng
+断电	duàndiàn
+合租	hézū
+中国结	Zhōngguójié
+反而	fǎn'ér
+万事如意	wànshì rúyì
+过犹不及	guò yóu bù jí
+埃及	Āijí
+切菜	qiē cài
+切开	qiēkāi
+切记	qièjì
+炒菜	chǎocài
+老总	lǎozǒng
+致谢	zhìxiè
+算命	suànmìng
+养育	yǎngyù
+待着	dāizhe
+待一会儿	dāi yíhuìr
+在家待着	zài jiā dāizhe
+都会	dōu huì
+变态	biàntài
+阳历	yánglì
+出世	chūshì
+身世	shēnshì
+去世界	qù shìjiè
+代购	dàigòu
+代驾	dàijià
+代沟	dàigōu
+一节课	yì jié kè
+注目	zhùmù
+收银台	shōuyíntái
+收起来	shōu qǐlai
+精选	jīngxuǎn
+海选	hǎixuǎn
+国家队	guójiāduì
+选修课	xuǎnxiūkè
+新房子	xīn fángzi
+装满	zhuāngmǎn
+装作	zhuāngzuò
+规规矩矩	guīguijǔjǔ
+定都	dìngdū
+不一定	bù yídìng
+凡尔赛式	Fán'ěrsài shì
+日式	rìshì
+码农	mǎnóng
+百度	Bǎidù
+揣度	chuǎiduó
+度量衡	dùliànghéng
+顾全大局	gùquán dàjú
+皇位	huángwèi
+即位	jíwèi
+让位	ràngwèi
+格物	géwù
+格致	gézhì
+不必须	bú bìxū
+庖丁	Páo Dīng
+庖丁解牛	Páo Dīng jiě niú
+三观	sānguān
+三观不合	sānguān bù hé
+念念有词	niànniàn yǒu cí
+宰相	zǎixiàng
+看相	kànxiàng
+信鸽	xìngē
+信使	xìnshǐ
+确乎不拔	quèhū bù bá
+确证	quèzhèng
+驾驶证	jiàshǐzhèng
+包公	Bāo Gōng
+断案	duàn'àn
+断舍离	duànshělí
+大禹	Dà Yǔ
+计程车	jìchéngchē
+设宴	shèyàn
+设灵堂	shè língtáng
+教化	jiàohuà
+右转	yòuzhuǎn
+管仲	Guǎn Zhòng
+鲍叔牙	Bào Shūyá
+管鲍之交	Guǎn Bào zhī jiāo
+李煜	Lǐ Yù
+己欲达而达人	jǐ yù dá ér dá rén
+贾岛	Jiǎ Dǎo
+饯行	jiànxíng
+接风	jiēfēng
+接口	jiēkǒu
+战国时代	Zhànguó shídài
+李小龙	Lǐ Xiǎolóng
+杜甫	Dù Fǔ
+两个黄鹂鸣翠柳	liǎng ge huánglí míng cuì liǔ
+绝品	juépǐn
+玄奘	Xuánzàng
+西游记	Xīyóujì
+优伶	yōulíng
+孙悟空	Sūn Wùkōng
+紧箍	jǐngū
+紧箍咒	jǐngūzhòu
+共产党	Gòngchǎndǎng
+国产车	guóchǎnchē
+九品	jiǔpǐn
+九品芝麻官	jiǔpǐn zhīma guān
+质子	zhìzǐ
+诸葛亮	Zhūgě Liàng
+料事如神	liàoshì rú shén
+社稷次之	shèjì cì zhī
+人民日报	Rénmín Rìbào
+导引	dǎoyǐn
+保甲	bǎojiǎ
+荀子	Xúnzǐ
+关羽	Guān Yǔ
+关公	Guān Gōng
+特牲	tèshēng
+特斯拉	Tèsīlā
+美利坚	Měilìjiān
+慈母	címǔ
+不及汪伦送我情	bù jí Wāng Lún sòng wǒ qíng
+泉	quán
+中原	Zhōngyuán
+密旨	mìzhǐ
+雍正	Yōngzhèng
+密折	mìzhé
+固若金汤	gùruòjīntāng
+道德经	Dàodéjīng
+三国演义	Sānguó Yǎnyì
+结绳记事	jiéshéng jìshì
+当局	dāngjú
+当局者迷	dāngjúzhě mí
+如来	Rúlái
+张总	Zhāng zǒng
+感应	gǎnyìng
+张骞	Zhāng Qiān
+致橡树	Zhì Xiàngshù
+舒婷	Shū Tíng
+李世民	Lǐ Shìmín
+节	jié
+气节	qìjié
+芝麻开花节节高	zhīma kāihuā jiéjié gāo
+格物致知	géwù zhìzhī
+秋收冬藏	qiūshōu dōngcáng
+察举	chájǔ
+科举	kējǔ
+文选	Wénxuǎn
+行头	xíngtou
+装酷	zhuāngkù
