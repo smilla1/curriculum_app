@@ -1,0 +1,1169 @@
+# Manuelles Pinyin-Lexikon: Wort<TAB>Pinyin (Silben ohne Leerzeichen = ein Wort). Längste Übereinstimmung gewinnt.
+# 一 und 不 bitte mit Grundton eintragen (yī / bù); Tonsandhi rechnet das Skript.
+我	wǒ
+你	nǐ
+您	nín
+他	tā
+她	tā
+它	tā
+我们	wǒmen
+你们	nǐmen
+大家	dàjiā
+的	de
+了	le
+着	zhe
+呢	ne
+吧	ba
+吗	ma
+啊	a
+是	shì
+有	yǒu
+在	zài
+到	dào
+给	gěi
+完	wán
+好	hǎo
+上	shàng
+下	xià
+里	lǐ
+这	zhè
+那	nà
+不	bù
+没	méi
+别	bié
+把	bǎ
+被	bèi
+刚	gāng
+刚才	gāngcái
+还	hái
+就	jiù
+都	dōu
+也	yě
+很	hěn
+太	tài
+最	zuì
+常常	chángcháng
+要	yào
+可以	kěyǐ
+想	xiǎng
+请	qǐng
+来	lái
+去	qù
+放	fàng
+放在	fàng zài
+搬	bān
+搬家	bānjiā
+搬到	bān dào
+搬进来	bān jìnlai
+搬过来	bān guòlai
+搬来	bānlai
+带到	dài dào
+拿到	ná dào
+拿着	názhe
+做完	zuòwán
+看完	kànwán
+看	kàn
+关门	guān mén
+关上	guānshang
+门	mén
+书	shū
+钱	qián
+桌子	zhuōzi
+桌子上	zhuōzi shang
+墙上	qiáng shang
+书架上	shūjià shang
+楼上	lóushàng
+楼下	lóuxià
+门口	ménkǒu
+口	kǒu
+箱子	xiāngzi
+箱子里	xiāngzi li
+卧室	wòshì
+卧室里	wòshì li
+书房	shūfáng
+书房里	shūfáng li
+小区里	xiǎoqū li
+北京	Běijīng
+北京里	Běijīng li
+中国	Zhōngguó
+德国	Déguó
+衣服	yīfu
+钥匙	yàoshi
+垃圾	lājī
+分类	fēnlèi
+垃圾分类	lājī fēnlèi
+作业	zuòyè
+喜欢	xǐhuan
+知道	zhīdao
+觉得	juéde
+认识	rènshi
+写字	xiě zì
+昨天	zuótiān
+电话	diànhuà
+打	dǎ
+打电话	dǎ diànhuà
+打的	dǎ de
+谁	shéi
+家	jiā
+新家	xīn jiā
+邻居	línjū
+新邻居	xīn línjū
+来中国	lái Zhōngguó
+一个月	yí ge yuè
+三次	sān cì
+客气	kèqi
+麻烦	máfan
+这个	zhège
+那个	nàge
+帮	bāng
+宀	mián
+豕	shǐ
+室	shì
+客	kè
+客厅	kètīng
+安	ān
+女	nǚ
+子	zǐ
+安静	ānjìng
+安全	ānquán
+平安	píng'ān
+乔迁	qiáoqiān
+乔迁之喜	qiáoqiān zhī xǐ
+暖房	nuǎnfáng
+阿姨	āyí
+王阿姨	Wáng āyí
+叔叔	shūshu
+小区	xiǎoqū
+物业	wùyè
+上个月	shàng ge yuè
+上个星期	shàng ge xīngqī
+一个	yí ge
+老	lǎo
+离	lí
+地铁站	dìtiězhàn
+远	yuǎn
+近	jìn
+房子	fángzi
+大	dà
+小	xiǎo
+厨房	chúfáng
+和	hé
+因为	yīnwèi
+窗户	chuānghu
+阳光	yángguāng
+沙发	shāfā
+旁边	pángbiān
+周末	zhōumò
+坐	zuò
+那儿	nàr
+这儿	zhèr
+哪儿	nǎr
+看书	kàn shū
+几张	jǐ zhāng
+张	zhāng
+一张	yì zhāng
+拍	pāi
+照片	zhàopiàn
+挂	guà
+大桌子	dà zhuōzi
+学习	xuéxí
+汉语	Hànyǔ
+邻居们	línjūmen
+热情	rèqíng
+张先生	Zhāng xiānsheng
+先生	xiānsheng
+老先生	lǎo xiānsheng
+教	jiāo
+下	xià
+下中国象棋	xià Zhōngguó xiàngqí
+象棋	xiàngqí
+住	zhù
+舒服	shūfu
+为什么	wèishénme
+作者	zuòzhě
+什么	shénme
+电脑	diànnǎo
+托马斯	Tuōmǎsī
+饺子	jiǎozi
+本	běn
+那本书	nà běn shū
+很喜欢	hěn xǐhuan
+照片	zhàopiàn
+北京的	Běijīng de
+两个星期	liǎng ge xīngqī
+有人	yǒu rén
+找	zhǎo
+半天	bàntiān
+公司	gōngsī
+小林	Xiǎo Lín
+走路	zǒulù
+只要	zhǐyào
+十分钟	shí fēnzhōng
+但是	dànshì
+亮	liàng
+床	chuáng
+早上	zǎoshang
+太阳	tàiyáng
+一位	yí wèi
+每天	měi tiān
+打太极拳	dǎ tàijíquán
+送给	sònggěi
+一盆花	yì pén huā
+花	huā
+年轻人	niánqīngrén
+走路去	zǒulù qù
+对面	duìmiàn
+房间	fángjiān
+买	mǎi
+新桌子	xīn zhuōzi
+这样	zhèyàng
+白天	báitiān
+看到	kàndào
+外面	wàimiàn
+打扫	dǎsǎo
+干净	gānjìng
+现在	xiànzài
+开始	kāishǐ
+书架	shūjià
+新	xīn
+一	yī
+个	ge
+上个月	shàng ge yuè
+对话一	duìhuà yī
+对话二	duìhuà èr
+语法和词语	yǔfǎ hé cíyǔ
+课文	kèwén
+练习	liànxí
+生词	shēngcí
+目录	mùlù
+汉字故事	Hànzì gùshi
+附录	fùlù
+一步一步学中文	yí bù yí bù xué Zhōngwén
+我的新家	wǒ de xīn jiā
+我的一天	wǒ de yì tiān
+买东西	mǎi dōngxi
+去饭馆	qù fànguǎn
+天气和季节	tiānqì hé jìjié
+家人和朋友	jiārén hé péngyou
+约会	yuēhuì
+看病	kànbìng
+爱好	àihào
+节日	jiérì
+旅行	lǚxíng
+问路	wèn lù
+遇到问题	yùdào wèntí
+工作	gōngzuò
+学语言	xué yǔyán
+手机和网络	shǒujī hé wǎngluò
+电影和艺术	diànyǐng hé yìshù
+城市和农村	chéngshì hé nóngcūn
+中国文化	Zhōngguó wénhuà
+计划和梦想	jìhuà hé mèngxiǎng
+一边	yìbiān
+先	xiān
+再	zài
+比	bǐ
+没有	méiyǒu
+那么	nàme
+跟	gēn
+一样	yíyàng
+越来越	yuè lái yuè
+越	yuè
+又	yòu
+要是	yàoshi
+除了	chúle
+以外	yǐwài
+上来	shànglai
+下去	xiàqu
+得到	dédào
+不了	bùliǎo
+往	wǎng
+从	cóng
+过	guo
+不但	búdàn
+而且	érqiě
+虽然	suīrán
+因为	yīnwèi
+所以	suǒyǐ
+对	duì
+来说	láishuō
+关于	guānyú
+即使	jíshǐ
+无论	wúlùn
+打算	dǎsuan
+希望	xīwàng
+如果	rúguǒ
+的话	dehuà
+是	shì
+音乐	yīnyuè
+听音乐	tīng yīnyuè
+学校	xuéxiào
+哥哥	gēge
+我哥哥	wǒ gēge
+电视	diànshì
+看电视	kàn diànshì
+岁	suì
+三岁	sān suì
+两岁	liǎng suì
+高兴	gāoxìng
+高兴地	gāoxìng de
+小时	xiǎoshí
+半个小时	bàn ge xiǎoshí
+一个小时	yí ge xiǎoshí
+四川	Sìchuān
+四川人	Sìchuān rén
+一家	yì jiā
+一年	yì nián
+四个	sì ge
+季节	jìjié
+一杯	yì bēi
+咖啡	kāfēi
+一瓶	yì píng
+水	shuǐ
+一般	yìbān
+商店	shāngdiàn
+商店里	shāngdiàn li
+一边	yìbiān
+唱歌	chànggē
+喝	hē
+三千五百	sānqiān wǔbǎi
+三千	sānqiān
+五百	wǔbǎi
+块	kuài
+三家	sān jiā
+两家	liǎng jiā
+上午	shàngwǔ
+下午	xiàwǔ
+上课	shàngkè
+上海	Shànghǎi
+下面	xiàmian
+只有	zhǐyǒu
+八张	bā zhāng
+两个	liǎng ge
+地方	dìfang
+鸡蛋	jīdàn
+个	ge
+字	zì
+写错	xiěcuò
+走错	zǒucuò
+说错	shuōcuò
+鱼香肉丝	yúxiāng ròusī
+中午	zhōngwǔ
+十二点	shí'èr diǎn
+天很长	tiān hěn cháng
+很长	hěn cháng
+九月	jiǔyuè
+十月	shíyuè
+九点	jiǔ diǎn
+第二家	dì èr jiā
+第二天	dì èr tiān
+第一家	dì yī jiā
+水果	shuǐguǒ
+平时	píngshí
+菜	cài
+买菜	mǎi cài
+他们	tāmen
+四个人	sì ge rén
+汉堡	Hànbǎo
+写	xiě
+作业	zuòyè
+便宜	piányi
+大小	dàxiǎo
+可能	kěnéng
+可是	kěshì
+准备好	zhǔnbèi hǎo
+做好	zuòhǎo
+看好	kànhǎo
+看完	kànwán
+写完	xiěwán
+元	yuán
+上班	shàngbān
+千	qiān
+百	bǎi
+办公室	bàngōngshì
+简单	jiǎndān
+后	hòu
+老师	lǎoshī
+老师的话	lǎoshī de huà
+说的话	shuō de huà
+咸	xián
+酸	suān
+哈尔滨	Hā'ěrbīn
+广州	Guǎngzhōu
+朋友	péngyou
+和朋友	hé péngyou
+想法	xiǎngfǎ
+厘米	límǐ
+十厘米	shí límǐ
+糖	táng
+点儿	diǎnr
+放点儿糖	fàng diǎnr táng
+日	rì
+木	mù
+李明	Lǐ Míng
+大学	dàxué
+大学老师	dàxué lǎoshī
+每天	měi tiān
+迟到	chídào
+又	yòu
+再	zài
+都	dōu
+很忙	hěn máng
+忙	máng
+饺子馆	jiǎoziguǎn
+附近	fùjìn
+进门	jìn mén
+一进门	yí jìn mén
+问	wèn
+每个星期	měi ge xīngqī
+一次	yí cì
+一定	yídìng
+一只	yì zhī
+烤鸭	kǎoyā
+星期	xīngqī
+电影	diànyǐng
+最后	zuìhòu
+洗碗	xǐ wǎn
+最高	zuì gāo
+二十度	èrshí dù
+难道	nándào
+让	ràng
+罒	wǎng
+羊	yáng
+鱼	yú
+貝	bèi
+買	mǎi
+饣	shí
+亻	rén
+反	fǎn
+越吃越饿	yuè chī yuè è
+饿	è
+红	hóng
+香山	Xiāng Shān
+看电视剧	kàn diànshìjù
+歌	gē
+这个歌	zhège gē
+边走边说	biān zǒu biān shuō
+走	zǒu
+边	biān
+不过	búguò
+第一次	dì yī cì
+三十八	sānshíbā
+三十八度	sānshíbā dù
+晴天	qíngtiān
+看不懂	kàn bu dǒng
+吃不完	chī bu wán
+看得懂	kàn de dǒng
+下了	xià le
+雨下了	yǔ xià le
+香山上	Xiāngshān shang
+香山	Xiāngshān
+十点	shí diǎn
+十二度	shí'èr dù
+明天	míngtiān
+丙	bǐng
+勺	sháo
+囗	wéi
+畐	fú
+疒	nè
+礻	shì
+禾	hé
+纟	sī
+艹	cǎo
+目	mù
+手	shǒu
+心	xīn
+妹妹	mèimei
+姐姐	jiějie
+安娜	Ānnà
+孩子	háizi
+女孩	nǚhái
+害怕	hàipà
+弄坏	nònghuài
+护士	hùshi
+收	shōu
+收起来	shōu qilai
+放松	fàngsōng
+浪	làng
+大浪	dà làng
+海	hǎi
+海里	hǎi li
+游泳	yóuyǒng
+游泳游了	yóuyǒng yóule
+火车	huǒchē
+坐火车	zuò huǒchē
+玩	wán
+玩手机	wán shǒujī
+票	piào
+订票	dìng piào
+等	děng
+一米九	yì mǐ jiǔ
+累	lèi
+很累	hěn lèi
+约	yuē
+颜色	yánsè
+黄色	huángsè
+英语	Yīngyǔ
+日语	Rìyǔ
+街上	jiē shang
+冲走	chōngzǒu
+被冲走	bèi chōngzǒu
+赶快	gǎnkuài
+路上	lùshang
+跳进	tiào jìn
+跳	tiào
+继续	jìxù
+酒	jiǔ
+喝酒	hē jiǔ
+见面	jiànmiàn
+一两次面	yì liǎng cì miàn
+差点儿	chàdiǎnr
+画画儿	huà huàr
+声音	shēngyīn
+员	yuán
+周日	zhōurì
+周二	zhōu'èr
+周三	zhōusān
+周四	zhōusì
+周五	zhōuwǔ
+周六	zhōuliù
+周末	zhōumò
+有名	yǒumíng
+动	dòng
+走不动	zǒu bu dòng
+东	dōng
+九	jiǔ
+二	èr
+们	men
+儿	ér
+城	chéng
+小城	xiǎo chéng
+机	jī
+话	huà
+进	jìn
+面	miàn
+黄	huáng
+长长的	chángcháng de
+多长	duō cháng
+难吃	nánchī
+难喝	nánhē
+三十五	sānshíwǔ
+三十九	sānshíjiǔ
+二十	èrshí
+二十四	èrshísì
+十八	shíbā
+教室	jiàoshì
+长城	Chángchéng
+王刚	Wáng Gāng
+山东	Shāndōng
+泰山	Tài Shān
+黄山	Huáng Shān
+红色	hóngsè
+颜色	yánsè
+得了	déle
+得去	děi qù
+淋湿	línshī
+后来	hòulái
+机场	jīchǎng
+笑话	xiàohua
+说话人	shuōhuà rén
+别人	biérén
+晚饭	wǎnfàn
+午饭	wǔfàn
+早饭	zǎofàn
+过节	guòjié
+过春节	guò Chūnjié
+过年	guònián
+过来	guòlai
+过去	guòqu
+过马路	guò mǎlù
+进去	jìnqu
+回去	huíqu
+出去	chūqu
+上去	shàngqu
+下去	xiàqu
+第一	dì yī
+名字	míngzi
+有名	yǒumíng
+周末	zhōumò
+唱歌	chàng gē
+游泳	yóuyǒng
+旅游	lǚyóu
+预订	yùdìng
+订	dìng
+名	míng
+周	zhōu
+唱	chàng
+游	yóu
+色	sè
+笑着	xiàozhe
+贴着	tiēzhe
+扶着	fúzhe
+认为	rènwéi
+过的	guò de
+蓝蓝的	lánlán de
+高高的	gāogāo de
+大大的	dàdà de
+丢	diū
+亍	chù
+彳	chì
+介绍	jièshào
+古	gǔ
+古城墙	gǔ chéngqiáng
+句	jù
+一句	yí jù
+只	zhǐ
+只好	zhǐhǎo
+只要	zhǐyào
+只有	zhǐyǒu
+只能	zhǐ néng
+只是	zhǐshì
+地	de
+慢慢地	mànmān de
+回民街	Huímín Jiē
+广东话	Guǎngdōng huà
+广东	Guǎngdōng
+方	fāng
+病	bìng
+病了	bìng le
+生病	shēngbìng
+站	zhàn
+空调	kōngtiáo
+调	tiáo
+路	lù
+路上	lùshang
+黑板	hēibǎn
+慢	màn
+华山	Huà Shān
+腿	tuǐ
+疼	téng
+羊肉泡馍	yángròu pàomó
+十一	shíyī
+十二	shí'èr
+十三	shísān
+十四	shísì
+十五	shíwǔ
+十六	shíliù
+十七	shíqī
+十九	shíjiǔ
+二十五	èrshíwǔ
+三十	sānshí
+四十	sìshí
+五十	wǔshí
+一百	yìbǎi
+海边	hǎibiān
+改天	gǎitiān
+阳光酒店	Yángguāng Jiǔdiàn
+还有	hái yǒu
+中	zhōng
+中山	Zhōngshān
+中山医院	Zhōngshān Yīyuàn
+假	jià
+放假	fàngjià
+北	běi
+占	zhàn
+各	gè
+微信	Wēixìn
+李	Lǐ
+白	bái
+白色	báisè
+立	lì
+米	mǐ
+考	kǎo
+考试	kǎoshì
+转	zhuǎn
+银	yín
+银行	yínháng
+陕西南路	Shǎnxī Nánlù
+行李	xíngli
+左边	zuǒbian
+右边	yòubian
+坐车	zuò chē
+过了马路	guòle mǎlù
+丿	piě
+久	jiǔ
+亡	wáng
+全	quán
+外地	wàidì
+外	wài
+急急忙忙	jíjímángmáng
+柏林	Bólín
+电	diàn
+英国	Yīngguó
+日子	rìzi
+车站	chēzhàn
+出差	chūchāi
+次差	cì chāi
+好几	hǎojǐ
+就是	jiù shì
+成功	chénggōng
+妻子	qīzi
+妻	qī
+有空儿	yǒu kòngr
+空儿	kòngr
+夜班	yèbān
+上夜班	shàng yèbān
+病人	bìngrén
+帮忙	bāngmáng
+护士长	hùshizhǎng
+周一	zhōuyī
+周二	zhōu'èr
+周三	zhōusān
+周四	zhōusì
+周五	zhōuwǔ
+周六	zhōuliù
+周日	zhōurì
+加	jiā
+工	gōng
+忄	xīn
+常	cháng
+当	dāng
+总	zǒng
+班	bān
+王总	Wáng zǒng
+一起床	yì qǐchuáng
+一下课	yí xiàkè
+一下班	yí xiàbān
+一下车	yí xià chē
+星期一	xīngqīyī
+星期二	xīngqī'èr
+星期三	xīngqīsān
+星期四	xīngqīsì
+星期五	xīngqīwǔ
+星期六	xīngqīliù
+星期天	xīngqītiān
+星期日	xīngqīrì
+王芳	Wáng Fāng
+马克	Mǎkè
+学生	xuésheng
+打开	dǎkāi
+路灯	lùdēng
+看懂	kàndǒng
+汉字	Hànzì
+体育	tǐyù
+冖	mì
+吾	wú
+學	xué
+成语	chéngyǔ
+灯	dēng
+爻	yáo
+生	shēng
+级	jí
+芳	fāng
+讠	yán
+记	jì
+语	yǔ
+谢	xiè
+黑	hēi
+气	qì
+来说	lái shuō
+想想	xiǎngxiang
+谈谈	tántan
+谈	tán
+试试	shìshi
+看看	kànkan
+听听	tīngting
+问问	wènwen
+等等	děngdeng
+走走	zǒuzou
+聊聊	liáoliao
+而是	érshì
+而	ér
+大部分	dàbùfen
+部分	bùfen
+部	bù
+帮手	bāngshou
+少于	shǎoyú
+约好	yuēhǎo
+微信支付	Wēixìn Zhīfù
+支付宝	Zhīfùbǎo
+支	zhī
+抖音	Dǒuyīn
+于	yú
+冂	jiōng
+申	shēn
+電	diàn
+上个星期六	shàng ge xīngqīliù
+上个星期天	shàng ge xīngqītiān
+上个星期五	shàng ge xīngqīwǔ
+每个星期六	měi ge xīngqīliù
+每个星期三	měi ge xīngqīsān
+每个星期五	měi ge xīngqīwǔ
+这个星期六	zhège xīngqīliù
+一只	yì zhī
+两只	liǎng zhī
+想起	xiǎngqǐ
+听写	tīngxiě
+专家	zhuānjiā
+主人	zhǔrén
+节目	jiémù
+歌词	gēcí
+诗人	shīrén
+台湾	Táiwān
+高中	gāozhōng
+真正	zhēnzhèng
+好人	hǎorén
+坏人	huàirén
+听懂	tīngdǒng
+跟头	gēntou
+十几	shíjǐ
+叫好	jiàohǎo
+台上	táishang
+好听	hǎotīng
+演员们	yǎnyuánmen
+穿着	chuānzhe
+画着	huàzhe
+病死	bìngsǐ
+无	wú
+樂	yuè
+正	zhèng
+死	sǐ
+狗	gǒu
+田	tián
+翻	fān
+聿	yù
+词	cí
+诗	shī
+专	zhuān
+主	zhǔ
+台	tái
+一下雨	yí xià yǔ
+一下雪	yí xià xuě
+都得	dōu děi
+上大学	shàng dàxué
+土路	tǔlù
+人家	rénjiā
+这里	zhèli
+那里	nàli
+大人	dàren
+比如	bǐrú
+听众	tīngzhòng
+说说	shuōshuo
+环保	huánbǎo
+好用	hǎoyòng
+众	zhòng
+如	rú
+森	sēn
+森林	sēnlín
+树林	shùlín
+脏	zāng
+各位	gèwèi
+签证	qiānzhèng
+洗手间	xǐshǒujiān
+再见	zàijiàn
+有些	yǒuxiē
+分开	fēnkāi
+乚	yǐ
+些	xiē
+分	fēn
+分梨	fēn lí
+奖	jiǎng
+过奖	guòjiǎng
+散	sàn
+束	shù
+示	shì
+终	zhōng
+间	jiān
+过得	guò de
+开心	kāixīn
+西藏	Xīzàng
+各地	gèdì
+九月份	jiǔyuèfèn
+八月	bāyuè
+九月	jiǔyuè
+份	fèn
+夕	xī
+夢	mèng
+店	diàn
+步	bù
+相	xiāng
+孩子们	háizimen
+答案	dá'àn
+听力	tīnglì
+开业	kāiyè
+想开	xiǎngkāi
+开水	kāishuǐ
+开花	kāihuā
+发票	fāpiào
+走开	zǒukāi
+推开	tuīkāi
+离不开	lí bu kāi
+电梯	diàntī
+楼梯	lóutī
+电灯	diàndēng
+电池	diànchí
+电子邮件	diànzǐ yóujiàn
+充电	chōngdiàn
+充电器	chōngdiànqì
+停电	tíngdiàn
+电动车	diàndòngchē
+闪电	shǎndiàn
+打雷	dǎléi
+开门	kāimén
+窗	chuāng
+充	chōng
+廾	gǒng
+影	yǐng
+梯	tī
+池	chí
+脑	nǎo
+视	shì
+門	mén
+開	kāi
+關	guān
+闪	shǎn
+電	diàn
+申	shēn
+雨	yǔ
+改革开放	gǎigé kāifàng
+开放	kāifàng
+开门红	kāiménhóng
+开工	kāigōng
+红包	hóngbāo
+开挂	kāiguà
+说文解字	Shuōwén Jiězì
+许慎	Xǔ Shèn
+邓小平	Dèng Xiǎopíng
+张	zhāng
+申	shēn
+申请	shēnqǐng
+神	shén
+礻	shì
+德律风	délǜfēng
+影戏	yǐngxì
+共享	gòngxiǎng
+充电宝	chōngdiànbǎo
+共享充电宝	gòngxiǎng chōngdiànbǎo
+电商	diànshāng
+来电	láidiàn
+俩	liǎ
+开心就好	kāixīn jiù hǎo
+充充电	chōngchong diàn
+像	xiàng
+宝	bǎo
+雨	yǔ
+一会儿	yíhuìr
+地上	dìshang
+地下	dìxià
+中奖	zhòngjiǎng
+小心	xiǎoxīn
+天空	tiānkōng
+中心	zhōngxīn
+自觉	zìjué
+发觉	fājué
+不知不觉	bùzhī-bùjué
+午觉	wǔjiào
+成长	chéngzhǎng
+家长	jiāzhǎng
+校长	xiàozhǎng
+长江	Cháng Jiāng
+矿泉水	kuàngquánshuǐ
+杯子	bēizi
+我得	wǒ děi
+教育	jiàoyù
+教练	jiàoliàn
+教授	jiàoshòu
+教材	jiàocái
+宗教	zōngjiào
+教训	jiàoxun
+教师	jiàoshī
+教师节	Jiàoshī Jié
+请教	qǐngjiào
+教书	jiāoshū
+看不起	kànbuqǐ
+重新	chóngxīn
+重复	chóngfù
+十分	shífēn
+青少年	qīngshàonián
+少年	shàonián
+大夫	dàifu
+结实	jiēshi
+会计	kuàijì
+行业	hángyè
+内行	nèiháng
+干活儿	gànhuór
+好奇	hàoqí
+理发	lǐfà
+头发	tóufa
+长大	zhǎngdà
+说不定	shuōbudìng
+来得及	láidejí
+来不及	láibují
+拿不动	ná bu dòng
+走不动	zǒu bu dòng
+一辈子	yíbèizi
+美国	Měiguó
+法国	Fǎguó
+日本	Rìběn
+杭州	Hángzhōu
+西湖	Xī Hú
+天安门	Tiān'ānmén
+天安门广场	Tiān'ānmén Guǎngchǎng
+中秋节	Zhōngqiū Jié
+国庆节	Guóqìng Jié
+元宵节	Yuánxiāo Jié
+情人节	Qíngrén Jié
+复活节	Fùhuó Jié
+圣经	Shèngjīng
+淘宝	Táobǎo
+孔子	Kǒngzǐ
+老子	Lǎozǐ
+孟子	Mèngzǐ
+庄子	Zhuāngzǐ
+李白	Lǐ Bái
+鲁迅	Lǔ Xùn
+秦始皇	Qín Shǐhuáng
+乾隆	Qiánlóng
+韩非子	Hán Fēizǐ
+司马迁	Sīmǎ Qiān
+王羲之	Wáng Xīzhī
+郑和	Zhèng Hé
+刘半农	Liú Bànnóng
+韩愈	Hán Yù
+欧阳修	Ōuyáng Xiū
+山海关	Shānhǎi Guān
+红楼梦	Hónglóumèng
+论语	Lúnyǔ
+诗经	Shījīng
+易经	Yìjīng
+史记	Shǐjì
+三字经	Sānzìjīng
+英文	Yīngwén
+德文	Déwén
+河南	Hénán
+全聚德	Quánjùdé
+知乎	Zhīhū
+长安	Cháng'ān
+周公	Zhōugōng
+庐山	Lú Shān
+泰山	Tài Shān
+黄山	Huáng Shān
+不识庐山真面目	bù shí Lú Shān zhēn miànmù
+学而时习之	xué ér shí xí zhī
+不亦说乎	bú yì yuè hū
+不亦乐乎	bú yì lè hū
+有朋自远方来	yǒu péng zì yuǎnfāng lái
+人之初	rén zhī chū
+性本善	xìng běn shàn
+上善若水	shàng shàn ruò shuǐ
+知之为知之	zhī zhī wéi zhī zhī
+不知为不知	bù zhī wéi bù zhī
+是知也	shì zhì yě
+天网恢恢	tiān wǎng huīhuī
+疏而不漏	shū ér bú lòu
+少壮不努力	shàozhuàng bù nǔlì
+老大徒伤悲	lǎodà tú shāngbēi
+床前明月光	chuáng qián míng yuè guāng
+活到老	huó dào lǎo
+学到老	xué dào lǎo
+起承转合	qǐ chéng zhuǎn hé
+中学为体	Zhōngxué wéi tǐ
+西学为用	Xīxué wéi yòng
+实事求是	shíshì qiúshì
+教学相长	jiào xué xiāng zhǎng
+有教无类	yǒu jiào wú lèi
+文武双全	wén wǔ shuāng quán
+十全十美	shíquán-shíměi
+十全老人	Shíquán Lǎorén
+天圆地方	tiān yuán dì fāng
+走马观花	zǒumǎ-guānhuā
+画蛇添足	huàshé-tiānzú
+门当户对	méndāng-hùduì
+出人头地	chūréntóudì
+有出息	yǒu chūxi
+万事开头难	wànshì kāitóu nán
+多一事不如少一事	duō yí shì bùrú shǎo yí shì
+早生贵子	zǎo shēng guìzǐ
+车同轨	chē tóng guǐ
+士农工商	shì nóng gōng shāng
+天子	tiānzǐ
+天命	tiānmìng
+天下	tiānxià
+天地	tiāndì
+大同	dàtóng
+正名	zhèngmíng
+理学	Lǐxué
+法家	Fǎjiā
+獬豸	xièzhì
+进士	jìnshì
+意境	yìjìng
+时辰	shíchen
+子时	zǐshí
+灋	fǎ
+廌	zhì
+歬	qián
+囧	jiǒng
+朙	míng
+对外国人	duì wàiguó rén
+亲爱	qīn'ài
+不太	bú tài
+看出来	kàn chūlai
+开发票	kāi fāpiào
+不好意思	bù hǎoyìsi
+山水画	shānshuǐhuà
+下个月	xià ge yuè
+上个月	shàng ge yuè
+别提了	bié tí le
+不知道	bù zhīdào
+恋爱	liàn'ài
+好好	hǎohǎo
+要好好	yào hǎohǎo
+感兴趣	gǎn xìngqù
+重点	zhòngdiǎn
+每个人	měi ge rén
+三点十分	sān diǎn shí fēn
+百分之	bǎifēnzhī
+不在乎	bú zàihu
+幼儿园	yòu'éryuán
+有很多方面	yǒu hěn duō fāngmiàn
+一月	yīyuè
+请进来	qǐng jìnlai
+过生日	guò shēngrì
+从早到晚	cóng zǎo dào wǎn
+有时间	yǒu shíjiān
+一路平安	yílù píng'ān
+晚安	wǎn'ān
+不安	bù'ān
+热爱	rè'ài
+做生意	zuò shēngyi
+起来	qǐlai
+上小学	shàng xiǎoxué
+打篮球	dǎ lánqiú
+觉者	juézhě
+小心地滑	xiǎoxīn dì huá
+慢慢地走	mànmàn de zǒu
+这个活儿不好干	zhège huór bù hǎo gàn
+活儿	huór
+一头牛	yì tóu niú
+五月一日	wǔ yuè yī rì
+难民	nànmín
+一加一等于二	yī jiā yī děngyú èr
+我上三年级	wǒ shàng sān niánjí
+小姐姐	xiǎojiějie
+重阳节	Chóngyáng Jié
+春运	chūnyùn
+网红	wǎnghóng
+网购	wǎnggòu
+吃货	chīhuò
+吃醋	chīcù
+大连	Dàlián
+大理	Dàlǐ
+老王	Lǎo Wáng
+拜拜	báibái
+五岳	Wǔ Yuè
+儿化	érhuà
+主播	zhǔbō
+自拍	zìpāi
+自媒体	zìméitǐ
+低头族	dītóuzú
+以後	yǐhòu
+官话	guānhuà
+国语	guóyǔ
+丶	diǎn
+灬	huǒ
+⻊	zú
+豊	lǐ
+老外	lǎowài
+走红	zǒuhóng
+月光族	yuèguāngzú
+月光	yuèguāng

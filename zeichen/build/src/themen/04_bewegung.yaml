@@ -1,0 +1,608 @@
+thema: "Richtung und Bewegung"
+thema_zh: 方向和移动
+zeichen:
+  - z: 上
+    py: shàng
+    grund: "oben, hinauf; vorig"
+    teile: "Ein kurzer Strich über einer Linie"
+    bild: |
+      Ursprünglich ein kurzer Strich über einem langen: *oben*. Sein Gegenstück 下 hat den Strich unten. Später kam der senkrechte Strich dazu, damit man 上 nicht mit der Zahl 二 verwechselt.
+    geschichte: |
+      Zeitlich bedeutet 上 *vorig*: 上个月 *letzter Monat*, 上次 *letztes Mal*. Die Zeit fließt im Chinesischen von oben nach unten, wie ein Text in alten Büchern. Was oben steht, ist schon vorbei.
+    heute: |
+      Als Verb heißt 上 *hinaufgehen, einsteigen, besuchen*: 上车 *einsteigen*, 上班 *zur Arbeit gehen*, 上学 *zur Schule gehen*, 上网 *ins Internet gehen*. Wer reingelegt wurde, hat 上当 *den Köder geschluckt*.
+    merke: "上个星期 = letzte Woche, 下个星期 = nächste Woche: oben ist vorbei, unten kommt noch."
+    gruppen:
+      - t: "Hinauf und hinein"
+        w:
+          - [上车, "einsteigen"]
+          - [上班, "zur Arbeit gehen"]
+          - [上学, "zur Schule gehen"]
+          - [上网, "ins Internet gehen"]
+          - [上课, "Unterricht haben"]
+        b:
+          - [你每天几点上班？, "Um wie viel Uhr fängst du jeden Tag mit der Arbeit an?"]
+      - t: "Oben"
+        w:
+          - [上面, "oben, darauf"]
+          - [楼上, "oben (im Haus)"]
+          - [晚上, "abends"]
+          - [早上, "morgens"]
+        b:
+          - [我住在楼上，他住在楼下。, "Ich wohne oben, er wohnt unten."]
+      - t: "Zeit: vorig"
+        w:
+          - [上午, "Vormittag"]
+          - [上次, "letztes Mal"]
+          - [上个月, "letzter Monat"]
+          - [马上, "sofort"]
+        b:
+          - [我马上就到。, "Ich bin gleich da."]
+      - t: "上 hinter dem Verb"
+        x: "Als Ergänzung zeigt 上, dass etwas sich schließt oder ein Ziel erreicht."
+        w:
+          - [关上, "schließen, zumachen"]
+          - [爱上, "sich verlieben in"]
+          - [考上, "die Aufnahmeprüfung bestehen"]
+        b:
+          - [请把门关上。, "Mach bitte die Tür zu."]
+
+  - z: 下
+    py: xià
+    grund: "unten, hinab; nächst"
+    teile: "Ein kurzer Strich unter einer Linie"
+    bild: |
+      Das Spiegelbild von 上: ein Strich unter der Linie heißt *unten*. Als Verb: *hinuntergehen, aussteigen, fallen*. 下雨 heißt wörtlich *es fällt Regen*.
+    geschichte: |
+      天下, *alles unter dem Himmel*, war im alten China das Wort für die ganze Welt, also für das Reich des Kaisers. Der erste Kaiser 秦始皇 rühmte sich, den 天下 geeint zu haben.
+    heute: |
+      Was zeitlich *unten* steht, kommt noch: 下次 *nächstes Mal*, 下个星期 *nächste Woche*. 下载 ist *herunterladen*, und 一下 macht eine Bitte weich: 你看一下 *schau mal kurz*.
+    gruppen:
+      - t: "Hinab und hinaus"
+        w:
+          - [下车, "aussteigen"]
+          - [下班, "Feierabend machen"]
+          - [下课, "Unterrichtsende"]
+          - [下雨, "regnen"]
+          - [下载, "herunterladen"]
+        b:
+          - [我下班以后去超市。, "Nach Feierabend gehe ich in den Supermarkt."]
+      - t: "Zeit: nächst"
+        w:
+          - [下午, "Nachmittag"]
+          - [下次, "nächstes Mal"]
+          - [下个月, "nächster Monat"]
+        b:
+          - [下次见！, "Bis zum nächsten Mal!"]
+      - t: "Weich machen: 一下"
+        w:
+          - [一下, "kurz, mal"]
+          - [等一下, "Moment mal"]
+          - [介绍一下, "kurz vorstellen"]
+        b:
+          - [我来介绍一下，这是我的同事。, "Darf ich kurz vorstellen, das ist mein Kollege."]
+      - t: "Unten und Welt"
+        w:
+          - [楼下, "unten (im Haus)"]
+          - [地下, "unterirdisch"]
+          - [天下, "die Welt, alles unter dem Himmel"]
+        b:
+          - [停车场在地下。, "Der Parkplatz ist unterirdisch."]
+
+  - z: 中
+    py: zhōng
+    grund: "Mitte; in"
+    teile: "Bild einer Fahnenstange in der Mitte eines Feldes"
+    bild: |
+      Eine senkrechte Stange durch ein Rechteck. Auf den Orakelknochen flattern oben und unten Wimpel daran: eine Fahne, die in der Mitte des Lagers aufgestellt wurde, um die Leute zu sammeln. Daraus wurde *Mitte*.
+    geschichte: |
+      中国, *Reich der Mitte*, hieß ursprünglich das Kernland der Zhou-Dynastie am Gelben Fluss, umgeben von Völkern, die man als Randvölker ansah. Erst im 20. Jahrhundert wurde 中国 zum offiziellen Namen des ganzen Landes.
+    heute: |
+      Mit 中 bildet man Wörter für China: 中文 *Chinesisch*, 中餐 *chinesisches Essen*, 中药 *chinesische Medizin*. In Henan sagt man 中 auch für *okay, geht klar*, etwa wie *passt*. Und 中奖 *einen Preis gewinnen* liest man zhòng, im 4. Ton: *ins Ziel treffen*.
+    merke: "zhōng = Mitte; zhòng (4. Ton) = treffen: 中奖, 看中."
+    gruppen:
+      - t: "China"
+        w:
+          - [中国, "China"]
+          - [中文, "Chinesisch (Sprache, Schrift)"]
+          - [中餐, "chinesisches Essen"]
+          - [中药, "chinesische Medizin"]
+        b:
+          - [你喜欢吃中餐还是西餐？, "Isst du lieber chinesisch oder westlich?"]
+      - t: "Mitte"
+        w:
+          - [中间, "Mitte, zwischen"]
+          - [中午, "Mittag"]
+          - [中心, "Zentrum"]
+          - [中学, "Mittelschule"]
+        b:
+          - [我们中午一起吃饭吧。, "Lass uns mittags zusammen essen."]
+      - t: "Mittendrin"
+        w:
+          - [其中, "darunter, davon"]
+          - [集中, "konzentrieren"]
+          - [中奖, "einen Preis gewinnen", "zhòng"]
+        b:
+          - [我有很多朋友，其中两个是中国人。, "Ich habe viele Freunde, zwei davon sind Chinesen."]
+
+  - z: 出
+    py: chū
+    grund: "hinausgehen"
+    teile: "Ein Fuß 止, der aus einer Grube 凵 heraustritt"
+    bild: |
+      Auf den Orakelknochen tritt ein Fuß aus einer Grube oder Höhlenwohnung heraus. Daraus wurde *hinausgehen, herauskommen*. Heute sieht das Zeichen aus wie zwei aufeinandergestellte Berge 山.
+    geschichte: |
+      Ein altes Wort für *Karriere machen* ist 出人头地, *den Kopf über die anderen erheben*. Eltern wünschen ihren Kindern, dass sie 有出息 werden: *etwas aus sich machen*.
+    heute: |
+      Das wichtigste Schild der Stadt ist 出口 *Ausgang*. 出租车 ist das Taxi, 出差 die Dienstreise. Und hinter Verben zeigt 出 die Richtung nach außen: 说出来 *aussprechen*, 看出来 *erkennen*.
+    gruppen:
+      - t: "Hinausgehen"
+        w:
+          - [出去, "hinausgehen"]
+          - [出发, "aufbrechen"]
+          - [出门, "aus dem Haus gehen"]
+          - [出差, "Dienstreise machen"]
+          - [出国, "ins Ausland gehen"]
+        b:
+          - [我们明天早上八点出发。, "Wir brechen morgen früh um acht auf."]
+      - t: "Erscheinen"
+        w:
+          - [出现, "auftauchen, erscheinen"]
+          - [出生, "geboren werden"]
+          - [演出, "Aufführung"]
+          - [出版, "veröffentlichen"]
+        b:
+          - [我出生在一个小城市。, "Ich bin in einer kleinen Stadt geboren."]
+      - t: "Dinge und Dienste"
+        w:
+          - [出租车, "Taxi"]
+          - [出口, "Ausgang; Export"]
+          - [出色, "hervorragend"]
+        b:
+          - [我们坐出租车去吧。, "Lass uns ein Taxi nehmen."]
+      - t: "出 hinter dem Verb"
+        w:
+          - [看出来, "erkennen, bemerken"]
+          - [说出来, "aussprechen"]
+          - [想出, "sich ausdenken"]
+        b:
+          - [我看出来你不高兴。, "Ich sehe, dass du nicht froh bist."]
+
+  - z: 来
+    py: lái
+    grund: "kommen"
+    teile: "Langform 來: Bild einer Weizenpflanze"
+    bild: |
+      來 zeigt eine Weizenpflanze mit Ähren. *Kommen* und *Weizen* klangen im Altchinesischen gleich, also lieh man sich das Zeichen für das Verb. Der Weizen bekam ein neues Zeichen mit einem Fuß darunter: 麦 (麥).
+    geschichte: |
+      Solche Lautentlehnungen sind häufig: Ein schwer darstellbares Wort nimmt das Zeichen eines gleich klingenden Dings. Ähnlich ging es mit 我 *ich*, ursprünglich eine Waffe, und mit 来 *kommen*. Die Weizenähre steckt bis heute in der Form des Zeichens.
+    heute: |
+      来 ist überall: 来了！ *komme schon!*, 我来 *lass mich das machen*. Hinter Verben zeigt es die Richtung zum Sprecher: 回来 *zurückkommen*, 拿来 *herbringen*. Und 起来 heißt nicht nur *aufstehen*, sondern auch *anfangen* oder *scheinen*: 看起来 *es sieht aus wie*.
+    gruppen:
+      - t: "Kommen"
+        w:
+          - [回来, "zurückkommen"]
+          - [进来, "hereinkommen"]
+          - [出来, "herauskommen"]
+          - [过来, "herüberkommen"]
+          - [起来, "aufstehen; anfangen"]
+        b:
+          - [请进来坐吧。, "Komm bitte herein und setz dich."]
+      - t: "Zeit"
+        w:
+          - [将来, "Zukunft, künftig"]
+          - [后来, "später, danach"]
+          - [原来, "ursprünglich; ach so!"]
+          - [从来, "schon immer, noch nie (verneint)"]
+          - [未来, "Zukunft"]
+        b:
+          - [原来是你！, "Ach, du bist es!"]
+      - t: "Rechtzeitig"
+        w:
+          - [来得及, "es noch schaffen"]
+          - [来不及, "es nicht mehr schaffen"]
+          - [看来, "es scheint"]
+        b:
+          - [快走吧，还来得及。, "Schnell, wir schaffen es noch."]
+
+  - z: 去
+    py: qù
+    grund: "gehen, hingehen"
+    teile: "土 + 厶; alte Form: ein Mensch 大 über einer Öffnung"
+    bild: |
+      Die alte Form zeigt einen Menschen 大 über einer Öffnung, vermutlich dem Eingang einer Wohnung: Er verlässt sie. Die Deutung ist nicht ganz sicher, aber das Bild passt: 去 ist *weggehen, hingehen*, die Richtung vom Sprecher weg.
+    geschichte: |
+      In der alten Sprache hieß 去 vor allem *verlassen*: 去国 bedeutete *das Land verlassen*. Davon zeugt noch 过去 *vergangen* und 去年 *letztes Jahr*: das Jahr, das gegangen ist.
+    heute: |
+      我去！ hört man als Ausruf der Überraschung, etwa *Wahnsinn!* oder *Was?!*. In Grammatik und Alltag ist 去 das Gegenstück zu 来: 上去 *hinaufgehen* (vom Sprecher weg), 上来 *heraufkommen* (zum Sprecher hin).
+    gruppen:
+      - t: "Hingehen"
+        w:
+          - [出去, "hinausgehen"]
+          - [回去, "zurückgehen"]
+          - [上去, "hinaufgehen"]
+          - [进去, "hineingehen"]
+        b:
+          - [外面冷，别出去了。, "Draußen ist es kalt, geh nicht mehr raus."]
+      - t: "Vergangen"
+        w:
+          - [去年, "letztes Jahr"]
+          - [过去, "Vergangenheit; vorbeigehen"]
+          - [去世, "sterben (höflich)"]
+          - [失去, "verlieren"]
+        b:
+          - [去年我去了上海。, "Letztes Jahr war ich in Shanghai."]
+
+  - z: 回
+    py: huí
+    grund: "zurückkehren; Mal"
+    teile: "Bild einer Spirale oder eines Strudels"
+    bild: |
+      Ursprünglich eine Spirale, wie Wasser, das sich im Kreis dreht. Daraus wurde ein Rahmen im Rahmen. *Sich drehen, zurückkehren* passt dazu: Wer im Kreis geht, kommt zurück.
+    geschichte: |
+      Als Zählwort zählt 回 Male und Kapitel: Klassische Romane wie 红楼梦 sind in 回 gegliedert, jedes Kapitel endet mit einem Cliffhanger und der Formel *wie es weitergeht, erfahrt ihr im nächsten 回*.
+    heute: |
+      回 steckt in 回家 *nach Hause gehen*, 回答 *antworten* und 回复 *auf eine Nachricht antworten*. Im Gespräch heißt 怎么回事？ *Was ist los?*, und 一回事 *eine Sache*: 这是两回事 *das sind zwei verschiedene Dinge*.
+    gruppen:
+      - t: "Zurück"
+        w:
+          - [回家, "nach Hause gehen"]
+          - [回来, "zurückkommen"]
+          - [回国, "in die Heimat zurückkehren"]
+          - [回头见, "bis später"]
+        b:
+          - [你什么时候回国？, "Wann kehrst du in dein Land zurück?"]
+      - t: "Antworten"
+        w:
+          - [回答, "antworten"]
+          - [回复, "auf eine Nachricht antworten"]
+          - [回忆, "Erinnerung; sich erinnern"]
+        b:
+          - [他还没回复我的微信。, "Er hat noch nicht auf meine WeChat-Nachricht geantwortet."]
+      - t: "Sache, Mal"
+        w:
+          - [怎么回事, "Was ist los?"]
+          - [一回事, "eine Sache"]
+          - [这回, "diesmal"]
+        b:
+          - [到底是怎么回事？, "Was ist denn eigentlich los?"]
+
+  - z: 走
+    py: zǒu
+    grund: "gehen; weggehen"
+    teile: "Ein Mensch mit schwingenden Armen + 止 (Fuß)"
+    bild: |
+      Oben ein Mensch, der beim Laufen mit den Armen schwingt, unten ein Fuß 止. Ursprünglich hieß 走 *rennen*. Heute bedeutet es *gehen* und *weggehen*. Als Bestandteil findest du es in 起 aufstehen, 超 überholen, 越 überschreiten.
+    geschichte: |
+      In der alten Sprache war 走 schnell und 行 langsam. Daher stammt die Redewendung 走马观花, *vom galoppierenden Pferd aus Blumen betrachten*: etwas nur flüchtig ansehen.
+    heute: |
+      走 ist ein Alltagsverb mit vielen Gesichtern: 走路 *zu Fuß gehen*, 走吧 *los geht's*, 他走了 *er ist gegangen*. Und 走红 heißt *berühmt werden*: wörtlich *rot gehen*, denn Rot ist die Farbe des Erfolgs.
+    gruppen:
+      - t: "Gehen"
+        w:
+          - [走路, "zu Fuß gehen"]
+          - [走吧, "los, gehen wir"]
+          - [走开, "weggehen"]
+          - [散步, "spazieren gehen", "Vergleich"]
+        b:
+          - [我每天走路去公司。, "Ich gehe jeden Tag zu Fuß ins Büro."]
+      - t: "Übertragen"
+        w:
+          - [走红, "berühmt werden"]
+          - [走马观花, "etwas nur flüchtig ansehen"]
+          - [走亲戚, "Verwandte besuchen"]
+        b:
+          - [我们只有一天，只能走马观花。, "Wir haben nur einen Tag, da können wir alles nur flüchtig ansehen."]
+
+  - z: 过
+    py: guò
+    grund: "vorbeigehen, überqueren; Erfahrung"
+    teile: "辶 (gehen) + 寸; Langform 過"
+    bild: |
+      辶 ist das Element für *gehen, sich bewegen*: Es steht in 这, 还, 近, 远, 道 und 送. In 過 gibt 咼 den Laut, die Kurzform setzt 寸 ein. 过{guò} heißt *über etwas hinweg, vorbei*.
+    geschichte: |
+      Vom Vorbeigehen kommt man zur *Erfahrung*: Wer etwas hinter sich gelassen hat, hat es erlebt. Daher die Grammatik-Partikel 过: 我去过中国 *ich war schon einmal in China*. Und vom *Zuweitgehen* kommt *Fehler*: 过错, 过分.
+    heute: |
+      过{guò} brauchst du bei Festen: 过年 *Neujahr feiern*, 过生日 *Geburtstag feiern*. Wer traurig ist, ist 难过, *es ist schwer, darüber hinwegzukommen*.
+    merke: "Verb + 过 = schon einmal erlebt: 我吃过北京烤鸭。"
+    gruppen:
+      - t: "Vorbei und hinüber"
+        w:
+          - [过去, "vorbeigehen; Vergangenheit"]
+          - [经过, "vorbeikommen an; Verlauf"]
+          - [过马路, "die Straße überqueren"]
+          - [通过, "durch; bestehen"]
+        b:
+          - [过马路的时候要小心。, "Pass beim Überqueren der Straße auf."]
+      - t: "Feiern und Zeit verbringen"
+        w:
+          - [过年, "Neujahr feiern"]
+          - [过生日, "Geburtstag feiern"]
+          - [过程, "Prozess, Ablauf"]
+        b:
+          - [你今年在哪儿过年？, "Wo feierst du dieses Jahr Neujahr?"]
+      - t: "Gefühl und Grenze"
+        w:
+          - [难过, "traurig"]
+          - [不过, "aber, jedoch"]
+          - [过分, "übertrieben"]
+          - [超过, "übertreffen"]
+        b:
+          - [他说的话太过分了。, "Was er gesagt hat, war wirklich zu viel."]
+
+  - z: 到
+    py: dào
+    grund: "ankommen; bis"
+    teile: "至 (ankommen, Pfeil am Ziel) + 刂 (Messer, hier Lautgeber 刀)"
+    bild: |
+      至 zeigt einen Pfeil, der mit der Spitze im Boden steckt: Er ist *angekommen*. Rechts steht 刂, die schmale Form von 刀 dāo, als Lautgeber. Zusammen: *ankommen, erreichen*.
+    geschichte: |
+      至 selbst bedeutet bis heute *bis, äußerst*: 至少 *mindestens*, 至今 *bis heute*. In 到 hat es sich mit dem Laut von 刀 verbunden, und 到 wurde zum Alltagswort.
+    heute: |
+      Wenn in der Schule die Anwesenheit geprüft wird, antwortet man 到！ *hier!*. Hinter Verben zeigt 到 den Erfolg: 买到 *kaufen können*, 找到 *finden*, 想到 *daran denken*.
+    gruppen:
+      - t: "Ankommen"
+        w:
+          - [到达, "ankommen"]
+          - [迟到, "zu spät kommen"]
+          - [到处, "überall"]
+          - [到底, "eigentlich, schließlich"]
+        b:
+          - [对不起，我迟到了。, "Entschuldigung, ich bin zu spät."]
+      - t: "到 hinter dem Verb: Erfolg"
+        w:
+          - [找到, "finden"]
+          - [买到, "(es schaffen zu) kaufen"]
+          - [遇到, "begegnen, stoßen auf"]
+          - [想到, "daran denken, einfallen"]
+          - [受到, "erhalten, erfahren"]
+        b:
+          - [我终于找到工作了！, "Ich habe endlich eine Arbeit gefunden!"]
+      - t: "Bis"
+        w:
+          - [从早到晚, "von morgens bis abends"]
+          - [周到, "aufmerksam, umsichtig"]
+        b:
+          - [我从九点到五点上班。, "Ich arbeite von neun bis fünf."]
+
+  - z: 起
+    py: qǐ
+    grund: "aufstehen, sich erheben; anfangen"
+    teile: "走 (gehen) + 己 (Laut)"
+    bild: |
+      Links 走, rechts 己 als Lautgeber. Wer sich zum Gehen bereit macht, steht zuerst auf: 起 heißt *sich erheben*, dann *beginnen*.
+    geschichte: |
+      In 起 steckt der Anfang jeder Geschichte: Klassische Aufsätze und Gedichte folgen dem Muster 起承转合, *Anfang, Fortführung, Wendung, Schluss*. Chinesische Schüler lernen diese Gliederung bis heute.
+    heute: |
+      Die wichtigste Entschuldigung heißt 对不起: wörtlich etwa *ich kann dir nicht gerade gegenübertreten*. 了不起 dagegen ist ein Lob: *großartig*. Und 一起 heißt *zusammen*.
+    gruppen:
+      - t: "Aufstehen und aufsteigen"
+        w:
+          - [起床, "aufstehen (aus dem Bett)"]
+          - [起飞, "abheben, starten (Flugzeug)"]
+          - [起来, "aufstehen; anfangen"]
+        b:
+          - [我每天早上六点起床。, "Ich stehe jeden Morgen um sechs auf."]
+      - t: "Zusammen und Entschuldigung"
+        w:
+          - [一起, "zusammen"]
+          - [对不起, "Entschuldigung"]
+          - [了不起, "großartig"]
+          - [看不起, "verachten, herabsehen"]
+        b:
+          - [我们一起去吧！, "Lass uns zusammen hingehen!"]
+      - t: "Anfang"
+        w:
+          - [起点, "Startpunkt"]
+          - [引起, "verursachen"]
+          - [说起, "zu sprechen kommen auf"]
+        b:
+          - [这件事引起了很多人的注意。, "Diese Sache hat die Aufmerksamkeit vieler Menschen erregt."]
+
+
+  - zeichen: 开
+    trad: 開
+    py: kāi
+    striche: 4
+    grund: öffnen, aufmachen
+    teile: 一 (Riegel) + 廾 (zwei Hände)
+    text: 'Die alte Form 開 zeigt ein Tor 門, darin einen Querbalken und darunter zwei Hände, die den Riegel hochheben: *Das Tor wird geöffnet.* Die Kurzform 开 hat das Tor weggelassen und nur das Wichtigste behalten: den Riegel 一 und die zwei Hände 廾.
+
+      Aus „öffnen“ wächst alles Weitere: Ein Gerät wird „geöffnet“ (eingeschaltet), ein Fahrzeug „in Gang gesetzt“ (gefahren), ein Ereignis „eröffnet“ (begonnen), und ein „offenes Herz“ ist fröhlich.
+
+      '
+    geschichte: 'Das älteste chinesische Zeichenlexikon, das 说文解字 des Gelehrten 许慎 (um 100 n. Chr.), erklärt 開 ganz knapp mit 张: *aufspannen, auseinanderziehen*. Dort ist auch eine alte Variante überliefert, die im Tor genau das zeigt, was 开 heute noch ist: einen Riegel und zwei Hände.
+
+      Die Kurzform 开 ist keine Erfindung des 20. Jahrhunderts. Schreiber benutzten solche Abkürzungen schon seit Jahrhunderten in der Handschrift. Offiziell wurde 开 mit der Schriftreform der Volksrepublik 1956. In Taiwan, Hongkong und Macau schreibt man bis heute 開, und in Kalligrafie oder auf alten Ladenschildern begegnet dir die Langform auch auf dem Festland.
+
+      '
+    heute: 'Kaum ein Ausdruck hat das moderne China so geprägt wie 改革开放, *Reform und Öffnung*: die Politik, mit der sich das Land ab 1978 unter 邓小平 wirtschaftlich nach außen öffnete. 开放 heißt bis heute *offen, aufgeschlossen*, auch bei Menschen.
+
+      Eröffnungen werden gefeiert. Zum 开业 eines Geschäfts gibt es Blumenkörbe, Löwentanz und rote Banner. Am ersten Arbeitstag nach dem Frühlingsfest, dem 开工, verteilen viele Chefs rote Umschläge (红包). Ein gelungener Start heißt 开门红, wörtlich *beim Öffnen der Tür ist alles rot*, denn Rot steht für Glück.
+
+      Im Internet ist 开挂 beliebt: eigentlich *ein Cheat-Programm einschalten*, heute ein Lob für jemanden, der unglaublich gut ist. Und wer jemanden aufmuntern will, sagt 开心就好: *Hauptsache, du bist glücklich.*
+
+      '
+    merke: 'Gegenteil: 关 schließen, ausschalten. Auch 关 hatte früher ein Tor: 關.'
+    gruppen:
+    - titel: Aufmachen, öffnen
+      woerter:
+      - - 开门
+        - die Tür öffnen; (Laden) geöffnet haben
+      - - 打开
+        - aufmachen, öffnen
+      - - 开窗
+        - das Fenster öffnen
+      - - 离开
+        - verlassen, weggehen
+        - 'wörtlich: sich lösen und weg'
+      beispiele:
+      - - 请把窗户打开。
+        - Bitte mach das Fenster auf.
+      - - 超市几点开门？
+        - Wann macht der Supermarkt auf?
+    - titel: 'Einschalten: Geräte „öffnen“'
+      text: 'Im Chinesischen wird ein Gerät geöffnet und geschlossen: 开 = an, 关 = aus.'
+      woerter:
+      - - 开灯
+        - das Licht anmachen
+      - - 开空调
+        - die Klimaanlage anmachen
+      - - 开电视
+        - den Fernseher einschalten
+      - - 开机
+        - (Gerät) einschalten, hochfahren
+      - - 关灯
+        - das Licht ausmachen
+        - Gegenteil
+      beispiele:
+      - - 太黑了，开灯吧。
+        - Es ist zu dunkel, mach das Licht an.
+    - titel: Fahren, steuern
+      text: '开 heißt: selbst am Steuer sitzen. Als Fahrgast sagt man 坐.'
+      woerter:
+      - - 开车
+        - Auto fahren
+      - - 开飞机
+        - ein Flugzeug fliegen (als Pilot)
+      - - 坐车
+        - mitfahren
+        - Vergleich
+      beispiele:
+      - - 我不会开车，所以每天坐地铁。
+        - Ich kann nicht Auto fahren, deshalb fahre ich jeden Tag mit der U-Bahn.
+    - titel: Beginnen, eröffnen
+      woerter:
+      - - 开始
+        - beginnen, anfangen
+      - - 开学
+        - Schul-/Semesterbeginn
+      - - 开会
+        - eine Besprechung haben
+      - - 开业
+        - (ein Geschäft) eröffnen
+      beispiele:
+      - - 经理正在开会。
+        - Der Manager ist gerade in einer Besprechung.
+      - - 下个星期一开学。
+        - Nächsten Montag beginnt die Schule.
+    - titel: Ein offenes Herz
+      woerter:
+      - - 开心
+        - fröhlich, glücklich
+      - - 开玩笑
+        - einen Witz machen, scherzen
+      - - 想开
+        - etwas locker nehmen, darüber hinwegkommen
+      beispiele:
+      - - 别生气，我是开玩笑的。
+        - Sei nicht böse, das war nur ein Witz.
+    - titel: Noch mehr Alltag
+      woerter:
+      - - 开水
+        - abgekochtes Wasser
+      - - 开花
+        - blühen
+      - - 开药
+        - ein Medikament verschreiben
+      - - 开发票
+        - eine Rechnung ausstellen
+      beispiele:
+      - - 水开了。
+        - Das Wasser kocht.
+      - - 春天到了，花都开了。
+        - Der Frühling ist da, alle Blumen blühen.
+    - titel: '开 hinter dem Verb: auf, weg, auseinander'
+      text: 'Als Ergänzung hinter einem Verb zeigt 开 das Ergebnis: Etwas geht auf oder entfernt sich. Mit 不 dazwischen wird daraus ein Potentialkomplement (vgl. Lektion 11).'
+      woerter:
+      - - 分开
+        - trennen, auseinandergehen
+      - - 走开
+        - weggehen; „Geh weg!“
+      - - 推开
+        - aufstoßen, wegschieben
+      - - 离不开
+        - nicht ohne … können
+      beispiele:
+      - - 我离不开手机。
+        - Ich kann nicht ohne mein Handy.
+    - titel: Aus Geschichte und Gegenwart
+      woerter:
+      - - 改革开放
+        - Reform und Öffnung (ab 1978)
+      - - 开放
+        - offen, aufgeschlossen; sich öffnen
+      - - 开门红
+        - ein gelungener Start
+      - - 开工
+        - die Arbeit aufnehmen (nach den Feiertagen)
+      - - 开挂
+        - wie mit Cheat, unglaublich gut sein
+        - Internet-Slang
+      beispiele:
+      - - 祝你新年开门红！
+        - Ich wünsche dir einen erfolgreichen Start ins neue Jahr!
+      - - 他今天像开挂了一样。
+        - Heute ist er wie im Cheat-Modus.
+  - z: 关
+    py: guān
+    grund: "schließen, ausschalten; betreffen"
+    teile: "Langform 關: 門 (Tor) + Riegel"
+    bild: |
+      Die Langform 關 zeigt ein Tor 門 mit einem Riegel, der es verschließt. Die Kurzform 关 hat das Tor weggelassen. Gegenteil: 开, das Tor wird geöffnet.
+    geschichte: |
+      Ein 关 war auch ein *Grenzpass*: das Tor in der Mauer, durch das man ins Reich kam. Der berühmteste ist der 山海关, wo die Große Mauer ans Meer stößt. Von *Pass, Durchgang* kommt die Bedeutung *Verbindung, Zusammenhang*: 关系.
+    heute: |
+      关系 ist ein Schlüsselwort der chinesischen Gesellschaft: Beziehungen und Netzwerke, die vieles leichter machen. 没关系 heißt *macht nichts*, und 关注 ist *folgen* in sozialen Medien.
+    gruppen:
+      - t: "Schließen"
+        w:
+          - [关门, "die Tür schließen; schließen (Laden)"]
+          - [关灯, "das Licht ausschalten"]
+          - [关机, "ausschalten (Gerät)"]
+          - [海关, "Zoll"]
+        b:
+          - [睡觉前别忘了关灯。, "Vergiss nicht, vor dem Schlafen das Licht auszumachen."]
+      - t: "Beziehung und Interesse"
+        w:
+          - [关系, "Beziehung"]
+          - [没关系, "macht nichts"]
+          - [关心, "sich kümmern um"]
+          - [关于, "über, bezüglich"]
+          - [关注, "aufmerksam verfolgen; folgen (online)"]
+        b:
+          - [我们是什么关系？, "In welcher Beziehung stehen wir zueinander?"]
+      - t: "Wichtig"
+        w:
+          - [关键, "Schlüssel, entscheidend"]
+          - [有关, "betreffend, zusammenhängen mit"]
+        b:
+          - [这是解决问题的关键。, "Das ist der Schlüssel zur Lösung des Problems."]
+
+  - z: 进
+    py: jìn
+    grund: "hineingehen; vorwärts"
+    teile: "Langform 進: 辶 (gehen) + 隹 (Vogel)"
+    bild: |
+      Die Langform 進 hat einen Vogel 隹 auf dem Weg 辶. Eine alte Deutung: Vögel können nicht rückwärts laufen, nur vorwärts. Darum *vorwärtsgehen*. Die Kurzform 进 ersetzt den Vogel durch 井.
+    geschichte: |
+      Wer im Kaiserreich die höchste Beamtenprüfung bestand, hieß 进士, *vorgerückter Gelehrter*. Die Prüfungen dauerten Tage, Kandidaten schrieben in winzigen Zellen, und nur ein kleiner Teil bestand.
+    heute: |
+      进步 *Fortschritt* hört jeder Lernende gern: 你的汉语进步很大 *dein Chinesisch hat große Fortschritte gemacht*. Im Alltag heißt 请进 *herein bitte*.
+    gruppen:
+      - t: "Hinein"
+        w:
+          - [进来, "hereinkommen"]
+          - [进去, "hineingehen"]
+          - [请进, "herein bitte"]
+          - [进口, "importieren"]
+        b:
+          - [请进，请坐。, "Herein bitte, setz dich."]
+      - t: "Vorwärts"
+        w:
+          - [进步, "Fortschritt"]
+          - [进行, "durchführen"]
+          - [改进, "verbessern"]
+          - [先进, "fortschrittlich"]
+        b:
+          - [你的汉语进步很大！, "Dein Chinesisch hat große Fortschritte gemacht!"]

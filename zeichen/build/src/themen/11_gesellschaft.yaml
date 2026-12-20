@@ -1,0 +1,404 @@
+thema: "Gesellschaft und Arbeit"
+thema_zh: 社会
+zeichen:
+  - z: 公
+    py: gōng
+    grund: "öffentlich, gemeinsam"
+    teile: "八 (abwenden, teilen) + 厶 (privat)"
+    bild: |
+      Unten 厶, ein altes Zeichen für *privat, eigen*, oben 八, *sich abwenden, teilen*. Der Philosoph 韩非子 erklärte es so: Wer sich vom Eigenen abwendet, handelt *öffentlich, gerecht*. Daraus wurde *öffentlich, gemeinsam*.
+    geschichte: |
+      公 war auch ein Adelstitel, etwa *Herzog*: 周公, der Herzog von Zhou, galt Konfuzius als großes Vorbild. Ein Rest davon ist 公主, die *Prinzessin*: Der Überlieferung nach richtete ein Herzog 公 die Hochzeit der Kaisertochter aus, 主 heißt *leiten*.
+    heute: |
+      Im Alltag ist 公 überall: 公司 *Firma*, 公园 *Park*, 公交车 *Bus*, 办公室 *Büro*. Maßeinheiten mit 公 sind metrisch: 公里 *Kilometer*, 公斤 *Kilogramm*. Und 老公 ist umgangssprachlich der *Ehemann*.
+    gruppen:
+      - t: "Öffentlich"
+        w:
+          - [公园, "Park"]
+          - [公交车, "Bus"]
+          - [公共, "öffentlich"]
+          - [公开, "öffentlich machen"]
+          - [公平, "fair, gerecht"]
+        b:
+          - [我们去公园散步吧。, "Lass uns im Park spazieren gehen."]
+      - t: "Arbeit und Firma"
+        w:
+          - [公司, "Firma"]
+          - [办公室, "Büro"]
+          - [公务员, "Beamter"]
+        b:
+          - [他在一家外国公司工作。, "Er arbeitet bei einer ausländischen Firma."]
+      - t: "Maße"
+        w:
+          - [公里, "Kilometer"]
+          - [公斤, "Kilogramm"]
+          - [公元, "nach Christus (Zeitrechnung)"]
+        b:
+          - [从我家到公司有十公里。, "Von mir zu Hause bis zur Firma sind es zehn Kilometer."]
+      - t: "Familie"
+        w:
+          - [老公, "Ehemann (umgangssprachlich)"]
+          - [公主, "Prinzessin"]
+        b:
+          - [我老公今天做饭。, "Mein Mann kocht heute."]
+
+  - z: 国
+    py: guó
+    grund: "Land, Staat"
+    teile: "囗 (Grenze) + 玉 (Jade); Langform 國: 囗 + 或"
+    bild: |
+      In der Langform 國 umschließt ein Rahmen 囗 das Zeichen 或: ein Stück Land 口 mit einer Waffe 戈, die es verteidigt. Ein bewachtes, umgrenztes Gebiet ist ein *Staat*. Die Kurzform 国 setzt Jade 玉 in den Rahmen: den Schatz des Herrschers.
+    geschichte: |
+      Für die Kurzform gab es mehrere Vorschläge, darunter eine Form mit 民 *Volk* im Rahmen. Durchgesetzt hat sich 国 mit Jade, die schon vorher als Volksschreibung verbreitet war.
+    heute: |
+      Länder enden auf 国: 中国, 德国 *Deutschland* (Land der Tugend), 美国 *USA* (schönes Land), 英国 *England* (Land der Helden). Das sind Lautübertragungen mit schmeichelhaften Zeichen. Der Nationalfeiertag am 1. Oktober heißt 国庆节.
+    gruppen:
+      - t: "Länder"
+        w:
+          - [中国, "China"]
+          - [德国, "Deutschland"]
+          - [美国, "USA"]
+          - [英国, "Großbritannien"]
+          - [外国, "Ausland"]
+        b:
+          - [我是德国人。, "Ich bin Deutscher."]
+      - t: "Staat"
+        w:
+          - [国家, "Staat, Land"]
+          - [国际, "international"]
+          - [国庆节, "Nationalfeiertag"]
+          - [祖国, "Heimatland"]
+        b:
+          - [国庆节我们放七天假。, "Zum Nationalfeiertag haben wir sieben Tage frei."]
+      - t: "Reisen"
+        w:
+          - [出国, "ins Ausland gehen"]
+          - [回国, "in die Heimat zurückkehren"]
+          - [国籍, "Staatsangehörigkeit"]
+        b:
+          - [她明年想出国留学。, "Sie will nächstes Jahr zum Studium ins Ausland."]
+
+  - z: 会
+    py: huì
+    grund: "können; Treffen; werden"
+    teile: "Langform 會: Deckel auf einem Topf"
+    bild: |
+      Die Langform 會 zeigt einen Topf mit Deckel: Deckel und Topf *kommen zusammen*. Daraus wurde *sich treffen, Versammlung*. Wer Dinge zusammenbringen kann, *beherrscht* sie: 会 heißt auch *können* (erlernt).
+    geschichte: |
+      Im 4. Ton als kuài heißt 会 *Rechnung führen*: 会计 *Buchhalter*. Die Lesung kommt von den Zusammenrechnungen am Jahresende.
+    heute: |
+      会 hat drei Alltagsbedeutungen: *können* (我会说汉语), *werden, wahrscheinlich* (明天会下雨) und *Treffen* (开会, 约会). 一会儿 heißt *einen Moment*.
+    merke: "会 = erlerntes Können (我会游泳); 能 = Fähigkeit, Möglichkeit."
+    gruppen:
+      - t: "Können und werden"
+        w:
+          - [会说, "sprechen können"]
+          - [不会, "nicht können; nicht werden"]
+          - [学会, "erlernen"]
+        b:
+          - [你会说汉语吗？, "Kannst du Chinesisch?"]
+      - t: "Treffen"
+        w:
+          - [开会, "eine Besprechung haben"]
+          - [会议, "Konferenz, Sitzung"]
+          - [约会, "Verabredung, Date"]
+          - [聚会, "Party, Treffen"]
+          - [机会, "Gelegenheit"]
+        b:
+          - [周末我们有一个聚会，你来吗？, "Am Wochenende haben wir eine Party, kommst du?"]
+      - t: "Gesellschaft"
+        w:
+          - [社会, "Gesellschaft"]
+          - [误会, "Missverständnis"]
+          - [体会, "nachempfinden"]
+          - [会计, "Buchhalter", "kuài"]
+        b:
+          - [这是一个误会。, "Das ist ein Missverständnis."]
+      - t: "Einen Moment"
+        w:
+          - [一会儿, "einen Moment"]
+        b:
+          - [你等一会儿，我马上来。, "Warte einen Moment, ich komme gleich."]
+
+  - z: 业
+    py: yè
+    grund: "Beruf, Branche"
+    teile: "Langform 業: Gestell für Glocken und Klangsteine"
+    bild: |
+      Die Langform 業 zeigt vermutlich ein Gestell, an dem Glocken oder Klangsteine hingen, mit verzierten Querbalken. Später stand 业 für Lernstoff und Arbeit, heute heißt es *Beruf, Branche, Studium*.
+    geschichte: |
+      Im Buddhismus übersetzt 业 das Sanskrit-Wort *Karma*: die Taten, deren Folgen man trägt. 作业 hieß dort *Karma erzeugen*, heute bedeutet es harmlos *Hausaufgaben*.
+    heute: |
+      Wer sein Studium beendet, 毕业: *macht den Abschluss*. 专业 ist das *Studienfach*, 职业 der *Beruf*. Und Branchen enden auf 业: 农业 Landwirtschaft, 工业 Industrie, 服务业 Dienstleistung.
+    gruppen:
+      - t: "Studium"
+        w:
+          - [作业, "Hausaufgabe"]
+          - [毕业, "Abschluss machen"]
+          - [专业, "Studienfach; professionell"]
+        b:
+          - [你大学学的是什么专业？, "Was hast du studiert?"]
+      - t: "Beruf und Branche"
+        w:
+          - [职业, "Beruf"]
+          - [工业, "Industrie"]
+          - [农业, "Landwirtschaft"]
+          - [企业, "Unternehmen"]
+          - [失业, "arbeitslos werden"]
+        b:
+          - [他毕业以后一直在一家企业工作。, "Seit seinem Abschluss arbeitet er in einem Unternehmen."]
+      - t: "Freizeit"
+        w:
+          - [业余, "Freizeit-, Amateur"]
+          - [营业, "geöffnet haben (Geschäft)"]
+        b:
+          - [这家店二十四小时营业。, "Dieser Laden hat rund um die Uhr geöffnet."]
+
+  - z: 经
+    py: jīng
+    grund: "durch etwas gehen; Klassiker"
+    teile: "纟 (Faden) + 巠 (Webstuhl mit Kettfäden)"
+    bild: |
+      Links der Faden 纟, rechts ein Webstuhl, auf dem die Kettfäden senkrecht gespannt sind. 经 sind die *Längsfäden*, die durch das ganze Gewebe laufen. Daraus wurde *durchgehen, durchlaufen* und *das, was alles zusammenhält*.
+    geschichte: |
+      Weil die großen Schriften wie Kettfäden die Kultur durchziehen, heißen sie 经: 诗经 *Buch der Lieder*, 易经 *Buch der Wandlungen*, später auch die heiligen Schriften anderer Religionen: 圣经 *Bibel*, 佛经 *Sutras*.
+    heute: |
+      已经 *schon* und 经常 *oft* gehören zum Grundwortschatz. 经济 ist die *Wirtschaft*, 经验 die *Erfahrung*, und der 经理 ist der *Manager*.
+    gruppen:
+      - t: "Schon und oft"
+        w:
+          - [已经, "schon"]
+          - [经常, "oft"]
+          - [曾经, "früher einmal"]
+        b:
+          - [我已经吃过饭了。, "Ich habe schon gegessen."]
+      - t: "Erfahrung und Verlauf"
+        w:
+          - [经过, "vorbeikommen; Verlauf"]
+          - [经历, "Erlebnis, Erfahrung"]
+          - [经验, "Erfahrung (Können)"]
+        b:
+          - [他有十年的工作经验。, "Er hat zehn Jahre Berufserfahrung."]
+      - t: "Wirtschaft und Leitung"
+        w:
+          - [经济, "Wirtschaft"]
+          - [经理, "Manager"]
+          - [经营, "betreiben"]
+        b:
+          - [我们经理今天不在。, "Unser Manager ist heute nicht da."]
+      - t: "Schriften"
+        w:
+          - [经典, "Klassiker; klassisch"]
+          - [圣经, "Bibel"]
+        b:
+          - [这是一部经典电影。, "Das ist ein Filmklassiker."]
+
+  - z: 理
+    py: lǐ
+    grund: "Ordnung, Vernunft; ordnen"
+    teile: "王 (Jade) + 里 (Laut)"
+    bild: |
+      Links 王, hier eine Form von 玉 *Jade*, rechts 里 als Lautgeber. Ursprünglich hieß 理 *Jade schleifen*: Ein Steinschneider folgt der natürlichen Maserung des Steins. Daraus wurde *Ordnung, Struktur, Vernunft*.
+    geschichte: |
+      In der Philosophie der Song-Zeit wurde 理 zum zentralen Begriff: das *Prinzip*, die innere Ordnung aller Dinge. Diese Schule heißt 理学 und prägte das chinesische Denken bis ins 20. Jahrhundert.
+    heute: |
+      理 begegnet dir als *ordnen* und *Vernunft*: 整理 *aufräumen*, 道理 *Vernunft, Logik*, 理解 *verstehen*. 不理 heißt *ignorieren*: 他不理我 *er beachtet mich nicht*. Und 理发 ist der *Haarschnitt*: die Haare in Ordnung bringen.
+    gruppen:
+      - t: "Ordnen"
+        w:
+          - [整理, "aufräumen, ordnen"]
+          - [处理, "behandeln, erledigen"]
+          - [管理, "verwalten"]
+          - [理发, "Haare schneiden", "fà"]
+        b:
+          - [我得整理一下房间。, "Ich muss mal das Zimmer aufräumen."]
+      - t: "Vernunft und Verstehen"
+        w:
+          - [理解, "verstehen"]
+          - [道理, "Vernunft, Logik"]
+          - [理由, "Grund"]
+          - [合理, "vernünftig"]
+        b:
+          - [你说得有道理。, "Was du sagst, ist vernünftig."]
+      - t: "Fächer und Ideale"
+        w:
+          - [心理, "Psyche"]
+          - [地理, "Geografie"]
+          - [物理, "Physik"]
+          - [理想, "Ideal, Traum"]
+        b:
+          - [我小时候的理想是当医生。, "Als Kind wollte ich Arzt werden."]
+
+  - z: 法
+    py: fǎ
+    grund: "Gesetz, Methode"
+    teile: "氵 (Wasser) + 去 (gehen); alte Form 灋 mit dem Fabeltier 廌"
+    bild: |
+      Die alte Form 灋 hat drei Teile: Wasser 氵, *gehen* 去 und 廌, ein mythisches Einhorn. Das Wasser steht für die Gleichheit, eben wie seine Oberfläche, und das Fabeltier konnte Schuldige erkennen und stieß sie mit seinem Horn fort. Die heutige Form hat das Einhorn weggelassen.
+    geschichte: |
+      Die 法家, die *Legalisten*, lehrten, dass ein Staat durch strenge Gesetze regiert werden muss, nicht durch Moral. Der Staat Qin folgte ihnen und einte 221 v. Chr. China. Bis heute ist das Einhorn 獬豸 ein Symbol der Justiz.
+    heute: |
+      法 heißt auch *Methode*: 办法 *Ausweg*, 方法 *Methode*, 看法 *Ansicht*, 语法 *Grammatik*, 书法 *Kalligrafie*. 法国 ist Frankreich, eine Lautübertragung.
+    gruppen:
+      - t: "Gesetz"
+        w:
+          - [法律, "Gesetz, Recht"]
+          - [法院, "Gericht"]
+          - [合法, "legal"]
+          - [违法, "illegal"]
+        b:
+          - [在中国开车不能喝酒，这是违法的。, "In China darf man nach Alkohol nicht fahren, das ist illegal."]
+      - t: "Methode und Ansicht"
+        w:
+          - [办法, "Ausweg, Lösung"]
+          - [方法, "Methode"]
+          - [看法, "Ansicht"]
+          - [想法, "Gedanke, Idee"]
+        b:
+          - [你有什么好办法吗？, "Hast du eine gute Idee, wie man das löst?"]
+      - t: "Regeln der Kunst"
+        w:
+          - [语法, "Grammatik"]
+          - [书法, "Kalligrafie"]
+          - [法国, "Frankreich"]
+        b:
+          - [我觉得汉语语法比德语简单。, "Ich finde die chinesische Grammatik einfacher als die deutsche."]
+
+  - z: 名
+    py: míng
+    grund: "Name; berühmt"
+    teile: "夕 (Abend) + 口 (Mund)"
+    bild: |
+      Der Abend 夕 und der Mund 口. Das älteste Wörterbuch erklärt: In der Dunkelheit kann man einander nicht sehen, also ruft man seinen *Namen*. So wurde der Name zum Erkennungszeichen.
+    geschichte: |
+      Konfuzius forderte die 正名, die *Richtigstellung der Namen*: Ein Herrscher soll sich wie ein Herrscher verhalten, ein Vater wie ein Vater. Stimmen Name und Wirklichkeit nicht überein, gerät die Gesellschaft in Unordnung.
+    heute: |
+      名字 ist der *Name*, 有名 *berühmt*, 报名 *sich anmelden*. In Namenslisten steht oft 姓名 *Familien- und Vorname*. Und 名牌 sind *Markenprodukte*.
+    gruppen:
+      - t: "Name"
+        w:
+          - [名字, "Name"]
+          - [姓名, "vollständiger Name"]
+          - [名片, "Visitenkarte"]
+          - [报名, "sich anmelden"]
+        b:
+          - [你叫什么名字？, "Wie heißt du?"]
+      - t: "Berühmt"
+        w:
+          - [有名, "berühmt"]
+          - [著名, "berühmt (formell)"]
+          - [名牌, "Marke(nprodukt)"]
+          - [名胜, "Sehenswürdigkeit"]
+        b:
+          - [西湖是杭州最有名的地方。, "Der Westsee ist der berühmteste Ort in Hangzhou."]
+      - t: "Rang"
+        w:
+          - [第一名, "erster Platz"]
+          - [排名, "Rangliste"]
+        b:
+          - [她考了第一名。, "Sie hat in der Prüfung den ersten Platz gemacht."]
+
+  - z: 事
+    py: shì
+    grund: "Sache, Angelegenheit"
+    teile: "Eine Hand, die ein Werkzeug oder eine Fahne hält"
+    bild: |
+      Eine Hand hält einen Gegenstand an einem Stiel: einen Schreibpinsel, ein Jagdgerät oder eine Fahne. Wer so etwas trägt, ist im Dienst. 事 heißt *Angelegenheit, Aufgabe, Sache*.
+    geschichte: |
+      事 ist eng verwandt mit 史 *Geschichtsschreiber* und 吏 *Beamter*. Alle drei stammen von derselben Grundform: Hand mit Werkzeug. Die Schreiber hielten fest, was geschah, und so wurden Dinge zu Geschichte.
+    heute: |
+      没事 heißt *macht nichts, schon gut* und *ich habe Zeit*. 有事 bedeutet *etwas vorhaben*. Und 故事 ist eine *Geschichte* zum Erzählen.
+    gruppen:
+      - t: "Sachen und Dinge"
+        w:
+          - [事情, "Sache, Angelegenheit"]
+          - [没事, "macht nichts; frei sein"]
+          - [有事, "etwas vorhaben"]
+          - [怎么回事, "was ist los?"]
+        b:
+          - [我明天有事，不能去。, "Ich habe morgen etwas vor und kann nicht kommen."]
+      - t: "Menschen und Arbeit"
+        w:
+          - [同事, "Kollege"]
+          - [本事, "Fähigkeit, Können"]
+          - [从事, "tätig sein in"]
+        b:
+          - [我和同事一起吃午饭。, "Ich esse mit Kollegen zu Mittag."]
+      - t: "Geschichten und Fakten"
+        w:
+          - [故事, "Geschichte, Erzählung"]
+          - [事实, "Tatsache"]
+          - [事先, "vorher"]
+        b:
+          - [给我讲个故事吧。, "Erzähl mir eine Geschichte."]
+
+  - z: 员
+    py: yuán
+    grund: "Mitglied, Person (Beruf)"
+    teile: "口 (Kreis) + 贝 (Gefäß); Langform 員"
+    bild: |
+      Ursprünglich zeigte 員 ein rundes Gefäß mit einem Kreis darüber und bedeutete *rund*. Für *rund* schreibt man heute 圆 mit Rahmen. 员 wurde zum Zählwort für Menschen und zur Nachsilbe für *Mitglied, Angestellter*.
+    geschichte: |
+      In der Beamtensprache des Kaiserreichs war 官员 der *Beamte*. Diese Wortbildung lebt fort: Fast jede Funktion bekommt ein 员 angehängt.
+    heute: |
+      Berufe auf 员: 服务员 *Bedienung*, 售货员 *Verkäufer*, 演员 *Schauspieler*, 运动员 *Sportler*, 公务员 *Beamter*. Und 会员 ist das *Mitglied* in einem Club oder bei einer App.
+    gruppen:
+      - t: "Berufe"
+        w:
+          - [服务员, "Bedienung, Kellner"]
+          - [售货员, "Verkäufer"]
+          - [演员, "Schauspieler"]
+          - [运动员, "Sportler"]
+          - [公务员, "Beamter"]
+        b:
+          - [服务员，请给我一杯茶。, "Bedienung, bitte einen Tee."]
+      - t: "Mitglieder"
+        w:
+          - [会员, "Mitglied"]
+          - [员工, "Mitarbeiter"]
+          - [人员, "Personal"]
+        b:
+          - [我是这家健身房的会员。, "Ich bin Mitglied in diesem Fitnessstudio."]
+
+  - z: 行
+    py: xíng
+    grund: "gehen; in Ordnung; Branche (háng)"
+    teile: "Bild einer Kreuzung"
+    bild: |
+      Die alte Form zeigt eine Straßenkreuzung, von oben gesehen. Daraus wurde *gehen* (xíng) und *Reihe, Branche* (háng). Die linke Hälfte 彳 steht in vielen Zeichen für Bewegung: 往, 很, 得, 街.
+    geschichte: |
+      Händler derselben Ware saßen im alten China in derselben Straße: Eine 行 war eine Reihe von Läden einer Branche. Daher heißt die Bank 银行, die *Silber-Reihe*, und eine Branche 行业.
+    heute: |
+      行 ist das kürzeste *okay*: 行！ *geht klar*, 不行 *geht nicht*. Wer etwas kann, ist 很行. 旅行 ist *reisen*, 自行车 das *Fahrrad*: der Wagen, der von selbst fährt.
+    merke: "xíng = gehen, okay (行李, 旅行); háng = Reihe, Branche (银行, 行业)."
+    gruppen:
+      - t: "Gehen und Reisen"
+        w:
+          - [旅行, "reisen"]
+          - [自行车, "Fahrrad"]
+          - [行李, "Gepäck"]
+          - [步行, "zu Fuß gehen"]
+          - [行人, "Fußgänger"]
+        b:
+          - [我的行李太重了。, "Mein Gepäck ist zu schwer."]
+      - t: "Durchführen"
+        w:
+          - [进行, "durchführen"]
+          - [举行, "veranstalten"]
+          - [流行, "in Mode, verbreitet"]
+          - [行动, "handeln"]
+        b:
+          - [今年流行什么颜色？, "Welche Farbe ist dieses Jahr in Mode?"]
+      - t: "Okay"
+        w:
+          - [行, "okay, geht"]
+          - [不行, "geht nicht"]
+        b:
+          - [明天下午三点见，行吗？, "Morgen um drei, passt das?"]
+      - t: "Branche (háng)"
+        w:
+          - [银行, "Bank", "háng"]
+          - [行业, "Branche", "háng"]
+          - [内行, "Fachmann", "háng"]
+        b:
+          - [银行几点关门？, "Um wie viel Uhr schließt die Bank?"]

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>汉字 · Zeichen & Wortfamilien</title>
+<meta name="claude:search" content="Lern-App für chinesische Schriftzeichen im Dunkelmodus: über 100 häufige Zeichen nach Themen, jeweils mit Herkunft, Geschichte und heutigem Gebrauch, dazu Wortfamilien als Vokabelliste mit Pinyin, Tonfarben, deutscher Bedeutung, HSK-Stufe und Audio. Ähnlich einem Zeichenlexikon oder einer Vokabel-App für HSK 3 und 4.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="heim" href="#start" aria-label="Zur Zeichenübersicht"><span class="logo zh">字</span><span class="ht">Übersicht</span></a><span class="bt" id="bartitel">Zeichen &amp; Wortfamilien</span><nav class="leiste" id="leiste" aria-label="Zeichen wechseln" hidden><a id="l-vor"></a><a id="l-akt" aria-current="page"></a><a id="l-nach"></a></nav></header>
+<main class="inhalt">
+  <section class="view" id="v-start" data-titel="Zeichen &amp; Wortfamilien">
+  <div class="intro">
+    <h1><span class="zh">字</span><span class="pyi">zì</span> und <span class="zh">词</span><span class="pyi">cí</span></h1>
+    <p>{{ANZAHL}} häufige Zeichen: woher sie kommen, was sie bedeuten und welche Wörter aus ihnen entstehen. Wortschatz für HSK 3 und 4.</p>
+  </div>
+  <div class="suche"><input id="suche" type="search" placeholder="Suchen: Zeichen, Pinyin oder Deutsch" autocomplete="off" aria-label="Zeichen suchen"></div>
+  <p class="klein" id="keintreffer" hidden>Kein Zeichen gefunden.</p>
+  {{UEBERSICHT}}
+  <details class="hilfe"><summary>Legende</summary>
+    <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
+    <p class="klein">HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk ziel">HSK 3</span> und <span class="hsk ziel">HSK 4</span> sind Zielwortschatz. <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Tippe auf eine Zeile oder ein Beispiel, um es zu hören. Audio: synthetische Stimme.</p>
+  </details>
+  </section>
+  {{INHALT}}
+</main>
+<div class="unten">
+  <div class="schalter">
+    <button data-sw="py" aria-pressed="true">Pinyin</button>
+    <button data-sw="de" aria-pressed="true">Deutsch</button>
+    <button data-sw="ton" aria-pressed="true">Tonfarben</button>
+  </div>
+</div>
+<script>window.AUDIO = {{AUDIO}};</script>
+<script src="app.js"></script>
+</body>
+</html>
