@@ -94,6 +94,8 @@ VORLAUF = 0.35
 def cbr(src, ziel):
     """MP3 mit konstanter Bitrate neu kodieren. Bei VBR-MP3s springt Safari/iOS über die grobe
     Xing-Tabelle (1-%-Schritte) und landet bis zu ~1 s daneben; bei CBR ist Zeit = Byteposition."""
+    if os.path.exists(ziel) and os.path.getmtime(ziel) >= os.path.getmtime(src):
+        return  # schon kodiert: nicht neu erzeugen (sonst ändern sich alle MP3s im Repo bei jedem Build)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-map", "0:a", "-map_metadata", "0",
                     "-codec:a", "libmp3lame", "-b:a", "48k", "-ar", "24000", "-ac", "1", ziel], check=True)
 
