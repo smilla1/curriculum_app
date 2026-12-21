@@ -3,7 +3,7 @@ Aufruf: python3 -I build_app.py [AUSGABE]   (Standard: ./dist neben diesem Skrip
 Liest je Band: ../<ordner>/src (buch.yaml, lektionen/lNN.yaml, pinyin_tools.py) und ../<ordner>/audio/LNN.
 Braucht: pyyaml, pypinyin, fonttools, brotli, pillow, ffmpeg.
 Bände und Lektionen: Liste BAENDE."""
-import os, re, sys, json, html, shutil, subprocess, hashlib, yaml
+import os, re, sys, functools, json, html, shutil, subprocess, hashlib, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -82,10 +82,16 @@ def saetze(text):
 
 
 # ---------- Audio-Zeitmarken (Satzanfänge über Stille-Erkennung) ----------
-def satzanfaenge(mp3, n, min_pause, schritt=1, max_n=None):
+@functools.lru_cache(None)
+def stille(mp3, min_pause):
+    """Anfänge und Enden aller Pausen in Sekunden."""
     r = subprocess.run(["ffmpeg", "-i", mp3, "-af", f"silencedetect=n=-40dB:d={min_pause}", "-f", "null", "-"],
                        capture_output=True, text=True)
-    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+    return tuple([float(x) for x in re.findall(rf"silence_{w}: (-?[0-9.]+)", r.stderr)] for w in ("start", "end"))
+
+
+def satzanfaenge(mp3, n, min_pause, schritt=1, max_n=None):
+    ends = stille(mp3, min_pause)[1]
     if len(ends) < n * schritt or (max_n and len(ends) > max_n):
         print(f"WARNUNG {os.path.basename(mp3)}: {len(ends)} Pausen gefunden, {n} erwartet – keine Satzsprünge")
         return None
@@ -103,6 +109,32 @@ def cbr(src, ziel):
         return  # schon kodiert: nicht neu erzeugen (sonst ändern sich alle MP3s im Repo bei jedem Build)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-map", "0:a", "-map_metadata", "0",
                     "-codec:a", "libmp3lame", "-b:a", "48k", "-ar", "24000", "-ac", "1", ziel], check=True)
+
+
+# ---------- Vokabeltrainer: Wörter als Byte-Bereiche der Vokabel-MP3 ----------
+RAHMEN, RAHMEN_S = 144, 576 / 24000  # 48 kbit/s CBR, 24 kHz mono: jeder MP3-Rahmen 144 Byte = 24 ms
+
+
+def wortbytes(mp3, n):
+    """Je Wort (Deutsch von, bis, Mandarin von, bis) als Byte-Positionen. Der Trainer lädt nur diese Stücke
+    und dekodiert sie einzeln; so gibt es kein Springen im Audio, das auf iOS Wortanfänge verschluckt."""
+    b = open(mp3, "rb").read()
+    kopf = 0
+    if b[:3] == b"ID3":
+        kopf = 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9])
+    info = b"Info" in b[kopf:kopf + 60]
+    kopf += 192  # LAME-Info-Rahmen überspringen (enthält keinen Ton)
+    rahmen = (len(b) - kopf) // RAHMEN
+    if not info or any(b[kopf + i * RAHMEN] != 0xFF or b[kopf + i * RAHMEN + 1] & 0xE0 != 0xE0 for i in range(rahmen)):
+        sys.exit(f"{mp3}: kein CBR mit 48 kbit/s / 24 kHz mono – Trainer kann die Wörter nicht ausschneiden")
+    starts, ends = stille(mp3, 1.3)
+    if starts and ends and starts[0] < ends[0]:
+        starts = starts[1:]  # Stille vor dem ersten Wort
+    if len(ends) < 3 * n or len(starts) < 3 * n - 1:
+        sys.exit(f"{mp3}: {len(ends)} Pausen, {3 * n} erwartet – Trainer braucht alle Wörter")
+    # ffmpeg zieht 1105 Samples Encoder-Vorlauf ab
+    pos = lambda t: kopf + RAHMEN * min(rahmen, max(0, int((t + 1105 / 24000) / RAHMEN_S)))
+    return [[p for j in (0, 1) for p in (pos(ends[3 * k + j] - 0.25), pos(starts[3 * k + j] + 0.3))] for k in range(n)]
 
 
 # ---------- Lektion rendern ----------
@@ -244,8 +276,11 @@ def lektion(L, tracks):
     # Vokabeln
     o = [h2("生词", "Vokabeln", 3), '<ul class="vok">']
     t3 = tracks.get(3, {}).get("zeilen")
+    wb = tracks[3]["bytes"]
+    n_vok = len(L["vokabeln"])
+    o.insert(1, f'<a class="ueben" href="#trainer" data-ueben="{PFX}l{n:02d}"><b>Diese Lektion üben</b><span>{n_vok} Wörter</span></a>')
     for k, v in enumerate(L["vokabeln"]):
-        ts = f' data-track="3" data-t="{t3[k]}"' if t3 else ""
+        ts = f' data-b="{",".join(map(str, wb[k]))}"' + (f' data-track="3" data-t="{t3[k]}"' if t3 else "")
         o.append(f'<li{ts}><span class="vz zh">{E(v[0])}</span><span class="vm"><span class="py">{E(v[1])}</span>'
                  f'<span class="aus">{E(aussprache(v[1]))}</span></span><span class="vd">{E(v[3])}<span class="wa">{E(v[2])}</span></span></li>')
     o.append("</ul>")
@@ -362,6 +397,7 @@ def band(nr, ordner, kurz, pfx, aud, lektionen):
         # Vokabel-Track: je Wort Deutsch – Pause – Mandarin – Pause – Mandarin – Pause (alle Pausen >= 1,6 s)
         nv = len(L["vokabeln"])
         tracks[3]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[3]["datei"]), nv, 1.3, schritt=3, max_n=3 * nv + 1)
+        tracks[3]["bytes"] = wortbytes(os.path.join(OUT, tracks[3]["datei"]), nv)
         navs[n], bodies[n] = lektion(L, tracks)
         trackdata[f"{pfx}{n}"] = {t: {"datei": v["datei"], "titel": v["titel"]} for t, v in tracks.items()}
 
