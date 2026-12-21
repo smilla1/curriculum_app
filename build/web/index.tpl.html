@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>一步一步学中文 – Lehrbuch-App</title>
-<meta name="claude:search" content="Mobile Lese-App zum Chinesisch-Lehrbuch HSK 3 und HSK 4, je 20 Lektionen: Dialoge, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil. Dunkles Design mit heller Schrift, Abschnittsleiste zum Springen, Schalter für Pinyin, Übersetzung und Lösungen, Mini-Audioplayer mit Satzsprung. Ähnlich einer Sprachlern-App oder eines digitalen Lehrbuchs.">
+<meta name="claude:search" content="Mobile Lese-App zum Chinesisch-Lehrbuch HSK 3 und HSK 4, 25 und 20 Lektionen: Dialoge, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil. Dunkles Design mit heller Schrift, Abschnittsleiste zum Springen, Schalter für Pinyin, Übersetzung und Lösungen, Mini-Audioplayer mit Satzsprung, Lernfortschritt mit Stempelheft und Serie der Lerntage. Ähnlich einer Sprachlern-App oder eines digitalen Lehrbuchs.">
 <meta name="theme-color" content="#15120f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,17 +24,24 @@
 <main>
 <div class="view" id="v-start">
   <div class="held">
-    <div class="riesig zh" aria-hidden="true">学</div>
     <h1 class="zh">{{BUCH_ZH}}</h1>
     <div class="py">{{BUCH_PY}}</div>
     <p class="unter">Schritt für Schritt Chinesisch</p>
   </div>
-  <a class="weiter" id="weiter" href="#l01" hidden><span>Weiterlernen</span><b id="weitertxt"></b></a>
+  <a class="weiter" id="weiter" href="#l01"></a>
+  <div class="serie" id="serie"></div>
+  <a class="hkarte" href="#stempel"><span class="z"><b>Stempelheft</b><span class="klein" id="hzahl"></span></span><span class="reihe" id="hreihe" aria-hidden="true"></span></a>
   <div class="baende">
-    <a class="band" href="#lektionen"><span class="bn">Band 1</span><span class="bh">HSK 3</span><span class="bi">20 Lektionen</span></a>
-    <a class="band" href="#lektionen-h4"><span class="bn">Band 2</span><span class="bh">HSK 4</span><span class="bi">20 Lektionen</span></a>
+    <a class="band" data-pfx="" href="#lektionen"><span class="bn">Band 1</span><span class="bh">HSK 3</span><span class="balken"><i></i></span><span class="bi">{{N1}} Lektionen</span></a>
+    <a class="band" data-pfx="h4-" href="#lektionen-h4"><span class="bn">Band 2</span><span class="bh">HSK 4</span><span class="balken"><i></i></span><span class="bi">{{N2}} Lektionen</span></a>
   </div>
 </div>
+
+<div class="view" id="v-stempel" data-titel="Stempelheft" hidden><div class="inhalt">
+  <div class="wahl" id="swahl"></div>
+  {{STEMPEL}}
+  <div class="sinfo" id="sinfo" aria-live="polite" hidden></div>
+</div></div>
 
 {{VIEWS}}
 </main>

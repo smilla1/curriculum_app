@@ -15,6 +15,11 @@ BAENDE = [
     (1, "lehrbuch", "HSK 3", "", "audio", list(range(1, 26))),
     (2, "lehrbuch_hsk4", "HSK 4", "h4-", "audio/hsk4", list(range(1, 21))),
 ]
+# Siegelzeichen für das Stempelheft: ein Zeichen je Lektion, aus dem Lektionstitel, in Lektionsreihenfolge
+SIEGEL = {
+    "": "家天买饭季友约病爱节旅路题工语网影城文梦穿学楼郊国",
+    "h4-": "健厨钱购宠心朋婚代礼考赛房车科闻史山成望",
+}
 # wird von band_setzen() je Band belegt
 PY = aussprache = None
 FEHLEND = set()
@@ -254,11 +259,14 @@ def lektion(L, tracks):
     sek.append(("loesungen", "Lösungen", "".join(o)))
 
     nav = "".join(f'<a href="#" data-sek="{PFX}l{n}-{i}">{E(lab)}</a>' for i, lab, _ in sek)
-    body = kopf + "".join(f'<section id="{PFX}l{n}-{i}" data-label="{E(lab)}">{h}</section>' for i, lab, h in sek)
+    # Abschluss: Inhalt (Abschnitte, Stempel) zeichnet app.js nach dem gespeicherten Lernstand
     if n + 1 in LEKTIONEN:
-        body += f'<a class="naechste" href="#{PFX}l{n + 1:02d}">Weiter zu Lektion {n + 1} →</a>'
+        weiter = f'<a class="naechste" href="#{PFX}l{n + 1:02d}">Weiter zu Lektion {n + 1} →</a>'
     else:
-        body += f'<a class="naechste" href="#{LISTE}">Zur Lektionsliste</a>'
+        weiter = f'<a class="naechste" href="#{LISTE}">Zur Lektionsliste</a>'
+    sek.append(("abschluss", "Abschluss", f'<div class="abschluss" aria-live="polite"></div>{weiter}'))
+    nav += f'<a href="#" data-sek="{PFX}l{n}-abschluss">Abschluss</a>'
+    body = kopf + "".join(f'<section id="{PFX}l{n}-{i}" data-label="{E(lab)}">{h}</section>' for i, lab, h in sek)
     return nav, body
 
 
@@ -268,13 +276,27 @@ def lektionsliste(B, fertig):
         o.append(f'<h2 class="blk">{E(b["name"])}</h2><ul class="lliste">')
         for nr, zh, de, gr in b["lektionen"]:
             if nr in fertig:
-                o.append(f'<li><a class="lle" href="#{PFX}l{nr:02d}"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
-                         f'<span class="py">{E(PY(zh))}</span><span class="lgde">{E(de)}</span><span class="lgr">{md(gr, py=False)}</span></span></a></li>')
+                o.append(f'<li><a class="lle" href="#{PFX}l{nr:02d}"><span class="siegel" data-s="{PFX}l{nr:02d}" aria-hidden="true">{SIEGEL[PFX][nr - 1]}</span><span class="lt"><span class="zh">{E(zh)}</span>'
+                         f'<span class="py">{E(PY(zh))}</span><span class="lgde">{nr}. {E(de)}</span><span class="lgr">{md(gr, py=False)}</span>'
+                         f'<span class="lfort" data-f="{PFX}l{nr:02d}"></span></span></a></li>')
             else:
                 o.append(f'<li><span class="lle aus"><span class="lnr">{nr}</span><span class="lt"><span class="zh">{E(zh)}</span>'
                          f'<span class="lgde">{E(de)}</span><span class="lgr">folgt in der App</span></span></span></li>')
         o.append("</ul>")
     return "".join(o)
+
+
+def stempelseite(B, kurz):
+    """Ein Band im Stempelheft: je Block eine Reihe Siegel."""
+    o = [f'<div class="sband" data-pfx="{PFX}" data-kurz="{E(kurz)}">']
+    for b in B["bloecke"]:
+        name = re.sub(r"\s*\(HSK.*\)$", "", b["name"])
+        o.append(f'<h2 class="blk">{E(name)}<span class="bz"></span></h2><div class="reihe">')
+        for nr, zh, de, _ in b["lektionen"]:
+            if nr in LEKTIONEN:
+                o.append(f'<button class="siegel" data-s="{PFX}l{nr:02d}" data-nr="{nr}" data-zh="{E(zh)}" data-py="{E(PY(zh))}" data-de="{E(de)}">{SIEGEL[PFX][nr - 1]}</button>')
+        o.append("</div>")
+    return "".join(o) + "</div>"
 
 
 # ---------- Fonts ----------
@@ -348,14 +370,15 @@ def band(nr, ordner, kurz, pfx, aud, lektionen):
     lek_html = "".join(
         f'<div class="view lektion" id="v-{pfx}l{n:02d}" data-l="{pfx}{n}" data-nr="{n}" data-band="{E(kurz)}" data-liste="{LISTE}" hidden>'
         f'<nav class="sekbar" aria-label="Abschnitte">{navs[n]}</nav><div class="inhalt">{bodies[n]}</div></div>' for n in LEKTIONEN)
-    return B, liste + lek_html, trackdata
+    return B, liste + lek_html, trackdata, stempelseite(B, kurz)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    views, tracks = "", {}
+    views, tracks, stempel = "", {}, ""
     for b in BAENDE:
-        B, v, t = band(*b)
+        B, v, t, st = band(*b)
+        stempel += st
         if b[0] == 1:
             B1 = B
             titel_py = PY(B["titel_zh"])
@@ -363,7 +386,8 @@ def main():
         tracks.update(t)
     tpl = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
     html_out = (tpl.replace("{{BUCH_ZH}}", E(B1["titel_zh"])).replace("{{BUCH_PY}}", E(titel_py))
-                .replace("{{VIEWS}}", views)
+                .replace("{{N1}}", str(len(BAENDE[0][5]))).replace("{{N2}}", str(len(BAENDE[1][5])))
+                .replace("{{STEMPEL}}", stempel).replace("{{VIEWS}}", views)
                 .replace("{{TRACKS}}", json.dumps(tracks, ensure_ascii=False)))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html_out)
     for f in ("app.css", "app.js", "manifest.json"):
