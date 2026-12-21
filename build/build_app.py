@@ -84,7 +84,18 @@ def satzanfaenge(mp3, n, min_pause):
     if len(ends) < n:
         print(f"WARNUNG {os.path.basename(mp3)}: {len(ends)} Pausen gefunden, {n} erwartet – keine Satzsprünge")
         return None
-    return [round(max(0, t - 0.15), 2) for t in ends[:n]]
+    # 0,35 s Vorlauf: liegt noch in der Pause davor (mind. 0,7 s), fängt aber Anlaufzeit und Seek-Toleranz ab
+    return [round(max(0, t - VORLAUF), 2) for t in ends[:n]]
+
+
+VORLAUF = 0.35
+
+
+def cbr(src, ziel):
+    """MP3 mit konstanter Bitrate neu kodieren. Bei VBR-MP3s springt Safari/iOS über die grobe
+    Xing-Tabelle (1-%-Schritte) und landet bis zu ~1 s daneben; bei CBR ist Zeit = Byteposition."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-map", "0:a", "-map_metadata", "0",
+                    "-codec:a", "libmp3lame", "-b:a", "48k", "-ar", "24000", "-ac", "1", ziel], check=True)
 
 
 # ---------- Lektion rendern ----------
@@ -312,7 +323,7 @@ def band(nr, ordner, kurz, pfx, aud, lektionen):
                 continue
             t = int(m.group(1))
             ziel = f"{aud}/{f}"
-            shutil.copy(os.path.join(adir, f), os.path.join(OUT, ziel))
+            cbr(os.path.join(adir, f), os.path.join(OUT, ziel))
             sek, txt = dauer(os.path.join(adir, f))
             tracks[t] = {"datei": ziel, "dauer": txt}
         titel = {t["track"]: t["titel"] for t in hoerteil(L)}
