@@ -9,13 +9,18 @@ const speicher = {
 /* ---------- Ansichten (Hash-Routing: #start, #stempel, #lektionen, #l01) ---------- */
 let aktLek = null;
 function zeige() {
-  const h = location.hash.slice(1) || "start";
+  let h = location.hash.slice(1) || "start";
+  h = trainerAnsicht(h);
   const id = document.getElementById("v-" + h) ? h : "start";
   document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "v-" + id);
   const lek = $("v-" + id).classList.contains("lektion") ? $("v-" + id) : null;
   aktLek = lek;
   $("schalter").hidden = !lek;
   $("zurueck").hidden = id === "start";
+  const tr = TRAINER.includes(id);
+  body.classList.toggle("trainer", tr);
+  $("zurueck").textContent = tr ? "✕" : "←";
+  $("zurueck").setAttribute("aria-label", tr ? "Trainer verlassen" : "Zurück");
   $("bartitel").textContent = lek ? lek.dataset.band + " · L" + lek.dataset.nr + " · " + lek.querySelector(".lkopf h1").textContent
     : $("v-" + id).dataset.titel || "学中文";
   if (lek) {
@@ -26,7 +31,7 @@ function zeige() {
   zeichne();
 }
 $("zurueck").addEventListener("click", () => {
-  location.hash = aktLek ? aktLek.dataset.liste : "start";
+  location.hash = body.classList.contains("trainer") ? vtHer : aktLek ? aktLek.dataset.liste : "start";
 });
 addEventListener("hashchange", zeige);
 
@@ -196,7 +201,7 @@ function zeichne() {
     const l = lekZu(e.dataset.f), g = gelesen(l);
     e.innerHTML = fort.fertig[l.id] ? "Abgeschlossen" : g ? segs(l) + `${g} von ${l.sek.length} Abschnitten` : "";
   });
-  zeichneStart(jetzt); zeichneHeft();
+  zeichneStart(jetzt); zeichneHeft(); zeichneVok();
   if (aktLek) zeichneAbschluss(false);
 }
 function zeichneStart(l) {
@@ -310,6 +315,295 @@ setInterval(() => {
 }, 500);
 // Tageswechsel, während die App im Hintergrund liegt
 document.addEventListener("visibilitychange", () => { if (!document.hidden) zeichne(); });
+
+/* ---------- Vokabeltrainer ----------
+   Lernstand in lb-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst. */
+const TRAINER = ["trainer", "frage", "fertig"];
+const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
+const vok = speicher.get("vok", {});
+const WOERTER = LEK.map(l => ({ l, w: [...l.v.querySelectorAll(".vok li[data-b]")].map(li => {
+  const zh = li.querySelector(".vz").textContent, py = li.querySelector(".py").textContent;
+  const [a, b, c, d] = li.dataset.b.split(",").map(Number);
+  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, datei: window.TRACKS[l.v.dataset.l][3].datei, ton: { de: [a, b], zh: [c, d] } };
+}) }));
+const ALLE = [...new Map(WOERTER.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
+const tagIn = n => tagKey(tagVor(-n));
+const faellig = w => !!vok[w.key] && vok[w.key][1] <= tagKey(new Date());
+let vtPos = null; // Vokabelliste, aus der der Trainer gestartet wurde
+let vtHer = "start", vtLauf = 0, vtHalt = false, urteil = null, runde = null;
+
+// wird von zeige() bei jedem Ansichtswechsel gerufen
+function trainerAnsicht(h) {
+  if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
+  if (h !== "frage") { vtLauf++; stumm(); mikAus(); wachAus(); }
+  if (TRAINER.includes(h)) { audio.pause(); $("player").hidden = true; }
+  else if (vtPos && vtPos.view === h && body.classList.contains("trainer")) speicher.set("pos", vtPos); // beim Verlassen genau dorthin zurück
+  if (!TRAINER.includes(h)) vtHer = document.getElementById("v-" + h) ? h : "start";
+  if (h === "trainer") vtFormular();
+  $("vt-zurueck").textContent = /l\d+$/.test(vtHer) ? "Zurück zur Lektion" : "Zurück";
+  return h;
+}
+
+/* Zähler auf Startseite und in der Lektion */
+function zeichneVok() {
+  const heute = ALLE.filter(faellig).length, geuebt = ALLE.filter(w => vok[w.key]);
+  const sitzt = geuebt.filter(w => !faellig(w) && vok[w.key][0] >= 3).length, lernt = geuebt.length - heute - sitzt;
+  $("vzahl").textContent = heute ? heute + " fällig" : geuebt.length ? "Heute nichts fällig" : "Noch nicht begonnen";
+  $("vbalken").innerHTML = [[sitzt, "jade"], [lernt, "grau"], [heute, "gold"]].map(([n, f]) => `<i style="width:${n / ALLE.length * 100}%;background:var(--${f})"></i>`).join("");
+  $("vleg").innerHTML = `<span><b>${sitzt}</b> sitzen</span><span><b>${lernt}</b> in Übung</span><span><b>${heute}</b> fällig</span><span><b>${ALLE.length - geuebt.length}</b> neu</span>`;
+  if (aktLek) {
+    const w = WOERTER.find(x => x.l.v === aktLek).w, f = w.filter(faellig).length, neu = w.filter(x => !vok[x.key]).length;
+    aktLek.querySelector(".ueben span").textContent = [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
+  }
+}
+
+/* Auswahlseite */
+const vtEinst = Object.assign({ r: "de", a: "pau", anz: "20", pause: "4", max: "8", ruhe: "900", sens: "5" }, speicher.get("vt", {}));
+let vtWahl = { lek: null, w: null };
+document.querySelector("main").addEventListener("click", e => {
+  const b = e.target.closest("[data-ueben]");
+  if (!b) return;
+  vtWahl = { lek: b.dataset.ueben || null, w: null };
+  vtPos = aktLek && { view: aktLek.id.slice(2), sek: b.closest("section").id, label: "Vokabeln" };
+});
+$("vt-lek").innerHTML = LEK.map(l => `<option value="${l.id}">${esc(l.band)} · ${l.nr}. ${esc(l.zh)} – ${esc(l.de)}</option>`).join("");
+for (const k of ["r", "a"]) document.querySelectorAll(`#vt-form [name=${k}]`).forEach(i => i.checked = i.value === vtEinst[k]);
+for (const k of ["anz", "pause", "max", "ruhe", "sens"]) $("vt-" + k).value = vtEinst[k];
+const vtMenge = () => {
+  const w = WOERTER.find(x => x.l.id === $("vt-lek").value).w;
+  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(faellig) };
+};
+function vtFormular() {
+  const ohneLek = !vtWahl.lek;
+  $("vt-lek").value = vtWahl.lek || (aktuelle() || LEK[0]).id;
+  const m = vtMenge();
+  vtWahl.lek = $("vt-lek").value;
+  vtWahl.w = ohneLek && m.f.length ? "f" : vtWahl.w && m[vtWahl.w].length ? vtWahl.w : m.n.length ? "n" : "l";
+  vtZahlen();
+}
+function vtZahlen() {
+  const m = vtMenge(), zahl = n => n === 1 ? "1 Wort" : n + " Wörter";
+  if (!m[vtWahl.w].length) vtWahl.w = m.n.length ? "n" : "l";
+  $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + " aus dieser Lektion" : "gerade keine in dieser Lektion";
+  $("vt-zl").textContent = zahl(m.l.length) + ", auch noch nicht fällige";
+  $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + " aus allen Lektionen" : "gerade keine";
+  for (const k of ["n", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
+  $("vt-pause-t").textContent = vtEinst.pause + " Sekunden";
+  $("vt-start").textContent = "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
+}
+$("vt-form").addEventListener("change", () => {
+  const f = new FormData($("vt-form"));
+  vtEinst.r = f.get("r"); vtEinst.a = f.get("a");
+  for (const k of ["anz", "pause", "max", "ruhe", "sens"]) vtEinst[k] = $("vt-" + k).value;
+  speicher.set("vt", vtEinst);
+  vtWahl = { lek: $("vt-lek").value, w: f.get("w") };
+  vtZahlen();
+});
+const mische = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+$("vt-form").addEventListener("submit", e => {
+  e.preventDefault();
+  tonAn(); // muss im Tipp laufen (iOS)
+  // bei begrenzter Runde zuerst Fälliges, dann der Rest, jeweils zufällig ausgewählt
+  const w = mische([...vtMenge()[vtWahl.w]]).sort((a, b) => faellig(b) - faellig(a)).slice(0, +vtEinst.anz);
+  runde = { ...vtEinst, q: mische(w), n: w.length, ok: 0, fehl: new Set() };
+  location.hash = "frage";
+  ablauf();
+});
+$("vt-neu").addEventListener("click", () => { location.replace("#trainer"); });
+$("vt-zurueck").addEventListener("click", () => { location.hash = vtHer; });
+
+/* Ton: nur das Stück MP3 des Wortes laden, dekodieren, abspielen. Kein Springen, nichts wird verschluckt. */
+let ac = null, quelle = null;
+const tonCache = new Map();
+const sitzung = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch {} };
+const nap = ms => new Promise(r => setTimeout(r, ms));
+function tonAn() {
+  sitzung("playback"); // auch bei Stummschalter hörbar
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    // unhörbarer Dauerton hält Lautsprecher und Bluetooth wach
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(ac.destination); o.start();
+  }
+  ac.resume();
+}
+function stumm() { if (quelle) { try { quelle.stop(); } catch {} quelle = null; } }
+function ton(w, spr) {
+  const [a, b] = w.ton[spr], k = w.datei + a;
+  if (!tonCache.has(k)) {
+    if (tonCache.size > 60) tonCache.delete(tonCache.keys().next().value);
+    const p = fetch(w.datei, { headers: { Range: `bytes=${a}-${b - 1}` } }).then(async r => {
+      if (!r.ok) throw new Error(r.status);
+      const buf = await r.arrayBuffer();
+      return ac.decodeAudioData(r.status === 206 ? buf : buf.slice(a, b));
+    });
+    p.catch(() => tonCache.delete(k)); // beim nächsten Mal neu versuchen
+    tonCache.set(k, p);
+  }
+  return tonCache.get(k);
+}
+async function sprich(w, spr, id) {
+  if (id !== vtLauf || urteil) return;
+  let buf;
+  try { buf = await ton(w, spr); $("vt-meld").textContent = ""; }
+  catch { $("vt-meld").textContent = "Ton nicht geladen. Bist du offline?"; await warte(1500, id); return; }
+  if (!vtHalt && ac.state !== "running") await Promise.race([ac.resume().catch(() => {}), nap(800)]);
+  if (id !== vtLauf || urteil) return;
+  const q = ac.createBufferSource(); let aus = false;
+  q.buffer = buf; q.connect(ac.destination); q.onended = () => aus = true; quelle = q;
+  q.start(ac.currentTime + .05);
+  while (id === vtLauf && !urteil && !aus) {
+    if (!vtHalt && ac.state !== "running") ac.resume().catch(() => {}); // nach Anruf o. Ä.
+    await nap(30);
+  }
+  if (quelle === q) stumm();
+}
+// wartet, hält bei Pause an, bricht bei Urteil oder Ausstieg ab
+async function warte(ms, id) { for (let t = 0; t < ms;) { if (id !== vtLauf || urteil) return; await nap(50); if (!vtHalt) t += 50; } }
+
+/* Mikrofon: erkennt nur, ob und wie lange gesprochen wird */
+let strom = null, mikQ = null;
+function mikAus() {
+  if (!strom) return;
+  strom.getTracks().forEach(t => t.stop()); mikQ.disconnect(); strom = mikQ = null;
+  sitzung("playback");
+}
+async function hoere(id) { // true: Antwort gehört, false: Stille, null: abgebrochen
+  sitzung("play-and-record");
+  let s;
+  try { s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { sitzung("playback"); throw e; }
+  if (id !== vtLauf || urteil) { s.getTracks().forEach(t => t.stop()); sitzung("playback"); return null; }
+  strom = s;
+  if (ac.state !== "running" && !vtHalt) await Promise.race([ac.resume().catch(() => {}), nap(800)]);
+  mikQ = ac.createMediaStreamSource(s);
+  const an = ac.createAnalyser(); an.fftSize = 1024; mikQ.connect(an);
+  const buf = new Float32Array(an.fftSize), sens = +runde.sens;
+  const pegel = () => { an.getFloatTimeDomainData(buf); let x = 0; for (const v of buf) x += v * v; return Math.sqrt(x / buf.length); };
+  let grund = 0, n = 0;
+  for (; n < 10; n++) { await nap(25); grund += pegel(); }
+  const grenze = Math.max(grund / n * (4 - sens * .25), .012 - sens * .0009);
+  vtStatus("Ich höre zu …", "hoer");
+  let spricht = false, laut = 0, letzte = 0, t = 0, vorher = performance.now();
+  while (id === vtLauf && !urteil) {
+    await nap(30);
+    const jetzt = performance.now(), dt = jetzt - vorher; vorher = jetzt;
+    if (vtHalt) { laut = 0; continue; }
+    t += dt;
+    const p = pegel();
+    $("vt-stat").style.setProperty("--pegel", Math.min(1.8, .7 + p / grenze * .4));
+    if (p > grenze) { laut += dt; letzte = t; if (laut >= 120) spricht = true; }
+    else if (!spricht) laut = Math.max(0, laut - dt / 2);
+    if (spricht && (t - letzte > +runde.ruhe || t > +runde.max * 1000 + 15000)) return true;
+    if (!spricht && t > +runde.max * 1000) return false;
+  }
+  return null;
+}
+
+/* Bildschirm wach halten */
+let wach = null;
+async function wachAn() { try { wach = await navigator.wakeLock.request("screen"); } catch { wach = null; } }
+function wachAus() { if (wach) { wach.release().catch(() => {}); wach = null; } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && location.hash === "#frage" && runde) wachAn(); });
+
+/* Runde */
+function vtStatus(t, k = "") { $("vt-stat").textContent = t; $("vt-stat").className = "vt-stat " + k; }
+function vtTasten(u) { $("vt-noch").classList.toggle("an", u === "noch"); $("vt-gew").classList.toggle("an", u === "gew"); }
+function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? "Fortsetzen" : "Pause"); }
+function vtMerke(w, gewusst) {
+  const alt = vok[w.key];
+  if (!gewusst) vok[w.key] = [0, tagIn(1)];
+  else if (!runde.fehl.has(w.key) && (!alt || faellig(w))) { // nur beim ersten Versuch und wenn fällig aufsteigen
+    const st = Math.min(5, (alt ? alt[0] : 0) + 1);
+    vok[w.key] = [st, tagIn(ABSTAND[st])];
+  }
+  if (gewusst) { heuteGelernt(); sichern(); }
+  speicher.set("vok", vok);
+}
+async function ablauf() {
+  const id = ++vtLauf, S = runde, vonDe = S.r === "de";
+  vtHalt = false; vtHaltTaste(); $("vt-meld").textContent = ""; wachAn();
+  while (S.q.length) {
+    const w = S.q[0], an = S.q[1]; urteil = null;
+    ton(w, "de").catch(() => {}); ton(w, "zh").catch(() => {});
+    if (an) { ton(an, "de").catch(() => {}); ton(an, "zh").catch(() => {}); }
+    $("vt-zahl").textContent = S.ok + " von " + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
+    $("vt-f").className = S.r === "zh" ? "zh" : ""; $("vt-f").textContent = vonDe ? w.de : S.r === "zh" ? w.zh : "Was hörst du?";
+    $("vt-l").innerHTML = ""; vtTasten(null); vtStatus("Frage");
+    await sprich(w, vonDe ? "de" : "zh", id);
+    if (!vonDe) { await warte(700, id); await sprich(w, "zh", id); } // Mandarin in der Frage zweimal
+    let gehoert = true;
+    if (id === vtLauf && !urteil) {
+      let mik = S.a === "mic";
+      if (mik) {
+        vtStatus("Mikrofon …");
+        try { gehoert = await hoere(id); mikAus(); await nap(250); }
+        catch { mik = false; gehoert = true; if (id === vtLauf) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
+      }
+      if (!mik) { vtStatus("Deine Antwort"); await warte(+S.pause * 1000, id); }
+    }
+    mikAus();
+    if (id !== vtLauf) return;
+    // Lösung: ohne Tippen gilt „gewusst“, außer das Mikrofon hat nichts gehört
+    const frueh = urteil, vorschlag = frueh || (gehoert === false ? "noch" : "gew"); urteil = null;
+    vtTasten(vorschlag);
+    $("vt-f").className = ""; $("vt-f").textContent = vonDe ? w.de : "";
+    $("vt-l").innerHTML = `<b class="zh">${esc(w.zh)}</b><i>${esc(w.py)}</i>` + (vonDe ? "" : `<span>${esc(w.de)}</span>`);
+    vtStatus("Lösung", "lsg");
+    await sprich(w, vonDe ? "zh" : "de", id);
+    if (!frueh) { await warte(500, id); await sprich(w, "zh", id); }
+    await warte(frueh ? 700 : 1800, id);
+    if (id !== vtLauf) return;
+    const gewusst = (urteil || vorschlag) === "gew";
+    vtMerke(w, gewusst);
+    S.q.shift();
+    if (gewusst) S.ok++; else { S.fehl.add(w.key); S.q.push(w); }
+  }
+  const g = S.n - S.fehl.size, f = S.fehl.size;
+  $("vt-satz").textContent = `${g} von ${S.n} ${S.n === 1 ? "Wort" : "Wörtern"} auf Anhieb gewusst`;
+  $("vt-ebalken").style.width = g / S.n * 100 + "%";
+  $("vt-wann").textContent = f ? (f === 1 ? "1 Wort kommt" : f + " Wörter kommen") + " morgen wieder." : "Die Wörter kommen in wachsenden Abständen wieder.";
+  vtWahl = { lek: vtWahl.lek, w: vtWahl.w };
+  location.replace("#fertig");
+}
+$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ac.suspend() : ac.resume(); });
+for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventListener("click", () => {
+  urteil = u; vtTasten(u);
+  if (vtHalt) { vtHalt = false; vtHaltTaste(); }
+  ac.resume();
+});
+
+/* Lernstand als Datei sichern und wieder laden */
+$("vt-sichern").addEventListener("click", async () => {
+  const name = "Lernstand_" + tagKey(new Date()) + ".json";
+  const datei = new File([JSON.stringify({ app: "lehrbuch", version: 1, fort, vok })], name, { type: "application/json" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [datei] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [datei] });
+    else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+    $("vt-smeld").textContent = "Datei erstellt: " + name;
+  } catch (e) { $("vt-smeld").textContent = e.name === "AbortError" ? "Abgebrochen." : "Speichern hat nicht geklappt."; }
+});
+$("vt-laden").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()), tag = x => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x);
+    if (d.app !== "lehrbuch" || !d.vok || !d.fort) throw 0;
+    // zusammenführen: je Wort der weiter in der Zukunft liegende Termin, sonst alles aus beiden
+    for (const [k, v] of Object.entries(d.vok)) if (Array.isArray(v) && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= 5 && tag(v[1]) && (!vok[k] || v[1] > vok[k][1])) vok[k] = [v[0], v[1]];
+    for (const l of LEK) {
+      const s = (d.fort.sek || {})[l.id], t = (d.fort.fertig || {})[l.id];
+      if (Array.isArray(s)) fort.sek[l.id] = [...new Set([...(fort.sek[l.id] || []), ...s.filter(k => l.sek.some(x => x.k === k))])];
+      if (tag(t) && !fort.fertig[l.id]) fort.fertig[l.id] = t;
+    }
+    fort.tage = [...new Set([...fort.tage, ...(d.fort.tage || []).filter(tag)])];
+    speicher.set("vok", vok); sichern(); zeichne(); vtZahlen();
+    $("vt-smeld").textContent = "Lernstand geladen, " + Object.keys(vok).length + " Wörter.";
+  } catch { $("vt-smeld").textContent = "Das ist keine Sicherungsdatei dieser App."; }
+  e.target.value = "";
+});
 
 /* ---------- Offline (nur bei eigenem Hosting, im Artifact-Viewer nicht erlaubt) ---------- */
 try { if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch {}

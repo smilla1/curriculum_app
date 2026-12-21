@@ -192,3 +192,44 @@ summary{cursor:pointer;font-weight:700}
 .abschluss.fertig+.naechste{background:var(--rot);color:#1a0d09;margin-top:18px}
 @media(prefers-reduced-motion:reduce){.siegel.neu{animation:none!important}}
 #v-stempel .inhalt{max-width:452px}
+
+/* Vokabeltrainer */
+.ueben{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;margin:4px 0 14px;padding:10px 18px;border-radius:14px;background:var(--rot);color:#1a0d09;text-decoration:none}
+.ueben span{font-size:15px;font-weight:400}
+.vt-st{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--fl2);margin-bottom:8px}.vt-st i{display:block;height:100%}
+.vt-leg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--grau)}.vt-leg b{color:var(--ink)}
+body.trainer{padding-bottom:env(safe-area-inset-bottom)}body.trainer .unten{display:none}
+.vt{max-width:520px;padding-top:18px;padding-bottom:32px}
+.vt fieldset{border:0;margin:0 0 20px;padding:0}.vt legend{padding:0;margin-bottom:8px;font-weight:700}
+.vt-w{display:grid;gap:8px}.vt-w.zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.vt-w label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:8px 14px;border-radius:12px;background:var(--fl);cursor:pointer;line-height:1.35}
+.vt-w small{font-size:14px;color:var(--grau)}
+.vt-w input{position:absolute;opacity:0}
+.vt-w label:has(:checked){background:var(--ink);color:var(--bg);font-weight:700}.vt-w label:has(:checked) small{color:#5b5247;font-weight:400}
+.vt-w label:has(:disabled){opacity:.45;cursor:default}
+.vt-w label:has(:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.vt select{font:inherit;font-size:16px;color:var(--ink);background:var(--fl2);border:1px solid var(--linie);border-radius:10px;min-height:44px;padding:0 10px;max-width:100%}
+#vt-lek{width:100%;margin-bottom:8px}
+.gross:disabled{opacity:.45}
+.vt-hin{margin:10px 0 18px}
+.vt-e{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--linie);font-size:16px}.vt-e:last-child{border:0}
+.vt-e input{width:45%;accent-color:var(--rot)}
+.vt-k{position:relative;display:grid;place-items:center;width:100%;min-height:50px;margin-top:8px;border-radius:12px;background:var(--fl2);font-weight:700;cursor:pointer}
+.vt-k input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.vt-k:focus-within{outline:2px solid var(--gold)}
+.vt-run{display:flex;flex-direction:column;max-width:560px;margin:0 auto;height:calc(100vh - var(--oben) - env(safe-area-inset-bottom));height:calc(100dvh - var(--oben) - env(safe-area-inset-bottom))}
+.vt-fort{height:4px;background:var(--linie);flex:none}.vt-fort i{display:block;height:100%;width:0;background:var(--rot);transition:width .3s}
+.vt-bild{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;gap:8px;padding:14px 18px}
+#vt-f{font-size:30px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}#vt-f.zh{font-size:clamp(44px,20vw,84px);font-weight:400;line-height:1.15}
+#vt-l{min-height:160px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#vt-l b{font-size:clamp(40px,18vw,76px);font-weight:400;line-height:1.15}#vt-l i{font-style:normal;font-size:22px;color:var(--jade)}#vt-l span{font-size:22px}
+.vt-stat{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;border-radius:99px;background:var(--fl);font-size:16px}
+.vt-stat::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grau)}
+.vt-stat.hoer{background:var(--rot);color:#1a0d09;font-weight:700}.vt-stat.hoer::before{background:#1a0d09;transform:scale(var(--pegel,1))}
+.vt-stat.lsg::before{background:var(--jade)}
+#vt-meld{min-height:1.5em;margin:0}
+.vt-tasten{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:10px;padding:10px 16px 16px;flex:none}
+.vt-tasten button{min-height:62px;border-radius:14px;background:var(--fl2);font-weight:700;border:2px solid transparent}
+.vt-tasten svg{width:26px;height:26px;fill:currentColor;display:block;margin:auto}
+#vt-noch{color:var(--gold)}#vt-gew{color:var(--jade)}#vt-noch.an,#vt-gew.an{border-color:currentColor}
+.vt-erg{max-width:520px;display:grid;gap:14px;padding-top:12vh}.vt-gross{font-size:72px;color:var(--rot);font-weight:700;line-height:1.1}#vt-satz{font-size:20px;margin:0}#vt-ebalken{background:var(--jade)}
+.vt .gross{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:2;box-shadow:0 0 0 12px var(--bg)}
