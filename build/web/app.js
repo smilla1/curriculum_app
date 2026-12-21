@@ -123,23 +123,27 @@ const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11
 const IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 audio.addEventListener("play", () => { $("p-play").innerHTML = IC_PAUSE; $("p-play").setAttribute("aria-label", "Pause"); });
 audio.addEventListener("pause", () => { $("p-play").innerHTML = IC_PLAY; $("p-play").setAttribute("aria-label", "Abspielen"); });
-audio.addEventListener("timeupdate", () => {
+audio.addEventListener("timeupdate", () => markiereSatz(false));
+// Nach einem Sprung (−10, +30, Schieberegler, Satz antippen) sofort umsetzen und den Satz zeigen
+audio.addEventListener("seeked", () => markiereSatz(true));
+function markiereSatz(sprung) {
   const c = audio.currentTime;
   if (!zieht && isFinite(audio.duration)) { $("p-pos").value = c / audio.duration * 100; $("p-zeit").textContent = fmt(c); }
   // aktuellen Satz markieren
   let treffer = null;
   if (akt) document.querySelectorAll(`.lektion[data-l="${akt.l}"] [data-t][data-track="${akt.t}"]`).forEach(z => { if (+z.dataset.t <= c + 0.05) treffer = z; });
   document.querySelectorAll(".akt").forEach(z => { if (z !== treffer) z.classList.remove("akt"); });
-  if (treffer && !treffer.classList.contains("akt")) {
+  if (treffer && (sprung || !treffer.classList.contains("akt"))) {
     treffer.classList.add("akt");
-    mitscrollen(treffer);
+    mitscrollen(treffer, sprung);
   }
-});
+}
 // Autoscroll: den gesprochenen Satz sichtbar halten. Pausiert 4 s, nachdem man selbst gescrollt hat.
 let selbst = 0;
-for (const ev of ["touchstart", "wheel", "keydown"]) addEventListener(ev, () => { selbst = Date.now(); }, { passive: true });
-function mitscrollen(z) {
-  if (audio.paused || Date.now() - selbst < 4000) return;
+// nur echtes Scrollen zählt, nicht das Tippen auf Player-Tasten
+for (const ev of ["touchmove", "wheel"]) addEventListener(ev, () => { selbst = Date.now(); }, { passive: true });
+function mitscrollen(z, sprung) {
+  if (!sprung && (audio.paused || Date.now() - selbst < 4000)) return;
   const r = z.getBoundingClientRect();
   const oben = $("bar").offsetHeight + (aktLek ? aktLek.querySelector(".sekbar").offsetHeight : 0);
   const unten = innerHeight - $("unten").offsetHeight;
