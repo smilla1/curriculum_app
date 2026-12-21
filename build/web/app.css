@@ -151,3 +151,4 @@ summary{cursor:pointer;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .tbtn svg,.pb svg{width:22px;height:22px;fill:currentColor;display:block;margin:auto}.tbtn{padding:0}.tbtn.klein svg{width:18px;height:18px}
 .naechste{display:block;margin:32px 0 12px;padding:16px 18px;border-radius:14px;background:var(--fl);text-align:center;font-weight:700;text-decoration:none;color:var(--rot)}
+.vok li[data-t]{cursor:pointer;padding-inline:6px;margin-inline:-6px;border-radius:8px;transition:background .2s}.vok li.akt{background:var(--fl2);box-shadow:inset 3px 0 0 var(--rot)}

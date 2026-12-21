@@ -77,15 +77,15 @@ def saetze(text):
 
 
 # ---------- Audio-Zeitmarken (Satzanfänge über Stille-Erkennung) ----------
-def satzanfaenge(mp3, n, min_pause):
+def satzanfaenge(mp3, n, min_pause, schritt=1, max_n=None):
     r = subprocess.run(["ffmpeg", "-i", mp3, "-af", f"silencedetect=n=-40dB:d={min_pause}", "-f", "null", "-"],
                        capture_output=True, text=True)
     ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
-    if len(ends) < n:
+    if len(ends) < n * schritt or (max_n and len(ends) > max_n):
         print(f"WARNUNG {os.path.basename(mp3)}: {len(ends)} Pausen gefunden, {n} erwartet – keine Satzsprünge")
         return None
     # 0,35 s Vorlauf: liegt noch in der Pause davor (mind. 0,7 s), fängt aber Anlaufzeit und Seek-Toleranz ab
-    return [round(max(0, t - VORLAUF), 2) for t in ends[:n]]
+    return [round(max(0, t - VORLAUF), 2) for t in ends[::schritt][:n]]
 
 
 VORLAUF = 0.35
@@ -236,8 +236,10 @@ def lektion(L, tracks):
 
     # Vokabeln
     o = [h2("生词", "Vokabeln", 3), '<ul class="vok">']
-    for v in L["vokabeln"]:
-        o.append(f'<li><span class="vz zh">{E(v[0])}</span><span class="vm"><span class="py">{E(v[1])}</span>'
+    t3 = tracks.get(3, {}).get("zeilen")
+    for k, v in enumerate(L["vokabeln"]):
+        ts = f' data-track="3" data-t="{t3[k]}"' if t3 else ""
+        o.append(f'<li{ts}><span class="vz zh">{E(v[0])}</span><span class="vm"><span class="py">{E(v[1])}</span>'
                  f'<span class="aus">{E(aussprache(v[1]))}</span></span><span class="vd">{E(v[3])}<span class="wa">{E(v[2])}</span></span></li>')
     o.append("</ul>")
     sek.append(("vokabeln", "Vokabeln", "".join(o)))
@@ -333,6 +335,9 @@ def band(nr, ordner, kurz, pfx, aud, lektionen):
             tracks[d["track"]]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[d["track"]]["datei"]), len(d["zeilen"]), 0.5)
         nb = sum(len(g["beispiele"]) for g in L["grammatik"])
         tracks[5]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[5]["datei"]), nb, 0.9)
+        # Vokabel-Track: je Wort Deutsch – Pause – Mandarin – Pause – Mandarin – Pause (alle Pausen >= 1,6 s)
+        nv = len(L["vokabeln"])
+        tracks[3]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[3]["datei"]), nv, 1.3, schritt=3, max_n=3 * nv + 1)
         navs[n], bodies[n] = lektion(L, tracks)
         trackdata[f"{pfx}{n}"] = {t: {"datei": v["datei"], "titel": v["titel"]} for t, v in tracks.items()}
 

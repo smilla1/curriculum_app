@@ -108,7 +108,7 @@ function spiele(l, t, ab = 0) {
 document.addEventListener("click", e => {
   const b = e.target.closest(".tbtn, .trk");
   if (b) { spiele(lekNr(b), +b.dataset.track, 0); return; }
-  const z = e.target.closest(".dz[data-t]");
+  const z = e.target.closest("[data-t]");
   if (z) spiele(lekNr(z), +z.dataset.track, +z.dataset.t);
 });
 const lekNr = el => el.closest(".lektion").dataset.l;
@@ -128,11 +128,27 @@ audio.addEventListener("timeupdate", () => {
   if (!zieht && isFinite(audio.duration)) { $("p-pos").value = c / audio.duration * 100; $("p-zeit").textContent = fmt(c); }
   // aktuellen Satz markieren
   let treffer = null;
-  if (akt) document.querySelectorAll(`.lektion[data-l="${akt.l}"] .dz[data-track="${akt.t}"]`).forEach(z => { if (+z.dataset.t <= c + 0.05) treffer = z; });
-  document.querySelectorAll(".dz.akt").forEach(z => { if (z !== treffer) z.classList.remove("akt"); });
-  if (treffer) treffer.classList.add("akt");
+  if (akt) document.querySelectorAll(`.lektion[data-l="${akt.l}"] [data-t][data-track="${akt.t}"]`).forEach(z => { if (+z.dataset.t <= c + 0.05) treffer = z; });
+  document.querySelectorAll(".akt").forEach(z => { if (z !== treffer) z.classList.remove("akt"); });
+  if (treffer && !treffer.classList.contains("akt")) {
+    treffer.classList.add("akt");
+    mitscrollen(treffer);
+  }
 });
-audio.addEventListener("ended", () => document.querySelectorAll(".dz.akt").forEach(z => z.classList.remove("akt")));
+// Autoscroll: den gesprochenen Satz sichtbar halten. Pausiert 4 s, nachdem man selbst gescrollt hat.
+let selbst = 0;
+for (const ev of ["touchstart", "wheel", "keydown"]) addEventListener(ev, () => { selbst = Date.now(); }, { passive: true });
+function mitscrollen(z) {
+  if (audio.paused || Date.now() - selbst < 4000) return;
+  const r = z.getBoundingClientRect();
+  const oben = $("bar").offsetHeight + (aktLek ? aktLek.querySelector(".sekbar").offsetHeight : 0);
+  const unten = innerHeight - $("unten").offsetHeight;
+  if (r.top < oben + 8 || r.bottom > unten - 8) {
+    const ziel = scrollY + r.top - oben - Math.max(16, (unten - oben - r.height) / 3);
+    scrollTo({ top: ziel, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+audio.addEventListener("ended", () => document.querySelectorAll(".akt").forEach(z => z.classList.remove("akt")));
 
 /* ---------- Offline (nur bei eigenem Hosting, im Artifact-Viewer nicht erlaubt) ---------- */
 try { if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch {}
