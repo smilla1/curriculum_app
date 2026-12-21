@@ -91,10 +91,18 @@ function spiele(l, t, ab = 0) {
     audio.src = tr.datei;
     $("p-titel").textContent = tr.titel;
   }
-  const los = () => { try { audio.currentTime = ab; } catch {} audio.play().catch(() => {}); };
+  // Stumm springen und erst nach "seeked" hörbar machen: so ist weder der alte Abschnitt
+  // noch ein halber Satz zu hören. play() muss im Tipp-Ereignis laufen (iOS).
+  audio.muted = true;
+  let frei = false;
+  const laut = () => { if (!frei) { frei = true; audio.muted = false; } };
+  const los = () => {
+    audio.addEventListener("seeked", laut, { once: true });
+    setTimeout(laut, 600);
+    try { audio.currentTime = ab; } catch { laut(); }
+  };
   if (audio.readyState >= 1) los(); else audio.addEventListener("loadedmetadata", los, { once: true });
-  // falls Metadaten nicht nachgeladen werden (iOS): trotzdem starten
-  if (audio.readyState < 1) audio.play().catch(() => {});
+  audio.play().catch(() => laut());
   document.querySelectorAll(".trk").forEach(b => b.classList.toggle("on", +b.dataset.track === t));
 }
 document.addEventListener("click", e => {
