@@ -468,12 +468,12 @@ function mikAus() {
   strom.getTracks().forEach(t => t.stop()); mikQ.disconnect(); strom = mikQ = null;
   sitzung("playback");
 }
-async function hoere(id) { // true: Antwort gehört, false: Stille, null: abgebrochen
+async function hoere(id) { // endet nach der Antwort, nach langer Stille oder bei Abbruch
   sitzung("play-and-record");
   let s;
   try { s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
   catch (e) { sitzung("playback"); throw e; }
-  if (id !== vtLauf || urteil) { s.getTracks().forEach(t => t.stop()); sitzung("playback"); return null; }
+  if (id !== vtLauf || urteil) { s.getTracks().forEach(t => t.stop()); sitzung("playback"); return; }
   strom = s;
   if (ac.state !== "running" && !vtHalt) await Promise.race([ac.resume().catch(() => {}), nap(800)]);
   mikQ = ac.createMediaStreamSource(s);
@@ -494,10 +494,9 @@ async function hoere(id) { // true: Antwort gehört, false: Stille, null: abgebr
     $("vt-stat").style.setProperty("--pegel", Math.min(1.8, .7 + p / grenze * .4));
     if (p > grenze) { laut += dt; letzte = t; if (laut >= 120) spricht = true; }
     else if (!spricht) laut = Math.max(0, laut - dt / 2);
-    if (spricht && (t - letzte > +runde.ruhe || t > +runde.max * 1000 + 15000)) return true;
-    if (!spricht && t > +runde.max * 1000) return false;
+    if (spricht && (t - letzte > +runde.ruhe || t > +runde.max * 1000 + 15000)) return;
+    if (!spricht && t > +runde.max * 1000) return;
   }
-  return null;
 }
 
 /* Bildschirm wach halten */
@@ -532,29 +531,32 @@ async function ablauf() {
     $("vt-l").innerHTML = ""; vtTasten(null); vtStatus("Frage");
     await sprich(w, vonDe ? "de" : "zh", id);
     if (!vonDe) { await warte(700, id); await sprich(w, "zh", id); } // Mandarin in der Frage zweimal
-    let gehoert = true;
     if (id === vtLauf && !urteil) {
       let mik = S.a === "mic";
       if (mik) {
         vtStatus("Mikrofon …");
-        try { gehoert = await hoere(id); mikAus(); await nap(250); }
-        catch { mik = false; gehoert = true; if (id === vtLauf) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
+        try { await hoere(id); mikAus(); await nap(250); }
+        catch { mik = false; if (id === vtLauf) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
       }
       if (!mik) { vtStatus("Deine Antwort"); await warte(+S.pause * 1000, id); }
     }
     mikAus();
     if (id !== vtLauf) return;
-    // Lösung: ohne Tippen gilt „gewusst“, außer das Mikrofon hat nichts gehört
-    const frueh = urteil, vorschlag = frueh || (gehoert === false ? "noch" : "gew"); urteil = null;
-    vtTasten(vorschlag);
+    // Lösung: weiter geht es erst, wenn „Nochmal“ oder „Gewusst“ getippt wurde
+    const frueh = urteil; urteil = null;
+    vtTasten(frueh);
     $("vt-f").className = ""; $("vt-f").textContent = vonDe ? w.de : "";
     $("vt-l").innerHTML = `<b class="zh">${esc(w.zh)}</b><i>${esc(w.py)}</i>` + (vonDe ? "" : `<span>${esc(w.de)}</span>`);
     vtStatus("Lösung", "lsg");
     await sprich(w, vonDe ? "zh" : "de", id);
-    if (!frueh) { await warte(500, id); await sprich(w, "zh", id); }
-    await warte(frueh ? 700 : 1800, id);
+    if (frueh) await warte(1800, id); // schon vor der Lösung entschieden: Zeit zum Ansehen und Ändern
+    else {
+      await warte(500, id); await sprich(w, "zh", id);
+      if (id === vtLauf && !urteil) vtStatus("Gewusst?", "lsg");
+      while (id === vtLauf && !urteil) await nap(50);
+    }
     if (id !== vtLauf) return;
-    const gewusst = (urteil || vorschlag) === "gew";
+    const gewusst = (urteil || frueh) === "gew";
     vtMerke(w, gewusst);
     S.q.shift();
     if (gewusst) S.ok++; else { S.fehl.add(w.key); S.q.push(w); }
