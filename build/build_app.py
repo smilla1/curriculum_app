@@ -12,7 +12,7 @@ WEB = os.path.join(HERE, "web")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist")
 # (Band-Nr., Quellordner, Kurzname, View-Präfix, Audio-Unterordner, Lektionen)
 BAENDE = [
-    (1, "lehrbuch", "HSK 3", "", "audio", list(range(1, 21))),
+    (1, "lehrbuch", "HSK 3", "", "audio", list(range(1, 26))),
     (2, "lehrbuch_hsk4", "HSK 4", "h4-", "audio/hsk4", list(range(1, 21))),
 ]
 # wird von band_setzen() je Band belegt
