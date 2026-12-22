@@ -23,15 +23,16 @@ function zeige() {
   $("zurueck").setAttribute("aria-label", tr ? "Trainer verlassen" : "Zurück");
   $("bartitel").textContent = lek ? lek.dataset.band + " · L" + lek.dataset.nr + " · " + lek.querySelector(".lkopf h1").textContent
     : $("v-" + id).dataset.titel || "学中文";
+  const ziel = suchAnsicht(id);
   if (lek) {
     const pos = speicher.get("pos", null);
-    if (pos && pos.view === id && pos.sek) springe(pos.sek, false); else scrollTo(0, 0);
-  } else scrollTo(0, 0);
+    if (ziel) zeigeFund(ziel); else if (pos && pos.view === id && pos.sek) springe(pos.sek, false); else scrollTo(0, 0);
+  } else scrollTo(0, id === "suche" ? suchY : 0);
   markiere();
   zeichne();
 }
 $("zurueck").addEventListener("click", () => {
-  location.hash = body.classList.contains("trainer") ? vtHer : aktLek ? aktLek.dataset.liste : "start";
+  location.hash = body.classList.contains("trainer") ? vtHer : aktLek ? (ausSuche ? "suche" : aktLek.dataset.liste) : "start";
 });
 addEventListener("hashchange", zeige);
 
@@ -59,6 +60,8 @@ function markiere() {
     }
     a.classList.toggle("on", !!on);
   });
+  // Nachschlagen über die Suche verschiebt „Weiterlesen“ erst, wenn man in einen anderen Abschnitt weitergeht
+  if (nachschlag) { const s = akt ? akt.id : ""; if (nachschlag.sek === null) nachschlag.sek = s; if (nachschlag.sek === s) return; nachschlag = null; }
   speicher.set("pos", { view: aktLek.id.slice(2), sek: akt ? akt.id : null, label: akt ? akt.dataset.label : "Anfang" });
 }
 addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(markiere); } }, { passive: true });
@@ -605,6 +608,177 @@ $("vt-laden").addEventListener("change", async e => {
     $("vt-smeld").textContent = "Lernstand geladen, " + Object.keys(vok).length + " Wörter.";
   } catch { $("vt-smeld").textContent = "Das ist keine Sicherungsdatei dieser App."; }
   e.target.value = "";
+});
+
+/* ---------- Suche ----------
+   Durchsucht den fertigen Text der Seite; der Index entsteht beim ersten Suchen.
+   Eintrag: { g: Gruppe, l: Lektion, el: Sprungziel, label, t: Titel, x: Text, html(): Anzeige } */
+const GRUPPEN = ["Grammatik", "Lektionen", "Vokabeln", "Wortschatz und Kultur", "Dialoge und Texte", "Übungen"];
+const FUELL = new Set("der die das den dem des ein eine einen einem einer und oder mit von zu im in am".split(" "));
+// Klein, ohne Akzente und Tonzeichen, Länge bleibt gleich (die Markierung braucht passende Positionen)
+const klein = s => [...s].map(c => { const k = c.toLowerCase(); return k.length === c.length ? k : c; }).join("");
+const falte = s => klein(s).replace(/[\u00c0-\u024f]/g, c => c.normalize("NFD")[0]);
+const TON = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/, HAN = /[\u3400-\u9fff]/;
+function klartext(el) { // Text ohne Lösungen und Knöpfe; Fettdruck mitten im Wort trennt nicht
+  const k = el.cloneNode(true);
+  k.querySelectorAll(".loes, button, .un").forEach(x => x.remove());
+  const h = document.createElement("template");
+  h.innerHTML = k.innerHTML.replace(/<\/?[bi]>/g, "").replace(/<\/li>\s*<li/g, " · <li").replace(/<[^>]*>/g, " ");
+  return h.content.textContent.replace(/\s+/g, " ").replace(/ ([,.;:!?)])/g, "$1").trim();
+}
+let index = null;
+function baueIndex() {
+  index = [];
+  const zu = (g, l, el, label, t, x, html, k) => {
+    const e = { g, l, el, label, t, x, html, k };
+    e.tk = klein(t); e.tf = falte(t); e.xk = klein(x); e.xf = falte(x);
+    index.push(e);
+  };
+  const txt = (el, s) => { const x = el.querySelector(s); return x ? x.textContent : ""; };
+  const zeile = (zh, py, de) => `<span class="zh">${esc(zh)}</span><span class="py">${esc(py)}</span><span class="sde">${esc(de)}</span>`;
+  const kopf = h => { const c = h.cloneNode(true); c.querySelectorAll("button, .un").forEach(b => b.remove()); return c.innerHTML.replace(/^G\d+ · /, ""); };
+  for (const l of LEK) {
+    zu("Lektionen", l, l.v.querySelector(".lkopf"), "", [l.zh, l.py, l.de].join(" "), klartext(l.v.querySelector(".ziele ul")), () => zeile(l.zh, l.py, l.de));
+    for (const s of l.v.querySelectorAll("section")) {
+      const label = s.dataset.label, art = s.id.split("-").pop();
+      if (art === "grammatik") for (const h of s.querySelectorAll("h3")) {
+        const teile = [];
+        if (h.matches(".gt")) { for (let n = h.nextElementSibling; n && !n.matches("h3, .box, .bsp"); n = n.nextElementSibling) teile.push(n); }
+        else for (const n of h.parentElement.children) if (n !== h) teile.push(n);
+        zu("Grammatik", l, h, label, klartext(h).replace(/^G\d+ · /, "") + " · " + (h.dataset.w || ""), teile.map(klartext).join(" "), () => kopf(h));
+      }
+      for (const d of s.querySelectorAll(".dz")) {
+        const z = [".satz .zh", ".satz .py", ".satz .de"].map(q => txt(d, q));
+        zu("Dialoge und Texte", l, d, label, "", z.join(" "), () => zeile(...z));
+      }
+      for (const d of s.querySelectorAll(".ls")) { const z = [txt(d, ".zh"), txt(d, ".py"), ""]; zu("Dialoge und Texte", l, d, label, "", z.join(" "), () => zeile(...z)); }
+      // Die Übersetzung ist mit dem Schalter ausblendbar, deshalb zum Text springen
+      for (const d of s.querySelectorAll(".lde")) zu("Dialoge und Texte", l, s, label, "", klartext(d), () => esc("Übersetzung"));
+      for (const d of s.querySelectorAll(".lupe, .zeichen")) {
+        const zh = txt(d, ".zh"), py = txt(d, ".py");
+        zu("Wortschatz und Kultur", l, d, d.matches(".lupe") ? label : "Zeichen erklärt", zh + " " + py, klartext(d.lastElementChild), () => zeile(zh, py, ""));
+      }
+      for (const d of s.querySelectorAll(".kultur")) { const h = d.querySelector("h3"); zu("Wortschatz und Kultur", l, d, "", klartext(h), [...d.children].slice(1).map(klartext).join(" ") || klartext(d), () => kopf(h)); }
+      for (const d of s.querySelectorAll(".vok li")) {
+        const zh = txt(d, ".vz"), py = txt(d, ".py"), de = d.querySelector(".vd").firstChild.textContent;
+        zu("Vokabeln", l, d, label, [zh, py, de].join(" "), "", () => zeile(zh, py, de), falte(py).replace(/[^a-z]/g, ""));
+      }
+      for (const d of s.querySelectorAll(".ueb")) { const h = d.querySelector("h3"); zu("Übungen", l, d, "Ü" + d.id.split("-u").pop(), klartext(h), [...d.children].slice(1).map(klartext).join(" "), () => kopf(h)); }
+    }
+  }
+}
+/* Fundstelle eines Suchworts: { i: Position, q: 3 ganzes Wort, 2 Wortanfang, 1 im Wort }.
+   Kurze lateinische Suchwörter zählen nur am Wortanfang, sonst träfe „bei“ auch „Arbeit“. */
+const BUCHST = /[a-zß\u00c0-\u024f]/;
+function finde(s, w, ab = 0) {
+  let best = null;
+  for (let i = s.indexOf(w, ab); i >= 0; i = s.indexOf(w, i + 1)) {
+    if (HAN.test(w)) return { i, q: 2 };
+    const vorn = !i || !BUCHST.test(s[i - 1]), hinten = !BUCHST.test(s[i + w.length] || " ");
+    const q = vorn ? (hinten ? 3 : 2) : w.length > 3 ? 1 : 0;
+    if (q === 3) return { i, q };
+    if (q && (!best || q > best.q)) best = { i, q };
+  }
+  return best;
+}
+function suchwoerter(text) {
+  const w = klein(text.normalize("NFC")).split(/[^\p{L}\p{N}]+/u).flatMap(x => x.match(/[\u3400-\u9fff]+|[^\u3400-\u9fff]+/g) || []);
+  const ohne = w.filter(x => !FUELL.has(x));
+  return (ohne.length ? ohne : w).map(x => ({ w: TON.test(x) ? x : falte(x), ton: TON.test(x) }));
+}
+// „passive“, „Vergleiche“: ohne Endung noch einmal versuchen, wenn das Wort selbst nichts findet
+const stamm = x => x.ton || HAN.test(x.w) || x.w.length < 6 ? x : { w: x.w.replace(/(en|er|es|em|e|n|s)$/, ""), ton: false };
+function treffer(woerter) {
+  const alle = woerter.length > 1 && woerter.every(x => !x.ton && !HAN.test(x.w)) ? woerter.map(x => x.w).join("") : ""; // „kuai di“ = kuàidì
+  const erg = [];
+  for (const e of index) {
+    let p = 0;
+    for (const x of woerter) {
+      const t = finde(x.ton ? e.tk : e.tf, x.w), y = t && t.q === 3 ? null : finde(x.ton ? e.xk : e.xf, x.w);
+      const q = Math.max(t ? 10 + t.q : 0, y ? y.q : 0, e.k && !x.ton && e.k === x.w ? 13 : 0);
+      if (!q) { p = 0; break; }
+      p += q / woerter.length;
+    }
+    if (alle && e.k && e.k.startsWith(alle)) p = Math.max(p, e.k === alle ? 13 : 12);
+    if (p) erg.push({ e, p });
+  }
+  return erg;
+}
+function markiereText(el, woerter) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), knoten = [];
+  while (w.nextNode()) knoten.push(w.currentNode);
+  for (let n of knoten) for (;;) {
+    let best = null;
+    for (const x of woerter) { const f = finde((x.ton ? klein : falte)(n.data), x.w); if (f && (!best || f.i < best.i)) best = { i: f.i, n: x.w.length }; }
+    if (!best) break;
+    const m = n.splitText(best.i), rest = m.splitText(best.n), k = document.createElement("mark");
+    m.replaceWith(k); k.append(m);
+    n = rest;
+  }
+}
+function ausschnitt(e, woerter) {
+  if (!e.x) return "";
+  const f = woerter.map(x => finde(x.ton ? e.xk : e.xf, x.w)).find(Boolean), i = f ? f.i : 0;
+  let a = i < 50 ? 0 : e.x.indexOf(" ", i - 45) + 1, b = a + 150;
+  if (a > i) a = i;
+  if (b < e.x.length) { const l = e.x.lastIndexOf(" ", b); b = l > i + 20 ? l : b; }
+  return (a ? "… " : "") + e.x.slice(a, b) + (b < e.x.length ? " …" : "");
+}
+let suchY = 0, suchZiel = null, ausSuche = false, nachschlag = null, funde = [], offen = new Set(), suchW = [];
+function suche() {
+  const text = $("such-feld").value.trim(), info = $("such-info"), erg = $("such-erg");
+  erg.innerHTML = ""; funde = []; suchW = suchwoerter(text);
+  // Ein einzelner lateinischer Buchstabe trifft fast alles
+  if (!suchW.length || (suchW.length === 1 && suchW[0].w.length < 2 && !HAN.test(suchW[0].w))) {
+    info.textContent = "Durchsucht Grammatik, Vokabeln, Dialoge, Texte und Übungen aus HSK 3 und HSK 4. Pinyin geht auch ohne Tonzeichen.";
+    return;
+  }
+  if (!index) baueIndex();
+  let t = treffer(suchW);
+  if (!t.length) { const s = suchW.map(stamm); t = treffer(s); if (t.length) suchW = s; }
+  info.textContent = t.length ? (t.length === 1 ? "1 Treffer" : t.length + " Treffer") : `Nichts gefunden zu „${text}“.`;
+  // Gruppe mit dem besten Treffer zuerst, bei Gleichstand feste Reihenfolge; innerhalb nach Güte, dann Lektion
+  const gr = GRUPPEN.map((name, i) => ({ name, i, t: t.filter(x => x.e.g === name).sort((a, b) => b.p - a.p) })).filter(g => g.t.length);
+  const guete = g => g.t[0].p >= 10 ? 1 : 0;
+  gr.sort((a, b) => guete(b) - guete(a) || a.i - b.i);
+  for (const g of gr) {
+    const box = document.createElement("div"), zahl = offen.has(g.name) ? g.t.length : 5;
+    box.innerHTML = `<h2 class="blk">${g.name}<span class="klein">${g.t.length}</span></h2><ul class="funde">` + g.t.slice(0, zahl).map(({ e }) => {
+      const kurz = ["Grammatik", "Lektionen", "Wortschatz und Kultur", "Übungen"].includes(g.name) || !e.t && e.el.matches("section");
+      return `<li><a href="#${e.l.id}" data-i="${funde.push(e) - 1}"><span class="fo">${esc(e.l.band)} · Lektion ${e.l.nr}${e.label && e.label !== g.name ? " · " + esc(e.label) : ""}</span>
+        <span class="ft">${e.html()}</span>${kurz ? `<span class="fa">${esc(ausschnitt(e, suchW))}</span>` : ""}</a></li>`;
+    }).join("") + "</ul>" + (g.t.length > zahl ? `<button class="leise" data-mehr="${g.name}">Alle ${g.t.length} zeigen</button>` : "");
+    erg.append(box);
+  }
+  erg.querySelectorAll(".ft, .fa").forEach(x => markiereText(x, suchW));
+}
+// wird von zeige() bei jedem Ansichtswechsel gerufen, liefert das Sprungziel nach einem Tipp auf einen Fund
+function suchAnsicht(id) {
+  const z = suchZiel; suchZiel = null;
+  const passt = z && z.l.id === id;
+  ausSuche = !!passt; nachschlag = passt ? { sek: null } : null;
+  if (id === "suche") suche();
+  return passt ? z.el : null;
+}
+function zeigeFund(el) {
+  el.scrollIntoView({ block: "start" });
+  document.querySelectorAll(".fund").forEach(x => x.classList.remove("fund"));
+  el.classList.add("fund");
+  setTimeout(() => el.classList.remove("fund"), 3000);
+}
+$("suchknopf").addEventListener("click", e => {
+  e.preventDefault(); suchY = 0; offen.clear();
+  location.hash = "suche"; zeige();
+  $("such-feld").focus(); $("such-feld").select(); // im Tipp-Ereignis, sonst öffnet iOS die Tastatur nicht
+});
+$("such-feld").addEventListener("input", e => { if (!e.isComposing) { offen.clear(); suche(); } });
+$("such-feld").addEventListener("compositionend", () => { offen.clear(); suche(); }); // Pinyin-Tastatur
+$("such-form").addEventListener("submit", e => { e.preventDefault(); $("such-feld").blur(); });
+$("such-erg").addEventListener("click", e => {
+  const m = e.target.closest("[data-mehr]"), a = e.target.closest("a[data-i]");
+  if (m) { const n = [...m.previousElementSibling.children].length; offen.add(m.dataset.mehr); const g = m.dataset.mehr; suche();
+    const h = [...$("such-erg").children].find(x => x.firstChild.firstChild.textContent === g); h.querySelectorAll("a")[n].focus({ preventScroll: true }); }
+  if (a) { suchY = scrollY; if (!e.metaKey && !e.ctrlKey && !e.shiftKey) suchZiel = funde[+a.dataset.i]; }
 });
 
 /* ---------- Offline (nur bei eigenem Hosting, im Artifact-Viewer nicht erlaubt) ---------- */

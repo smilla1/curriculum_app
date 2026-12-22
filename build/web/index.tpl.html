@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>一步一步学中文 – Lehrbuch-App</title>
-<meta name="claude:search" content="Mobile Lese-App zum Chinesisch-Lehrbuch HSK 3 und HSK 4, 25 und 20 Lektionen: Dialoge, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil. Dunkles Design mit heller Schrift, Abschnittsleiste zum Springen, Schalter für Pinyin, Übersetzung und Lösungen, Mini-Audioplayer mit Satzsprung, Vokabeltrainer mit Audio, Mikrofon und Lernstand, Fortschritt mit Stempelheft und Lerntagen. Ähnlich einer Sprachlern-App oder eines digitalen Lehrbuchs.">
+<meta name="claude:search" content="Mobile Lese-App zum Chinesisch-Lehrbuch HSK 3 und HSK 4, 25 und 20 Lektionen: Dialoge, Grammatik, Lesetext, Übungen, Vokabeln und Hörteil. Dunkles Design mit heller Schrift, Abschnittsleiste zum Springen, Schalter für Pinyin, Übersetzung und Lösungen, Mini-Audioplayer mit Satzsprung, Vokabeltrainer mit Audio, Mikrofon und Lernstand, Fortschritt mit Stempelheft und Lerntagen, Suche über beide Bände. Ähnlich einer Sprachlern-App oder eines digitalen Lehrbuchs.">
 <meta name="theme-color" content="#15120f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,7 +36,14 @@
     <a class="band" data-pfx="" href="#lektionen"><span class="bn">Band 1</span><span class="bh">HSK 3</span><span class="balken"><i></i></span><span class="bi">{{N1}} Lektionen</span></a>
     <a class="band" data-pfx="h4-" href="#lektionen-h4"><span class="bn">Band 2</span><span class="bh">HSK 4</span><span class="balken"><i></i></span><span class="bi">{{N2}} Lektionen</span></a>
   </div>
+  <a class="suchknopf" id="suchknopf" href="#suche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Suchen, z. B. Passiv</a>
 </div>
+
+<div class="view" id="v-suche" data-titel="Suche" hidden><div class="inhalt">
+  <form class="suchf" id="such-form" role="search"><input type="search" id="such-feld" aria-label="Beide Bände durchsuchen" placeholder="Deutsch, Pinyin oder 汉字" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></form>
+  <p class="klein" id="such-info" role="status"></p>
+  <div id="such-erg"></div>
+</div></div>
 
 <div class="view" id="v-stempel" data-titel="Stempelheft" hidden><div class="inhalt">
   <div class="wahl" id="swahl"></div>
