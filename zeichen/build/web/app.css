@@ -127,3 +127,19 @@ h2 .h2de{color:var(--grau);font-weight:400;font-size:15px;padding-bottom:4px}
 .hilfe{margin:26px 0 10px}
 .hilfe .legende{display:flex!important;margin:10px 0}
 .kthema{font-size:13px;color:var(--grau)}
+
+/* Wortzerlegung: links auf das Wort tippen */
+.vz.auf{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-size:23px;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.vz.auf .k{text-decoration:none}
+.vz.auf{text-decoration:underline dotted var(--grau);text-decoration-thickness:1px;text-underline-offset:6px}
+.vz.auf .k{text-decoration:none;display:inline-block}
+.zerl{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:6px 0 2px;padding:8px 10px;
+  border-left:2px solid var(--jade);background:rgba(255,255,255,.04);border-radius:4px;font-size:15px;line-height:1.5}
+.zerl[hidden]{display:none}
+.zerl .zt .zh{font-size:19px}.zerl .zt.k .zh{color:var(--rot)}
+.zerl .zt .py{color:var(--jade)}.zerl .zg{color:var(--text,#ddd)}
+.zerl .plus{color:var(--grau)}
+.zerl .herl{flex-basis:100%;color:var(--grau);font-style:italic}
+.vok li.offen .vz.auf{text-decoration-color:var(--jade)}
+@media (max-width:640px){.vok .zerl{grid-column:1/-1;grid-row:auto}}

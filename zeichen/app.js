@@ -61,6 +61,15 @@ document.addEventListener("click", e => {
     if (alle === alleBtn) { lauf++; stopp(); alleAus(); markiere(null); return; }
     spieleListe(alle); return;
   }
+  const auf = e.target.closest(".vz.auf");
+  if (auf) {                                   // Wort links: Einzelzeichen auf-/zuklappen, kein Ton
+    const zl = auf.closest("li").querySelector(".zerl");
+    zl.hidden = !zl.hidden;
+    auf.setAttribute("aria-expanded", String(!zl.hidden));
+    auf.closest("li").classList.toggle("offen", !zl.hidden);
+    return;
+  }
+  if (e.target.closest(".zerl")) return;       // Klick in die Erklärzeile spielt nichts
   const t = e.target.closest("[data-a]");
   if (t) { kontext(); spiele(t.dataset.a, t.closest("li")); }
 });

@@ -37,6 +37,8 @@ def tsv(name, n):
 
 HSK = tsv("hsk_stufen.tsv", 2)
 STRICHE = {k: int(v[0]) for k, v in tsv("striche.tsv", 1).items()}
+GLOSSE = {k: v[0] for k, v in tsv("zeichen_de.tsv", 1).items()}       # 字 → kurze deutsche Bedeutung
+HERLEITUNG = {k: v[0] for k, v in tsv("herleitung.tsv", 1).items()}   # Wort → wörtliche Herleitung
 
 def trad(z):
     from opencc import OpenCC
@@ -160,6 +162,44 @@ PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
 
 def zid(k): return f"z-{ord(k):x}"
 
+def silben_je_zeichen(wort, py):
+    """Pinyin-Silbe zu jedem Zeichen des Worts (Lesung im Wortzusammenhang)."""
+    hz = [c for c in wort if HZ.match(c)]
+    roh = re.sub(r"[\s'’\-.,!?，。]", "", py)
+    sil = P._silben(roh.lower()) or []
+    if len(sil) == len(hz): return dict(zip(range(len(hz)), sil))
+    if hz and hz[-1] == "儿" and len(sil) == len(hz) - 1 and sil and sil[-1].endswith("r"):
+        sil = sil[:-1] + [sil[-1][:-1], "r"]
+        return dict(zip(range(len(hz)), sil))
+    return {i: P.pinyin(c).rstrip(".").lower() for i, c in enumerate(hz)}
+
+LESUNG = re.compile(r"\s*\(([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+)\)\s*$")
+
+def glosse(c, silbe):
+    """Kurzbedeutung passend zur Lesung im Wort: Teile mit (pīnyīn) nur, wenn die Silbe passt."""
+    g = GLOSSE.get(c, "?")
+    teile = [t.strip() for t in g.split(";")]
+    mit = [(LESUNG.search(t), t) for t in teile]
+    treffer = [LESUNG.sub("", t) for m, t in mit if m and m.group(1) == silbe]
+    if treffer: return "; ".join(treffer)
+    ohne = [t for m, t in mit if not m]
+    return "; ".join(ohne) if ohne else "; ".join(LESUNG.sub("", t) for t in teile)
+
+def zerlegung(wort, py, k):
+    """Aufklappzeile unter einem Wort: jedes Zeichen mit Lesung und Kurzbedeutung, ggf. Herleitung."""
+    hz = [c for c in wort if HZ.match(c)]
+    if len(hz) < 2: return ""
+    sil = silben_je_zeichen(wort, py)
+    teile = []
+    for i, c in enumerate(hz):
+        kl = "zt k" if c == k else "zt"
+        teile.append(f'<span class="{kl}"><span class="zh">{E(c)}</span> <span class="py">{py_bunt(sil[i])}</span> '
+                     f'<span class="zg">{E(glosse(c, sil[i]))}</span></span>')
+    o = '<span class="plus">+</span>'.join(teile)
+    her = HERLEITUNG.get(wort)
+    if her: o += f'<span class="herl">→ {E(her)}</span>'
+    return f'<div class="zerl" hidden>{o}</div>'
+
 def zeichen_html(z, vor, nach, thema):
     k = z["z"]; zi = zid(k)
     o = [f'<section class="view zk" id="v-{zi}" data-titel="{E(k)} {E(z["py"])}" data-z="{E(k)}" data-py="{E(z["py"])}" hidden>']
@@ -187,10 +227,13 @@ def zeichen_html(z, vor, nach, thema):
         for w in g["w"]:
             py = w[3] if len(w) > 3 and w[3] else P.pinyin(w[0])
             hinweis = f'<span class="wa">{prosa(w[2])}</span>' if len(w) > 2 and w[2] else ""
-            o.append(f'<li data-a="{CLIPS.ref(zi, w[0])}"><span class="vz zh">{hz_mark(w[0], k)}</span>'
+            zl = zerlegung(w[0], py, k)
+            vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="Zeichen von {E(w[0])} erklären">'
+                  f'{hz_mark(w[0], k)}</button>') if zl else f'<span class="vz zh">{hz_mark(w[0], k)}</span>'
+            o.append(f'<li data-a="{CLIPS.ref(zi, w[0])}">{vz}'
                      f'<span class="vm"><span class="py">{py_bunt(py)}</span><span class="aus">{E(P.aussprache(py))}</span></span>'
                      f'<span class="vd">{E(w[1])}{hinweis}</span>{hsk_badge(w[0])}'
-                     f'<button class="spiel" aria-label="Abspielen: {E(w[0])}">{PLAY}</button></li>')
+                     f'<button class="spiel" aria-label="Abspielen: {E(w[0])}">{PLAY}</button>{zl}</li>')
         o.append("</ul>")
         if g["b"]:
             o.append('<ul class="bsp">')
