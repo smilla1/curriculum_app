@@ -7,6 +7,7 @@ Mobile Web-App (PWA) zum Lehrbuch „Schritt für Schritt Chinesisch“: Band 1 
 - Mini-Player (−10 s / Play / +30 s), Tippen auf einen Satz springt im Audio dorthin
 - Fortschritt: gelesene Abschnitte, ein Stempel je Lektion (Stempelheft), Serie der Lerntage; gespeichert nur lokal im Browser
 - Vokabeltrainer: Deutsch → Mandarin, Mandarin → Deutsch oder nur hören; Lösung nach dem Sprechen (Mikrofon) oder nach fester Pause; Lernstand mit wachsenden Abständen (1, 3, 7, 16, 35 Tage), als Datei sicherbar
+- Suche über beide Bände (Deutsch, Pinyin mit oder ohne Tonzeichen, Hanzi); Suchwörter je Grammatikthema stehen in `STICHWORTE` in `build/build_app.py`
 - Offline-fähig über Service Worker: einmal online öffnen, dann in Safari „Zum Home-Bildschirm“
 
 Die App-Dateien liegen im Hauptverzeichnis (GitHub Pages: Branch `main`, Ordner `/`).

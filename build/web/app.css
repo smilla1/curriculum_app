@@ -233,3 +233,20 @@ body.trainer{padding-bottom:env(safe-area-inset-bottom)}body.trainer .unten{disp
 #vt-noch{color:var(--gold)}#vt-gew{color:var(--jade)}#vt-noch.an,#vt-gew.an{border-color:currentColor}
 .vt-erg{max-width:520px;display:grid;gap:14px;padding-top:12vh}.vt-gross{font-size:72px;color:var(--rot);font-weight:700;line-height:1.1}#vt-satz{font-size:20px;margin:0}#vt-ebalken{background:var(--jade)}
 .vt .gross{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:2;box-shadow:0 0 0 12px var(--bg)}
+
+/* Suche */
+.suchknopf{display:flex;align-items:center;gap:12px;min-height:54px;margin:0 16px 16px;padding:0 18px;border-radius:14px;background:var(--fl);border:1px solid var(--linie);color:var(--grau);text-decoration:none}
+.suchknopf svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.suchf{position:sticky;top:var(--oben);z-index:10;background:var(--bg);margin:0 -16px;padding:12px 16px}
+.suchf input{width:100%;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--linie);background:var(--fl);color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}
+.suchf input::placeholder{color:var(--grau);opacity:1}
+#v-suche .blk{justify-content:space-between;margin:24px 0 0}
+.funde{list-style:none;margin:0;padding:0}
+.funde a{display:flex;flex-direction:column;padding:12px 0;border-bottom:1px solid var(--linie);text-decoration:none}
+.fo{font-size:13px;color:var(--grau)}
+.ft{font-weight:400}.ft>.zh{font-size:19px}.ft>.py,.ft>.sde{display:block;font-size:15px;line-height:1.45;font-weight:300}.ft>.py{color:var(--jade)}.ft>.sde{color:var(--ink)}
+.fa{font-size:15px;line-height:1.45;color:var(--grau);margin-top:2px;overflow-wrap:anywhere}
+mark{background:#e6b86838;color:var(--gold);border-radius:3px}
+.lkopf,.dz,.ls,.lupe,.zeichen,.box,.vok li,.ueb,h3{scroll-margin-top:14px}
+.fund{animation:fund 3s;border-radius:8px}
+@keyframes fund{0%,60%{background:#e6b86838;box-shadow:0 0 0 6px #e6b86838}100%{background:transparent;box-shadow:0 0 0 6px transparent}}

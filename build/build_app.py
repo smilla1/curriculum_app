@@ -20,6 +20,47 @@ SIEGEL = {
     "": "家天买饭季友约病爱节旅路题工语网影城文梦穿学楼郊国",
     "h4-": "健厨钱购宠心朋婚代礼考赛房车科闻史山成望",
 }
+# Suchwörter je Grammatikthema: Begriffe, nach denen man sucht, die im Text aber nicht (so) stehen.
+# Schlüssel: View-Präfix + Lektion + "." + Nummer des Themas (s = Kasten „Satzbau“). Bei neuen Lektionen ergänzen.
+STICHWORTE = {
+    "1.1": "ba-Satz Objekt Wortstellung", "1.2": "gerade eben Vergangenheit Zeitadverb", "1.s": "Ortsangabe Präposition Ortswort",
+    "2.1": "gleichzeitig während Gleichzeitigkeit", "2.2": "Reihenfolge zuerst danach", "2.s": "Zeitangabe Wortstellung",
+    "3.1": "Vergleich Komparativ Steigerung", "3.2": "Vergleich Gleichheit genauso", "3.s": "Preis Mengenangabe Zählwort",
+    "4.1": "Resultativ Ergebniskomplement Komplement", "4.2": "Zählwort Zähleinheitswort Mengenangabe", "4.s": "Resultativkomplement Verneinung",
+    "5.1": "Steigerung immer mehr", "5.2": "je desto Steigerung", "5.s": "Zustandsänderung Partikel Veränderung",
+    "6.1": "sowohl als auch", "6.2": "aussehen scheinen",
+    "7.1": "Bedingungssatz Konditionalsatz Bedingung falls", "7.2": "Ausnahme außerdem",
+    "8.1": "Passivsatz bei-Satz Leideform", "8.2": "Zeitdauer Zeitangabe wie oft wie lange",
+    "9.1": "Richtungsergänzung Komplement hin her", "9.2": "Richtungskomplement anfangen beginnen weitermachen", "9.s": "Zeitdauer Dauer",
+    "10.1": "Betonung Hervorhebung Vergangenheit", "10.2": "Kausalsatz Begründung Ursache weil deshalb Zweck", "10.s": "Betonung Hervorhebung",
+    "11.1": "Möglichkeitskomplement Komplement können", "11.2": "Potentialkomplement Möglichkeitskomplement Komplement", "11.s": "Potentialkomplement Wortstellung",
+    "12.1": "Abstand entfernt Präposition", "12.2": "von bis nach Präposition",
+    "13.1": "Vergangenheit Perfekt Aspekt Partikel Erfahrung", "13.2": "Zeitdauer Partikel", "13.s": "Zustandsänderung Partikel Veränderung",
+    "14.1": "Bedingungssatz Bedingung solange", "15.1": "Konzessivsatz Gegensatz Einräumung obwohl",
+    "16.2": "Präposition Thema", "16.s": "Verdopplung Reduplikation",
+    "17.1": "Kausativ veranlassen", "17.2": "meinen finden glauben Meinung",
+    "18.1": "Konzessivsatz Einräumung", "18.2": "Bedingung egal", "18.s": "Vergleich Komparativ",
+    "19.1": "Höflichkeit Höflichkeitsform", "19.2": "Höflichkeit Höflichkeitsform", "19.s": "Höflichkeit",
+    "20.1": "Zukunft Futur Absicht vorhaben", "20.2": "Bedingungssatz Konditionalsatz Bedingung", "20.s": "Futur",
+    "21.1": "Verdopplung Reduplikation", "21.2": "Verdopplung Reduplikation", "21.s": "Zähleinheitswort anziehen tragen",
+    "22.1": "erst schon Zeitadverb", "22.2": "wieder nochmal Wiederholung",
+    "23.1": "Existenzsatz Ortsangabe", "23.2": "Ortsangabe Himmelsrichtung Lage Position", "23.s": "Ordnungszahl Etage",
+    "24.1": "Zukunft Futur bald", "24.2": "Verneinung Negation", "24.s": "Zähleinheitswort",
+    "25.1": "Alternative Auswahl entweder", "25.2": "Zahlwort Zehntausend Million Milliarde",
+    "h4-1.1": "Bedingungssatz Bedingung", "h4-1.2": "Bedingung ansonsten", "h4-1.s": "ungefähr Mengenangabe",
+    "h4-2.1": "ba-Satz Resultativkomplement", "h4-2.2": "Reihenfolge Aufzählung zuerst danach",
+    "h4-3.1": "Bedingung", "h4-3.2": "Verneinung Negation", "h4-3.s": "Prozent Bruch Bruchzahl",
+    "h4-4.1": "Passivsatz Leideform", "h4-4.2": "Gegensatz Verneinung", "h4-4.s": "Resultativkomplement Ergebniskomplement",
+    "h4-5.1": "Kausativ veranlassen", "h4-5.2": "Verlaufsform Aspekt Partikel Dauer", "h4-5.s": "Zähleinheitswort",
+    "h4-6.1": "Komplement Steigerung sehr extrem", "h4-6.s": "Komplement Partikel",
+    "h4-7.1": "Fragesatz", "h4-7.2": "ursprünglich eigentlich", "h4-7.s": "Verneinung Negation",
+    "h4-8.2": "Konzessivsatz Gegensatz Einräumung", "h4-8.s": "Reduplikation", "h4-9.1": "Präposition", "h4-9.2": "Gegensatz",
+    "h4-9.s": "Fragepronomen", "h4-11.1": "Notwendigkeit Verneinung", "h4-11.s": "Verneinung Negation",
+    "h4-13.1": "Bedingungssatz Bedingung außer wenn", "h4-13.2": "Fragepronomen Indefinitpronomen",
+    "h4-14.1": "Kausalsatz Begründung Ursache wegen weil", "h4-14.2": "Folge", "h4-16.2": "Vermutung scheinen",
+    "h4-17.1": "Zeitangabe", "h4-17.2": "Temporalsatz Nebensatz Zeitangabe", "h4-18.1": "Vergleich Vorschlag lieber",
+    "h4-20.1": "Aufzählung", "h4-20.2": "Zusammenfassung",
+}
 # wird von band_setzen() je Band belegt
 PY = aussprache = None
 FEHLEND = set()
@@ -194,9 +235,10 @@ def lektion(L, tracks):
     # Grammatik
     t5 = tracks.get(5, {}).get("zeilen")
     bi = 0
+    stich = lambda i: f' data-w="{E(STICHWORTE[k])}"' if (k := f"{PFX}{n}.{i}") in STICHWORTE else ""  # nur für die Suche
     o = [h2("语法", "Grammatik", 5)]
     for i, g in enumerate(L["grammatik"], 1):
-        o.append(f'<h3>G{i} · {md(g["titel"])}</h3>{md(g["text"])}')
+        o.append(f'<h3 class="gt"{stich(i)}>G{i} · {md(g["titel"])}</h3>{md(g["text"])}')
         if g.get("formel"):
             o.append(f'<div class="formel">{md(g["formel"])}</div>')
         if g.get("tabelle"):
@@ -216,7 +258,7 @@ def lektion(L, tracks):
             li.append(f'<li class="dz"{ts}><span class="satz"><span class="zh">{E(z)}</span><span class="py">{E(p)}</span><span class="de">{E(d)}</span></span></li>')
         o.append('<ol class="bsp">' + "".join(li) + "</ol>")
     s = L["satzbau"]
-    o.append(f'<div class="box"><h3>{md(s["titel"])}</h3>{md(s["text"])}<div class="orte">')
+    o.append(f'<div class="box"><h3{stich("s")}>{md(s["titel"])}</h3>{md(s["text"])}<div class="orte">')
     o += [f'<div class="ort">{zhb(a) if not b else f"<span class=zl><span class=zh>{E(a)}</span><span class=py>{E(b)}</span></span>"}'
           f'<span class="de">{E(c)}</span><span class="klein">{md(dd)}</span></div>' for a, b, c, dd in s["zeilen"]]
     o.append(f'</div><p>{md(s["hinweis"])}</p></div>')
