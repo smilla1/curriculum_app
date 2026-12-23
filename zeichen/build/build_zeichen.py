@@ -20,6 +20,8 @@ import yaml
 import pinyin_tools as P
 
 STIMME, TEMPO = "zh-CN-XiaoxiaoNeural", "-15%"
+DE_STIMME, DE_TEMPO = "de-DE-AmalaNeural", "-10%"   # wie im Lehrbuch (Wahl Thomas 19.12.2026)
+DE = "DE|"                                          # Präfix: deutscher Clip für den Trainer
 SR = 24000
 PAUSE = 0.45
 HZ = re.compile(r"[\u3400-\u9fff\u2e80-\u2fdf]+")
@@ -80,8 +82,17 @@ class Clips:
 
 CLIPS = Clips()
 
+def stimme(text):
+    return (DE_STIMME, DE_TEMPO, text[len(DE):]) if text.startswith(DE) else (STIMME, TEMPO, text)
+
 def cache_pfad(text):
-    return os.path.join(CACHE, hashlib.md5((STIMME + TEMPO + text).encode()).hexdigest()[:12] + ".mp3")
+    st, te, t = stimme(text)
+    return os.path.join(CACHE, hashlib.md5((st + te + t).encode()).hexdigest()[:12] + ".mp3")
+
+def de_sprech(de):
+    """Deutsche Bedeutung so, wie sie vorgelesen wird: ohne Klammern und Auslassungszeichen."""
+    t = re.sub(r"\s*\([^)]*\)", "", de).replace(";", ",").replace("…", "").replace("~", "")
+    return re.sub(r"\s+", " ", t).strip(" ,")
 
 async def tts_alle(texte):
     import edge_tts
@@ -93,9 +104,10 @@ async def tts_alle(texte):
         async with sem:
             for versuch in range(5):
                 try:
-                    await edge_tts.Communicate(t, STIMME, rate=TEMPO, proxy=px).save(p)
+                    st, te, txt = stimme(t)
+                    await asyncio.wait_for(edge_tts.Communicate(txt, st, rate=te, proxy=px).save(p), 40)  # hängt sonst gelegentlich
                     if os.path.getsize(p) > 0: return
-                except Exception as ex:
+                except (Exception, asyncio.TimeoutError) as ex:
                     print("edge-tts Fehler, neuer Versuch:", t, ex); await asyncio.sleep(2 + versuch * 2)
             print("FEHLT:", t)
     await asyncio.gather(*(eins(t) for t in texte))
@@ -230,7 +242,7 @@ def zeichen_html(z, vor, nach, thema):
             zl = zerlegung(w[0], py, k)
             vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="Zeichen von {E(w[0])} erklären">'
                   f'{hz_mark(w[0], k)}</button>') if zl else f'<span class="vz zh">{hz_mark(w[0], k)}</span>'
-            o.append(f'<li data-a="{CLIPS.ref(zi, w[0])}">{vz}'
+            o.append(f'<li data-a="{CLIPS.ref(zi, w[0])}" data-d="{CLIPS.ref(zi + "-de", DE + de_sprech(w[1]))}">{vz}'
                      f'<span class="vm"><span class="py">{py_bunt(py)}</span><span class="aus">{E(P.aussprache(py))}</span></span>'
                      f'<span class="vd">{E(w[1])}{hinweis}</span>{hsk_badge(w[0])}'
                      f'<button class="spiel" aria-label="Abspielen: {E(w[0])}">{PLAY}</button>{zl}</li>')
@@ -242,6 +254,7 @@ def zeichen_html(z, vor, nach, thema):
                          f'<span class="py dpy">{py_bunt(P.pinyin(b[0]))}</span><span class="de">{E(b[1])}</span></div></li>')
             o.append("</ul>")
         o.append("</div>")
+    o.append(f'<a class="ueben" href="#trainer" data-ueben="{zi}"><b>Vokabeln trainieren</b><span>{sum(len(g["w"]) for g in z["gruppen"])} Wörter</span></a>')
     nav = ['<span></span>' if not vor else f'<a class="nb" href="#{zid(vor["z"])}">← <span class="zh">{E(vor["z"])}</span> {E(vor["py"])}</a>',
            '<a class="nb mitte" href="#start">Übersicht</a>',
            '<span></span>' if not nach else f'<a class="nb" href="#{zid(nach["z"])}"><span class="zh">{E(nach["z"])}</span> {E(nach["py"])} →</a>']
