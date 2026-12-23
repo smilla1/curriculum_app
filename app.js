@@ -334,6 +334,7 @@ const tagIn = n => tagKey(tagVor(-n));
 const faellig = w => !!vok[w.key] && vok[w.key][1] <= tagKey(new Date());
 let vtPos = null; // Vokabelliste, aus der der Trainer gestartet wurde
 let vtHer = "start", vtLauf = 0, vtHalt = false, urteil = null, runde = null;
+let vtNr = 0, vtOffen = false; // laufende Frage, Lösung noch verdeckt
 
 // wird von zeige() bei jedem Ansichtswechsel gerufen
 function trainerAnsicht(h) {
@@ -461,6 +462,8 @@ async function sprich(w, spr, id) {
   }
   if (quelle === q) stumm();
 }
+// wartet auf eine Taste oder Tippen
+async function bisUrteil(id) { while (id === vtLauf && !urteil) await nap(30); }
 // wartet, hält bei Pause an, bricht bei Urteil oder Ausstieg ab
 async function warte(ms, id) { for (let t = 0; t < ms;) { if (id !== vtLauf || urteil) return; await nap(50); if (!vtHalt) t += 50; } }
 
@@ -472,11 +475,12 @@ function mikAus() {
   sitzung("playback");
 }
 async function hoere(id) { // endet nach der Antwort, nach langer Stille oder bei Abbruch
+  const nr = vtNr, weg = () => id !== vtLauf || nr !== vtNr || urteil; // nr: Frage inzwischen aufgedeckt
   sitzung("play-and-record");
   let s;
   try { s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
   catch (e) { sitzung("playback"); throw e; }
-  if (id !== vtLauf || urteil) { s.getTracks().forEach(t => t.stop()); sitzung("playback"); return; }
+  if (weg()) { s.getTracks().forEach(t => t.stop()); if (nr === vtNr) sitzung("playback"); return; }
   strom = s;
   if (ac.state !== "running" && !vtHalt) await Promise.race([ac.resume().catch(() => {}), nap(800)]);
   mikQ = ac.createMediaStreamSource(s);
@@ -484,11 +488,12 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   const buf = new Float32Array(an.fftSize), sens = +runde.sens;
   const pegel = () => { an.getFloatTimeDomainData(buf); let x = 0; for (const v of buf) x += v * v; return Math.sqrt(x / buf.length); };
   let grund = 0, n = 0;
-  for (; n < 10; n++) { await nap(25); grund += pegel(); }
+  for (; n < 10 && !weg(); n++) { await nap(25); grund += pegel(); }
   const grenze = Math.max(grund / n * (4 - sens * .25), .012 - sens * .0009);
+  if (weg()) return;
   vtStatus("Ich höre zu …", "hoer");
   let spricht = false, laut = 0, letzte = 0, t = 0, vorher = performance.now();
-  while (id === vtLauf && !urteil) {
+  while (!weg()) {
     await nap(30);
     const jetzt = performance.now(), dt = jetzt - vorher; vorher = jetzt;
     if (vtHalt) { laut = 0; continue; }
@@ -527,6 +532,7 @@ async function ablauf() {
   vtHalt = false; vtHaltTaste(); $("vt-meld").textContent = ""; wachAn();
   while (S.q.length) {
     const w = S.q[0], an = S.q[1]; urteil = null;
+    vtOffen = true; $("vt-zeig").classList.remove("weg");
     ton(w, "de").catch(() => {}); ton(w, "zh").catch(() => {});
     if (an) { ton(an, "de").catch(() => {}); ton(an, "zh").catch(() => {}); }
     $("vt-zahl").textContent = S.ok + " von " + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
@@ -538,15 +544,16 @@ async function ablauf() {
       let mik = S.a === "mic";
       if (mik) {
         vtStatus("Mikrofon …");
-        try { await hoere(id); mikAus(); await nap(250); }
-        catch { mik = false; if (id === vtLauf) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
+        try { await Promise.race([hoere(id), bisUrteil(id)]); mikAus(); if (!urteil) await nap(250); }
+        catch { mik = false; if (id === vtLauf && !urteil) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
       }
       if (!mik) { vtStatus("Deine Antwort"); await warte(+S.pause * 1000, id); }
     }
     mikAus();
     if (id !== vtLauf) return;
     // Lösung: weiter geht es erst, wenn „Nochmal“ oder „Gewusst“ getippt wurde
-    const frueh = urteil; urteil = null;
+    const frueh = urteil === "zeig" ? null : urteil; urteil = null;
+    vtNr++; vtOffen = false; $("vt-zeig").classList.add("weg");
     vtTasten(frueh);
     $("vt-f").className = ""; $("vt-f").textContent = vonDe ? w.de : "";
     $("vt-l").innerHTML = `<b class="zh">${esc(w.zh)}</b><i>${esc(w.py)}</i>` + (vonDe ? "" : `<span>${esc(w.de)}</span>`);
@@ -556,7 +563,7 @@ async function ablauf() {
     else {
       await warte(500, id); await sprich(w, "zh", id);
       if (id === vtLauf && !urteil) vtStatus("Gewusst?", "lsg");
-      while (id === vtLauf && !urteil) await nap(50);
+      await bisUrteil(id);
     }
     if (id !== vtLauf) return;
     const gewusst = (urteil || frueh) === "gew";
@@ -574,6 +581,14 @@ async function ablauf() {
 $("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ac.suspend() : ac.resume(); });
 for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventListener("click", () => {
   urteil = u; vtTasten(u);
+  if (vtHalt) { vtHalt = false; vtHaltTaste(); }
+  ac.resume();
+});
+
+// Tippen auf die Karte deckt die Lösung sofort auf, ohne auf Ton, Pause oder Mikrofon zu warten
+document.querySelector(".vt-bild").addEventListener("click", () => {
+  if (!vtOffen || urteil) return;
+  urteil = "zeig";
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
   ac.resume();
 });
