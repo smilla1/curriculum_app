@@ -1,0 +1,44 @@
+# wohnen | 家居 | Wohnen und Haushalt
+== Räume
+房子 = Haus, Wohnung
+房间 = Zimmer
+客厅 = Wohnzimmer
+厨房 = Küche
+卫生间 = Bad, Toilette
+阳台 = Balkon
+门 = Tür
+窗户 = Fenster
+> 我的房间不大，但是很安静。 = Mein Zimmer ist nicht groß, aber sehr ruhig.
+> 请把窗户打开。 = Bitte mach das Fenster auf.
+== Möbel und Geräte
+桌子 = Tisch
+椅子 = Stuhl
+沙发 = Sofa
+床 = Bett
+灯 = Lampe, Licht
+冰箱 = Kühlschrank
+空调 = Klimaanlage
+洗衣机 = Waschmaschine
+镜子 = Spiegel
+> 冰箱里没有牛奶了。 = Im Kühlschrank ist keine Milch mehr.
+> 睡觉前别忘了关灯。 = Vergiss nicht, vor dem Schlafen das Licht auszumachen.
+== Hausarbeit
+打扫 = putzen, sauber machen
+洗碗 = Geschirr spülen
+整理 = ordnen, aufräumen
+干净 = sauber
+脏 [zāng] = schmutzig
+垃圾 = Müll
+毛巾 = Handtuch
+> 周末我常常打扫房间。 = Am Wochenende putze ich oft das Zimmer.
+> 你做饭，我洗碗。 = Du kochst, ich spüle ab.
+== Umziehen und wohnen
+搬家 = umziehen
+租 = mieten
+房东 = Vermieter
+邻居 = Nachbar
+钥匙 = Schlüssel
+电梯 = Aufzug
+楼 = Gebäude; Stockwerk
+> 我下个月搬家，你能帮我吗？ = Ich ziehe nächsten Monat um, kannst du mir helfen?
+> 我把钥匙忘在办公室了。 = Ich habe den Schlüssel im Büro vergessen.

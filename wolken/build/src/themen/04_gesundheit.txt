@@ -1,0 +1,47 @@
+# gesundheit | 健康 | Körper und Gesundheit
+== Körper
+身体 = Körper; Gesundheit
+头 = Kopf
+头发 [tóufa] = Haare
+脸 = Gesicht
+眼睛 = Auge
+耳朵 = Ohr
+鼻子 = Nase
+嘴 = Mund
+牙 = Zahn
+手 = Hand
+胳膊 = Arm
+腿 = Bein
+脚 = Fuß
+肚子 = Bauch
+皮肤 = Haut
+> 她的眼睛很大，头发很长。 = Sie hat große Augen und lange Haare.
+> 我走了一天，脚很疼。 = Ich bin den ganzen Tag gelaufen, mir tun die Füße weh.
+== Beschwerden
+生病 = krank werden
+感冒 = erkältet sein, Erkältung
+发烧 = Fieber haben
+咳嗽 = husten
+疼 = wehtun
+累 = müde, erschöpft
+困 = schläfrig
+> 我感冒了，一直咳嗽。 = Ich bin erkältet und huste ständig.
+> 孩子发烧了，我们得去医院。 = Das Kind hat Fieber, wir müssen ins Krankenhaus.
+== Beim Arzt
+医院 = Krankenhaus
+医生 = Arzt
+护士 = Krankenpflegekraft
+检查 = untersuchen, prüfen
+药 = Medikament
+打针 = eine Spritze geben oder bekommen
+> 医生给我检查了身体。 = Der Arzt hat mich untersucht.
+> 这种药一天吃三次。 = Dieses Medikament nimmt man dreimal am Tag.
+== Gesund bleiben
+健康 = gesund; Gesundheit
+休息 = sich ausruhen
+睡觉 [shuìjiào] = schlafen
+锻炼 = trainieren, sich bewegen
+减肥 = abnehmen
+习惯 = Gewohnheit; sich gewöhnen an
+> 你应该多休息，早点儿睡觉。 = Du solltest dich mehr ausruhen und früher schlafen gehen.
+> 每天锻炼是一个好习惯。 = Sich jeden Tag zu bewegen ist eine gute Gewohnheit.

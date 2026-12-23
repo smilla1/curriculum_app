@@ -1,0 +1,44 @@
+# feste | 节日 | Feste und Traditionen
+== Feste im Jahr
+节日 = Festtag, Feiertag
+春节 = Frühlingsfest (chinesisches Neujahr)
+中秋节 = Mondfest
+端午节 = Drachenbootfest
+元宵节 = Laternenfest
+国庆节 = Nationalfeiertag
+圣诞节 = Weihnachten
+新年 = Neujahr
+生日 = Geburtstag
+> 春节是中国最重要的节日。 = Das Frühlingsfest ist das wichtigste Fest in China.
+> 你今年怎么过圣诞节？ = Wie feierst du dieses Jahr Weihnachten?
+== Feiern
+过年 [guònián] = Neujahr feiern
+庆祝 = feiern
+祝贺 = gratulieren
+祝 = wünschen
+礼物 = Geschenk
+送 = schenken; bringen
+红包 = roter Umschlag mit Geld
+干杯 = Prost, anstoßen
+> 过年的时候，孩子们会收到红包。 = Zu Neujahr bekommen die Kinder rote Umschläge.
+> 谢谢你送我的礼物。 = Danke für dein Geschenk.
+== Essen zum Fest
+饺子 [jiǎozi] = gefüllte Teigtaschen
+月饼 = Mondkuchen
+粽子 = Klebreis im Bambusblatt
+汤圆 = Klebreisbällchen
+年夜饭 = Festessen am Neujahrsabend
+糖 = Zucker, Bonbon
+> 北方人过年要吃饺子。 = In Nordchina isst man zu Neujahr Teigtaschen.
+> 中秋节大家一起吃月饼、看月亮。 = Zum Mondfest essen alle zusammen Mondkuchen und schauen den Mond an.
+== Kultur und Brauch
+文化 = Kultur
+传统 [chuántǒng] = Tradition; traditionell
+风俗 = Brauch, Sitte
+灯笼 = Laterne
+鞭炮 = Feuerwerkskörper, Böller
+龙 = Drache
+团圆 = sich wiedervereinen (Familie)
+打扮 = sich zurechtmachen
+> 我想了解中国的传统文化。 = Ich möchte die traditionelle chinesische Kultur kennenlernen.
+> 每个地方的风俗都不一样。 = Jeder Ort hat andere Bräuche.

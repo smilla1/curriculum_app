@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15120f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>词云 · Wortwolken</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="heim" href="#start" aria-label="Zur Themenübersicht"><span class="logo zh">云</span><span class="ht">Übersicht</span></a><span class="bt" id="bartitel">Wortwolken</span><nav class="leiste" id="leiste" aria-label="Thema wechseln" hidden><a id="l-vor"></a><a id="l-akt" aria-current="page"></a><a id="l-nach"></a></nav><button class="vt-x" id="vt-x" aria-label="Trainer verlassen" hidden>✕</button></header>
+<main class="inhalt">
+  <section class="view" id="v-start" data-titel="Wortwolken">
+  <div class="intro">
+    <h1><span class="zh">词云</span><span class="pyi">cíyún</span> Wortwolken</h1>
+    <p>{{WOERTER}} Wörter in {{THEMEN}} Themen, Schwerpunkt HSK 3 und 4. Tippe in einer Wolke auf ein Wort, um es zu hören und nachzuschlagen.</p>
+  </div>
+  <div class="suche"><input id="suche" type="search" placeholder="Wort suchen: Hanzi, Pinyin oder Deutsch" autocomplete="off" aria-label="Wort suchen"></div>
+  <p class="klein" id="keintreffer" hidden>Kein Wort gefunden.</p>
+  <ul id="treffer"></ul>
+  <nav class="tks" id="kacheln">{{KACHELN}}</nav>
+  <a class="ueben" href="#trainer" data-ueben="alle"><b>Alle Themen gemischt üben</b><span></span></a>
+  <details class="hilfe"><summary>Legende</summary>
+    <p class="klein">Je größer ein Wort in der Wolke, desto grundlegender ist es (nach HSK-Stufe). Die Farbe zeigt die Untergruppe. Ein Ring neben dem Wort heißt „in Arbeit“, ein gefüllter Punkt „sitzt“ (ab Stufe 3 im Trainer).</p>
+    <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
+    <p class="klein">HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Audio: synthetische Stimme.</p>
+  </details>
+  </section>
+  {{INHALT}}
+
+  <section class="view" id="v-trainer" data-titel="Vokabeltrainer" hidden><form class="vt" id="vt-form">
+    <fieldset><legend>Abfrage</legend><div class="vt-w">
+      <label><input type="radio" name="r" value="de">Deutsch → Mandarin</label>
+      <label><input type="radio" name="r" value="zh">Mandarin → Deutsch</label>
+      <label><input type="radio" name="r" value="au">Nur hören<small>Mandarin zweimal hören ohne Text, Bedeutung sagen</small></label></div></fieldset>
+    <fieldset><legend>Wann kommt die Lösung?</legend><div class="vt-w zwei">
+      <label><input type="radio" name="a" value="mic">Nach dem Sprechen<small>wartet per Mikrofon</small></label>
+      <label><input type="radio" name="a" value="pau">Nach fester Pause<small id="vt-pause-t"></small></label></div></fieldset>
+    <fieldset><legend>Wörter</legend><select id="vt-zei" aria-label="Thema"></select><div class="vt-w">
+      <label><input type="radio" name="w" id="vt-w-n" value="n">Neue und fällige<small id="vt-zn"></small></label>
+      <label><input type="radio" name="w" id="vt-w-l" value="l">Ganze Auswahl<small id="vt-zl"></small></label>
+      <label><input type="radio" name="w" id="vt-w-f" value="f">Alles Fällige<small id="vt-zf"></small></label></div></fieldset>
+    <button class="vt-go" id="vt-start">Start</button>
+    <p class="klein vt-hin">Die Reihenfolge ist immer zufällig. Tippst du während der Frage auf den Bildschirm, kommt die Lösung sofort. Danach wartet der Trainer, bis du „Gewusst“ oder „Nochmal“ tippst.</p>
+    <details><summary>Einstellungen</summary>
+      <label class="vt-e">Wörter pro Runde<select id="vt-anz"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="999">Alle</option></select></label>
+      <label class="vt-e">Feste Pause<select id="vt-pause"><option value="2">2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="5">5 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option></select></label>
+      <label class="vt-e">Mikrofon wartet höchstens<select id="vt-max"><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label>
+      <label class="vt-e">Fertig nach Stille von<select id="vt-ruhe"><option value="600">0,6 s</option><option value="900">0,9 s</option><option value="1300">1,3 s</option><option value="2000">2 s</option></select></label>
+      <label class="vt-e">Mikrofon-Empfindlichkeit<input type="range" id="vt-sens" min="1" max="10" step="1"></label>
+    </details>
+    <details><summary>Lernstand sichern</summary>
+      <p class="klein">Der Lernstand liegt nur auf diesem Gerät, getrennt von Lehrbuch und Zeichen-App. Beim Laden wird die Datei mit dem vorhandenen Stand zusammengeführt.</p>
+      <button type="button" class="vt-k" id="vt-sichern">Sicherungsdatei speichern</button>
+      <label class="vt-k">Sicherungsdatei laden<input type="file" id="vt-laden" accept=".json,application/json"></label>
+      <p class="klein" id="vt-smeld" aria-live="polite"></p>
+    </details>
+  </form></section>
+
+  <section class="view" id="v-frage" data-titel="Vokabeltrainer" hidden><div class="vt-run">
+    <div class="vt-fort"><i id="vt-fort"></i></div>
+    <div class="vt-bild" id="vt-bild"><div id="vt-zahl" class="klein"></div><div id="vt-f"></div><div id="vt-l" aria-live="polite"></div><div class="vt-stat" id="vt-stat"></div><p class="klein" id="vt-meld"></p></div>
+    <div class="vt-tasten"><button id="vt-noch">Nochmal</button><button id="vt-halt" aria-label="Pause"></button><button id="vt-gew">Gewusst</button></div>
+  </div></section>
+
+  <section class="view" id="v-fertig" data-titel="Runde beendet" hidden><div class="vt-erg">
+    <div class="vt-gross zh">完成了</div><p id="vt-satz"></p><span class="vt-balken"><i id="vt-ebalken"></i></span><div class="klein" id="vt-wann"></div>
+    <button class="vt-go" id="vt-zurueck">Zurück zur Wolke</button><button class="vt-k" id="vt-neu">Noch eine Runde</button>
+  </div></section>
+</main>
+<div class="karte" id="karte" role="region" aria-label="Wort" hidden><button id="karte-zu" aria-label="Schließen">✕</button><div id="karte-in"></div></div>
+<div class="unten">
+  <div class="schalter">
+    <button data-sw="py" aria-pressed="true">Pinyin</button>
+    <button data-sw="de" aria-pressed="true">Deutsch</button>
+    <button data-sw="ton" aria-pressed="true">Tonfarben</button>
+  </div>
+</div>
+<script>window.AUDIO = {{AUDIO}};</script>
+<script src="app.js"></script>
+</body>
+</html>

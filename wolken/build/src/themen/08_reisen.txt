@@ -1,0 +1,47 @@
+# reisen | 旅行 | Reisen und Verkehr
+== Verkehrsmittel
+飞机 = Flugzeug
+火车 = Zug
+高铁 = Hochgeschwindigkeitszug
+地铁 = U-Bahn
+公共汽车 = Bus
+出租车 = Taxi
+自行车 = Fahrrad
+船 = Schiff, Boot
+> 坐高铁去上海要四个小时。 = Mit dem Schnellzug dauert es vier Stunden nach Shanghai.
+> 我每天骑自行车上班。 = Ich fahre jeden Tag mit dem Rad zur Arbeit.
+== Unterwegs
+机场 = Flughafen
+火车站 = Bahnhof
+票 = Ticket
+护照 = Reisepass
+签证 = Visum
+行李箱 = Koffer
+出发 = aufbrechen, abfahren
+到达 = ankommen
+起飞 = abheben, starten
+迟到 = zu spät kommen
+> 飞机几点起飞？ = Um wie viel Uhr startet das Flugzeug?
+> 别忘了带护照和签证。 = Vergiss nicht, Pass und Visum mitzunehmen.
+== Urlaub
+旅游 = reisen, Reise
+宾馆 = Hotel
+地图 = Landkarte, Stadtplan
+导游 = Reiseleiter
+照片 = Foto
+风景 = Landschaft, Aussicht
+计划 = Plan; planen
+参观 = besichtigen
+> 这里的风景太美了，我们拍张照片吧。 = Die Landschaft hier ist so schön, lass uns ein Foto machen.
+> 导游带我们参观了故宫。 = Der Reiseleiter hat uns durch die Verbotene Stadt geführt.
+== Auf der Straße
+路 = Weg, Straße
+堵车 = im Stau stehen
+司机 = Fahrer
+开车 = Auto fahren
+迷路 = sich verlaufen
+左边 = links
+右边 = rechts
+一直 = geradeaus; ständig
+> 一直往前走，银行就在左边。 = Geh immer geradeaus, die Bank ist dann links.
+> 路上堵车，我可能会迟到。 = Es ist Stau, ich komme vielleicht zu spät.

@@ -1,0 +1,45 @@
+# tiere | 动植物 | Tiere und Pflanzen
+== Haustiere und Hof
+动物 = Tier
+狗 = Hund
+猫 = Katze
+鸟 = Vogel
+马 = Pferd
+牛 = Rind
+羊 = Schaf, Ziege
+猪 = Schwein
+鸡 = Huhn
+兔子 = Hase, Kaninchen
+宠物 = Haustier
+> 我家有一只狗和两只猫。 = Wir haben einen Hund und zwei Katzen.
+> 这儿不可以带宠物进去。 = Hier darf man keine Haustiere mit hineinnehmen.
+== Wilde Tiere
+熊猫 = Panda
+老虎 = Tiger
+狮子 = Löwe
+猴子 = Affe
+大象 = Elefant
+蛇 = Schlange
+老鼠 = Maus, Ratte
+动物园 = Zoo
+> 熊猫最喜欢吃竹子。 = Pandas fressen am liebsten Bambus.
+> 孩子们在动物园看到了老虎和大象。 = Die Kinder haben im Zoo Tiger und Elefanten gesehen.
+== Pflanzen
+植物 = Pflanze
+花 = Blume, Blüte
+草 = Gras
+树 = Baum
+叶子 = Blatt
+竹子 = Bambus
+种 [zhòng] = pflanzen, anbauen
+> 秋天，树上的叶子都黄了。 = Im Herbst sind die Blätter an den Bäumen gelb.
+> 奶奶在院子里种了很多花。 = Oma hat im Hof viele Blumen gepflanzt.
+== Verben rund um Tiere
+养 = halten, aufziehen
+喂 = füttern
+飞 = fliegen
+游 = schwimmen
+跑 = rennen
+保护 = schützen
+> 我一直想养一只猫。 = Ich wollte schon immer eine Katze halten.
+> 我们应该保护动物。 = Wir sollten Tiere schützen.
