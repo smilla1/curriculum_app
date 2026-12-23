@@ -1,0 +1,423 @@
+## menschen | 人 | Menschen
+
+# familie | 家族 | Familie
+== Engste Familie
+爸爸 = Papa
+妈妈 = Mama
+父亲 = Vater
+母亲 = Mutter
+哥哥 = älterer Bruder
+姐姐 = ältere Schwester
+弟弟 = jüngerer Bruder
+妹妹 = jüngere Schwester
+儿子 = Sohn
+女儿 = Tochter
+孩子 = Kind
+父母 = Eltern
+兄弟 = Brüder
+姐妹 = Schwestern
+双胞胎 = Zwillinge
+> 她和她姐姐是双胞胎。 = Sie und ihre Schwester sind Zwillinge.
+> 我有一个哥哥和两个妹妹。 = Ich habe einen älteren Bruder und zwei jüngere Schwestern.
+> 她每天照顾生病的母亲。 = Sie kümmert sich jeden Tag um ihre kranke Mutter.
+> 孩子发烧了，我们得去医院。 = Das Kind hat Fieber, wir müssen ins Krankenhaus.
+> 你妈妈看起来很年轻。 = Deine Mutter sieht sehr jung aus.
+> 我弟弟很聪明，就是有点儿懒。 = Mein kleiner Bruder ist klug, nur etwas faul.
+> 她长得像她妈妈。 = Sie sieht ihrer Mutter ähnlich.
+== Verwandtschaft und Stammbaum
+爷爷 = Großvater (väterlich)
+奶奶 = Großmutter (väterlich)
+叔叔 = Onkel (jüngerer Bruder des Vaters)
+阿姨 = Tante; Anrede für ältere Frauen
+孙子 = Enkel
+亲戚 = Verwandte
+外公 = Großvater (mütterlich)
+外婆 = Großmutter (mütterlich)
+舅舅 = Onkel (Bruder der Mutter)
+姑姑 = Tante (Schwester des Vaters)
+表弟 = jüngerer Cousin (mütterlich)
+孙女 = Enkelin
+侄子 = Neffe
+家谱 = Stammbaum
+> 我舅舅是我妈妈的弟弟。 = Mein Onkel ist der jüngere Bruder meiner Mutter.
+> 爷爷奶奶住在农村。 = Oma und Opa wohnen auf dem Land.
+> 过年的时候，亲戚们都来我家。 = Zum Neujahrsfest kommen alle Verwandten zu uns.
+> 爷爷每天看报纸，我在网上看新闻。 = Opa liest täglich Zeitung, ich lese die Nachrichten online.
+== Paare
+丈夫 = Ehemann
+妻子 = Ehefrau
+男朋友 = fester Freund
+女朋友 = feste Freundin
+结婚 = heiraten
+离婚 = sich scheiden lassen
+爱情 = Liebe
+约会 = Verabredung, Date
+夫妻 = Ehepaar
+恋爱 = verliebt sein, eine Beziehung haben
+单身 = Single
+> 她的丈夫是医生。 = Ihr Ehemann ist Arzt.
+
+# beziehungen | 人际关系 | Beziehungen
+== Freunde und andere
+朋友 = Freund
+同学 = Mitschüler, Kommilitone
+客人 = Gast
+关系 = Beziehung, Verhältnis
+友谊 = Freundschaft
+见面 = sich treffen
+聊天 = plaudern
+照顾 = sich kümmern um
+陌生人 = Fremder
+熟人 = Bekannter
+信任 = vertrauen
+帮助 = helfen; Hilfe
+> 谢谢你的帮助。 = Danke für deine Hilfe.
+> 我们周末见面聊天吧。 = Lass uns am Wochenende treffen und quatschen.
+== Lebensphasen
+婴儿 = Säugling
+儿童 = Kind (formell)
+青少年 = Jugendliche
+年轻人 = junge Leute
+成年人 = Erwachsener
+老人 = alter Mensch
+童年 = Kindheit
+长大 = aufwachsen
+退休 = in Rente gehen
+> 他的童年是在农村过的。 = Seine Kindheit hat er auf dem Land verbracht.
+> 我爷爷已经退休十年了。 = Mein Großvater ist schon seit zehn Jahren in Rente.
+> 这个展览里有很多年轻人的作品。 = In dieser Ausstellung gibt es viele Werke junger Leute.
+== Begrüßen und verabschieden
+你好 = hallo
+您好 = guten Tag (höflich)
+早上好 = guten Morgen
+晚安 = gute Nacht
+再见 = auf Wiedersehen
+欢迎 = willkommen
+握手 = sich die Hand geben
+拥抱 = umarmen
+告别 = Abschied nehmen
+> 欢迎你来我们家！ = Willkommen bei uns zu Hause!
+> 他们见面的时候握手。 = Sie geben sich die Hand, wenn sie sich treffen.
+
+# feste | 人生大事 | Feste und Wendepunkte
+== Feste im Jahr
+节日 = Festtag, Feiertag
+春节 = Frühlingsfest (chinesisches Neujahr)
+中秋节 = Mondfest
+端午节 = Drachenbootfest
+元宵节 = Laternenfest
+国庆节 = Nationalfeiertag
+圣诞节 = Weihnachten
+新年 = Neujahr
+生日 = Geburtstag
+> 祝你生日快乐！ = Alles Gute zum Geburtstag!
+> 春节是中国最重要的节日。 = Das Frühlingsfest ist das wichtigste Fest in China.
+> 你今年怎么过圣诞节？ = Wie feierst du dieses Jahr Weihnachten?
+> 中秋节大家一起吃月饼、看月亮。 = Zum Mondfest essen alle zusammen Mondkuchen und schauen den Mond an.
+== Feiern
+过年 [guònián] = Neujahr feiern
+庆祝 = feiern
+祝贺 = gratulieren
+祝 = wünschen
+礼物 = Geschenk
+送 = schenken; bringen
+红包 = roter Umschlag mit Geld
+干杯 = Prost, anstoßen
+聚会 = Party, Treffen
+> 过年的时候，孩子们会收到红包。 = Zu Neujahr bekommen die Kinder rote Umschläge.
+> 谢谢你送我的礼物。 = Danke für dein Geschenk.
+> 北方人过年要吃饺子。 = In Nordchina isst man zu Neujahr Teigtaschen.
+== Essen zum Fest
+饺子 [jiǎozi] = gefüllte Teigtaschen
+月饼 = Mondkuchen
+粽子 = Klebreis im Bambusblatt
+汤圆 = Klebreisbällchen
+年夜饭 = Festessen am Neujahrsabend
+糖 = Zucker, Bonbon
+== Kultur und Brauch
+文化 = Kultur
+传统 [chuántǒng] = Tradition; traditionell
+风俗 = Brauch, Sitte
+灯笼 = Laterne
+鞭炮 = Feuerwerkskörper, Böller
+龙 = Drache
+团圆 = sich wiedervereinen (Familie)
+打扮 = sich zurechtmachen
+> 我想了解中国的传统文化。 = Ich möchte die traditionelle chinesische Kultur kennenlernen.
+> 每个地方的风俗都不一样。 = Jeder Ort hat andere Bräuche.
+== Wendepunkte
+出生 = geboren werden
+订婚 = sich verloben
+婚礼 = Hochzeitsfeier
+新娘 = Braut
+新郎 = Bräutigam
+去世 = versterben
+葬礼 = Beerdigung
+移民 = auswandern; Einwanderer
+> 我是在上海出生的。 = Ich bin in Shanghai geboren.
+> 新娘的裙子真漂亮。 = Das Kleid der Braut ist wirklich schön.
+
+# aussehen | 外貌 | Aussehen
+== Gesicht
+脸 = Gesicht
+眼睛 = Auge
+耳朵 = Ohr
+鼻子 = Nase
+嘴 = Mund
+皮肤 = Haut
+额头 = Stirn
+眉毛 = Augenbraue
+下巴 = Kinn
+嘴唇 = Lippen
+皱纹 = Falten
+酒窝 = Grübchen
+> 她笑的时候有两个酒窝。 = Wenn sie lacht, hat sie zwei Grübchen.
+> 她的眼睛很大，头发很长。 = Sie hat große Augen und lange Haare.
+== Haar
+头发 [tóufa] = Haare
+长发 = lange Haare
+短发 = kurze Haare
+卷发 = Locken
+直发 = glatte Haare
+辫子 = Zopf
+刘海儿 [liúhǎir] = Pony (Frisur)
+胡子 = Bart
+光头 = Glatze
+染发 = Haare färben
+理发 = Haare schneiden
+> 我想理发，不要太短。 = Ich möchte mir die Haare schneiden lassen, nicht zu kurz.
+== Äußere Erscheinung
+高 = groß, hoch
+矮 = klein (Körpergröße)
+胖 = dick
+瘦 = dünn
+漂亮 = hübsch
+帅 = gut aussehend (Mann)
+可爱 = niedlich, süß
+年轻 = jung
+老 = alt
+个子 = Körpergröße, Statur
+身材 = Figur
+苗条 = schlank
+强壮 = kräftig
+> 他个子很高，也很瘦。 = Er ist groß gewachsen und schlank.
+
+# gefuehle | 情感 | Gefühle
+== Gute Gefühle
+高兴 [gāoxìng] = froh, sich freuen
+快乐 [kuàilè] = fröhlich, glücklich
+开心 = gut gelaunt, froh
+幸福 = glücklich; Glück
+满意 = zufrieden
+感动 = gerührt; berühren
+激动 = aufgeregt, bewegt
+放心 = beruhigt sein
+轻松 = entspannt, leicht
+愉快 = angenehm, vergnügt
+> 认识你很高兴。 = Freut mich, dich kennenzulernen.
+== Schwere Gefühle
+难过 = traurig
+伤心 = tief traurig, verletzt
+生气 = wütend sein
+担心 = sich Sorgen machen
+害怕 = Angst haben
+着急 [zháojí] = unruhig, es eilig haben
+紧张 = nervös, angespannt
+失望 = enttäuscht
+无聊 = langweilig; gelangweilt
+烦恼 = Kummer, Sorgen
+后悔 = bereuen
+孤独 = einsam
+嫉妒 = eifersüchtig, neidisch
+> 别担心，一切都会好的。 = Mach dir keine Sorgen, alles wird gut.
+> 考试以前我总是很紧张。 = Vor Prüfungen bin ich immer nervös.
+== Gefühle zeigen
+笑 = lachen, lächeln
+哭 = weinen
+爱 = lieben
+喜欢 = mögen
+讨厌 = nicht ausstehen können
+羡慕 = beneiden (freundlich)
+想念 = vermissen
+原谅 = verzeihen
+> 你喜欢什么颜色？ = Welche Farbe magst du?
+> 你最喜欢哪个季节？ = Welche Jahreszeit magst du am liebsten?
+> 他周末喜欢钓鱼和下棋。 = Am Wochenende angelt er gern und spielt Schach.
+== Reden über Gefühle
+心情 = Stimmung, Laune
+感觉 [gǎnjué] = Gefühl; empfinden
+感情 = Gefühle, Zuneigung
+压力 = Druck, Stress
+突然 = plötzlich
+> 你今天心情怎么样？ = Wie ist deine Laune heute?
+> 最近我的工作压力很大。 = In letzter Zeit habe ich viel Stress bei der Arbeit.
+
+# persoenlichkeit | 性格 | Persönlichkeit
+== Gute Eigenschaften
+聪明 = klug
+热情 = herzlich, begeistert
+认真 = gewissenhaft, ernsthaft
+努力 = fleißig; sich anstrengen
+耐心 = geduldig; Geduld
+幽默 = humorvoll
+礼貌 = höflich; Höflichkeit
+诚实 = ehrlich
+勇敢 = mutig
+友好 = freundlich
+活泼 = lebhaft
+自信 = selbstbewusst
+善良 = gutherzig
+谦虚 = bescheiden
+大方 = großzügig
+> 我们老师很幽默，也很有耐心。 = Unser Lehrer ist humorvoll und sehr geduldig.
+> 他工作认真，对人也很热情。 = Er arbeitet gewissenhaft und ist herzlich zu den Leuten.
+> 我们队输了，但是大家都很努力。 = Unsere Mannschaft hat verloren, aber alle haben sich angestrengt.
+== Schwierige Eigenschaften
+懒 = faul
+笨 = dumm, ungeschickt
+粗心 = unachtsam, schlampig
+骄傲 = stolz; überheblich
+害羞 = schüchtern
+奇怪 = seltsam
+脾气 = Temperament, Laune
+自私 = egoistisch
+小气 = geizig
+> 她小时候很害羞。 = Als Kind war sie sehr schüchtern.
+== Menschen beschreiben
+性格 = Charakter
+像 = ähneln, aussehen wie
+优点 = Stärke, Vorzug
+缺点 = Schwäche, Mangel
+样子 = Aussehen, Erscheinung
+态度 = Haltung, Einstellung
+内向 = introvertiert
+外向 = extrovertiert
+> 我比较内向，我哥哥很外向。 = Ich bin eher introvertiert, mein Bruder ist sehr extrovertiert.
+> 每个人都有优点和缺点。 = Jeder Mensch hat Stärken und Schwächen.
+
+# kleidung | 服装 | Kleidung
+== Unisex-Kleidung
+衣服 = Kleidung
+衬衫 = Hemd, Bluse
+裤子 = Hose
+T恤 [T xù] = T-Shirt
+毛衣 = Pullover
+外套 = Jacke
+大衣 = Mantel
+牛仔裤 = Jeans
+短裤 = kurze Hose
+睡衣 = Schlafanzug
+内衣 = Unterwäsche
+雨衣 = Regenjacke
+羽绒服 = Daunenjacke
+> 冬天我常常穿羽绒服。 = Im Winter trage ich oft eine Daunenjacke.
+> 这条裤子太长了。 = Diese Hose ist zu lang.
+> 我可以试一下这件衬衫吗？ = Kann ich dieses Hemd mal anprobieren?
+> 这家商店的衣服正在打折。 = Die Kleidung in diesem Laden ist gerade reduziert.
+== Damenkleidung
+裙子 = Rock, Kleid
+连衣裙 = Kleid
+旗袍 = Qipao (chinesisches Kleid)
+胸罩 = BH
+丝袜 = Strumpfhose
+比基尼 = Bikini
+> 她穿了一件红色的旗袍。 = Sie trägt einen roten Qipao.
+== Herrenkleidung
+西装 = Anzug
+领带 = Krawatte
+领结 = Fliege
+背心 = Weste, Unterhemd
+泳裤 = Badehose
+> 面试的时候，他穿西装、打领带。 = Beim Vorstellungsgespräch trägt er Anzug und Krawatte.
+== Babysachen
+尿布 = Windel
+奶瓶 = Babyflasche
+奶嘴 = Schnuller
+围嘴 = Lätzchen
+婴儿车 = Kinderwagen
+> 宝宝的尿布该换了。 = Die Windel des Babys muss gewechselt werden.
+
+# accessoires | 配饰与鞋 | Accessoires und Schuhe
+== Accessoires
+帽子 = Hut, Mütze
+眼镜 = Brille
+手表 = Armbanduhr
+包 = Tasche
+围巾 = Schal
+手套 = Handschuhe
+腰带 = Gürtel
+太阳镜 = Sonnenbrille
+项链 = Halskette
+戒指 = Ring
+耳环 = Ohrring
+手链 = Armband
+钱包 = Geldbeutel
+背包 = Rucksack
+> 他送给她一个戒指。 = Er hat ihr einen Ring geschenkt.
+> 外面很冷，戴上帽子吧。 = Draußen ist es kalt, setz eine Mütze auf.
+== Schuhe und Lederwaren
+鞋 = Schuhe
+袜子 = Socken
+运动鞋 = Turnschuhe
+皮鞋 = Lederschuhe
+高跟鞋 = Schuhe mit hohem Absatz
+靴子 = Stiefel
+凉鞋 = Sandalen
+拖鞋 = Hausschuhe
+鞋带 = Schnürsenkel
+皮包 = Lederhandtasche
+> 进门以后请换拖鞋。 = Bitte zieh nach dem Eintreten Hausschuhe an.
+== Farben
+颜色 = Farbe
+红色 = Rot
+黄色 = Gelb
+蓝色 = Blau
+绿色 = Grün
+黑色 = Schwarz
+白色 = Weiß
+灰色 = Grau
+紫色 = Lila
+粉色 = Rosa
+棕色 = Braun
+橙色 = Orange
+> 蓝色的裙子比红色的好看。 = Der blaue Rock ist schöner als der rote.
+== Anprobieren
+穿 = anziehen, tragen (Kleidung)
+戴 = tragen (Mütze, Brille, Uhr)
+试 = anprobieren, versuchen
+合适 = passend
+大小 = Größe
+流行 = in Mode, beliebt
+脱 = ausziehen
+> 这双鞋的大小很合适。 = Die Größe dieser Schuhe passt gut.
+
+# koerperpflege | 个人卫生 | Körperpflege
+== Körperpflege
+毛巾 = Handtuch
+牙刷 = Zahnbürste
+牙膏 = Zahnpasta
+刷牙 = Zähne putzen
+洗脸 = sich das Gesicht waschen
+洗澡 = duschen, baden
+洗发水 = Shampoo
+沐浴露 = Duschgel
+香皂 = Seife
+梳子 = Kamm
+吹风机 = Föhn
+剃须刀 = Rasierer
+护手霜 = Handcreme
+防晒霜 = Sonnencreme
+指甲刀 = Nagelknipser
+> 你刷牙了没有？ = Hast du dir die Zähne geputzt?
+> 去海边别忘了带防晒霜。 = Vergiss die Sonnencreme nicht, wenn du ans Meer fährst.
+== Schminksachen
+化妆 = sich schminken
+化妆品 = Kosmetik
+口红 = Lippenstift
+眼影 = Lidschatten
+睫毛膏 = Wimperntusche
+粉底 = Grundierung
+指甲油 = Nagellack
+香水 = Parfüm
+卸妆 = sich abschminken
+> 她每天早上化妆要半个小时。 = Sie braucht jeden Morgen eine halbe Stunde zum Schminken.

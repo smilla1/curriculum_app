@@ -16,4 +16,4 @@ Die App-Dateien liegen im Hauptverzeichnis (GitHub Pages: Branch `main`, Ordner 
 ## Weitere Apps im Repo
 
 - `zeichen/`: Zeichen & Wortfamilien
-- `wolken/`: Wortwolken, 20 Themen mit 662 Wörtern, Audio und eigenem Vokabeltrainer (Build siehe `wolken/build/README.md`)
+- `wolken/`: Wortwolken, 13 Bereiche mit 73 Wolken und 2253 Wörtern, Audio und eigenem Vokabeltrainer (Build siehe `wolken/build/README.md`)

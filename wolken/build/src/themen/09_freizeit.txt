@@ -1,0 +1,218 @@
+## freizeit | 空闲时间 | Freizeit
+
+# musik | 音乐与戏剧 | Musik und Theater
+== Musik
+音乐 [yīnyuè] = Musik
+歌 = Lied
+唱歌 = singen
+跳舞 = tanzen
+声音 = Stimme, Klang, Geräusch
+音乐会 [yīnyuèhuì] = Konzert
+流行音乐 = Popmusik
+古典音乐 = klassische Musik
+摇滚乐 = Rockmusik
+节奏 = Rhythmus
+歌词 = Liedtext
+乐队 = Band
+卡拉OK [kǎlā OK] = Karaoke
+> 我喜欢听古典音乐。 = Ich höre gern klassische Musik.
+> 她一边弹钢琴，一边唱歌。 = Sie spielt Klavier und singt dabei.
+> 音乐会七点半开始。 = Das Konzert beginnt um halb acht.
+== Orchester
+管弦乐团 = Orchester
+指挥 = Dirigent; dirigieren
+交响乐 = Sinfonie
+乐谱 = Noten
+合唱团 = Chor
+演奏 = spielen (Instrument)
+> 指挥一上台，大家就鼓掌。 = Sobald der Dirigent auf die Bühne kam, klatschten alle.
+== Musikinstrumente
+钢琴 = Klavier
+吉他 = Gitarre
+乐器 = Musikinstrument
+小提琴 = Geige
+大提琴 = Cello
+鼓 = Trommel
+笛子 = Flöte
+小号 = Trompete
+二胡 = Erhu (chinesische Geige)
+古筝 = Guzheng (Zither)
+琵琶 = Pipa (Laute)
+> 他拉二胡拉得真好。 = Er spielt wirklich gut Erhu.
+== Theater
+表演 = aufführen; Aufführung
+京剧 = Pekingoper
+精彩 = großartig, spannend
+有名 = berühmt
+剧院 = Theater
+舞台 = Bühne
+话剧 = Theaterstück
+歌剧 = Oper
+芭蕾舞 = Ballett
+面具 = Maske
+鼓掌 = applaudieren
+幕布 = Bühnenvorhang
+角色 = Rolle
+> 他在这个话剧里演主要角色。 = Er spielt in diesem Stück die Hauptrolle.
+> 昨天的表演非常精彩。 = Die gestrige Aufführung war großartig.
+
+# kino | 电影与摄影 | Kino und Fotografie
+== Kino
+电影 = Film
+导演 = Regisseur; Regie führen
+电影票 = Kinokarte
+喜剧 = Komödie
+动作片 = Actionfilm
+恐怖片 = Horrorfilm
+爱情片 = Liebesfilm
+科幻片 = Science-Fiction-Film
+预告片 = Trailer
+主角 = Hauptfigur
+> 我不敢看恐怖片。 = Ich traue mich nicht, Horrorfilme zu sehen.
+> 这个电影的故事很感人。 = Die Geschichte dieses Films ist bewegend.
+== Fotografieren
+照相机 = Fotoapparat
+照片 = Foto
+拍照 = fotografieren
+镜头 = Objektiv
+闪光灯 = Blitz (Kamera)
+三脚架 = Stativ
+自拍 = Selfie machen
+相册 = Fotoalbum
+合影 = Gruppenfoto
+清楚 = deutlich, scharf
+背景 = Hintergrund
+> 这张照片拍得不清楚。 = Dieses Foto ist unscharf geworden.
+> 这里的风景太美了，我们拍张照片吧。 = Die Landschaft hier ist so schön, lass uns ein Foto machen.
+
+# kunst | 艺术与书籍 | Kunst und Bücher
+== Kunst und Basteln
+艺术 = Kunst
+画 = Bild; malen
+画画 = malen, zeichnen
+作品 = Werk
+展览 = Ausstellung
+画家 = Maler
+油画 = Ölgemälde
+水彩 = Aquarellfarbe
+雕塑 = Skulptur
+素描 = Zeichnung, Skizze
+剪纸 = Scherenschnitt
+折纸 = Origami, Papierfalten
+彩色铅笔 = Buntstift
+手工 = Handarbeit, Basteln
+> 奶奶教我剪纸。 = Oma bringt mir Scherenschnitt bei.
+== Kalligrafie
+书法 = Kalligrafie
+毛笔 = Schreibpinsel
+墨水 = Tinte
+宣纸 = Reispapier (Kalligrafie)
+砚台 = Tuschereibstein
+汉字 = chinesische Schriftzeichen
+笔画 = Strich (Schriftzeichen)
+> 这个汉字有几个笔画？ = Wie viele Striche hat dieses Zeichen?
+> 爷爷每天用毛笔练习书法。 = Opa übt jeden Tag Kalligrafie mit dem Pinsel.
+== Nähen und Stricken
+缝纫机 = Nähmaschine
+针 = Nadel
+线 = Faden
+纽扣 = Knopf
+布 = Stoff
+毛线 = Wolle
+织毛衣 = einen Pullover stricken
+拉链 = Reißverschluss
+缝 [féng] = nähen
+绣花 = sticken
+> 外套上掉了一个纽扣。 = An der Jacke fehlt ein Knopf.
+== Bücher
+小说 = Roman
+作家 = Schriftsteller
+作者 = Autor
+诗 = Gedicht
+阅读 = lesen
+内容 = Inhalt
+故事 = Geschichte, Erzählung
+看书 = lesen
+童话 = Märchen
+封面 = Umschlag, Cover
+书签 = Lesezeichen
+电子书 = E-Book
+> 我小时候很喜欢听童话。 = Als Kind habe ich sehr gern Märchen gehört.
+> 你知道这首诗的作者是谁吗？ = Weißt du, wer der Autor dieses Gedichts ist?
+
+# spiele | 游戏与爱好 | Spiele und Hobbys
+== Spiele
+游戏 = Spiel
+下棋 = Schach, Brettspiel spielen
+象棋 = chinesisches Schach
+围棋 = Go
+麻将 = Mahjong
+扑克牌 = Spielkarten
+拼图 = Puzzle
+骰子 = Würfel
+电子游戏 = Videospiel
+捉迷藏 = Verstecken spielen
+规则 = Regel
+> 奶奶最喜欢打麻将。 = Oma spielt am liebsten Mahjong.
+== Hobbys
+爱好 [àihào] = Hobby
+兴趣 [xìngqù] = Interesse
+收集 = sammeln
+园艺 = Gärtnern
+做手工 = basteln
+旅行 = reisen
+养花 = Blumen züchten
+模型 = Modell
+弹吉他 = Gitarre spielen
+> 他喜欢收集邮票。 = Er sammelt gern Briefmarken.
+> 你有什么爱好？ = Was hast du für Hobbys?
+== Freie Zeit
+周末 = Wochenende
+放假 [fàngjià] = Ferien haben, frei haben
+玩 = spielen, sich amüsieren
+休闲 = Muße, Freizeit
+放松 = sich entspannen
+活动 = Aktivität, Veranstaltung
+邀请 = einladen
+有空 [yǒukòng] = Zeit haben
+游乐园 = Freizeitpark
+逛公园 = im Park spazieren
+> 你周末有空吗？ = Hast du am Wochenende Zeit?
+> 放假的时候，我想好好放松一下。 = In den Ferien möchte ich mich richtig entspannen.
+
+# ferien | 假日 | Ferien
+== Urlaub
+旅游 = reisen, Reise
+导游 = Reiseleiter
+风景 = Landschaft, Aussicht
+计划 = Plan; planen
+参观 = besichtigen
+假期 = Ferien, Urlaub
+旅行社 = Reisebüro
+纪念品 = Andenken, Souvenir
+度假 = Urlaub machen
+国外 = Ausland
+自助游 = Individualreise
+> 我想给朋友买一些纪念品。 = Ich möchte ein paar Andenken für Freunde kaufen.
+> 导游带我们参观了故宫。 = Der Reiseleiter hat uns durch die Verbotene Stadt geführt.
+== Am Strand
+海滩 = Strand
+沙子 = Sand
+太阳伞 = Sonnenschirm
+晒太阳 = sich sonnen
+海浪 = Wellen
+沙堡 = Sandburg
+躺椅 = Liegestuhl
+游泳圈 = Schwimmring
+> 夏天很多人在海滩上晒太阳。 = Im Sommer sonnen sich viele Leute am Strand.
+== Zelten
+帐篷 = Zelt
+露营 = campen
+睡袋 = Schlafsack
+篝火 = Lagerfeuer
+手电筒 = Taschenlampe
+野餐 = Picknick machen
+烧烤 = grillen; Barbecue
+蚊子 = Mücke
+瑞士军刀 = Schweizer Taschenmesser
+> 晚上山里很冷，要带睡袋。 = Nachts ist es in den Bergen kalt, man braucht einen Schlafsack.

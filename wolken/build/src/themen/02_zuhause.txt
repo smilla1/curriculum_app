@@ -1,0 +1,280 @@
+## zuhause | 在家里 | Zu Hause
+
+# wohnung | 住宅 | Wohnung und Haus
+== Räume
+房子 = Haus, Wohnung
+房间 = Zimmer
+客厅 = Wohnzimmer
+厨房 = Küche
+卫生间 = Bad, Toilette
+阳台 = Balkon
+窗户 = Fenster
+公寓 = Apartment
+地下室 = Keller
+屋顶 = Dach
+墙 = Wand
+地板 = Fußboden
+楼梯 = Treppe
+> 我们的公寓在三楼。 = Unsere Wohnung ist im zweiten Stock.
+> 我的房间不大，但是很安静。 = Mein Zimmer ist nicht groß, aber sehr ruhig.
+> 请把窗户打开。 = Bitte mach das Fenster auf.
+> 周末我常常打扫房间。 = Am Wochenende putze ich oft das Zimmer.
+== Eingang
+门 = Tür
+钥匙 = Schlüssel
+电梯 = Aufzug
+门口 = Eingang, vor der Tür
+门铃 = Türklingel
+门锁 = Türschloss
+信箱 = Briefkasten
+走廊 = Flur
+地垫 = Fußmatte
+衣架 = Kleiderbügel, Garderobe
+> 有人按门铃，你去开门吧。 = Es klingelt, mach bitte die Tür auf.
+== Umziehen und wohnen
+搬家 = umziehen
+租 = mieten
+房东 = Vermieter
+邻居 = Nachbar
+楼 = Gebäude; Stockwerk
+房租 = Miete
+合同 = Vertrag
+押金 = Kaution
+家具 = Möbel
+> 这里的房租太贵了。 = Die Miete ist hier zu hoch.
+> 我下个月搬家，你能帮我吗？ = Ich ziehe nächsten Monat um, kannst du mir helfen?
+== Strom und Heizung
+电 = Strom
+插座 = Steckdose
+插头 = Stecker
+开关 = Schalter
+电线 = Stromkabel
+灯泡 = Glühbirne
+暖气 = Heizung
+煤气 = Gas
+停电 = Stromausfall haben
+太阳能 = Solarenergie
+> 昨天晚上停电了。 = Gestern Abend ist der Strom ausgefallen.
+> 房间里很冷，请把暖气打开。 = Es ist kalt im Zimmer, bitte mach die Heizung an.
+
+# wohnzimmer | 起居室 | Wohn- und Esszimmer
+== Wohnzimmer
+沙发 = Sofa
+灯 = Lampe, Licht
+茶几 = Couchtisch
+书架 = Bücherregal
+地毯 = Teppich
+窗帘 = Vorhang
+垫子 = Kissen, Polster
+壁炉 = Kamin
+花瓶 = Vase
+遥控器 = Fernbedienung
+> 遥控器在沙发下面。 = Die Fernbedienung liegt unter dem Sofa.
+== Esszimmer
+桌子 = Tisch
+椅子 = Stuhl
+餐桌 = Esstisch
+桌布 = Tischdecke
+蜡烛 = Kerze
+餐巾 = Serviette
+摆桌子 = den Tisch decken
+> 晚饭做好了，请帮我摆桌子。 = Das Abendessen ist fertig, hilf mir bitte beim Tischdecken.
+== Möbel und Geräte
+冰箱 = Kühlschrank
+空调 = Klimaanlage
+洗衣机 = Waschmaschine
+镜子 = Spiegel
+柜子 = Schrank
+抽屉 = Schublade
+风扇 = Ventilator
+钟 = Uhr (Wand, Turm)
+吸尘器 = Staubsauger
+> 护照在桌子的抽屉里。 = Der Reisepass ist in der Schreibtischschublade.
+> 冰箱里没有牛奶了。 = Im Kühlschrank ist keine Milch mehr.
+
+# kueche | 厨房用品 | Küche
+== Küche
+水龙头 = Wasserhahn
+水槽 = Spüle
+炉子 = Herd
+橱柜 = Küchenschrank
+围裙 = Schürze
+垃圾桶 = Mülleimer
+抽油烟机 = Dunstabzug
+> 垃圾桶满了，得倒垃圾了。 = Der Mülleimer ist voll, man muss den Müll rausbringen.
+== Küchengeräte
+烤箱 = Backofen
+微波炉 = Mikrowelle
+洗碗机 = Spülmaschine
+电饭锅 = Reiskocher
+水壶 = Wasserkocher, Kessel
+咖啡机 = Kaffeemaschine
+烤面包机 = Toaster
+搅拌机 = Mixer
+> 用微波炉热一下就行了。 = Kurz in der Mikrowelle aufwärmen reicht.
+== Koch- und Backutensilien
+锅 = Topf
+炒锅 = Wok
+平底锅 = Pfanne
+菜刀 = Küchenmesser
+菜板 = Schneidebrett
+铲子 = Pfannenwender, Schaufel
+开瓶器 = Flaschenöffner
+量杯 = Messbecher
+擀面杖 = Nudelholz
+> 小心，锅很热！ = Vorsicht, der Topf ist heiß!
+
+# zimmer | 卧室 | Weitere Zimmer
+== Schlafzimmer
+床 = Bett
+枕头 = Kissen (Bett)
+被子 = Bettdecke
+床单 = Bettlaken
+床垫 = Matratze
+衣柜 = Kleiderschrank
+闹钟 = Wecker
+台灯 = Tischlampe
+毯子 = Decke
+> 我把闹钟定在六点半。 = Ich stelle den Wecker auf halb sieben.
+== Kinderzimmer
+玩具 = Spielzeug
+娃娃 = Puppe
+积木 = Bauklötze
+婴儿床 = Babybett
+气球 = Luftballon
+故事书 = Geschichtenbuch
+> 孩子把玩具放在地上了。 = Das Kind hat das Spielzeug auf den Boden gelegt.
+== Jugendzimmer
+海报 = Poster
+音箱 = Lautsprecherbox
+游戏机 = Spielkonsole
+日记 = Tagebuch
+吉祥物 = Maskottchen
+双层床 = Etagenbett
+> 她每天睡觉前写日记。 = Sie schreibt jeden Abend vor dem Schlafen Tagebuch.
+== Arbeitszimmer
+书桌 = Schreibtisch
+书房 = Arbeitszimmer
+在家办公 = im Homeoffice arbeiten
+文件 = Dokument, Akte
+> 我爱人每个星期在家办公两天。 = Mein Mann arbeitet zwei Tage pro Woche im Homeoffice.
+
+# bad | 洗澡间 | Bad
+== Im Badezimmer
+浴缸 = Badewanne
+浴室 = Badezimmer
+淋浴 = Dusche
+体重秤 = Personenwaage
+浴巾 = Badetuch
+卫生纸 = Toilettenpapier
+纸巾 = Papiertaschentuch
+热水 = warmes Wasser
+> 浴室里没有热水了。 = Im Badezimmer gibt es kein warmes Wasser mehr.
+== Sanitäre Anlagen
+厕所 = Toilette
+马桶 = Klo, WC-Schüssel
+洗手池 = Waschbecken
+水管 = Wasserrohr
+冲水 = spülen (Toilette)
+漏水 = undicht sein, Wasser verlieren
+堵 = verstopft
+> 水管漏水了，得找人来修。 = Das Rohr ist undicht, wir müssen jemanden zum Reparieren holen.
+
+# putzen | 清洁 | Putzen und Waschen
+== Waschküche
+洗衣服 = Wäsche waschen
+洗衣粉 = Waschpulver
+烘干机 = Wäschetrockner
+晾衣服 = Wäsche aufhängen
+熨斗 = Bügeleisen
+熨衣服 = bügeln
+洗衣篮 = Wäschekorb
+> 今天太阳很好，可以晾衣服。 = Heute scheint die Sonne schön, da kann man Wäsche aufhängen.
+== Reinigungsartikel
+扫帚 = Besen
+拖把 = Wischmopp
+抹布 = Putzlappen
+水桶 = Eimer
+海绵 = Schwamm
+刷子 = Bürste
+洗洁精 = Spülmittel
+垃圾袋 = Müllbeutel
+橡胶手套 = Gummihandschuhe
+> 请用抹布擦一下桌子。 = Wisch bitte den Tisch mit dem Lappen ab.
+== Hausarbeit
+打扫 = putzen, sauber machen
+洗碗 = Geschirr spülen
+整理 = ordnen, aufräumen
+干净 = sauber
+脏 [zāng] = schmutzig
+垃圾 = Müll
+家务 = Hausarbeit
+扫地 = fegen
+拖地 = den Boden wischen
+擦 = wischen
+吸尘 = staubsaugen
+倒垃圾 = den Müll rausbringen
+> 我们家每个人都做家务。 = Bei uns macht jeder etwas im Haushalt.
+> 你做饭，我洗碗。 = Du kochst, ich spüle ab.
+
+# werkstatt | 家庭手工间 | Werkstatt
+== Heimwerkstatt
+工具 = Werkzeug
+锤子 = Hammer
+钉子 = Nagel
+螺丝 = Schraube
+螺丝刀 = Schraubenzieher
+钳子 = Zange
+锯子 = Säge
+电钻 = Bohrmaschine
+梯子 = Leiter
+胶带 = Klebeband
+胶水 = Klebstoff
+尺子 = Lineal, Maßstab
+> 你有锤子和钉子吗？ = Hast du einen Hammer und Nägel?
+== Renovieren
+装修 = renovieren
+修理 = reparieren
+油漆 = Lack, Farbe
+刷墙 = die Wand streichen
+壁纸 = Tapete
+瓷砖 = Fliese
+木板 = Holzbrett
+水泥 = Zement
+砖 = Ziegel
+> 我们打算夏天装修房子。 = Wir wollen im Sommer die Wohnung renovieren.
+
+# garten | 花园 | Garten
+== Im Garten
+花 = Blume, Blüte
+草 = Gras
+院子 = Hof, Garten
+草地 = Wiese, Rasen
+篱笆 = Zaun
+池塘 = Teich
+长椅 = Bank (zum Sitzen)
+温室 = Gewächshaus
+玫瑰 = Rose
+郁金香 = Tulpe
+> 院子里有一个小池塘。 = Im Garten gibt es einen kleinen Teich.
+> 奶奶在院子里种了很多花。 = Oma hat im Hof viele Blumen gepflanzt.
+== Gartengeräte
+铁锹 = Spaten
+耙子 = Harke
+剪刀 = Schere
+花盆 = Blumentopf
+割草机 = Rasenmäher
+喷壶 = Gießkanne
+手推车 = Schubkarre
+> 剪刀和花盆在院子里。 = Schere und Blumentopf sind im Garten.
+== Gartenarbeit
+种 [zhòng] = pflanzen, anbauen
+浇水 = gießen
+种花 = Blumen pflanzen
+割草 = Rasen mähen
+挖 = graben
+施肥 = düngen
+种子 = Samen
+土 = Erde, Boden
+杂草 = Unkraut
+> 天气热的时候，每天都要浇水。 = Wenn es heiß ist, muss man jeden Tag gießen.
