@@ -1,0 +1,49 @@
+# arbeit | 工作 | Arbeit und Beruf
+== Berufe
+老师 = Lehrer
+律师 = Rechtsanwalt
+记者 = Journalist
+警察 = Polizist
+演员 = Schauspieler
+司机 = Fahrer
+售货员 = Verkäufer
+经理 = Manager
+厨师 = Koch
+科学家 = Wissenschaftler
+职业 = Beruf
+> 我姐姐是律师，她丈夫是记者。 = Meine Schwester ist Anwältin, ihr Mann ist Journalist.
+> 他从小就想当警察。 = Er wollte schon als Kind Polizist werden.
+== Im Büro
+公司 = Firma
+办公室 = Büro
+同事 = Kollege
+会议 = Besprechung, Konferenz
+打印 = drucken
+复印 = kopieren
+材料 = Unterlagen, Material
+任务 = Aufgabe
+> 经理在办公室等你。 = Der Manager wartet im Büro auf dich.
+> 请把会议的材料打印出来。 = Bitte druck die Unterlagen für die Besprechung aus.
+== Arbeitsalltag
+工作 = arbeiten; Arbeit
+上班 = zur Arbeit gehen
+下班 = Feierabend machen
+加班 = Überstunden machen
+请假 = sich freinehmen
+出差 [chūchāi] = auf Dienstreise gehen
+忙 = beschäftigt
+完成 = fertigstellen
+负责 = verantwortlich sein für
+> 他今天又加班，八点才下班。 = Er macht heute wieder Überstunden und hat erst um acht Feierabend.
+> 我下个星期要去北京出差。 = Nächste Woche muss ich auf Dienstreise nach Peking.
+== Karriere
+工资 = Lohn, Gehalt
+奖金 = Bonus, Prämie
+应聘 = sich bewerben
+面试 = Vorstellungsgespräch
+经验 = Erfahrung
+能力 = Fähigkeit
+机会 = Chance, Gelegenheit
+成功 = Erfolg; gelingen
+> 他应聘了三家公司。 = Er hat sich bei drei Firmen beworben.
+> 你有这方面的工作经验吗？ = Haben Sie Berufserfahrung in diesem Bereich?

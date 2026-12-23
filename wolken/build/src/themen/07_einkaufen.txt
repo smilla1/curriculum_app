@@ -1,0 +1,47 @@
+# einkaufen | 购物 | Kleidung und Einkaufen
+== Kleidung
+衣服 = Kleidung
+衬衫 = Hemd, Bluse
+裤子 = Hose
+裙子 = Rock, Kleid
+鞋 = Schuhe
+袜子 = Socken
+帽子 = Hut, Mütze
+眼镜 = Brille
+包 = Tasche
+手表 = Armbanduhr
+> 这条裤子太长了。 = Diese Hose ist zu lang.
+> 外面很冷，戴上帽子吧。 = Draußen ist es kalt, setz eine Mütze auf.
+== Farben
+颜色 = Farbe
+红色 = Rot
+黄色 = Gelb
+蓝色 = Blau
+绿色 = Grün
+黑色 = Schwarz
+白色 = Weiß
+> 你喜欢什么颜色？ = Welche Farbe magst du?
+> 蓝色的裙子比红色的好看。 = Der blaue Rock ist schöner als der rote.
+== Anprobieren
+穿 = anziehen, tragen (Kleidung)
+戴 = tragen (Mütze, Brille, Uhr)
+试 = anprobieren, versuchen
+合适 = passend
+大小 = Größe
+流行 = in Mode, beliebt
+> 我可以试一下这件衬衫吗？ = Kann ich dieses Hemd mal anprobieren?
+> 这双鞋的大小很合适。 = Die Größe dieser Schuhe passt gut.
+== Kaufen und handeln
+超市 = Supermarkt
+商店 = Geschäft, Laden
+买 = kaufen
+卖 = verkaufen
+价格 = Preis
+便宜 [piányi] = billig
+贵 = teuer
+打折 = Rabatt geben
+质量 = Qualität
+逛街 = bummeln gehen
+顾客 = Kunde
+> 这家商店的衣服正在打折。 = Die Kleidung in diesem Laden ist gerade reduziert.
+> 能不能便宜一点儿？ = Geht es etwas günstiger?

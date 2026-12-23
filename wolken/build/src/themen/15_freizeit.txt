@@ -1,0 +1,47 @@
+# freizeit | 运动 | Sport und Freizeit
+== Sportarten
+运动 = Sport; Sport treiben
+足球 = Fußball
+篮球 = Basketball
+乒乓球 = Tischtennis
+网球 = Tennis
+羽毛球 = Badminton
+游泳 = schwimmen
+跑步 = joggen, laufen
+爬山 = bergsteigen, wandern
+滑雪 = Ski fahren
+散步 = spazieren gehen
+> 我每个星期游泳两次。 = Ich gehe zweimal pro Woche schwimmen.
+> 吃完晚饭，我们去公园散步吧。 = Lass uns nach dem Abendessen im Park spazieren gehen.
+== Wettkampf
+比赛 = Wettkampf, Spiel
+赢 = gewinnen
+输 = verlieren
+参加 = teilnehmen
+教练 [jiàoliàn] = Trainer
+队 = Mannschaft
+观众 = Zuschauer
+> 昨天的足球比赛谁赢了？ = Wer hat gestern das Fußballspiel gewonnen?
+> 我们队输了，但是大家都很努力。 = Unsere Mannschaft hat verloren, aber alle haben sich angestrengt.
+== Hobbys
+爱好 [àihào] = Hobby
+兴趣 [xìngqù] = Interesse
+下棋 = Schach, Brettspiel spielen
+钓鱼 = angeln
+画画 = malen, zeichnen
+游戏 = Spiel
+看书 = lesen
+拍照 = fotografieren
+> 你有什么爱好？ = Was hast du für Hobbys?
+> 他周末喜欢钓鱼和下棋。 = Am Wochenende angelt er gern und spielt Schach.
+== Freie Zeit
+周末 = Wochenende
+放假 [fàngjià] = Ferien haben, frei haben
+玩 = spielen, sich amüsieren
+休闲 = Muße, Freizeit
+放松 = sich entspannen
+活动 = Aktivität, Veranstaltung
+邀请 = einladen
+有空 [yǒukòng] = Zeit haben
+> 你周末有空吗？ = Hast du am Wochenende Zeit?
+> 放假的时候，我想好好放松一下。 = In den Ferien möchte ich mich richtig entspannen.

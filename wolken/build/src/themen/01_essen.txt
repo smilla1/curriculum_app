@@ -1,0 +1,47 @@
+# essen | 饮食 | Essen und Trinken
+== Auf dem Tisch
+米饭 = gekochter Reis
+面条 = Nudeln
+面包 = Brot
+鸡蛋 = Hühnerei
+牛肉 = Rindfleisch
+羊肉 = Lammfleisch
+鱼 = Fisch
+蔬菜 = Gemüse
+水果 = Obst
+西红柿 = Tomate
+苹果 = Apfel
+香蕉 = Banane
+西瓜 = Wassermelone
+蛋糕 = Kuchen
+> 我早上一般吃面包和鸡蛋。 = Morgens esse ich meistens Brot und Ei.
+> 多吃水果和蔬菜对身体好。 = Viel Obst und Gemüse zu essen ist gut für den Körper.
+== Getränke
+水 = Wasser
+茶 = Tee
+咖啡 = Kaffee
+牛奶 = Milch
+果汁 = Saft
+啤酒 = Bier
+> 你想喝茶还是喝咖啡？ = Möchtest du Tee oder Kaffee trinken?
+> 天气太热了，我想喝一杯果汁。 = Es ist zu heiß, ich möchte ein Glas Saft trinken.
+== Geschmack
+甜 = süß
+辣 = scharf
+酸 = sauer
+苦 = bitter
+咸 = salzig
+新鲜 = frisch
+味道 = Geschmack
+> 这个菜有点儿咸，不过味道不错。 = Dieses Gericht ist etwas salzig, schmeckt aber gut.
+> 你能吃辣的吗？ = Kannst du Scharfes essen?
+== Im Restaurant
+饭馆 = Restaurant
+菜单 = Speisekarte
+服务员 = Bedienung, Kellner
+点菜 = Essen bestellen
+筷子 = Essstäbchen
+饿 = hungrig
+饱 = satt
+> 服务员，请给我菜单。 = Entschuldigung, die Speisekarte bitte.
+> 我吃饱了，谢谢。 = Ich bin satt, danke.

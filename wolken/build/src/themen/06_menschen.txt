@@ -1,0 +1,48 @@
+# menschen | 性格 | Aussehen und Charakter
+== Aussehen
+高 = groß, hoch
+矮 = klein (Körpergröße)
+胖 = dick
+瘦 = dünn
+漂亮 = hübsch
+帅 = gut aussehend (Mann)
+可爱 = niedlich, süß
+年轻 = jung
+老 = alt
+个子 = Körpergröße, Statur
+> 他个子很高，也很瘦。 = Er ist groß gewachsen und schlank.
+> 你妈妈看起来很年轻。 = Deine Mutter sieht sehr jung aus.
+== Gute Eigenschaften
+性格 = Charakter
+聪明 = klug
+热情 = herzlich, begeistert
+认真 = gewissenhaft, ernsthaft
+努力 = fleißig; sich anstrengen
+耐心 = geduldig; Geduld
+幽默 = humorvoll
+礼貌 = höflich; Höflichkeit
+诚实 = ehrlich
+勇敢 = mutig
+友好 = freundlich
+活泼 = lebhaft
+自信 = selbstbewusst
+> 我们老师很幽默，也很有耐心。 = Unser Lehrer ist humorvoll und sehr geduldig.
+> 他工作认真，对人也很热情。 = Er arbeitet gewissenhaft und ist herzlich zu den Leuten.
+== Schwierige Eigenschaften
+懒 = faul
+笨 = dumm, ungeschickt
+粗心 = unachtsam, schlampig
+骄傲 = stolz; überheblich
+害羞 = schüchtern
+奇怪 = seltsam
+脾气 = Temperament, Laune
+> 我弟弟很聪明，就是有点儿懒。 = Mein kleiner Bruder ist klug, nur etwas faul.
+> 她小时候很害羞。 = Als Kind war sie sehr schüchtern.
+== Menschen beschreiben
+像 = ähneln, aussehen wie
+优点 = Stärke, Vorzug
+缺点 = Schwäche, Mangel
+样子 = Aussehen, Erscheinung
+态度 = Haltung, Einstellung
+> 她长得像她妈妈。 = Sie sieht ihrer Mutter ähnlich.
+> 每个人都有优点和缺点。 = Jeder Mensch hat Stärken und Schwächen.

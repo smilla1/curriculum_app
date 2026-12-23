@@ -12,3 +12,8 @@ Mobile Web-App (PWA) zum Lehrbuch „Schritt für Schritt Chinesisch“: Band 1 
 
 Die App-Dateien liegen im Hauptverzeichnis (GitHub Pages: Branch `main`, Ordner `/`).
 `build/` enthält das Build-Skript und die Vorlagen; es erwartet daneben die Lehrbuch-Quellen (`lehrbuch/src`, `lehrbuch/audio`).
+
+## Weitere Apps im Repo
+
+- `zeichen/`: Zeichen & Wortfamilien
+- `wolken/`: Wortwolken, 20 Themen mit 662 Wörtern, Audio und eigenem Vokabeltrainer (Build siehe `wolken/build/README.md`)

@@ -1,0 +1,46 @@
+# geld | 钱 | Geld und Zahlen
+== Geld
+钱 = Geld
+元 = Yuan (geschrieben)
+块 = Yuan (gesprochen); Stück
+角 [jiǎo] = Zehntel-Yuan (geschrieben)
+现金 = Bargeld
+零钱 = Kleingeld
+人民币 = Renminbi, chinesische Währung
+信用卡 = Kreditkarte
+> 这本书三十五块钱。 = Dieses Buch kostet 35 Yuan.
+> 我没带现金，可以用信用卡吗？ = Ich habe kein Bargeld dabei, kann ich mit Karte zahlen?
+== Bezahlen und sparen
+付款 = bezahlen
+花 = ausgeben
+借 = leihen
+还 [huán] = zurückgeben
+换 = wechseln, tauschen
+赚 = verdienen
+存 = einzahlen, sparen
+节约 = sparsam sein
+免费 = kostenlos
+收入 = Einkommen
+> 他把借的钱都还了。 = Er hat das geliehene Geld komplett zurückgegeben.
+> 参观这个博物馆是免费的。 = Der Besuch dieses Museums ist kostenlos.
+== Mengen
+数字 = Zahl, Ziffer
+百 = hundert
+千 = tausend
+万 = zehntausend
+亿 = hundert Millionen
+一半 = Hälfte
+百分之 = Prozent (vor der Zahl)
+大约 = ungefähr
+> 这个城市大约有三百万人。 = Diese Stadt hat ungefähr drei Millionen Einwohner.
+> 百分之八十的学生通过了考试。 = 80 Prozent der Schüler haben die Prüfung bestanden.
+== Mehr oder weniger
+多 = viel
+少 [shǎo] = wenig
+增加 = zunehmen, erhöhen
+减少 [jiǎnshǎo] = abnehmen, verringern
+够 = ausreichen, genug
+超过 [chāoguò] = übersteigen
+至少 [zhìshǎo] = mindestens
+> 你的钱够不够？ = Reicht dein Geld?
+> 从这儿到机场至少要一个小时。 = Von hier zum Flughafen braucht man mindestens eine Stunde.

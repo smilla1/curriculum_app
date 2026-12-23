@@ -1,0 +1,43 @@
+# Wort	Pinyin, Ergänzungen zu zeichen/build/src/pinyin_lex.txt
+牛肉	niúròu
+点菜	diǎncài
+家居	jiājū
+洗碗	xǐwǎn
+亲戚们	qīnqimen
+早点儿	zǎodiǎnr
+长得像	zhǎng de xiàng
+太长了	tài cháng le
+一点儿	yìdiǎnr
+故宫	Gùgōng
+公共汽车	gōnggòng qìchē
+提高得	tígāo de
+说得对	shuō de duì
+种了	zhòng le
+下载	xiàzài
+德语	Déyǔ
+很多年轻人	hěn duō niánqīngrén
+不安静	bù ānjìng
+不大	bú dà
+从来不	cónglái bù
+春节	Chūnjié
+圣诞节	Shèngdànjié
+端午节	Duānwǔjié
+中秋节	Zhōngqiūjié
+元宵节	Yuánxiāojié
+国庆节	Guóqìngjié
+动植物	dòngzhíwù
+雨伞	yǔsǎn
+警察局	jǐngchájú
+无线网	wúxiànwǎng
+看书	kànshū
+逛街	guàngjiē
+唱歌	chànggē
+都还了	dōu huán le
+灯笼	dēnglong
+告诉	gàosu
+孙子	sūnzi
+狮子	shīzi
+后面	hòumiàn
+有空	yǒukòng
+网上	wǎngshang
+吃饱	chībǎo

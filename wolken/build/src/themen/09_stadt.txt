@@ -1,0 +1,47 @@
+# stadt | 城市 | Stadt und Orte
+== Orte in der Stadt
+城市 = Stadt
+学校 = Schule
+公园 = Park
+图书馆 = Bibliothek
+银行 [yínháng] = Bank
+邮局 = Postamt
+药店 = Apotheke
+电影院 = Kino
+博物馆 = Museum
+体育馆 = Sporthalle
+警察局 = Polizeiwache
+> 图书馆旁边有一个很大的公园。 = Neben der Bibliothek gibt es einen großen Park.
+> 请问，附近有药店吗？ = Entschuldigung, gibt es hier in der Nähe eine Apotheke?
+== Wo ist es?
+附近 = in der Nähe
+旁边 = neben, daneben
+对面 = gegenüber
+中间 = in der Mitte, zwischen
+前面 = vorne, vor
+后面 = hinten, hinter
+里面 = drinnen, in
+外面 = draußen
+远 = weit
+近 = nah
+> 银行在邮局对面。 = Die Bank ist gegenüber der Post.
+> 我家离学校很近。 = Meine Wohnung ist nah an der Schule.
+== Himmelsrichtungen
+东 = Osten
+南 = Süden
+西 = Westen
+北 = Norden
+方向 = Richtung
+> 你走错方向了，应该往北走。 = Du läufst in die falsche Richtung, du musst nach Norden.
+> 太阳从东边出来。 = Die Sonne geht im Osten auf.
+== Leben in der Stadt
+街道 = Straße
+桥 = Brücke
+广场 = Platz
+郊区 = Vorort, Stadtrand
+农村 = Land, ländliche Gegend
+热闹 = lebhaft, belebt
+安静 = ruhig, still
+方便 = praktisch, bequem
+> 住在城市很方便，可是不安静。 = In der Stadt zu wohnen ist praktisch, aber nicht ruhig.
+> 晚上广场上很热闹。 = Abends ist auf dem Platz viel los.
