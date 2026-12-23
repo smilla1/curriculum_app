@@ -250,3 +250,4 @@ mark{background:#e6b86838;color:var(--gold);border-radius:3px}
 .lkopf,.dz,.ls,.lupe,.zeichen,.box,.vok li,.ueb,h3{scroll-margin-top:14px}
 .fund{animation:fund 3s;border-radius:8px}
 @keyframes fund{0%,60%{background:#e6b86838;box-shadow:0 0 0 6px #e6b86838}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.vt-bild{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.vt-zeig{min-height:44px;padding:0 14px;font-size:15px;color:var(--grau)}.vt-zeig.weg{visibility:hidden}
