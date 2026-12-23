@@ -1,14 +1,18 @@
 # Wortwolken – Build
 
-Inhalte: `src/themen/*.txt`, eine Datei pro Thema, in jedem Texteditor bearbeitbar:
+Inhalte: `src/themen/*.txt`, eine Datei pro Bereich, in jedem Texteditor bearbeitbar:
 
-    # essen | 饮食 | Essen und Trinken      Kennung | chinesischer Titel | deutscher Titel
-    == Getränke                             Untergruppe (bis zu 4, je eine Farbe)
-    茶 = Tee                                Wort = Bedeutung
-    还 [huán] = zurückgeben                 Pinyin von Hand, nur bei Mehrfachlesungen nötig
-    > 你想喝茶吗？ = Möchtest du Tee?        Beispielsatz
+    ## essen | 食品与饮料 | Essen und Trinken    Bereich: Kennung | chinesischer Titel | deutscher Titel
+    # getraenke | 饮料 | Getränke               Wolke: Kennung | chinesischer Titel | deutscher Titel
+    == Heißgetränke                            Untergruppe (bis zu 5, je eine Farbe)
+    茶 = Tee                                    Wort = Bedeutung
+    还 [huán] = zurückgeben                     Pinyin von Hand, nur bei Mehrfachlesungen nötig
+    > 你想喝茶吗？ = Möchtest du Tee?            Beispielsatz
 
-Die Schriftgröße in der Wolke ergibt sich aus der HSK-Stufe. Pinyin-Ergänzungen stehen in `src/pinyin.txt`,
+Jedes Wort darf nur in einer Wolke stehen, sonst bricht der Build ab. Kennungen und Pinyin vorhandener Wörter möglichst
+nicht ändern: am Paar Wort|Pinyin hängt der Lernstand.
+
+Die Schriftgröße in der Wolke ergibt sich aus der HSK-Stufe, verglichen mit den übrigen Wörtern der Wolke. Pinyin-Ergänzungen stehen in `src/pinyin.txt`,
 Kurzbedeutungen einzelner Zeichen in `src/zeichen_de.tsv`. Alles Weitere (Pinyin, HSK-Liste, Audio, Grund-CSS)
 kommt aus `../../zeichen/build`.
 

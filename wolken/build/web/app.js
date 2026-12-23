@@ -127,14 +127,14 @@ addEventListener("resize", () => {
 });
 if (document.fonts) document.fonts.ready.then(() => wolkeNeu());
 
-/* Startseite: kleine Wolke je Thema aus den größten Wörtern */
+/* Übersichten: kleine Wolke je Bereich oder Thema aus den größten Wörtern */
 function miniWolken() {
-  if ($("v-start").hidden) return;
-  document.querySelectorAll(".tk").forEach(k => {
+  document.querySelectorAll(".view:not([hidden]) .tk").forEach(k => {
     const m = k.querySelector(".mini"); if (m.children.length) return;
-    const v = $("v-" + k.hash.slice(1)), proGruppe = [...v.querySelectorAll(".gruppe")].map(g =>
-      [...g.querySelectorAll(".vok li")].sort((a, b) => b.dataset.s - a.dataset.s).slice(0, 3));
-    for (let i = 0; i < 3; i++) proGruppe.forEach((g, n) => {
+    const id = k.hash.slice(1), v = $("v-" + id); // Bereich: je Wolke eine Farbe, Wolke: je Untergruppe
+    const teile = v.classList.contains("bk") ? THEMEN.filter(x => x.b === id).slice(0, 5).map(x => x.v) : [...v.querySelectorAll(".gruppe")];
+    const pro = teile.map(g => [...g.querySelectorAll(".vok li")].sort((a, b) => b.dataset.s - a.dataset.s).slice(0, 3));
+    for (let i = 0; i < 3; i++) pro.forEach((g, n) => {
       if (!g[i]) return;
       const s = neuEl("span", "zh g" + (n + 1), g[i].querySelector(".vz").textContent);
       s.style.fontSize = [25, 17, 13][i] + "px"; m.append(s);
@@ -178,20 +178,22 @@ addEventListener("keydown", e => { if (e.key === "Escape") karteZu(); });
 
 /* Lernstand in Wolke und Übersicht: Stufe 3 und höher gilt als „sitzt“ */
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim();
-const stand = li => { const s = vok[schluessel(li)]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
+const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
+const stand = li => standKey(schluessel(li));
 const standText = li => ["noch nicht geübt", "in Arbeit", "sitzt"][stand(li)];
 function zeichneStand() {
   document.querySelectorAll(".wort").forEach(w => { const s = stand(w.li); w.classList.toggle("s1", s === 1); w.classList.toggle("s2", s === 2); });
   document.querySelectorAll(".tk").forEach(k => {
-    const x = THEMEN.find(t => "#" + t.id === k.hash), sitzt = x.w.filter(w => stand(w.li) === 2).length, ab = x.w.filter(w => stand(w.li) === 1).length;
+    const x = AUSWAHL[k.hash.slice(1)], st = x.w.map(w => standKey(w.key)), sitzt = st.filter(s => s === 2).length, ab = st.filter(s => s === 1).length;
     const f = x.w.filter(faellig).length;
     k.querySelector(".tkb i").style.width = sitzt / x.w.length * 100 + "%";
     k.querySelector("small").textContent = sitzt || ab ? `${sitzt} von ${x.w.length} sitzen` + (f ? ` · ${f} fällig` : "") : x.w.length + " Wörter";
   });
 }
 
-/* ---------- Ansichten: #start = Übersicht, #w-xxxx = Thema ---------- */
-const zk = [...document.querySelectorAll(".zk")];
+/* ---------- Ansichten: #start = Übersicht, #b-xxxx = Bereich, #t-xxxx = Wolke ---------- */
+const zk = [...document.querySelectorAll(".zk")], bk = [...document.querySelectorAll(".bk")];
+const bereichY = {}; // Scrollstand je Bereich, für den Rückweg aus einer Wolke
 let sicht = speicher.get("sicht", "wolke");
 function setzeSicht(s) {
   sicht = s; speicher.set("sicht", s);
@@ -223,8 +225,8 @@ function zeige() {
   const tr = TRAINER.includes(h);
   body.classList.toggle("trainer", tr); $("vt-x").hidden = !tr;
   document.querySelectorAll(".view").forEach(x => x.hidden = x !== v);
-  const i = zk.indexOf(v), an = i >= 0;
-  body.classList.toggle("auf-start", !an && !tr);
+  const i = zk.indexOf(v), an = i >= 0, inBereich = bk.includes(v);
+  body.classList.toggle("auf-start", v === $("v-start")); body.classList.toggle("auf-bereich", inBereich);
   $("leiste").hidden = !an; $("bartitel").hidden = an;
   $("bartitel").textContent = v.dataset.titel;
   lauf++; stopp(); alleAus(); markiere(null); karteZu();
@@ -236,10 +238,13 @@ function zeige() {
     if (u) u.scrollIntoView({ block: "center", behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
     if (sucheWort) { const li = sucheWort, w = [...v.querySelectorAll(".wort")].find(x => x.li === li); sucheWort = null; if (w) zeigeKarte(w, false); }
   } else if (tr) scrollTo({ top: 0, behavior: "instant" });
+  else if (inBereich) { miniWolken(); vtZurueck = null; scrollTo({ top: bereichY[h] || 0, behavior: "instant" }); }
   else { const y = speicher.get("starty", 0); miniWolken(); scrollTo({ top: y, behavior: "instant" }); }
   zeichneVok();
 }
-addEventListener("scroll", () => { if (body.classList.contains("auf-start")) speicher.set("starty", scrollY); }, { passive: true });
+addEventListener("scroll", () => {
+  if (body.classList.contains("auf-bereich")) bereichY[location.hash.slice(1)] = scrollY;
+   if (body.classList.contains("auf-start")) speicher.set("starty", scrollY); }, { passive: true });
 addEventListener("hashchange", zeige);
 
 /* ---------- Suche über alle Wörter ---------- */
@@ -252,7 +257,7 @@ $("suche").addEventListener("input", e => {
   treffer.sort((a, b) => [a, b].map(t => +![t.w.zh, t.w.py, t.w.de].some(s => norm(s).startsWith(q))).reduce((m, n) => m - n));
   liste.replaceChildren(...treffer.slice(0, 40).map(({ x, w }) => {
     const li = neuEl("li"), a = neuEl("a", "tr"); a.href = "#" + x.id;
-    a.append(neuEl("span", "zh", w.zh), neuEl("span", "trp", w.py), neuEl("span", "trd", w.de), neuEl("small", "", x.de));
+    a.append(neuEl("span", "zh", w.zh), neuEl("span", "trp", w.py), neuEl("span", "trd", w.de), neuEl("small", "", x.v.dataset.bn + " · " + x.de));
     a.addEventListener("click", () => { setzeSicht("wolke"); sucheWort = w.li; });
     li.append(a); return li;
   }));
@@ -284,11 +289,13 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const tagKey = t => t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
 const tagIn = n => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() + n); return tagKey(t); };
 const vok = speicher.get("vok", {});
-const THEMEN = zk.map(v => ({ id: v.id.slice(2), z: v.dataset.z, de: v.dataset.de, v, w: [...v.querySelectorAll(".vok li[data-d]")].map(li => {
+const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z, de: v.dataset.de, v, w: [...v.querySelectorAll(".vok li[data-d]")].map(li => {
   const zh = li.querySelector(".vz").textContent.trim(), py = li.querySelector(".vm .py").textContent.trim();
   return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, li, ton: { zh: li.dataset.a, de: li.dataset.d } };
 }) }));
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
+const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });
+const AUSWAHL = Object.fromEntries([...THEMEN, ...BEREICHE, { id: "alle", v: $("v-start"), w: ALLE }].map(x => [x.id, x])); // alles, was sich üben lässt
 const faellig = w => !!vok[w.key] && vok[w.key][1] <= tagKey(new Date());
 let vtHer = "start", vtZurueck = null, vtLauf = 0, vtHalt = false, urteil = null, runde = null;
 let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio und Mikrofon abzuwarten
@@ -308,7 +315,7 @@ $("vt-neu").addEventListener("click", () => location.replace("#trainer"));
 
 /* Zähler am Button jedes Themas */
 function zeichneVok() {
-  for (const x of [...THEMEN, { v: $("v-start"), w: ALLE }]) {
+  for (const x of Object.values(AUSWAHL)) {
     const sp = x.v.querySelector(".ueben span"); if (!sp) continue;
     const f = x.w.filter(faellig).length, neu = x.w.filter(w => !vok[w.key]).length;
     sp.textContent = [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
@@ -324,15 +331,16 @@ document.addEventListener("click", e => {
   if (b) vtWahl = { zei: b.dataset.ueben, w: null };
 });
 $("vt-zei").innerHTML = `<option value="alle">Alle Themen gemischt · ${ALLE.length} Wörter</option>`
-  + THEMEN.map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${x.w.length} Wörter</option>`).join("");
+  + BEREICHE.map(b => `<optgroup label="${esc(b.z)} ${esc(b.de)}"><option value="${b.id}">Ganzer Bereich ${esc(b.de)} · ${b.w.length} Wörter</option>`
+    + THEMEN.filter(x => x.b === b.id).map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${x.w.length} Wörter</option>`).join("") + "</optgroup>").join("");
 for (const k of ["r", "a"]) document.querySelectorAll(`#vt-form [name=${k}]`).forEach(i => i.checked = i.value === vtEinst[k]);
 for (const k of ["anz", "pause", "max", "ruhe", "sens"]) $("vt-" + k).value = vtEinst[k];
 const vtMenge = () => {
-  const w = $("vt-zei").value === "alle" ? ALLE : THEMEN.find(x => x.id === $("vt-zei").value).w;
+  const w = AUSWAHL[$("vt-zei").value].w;
   return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(faellig) };
 };
 function vtFormular() {
-  $("vt-zei").value = vtWahl.zei || (zk.includes($("v-" + vtHer)) ? vtHer : "alle");
+  $("vt-zei").value = vtWahl.zei || (AUSWAHL[vtHer] ? vtHer : "alle");
   vtWahl.zei = $("vt-zei").value;
   const m = vtMenge();
   vtWahl.w = vtWahl.w && m[vtWahl.w].length ? vtWahl.w : m.n.length ? "n" : "l";
@@ -369,7 +377,7 @@ $("vt-form").addEventListener("submit", e => {
   ablauf();
 });
 
-/* Ton: Clips aus den Sprite-MP3s (a/w-xxxx.mp3 Mandarin, a/w-xxxx-de.mp3 Deutsch) */
+/* Ton: Clips aus den Sprite-MP3s (a/t-xxxx.mp3 Mandarin, a/t-xxxx-de.mp3 Deutsch) */
 let vq = null;
 const sitzung = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch {} };
 const nap = ms => new Promise(r => setTimeout(r, ms));

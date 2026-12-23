@@ -1,0 +1,246 @@
+## bildung | 教育与工作 | Bildung und Beruf
+
+# schule | 中小学 | Schule
+== Klassenzimmer
+教室 [jiàoshì] = Klassenzimmer
+黑板 = Tafel
+学生 = Schüler, Student
+校长 [xiàozhǎng] = Schulleiter
+班 = Klasse
+年级 = Klassenstufe
+粉笔 = Kreide
+课桌 = Schulbank
+上课 = Unterricht haben
+下课 = Unterrichtsschluss haben
+小学 = Grundschule
+中学 = Mittelschule
+课程表 = Stundenplan
+> 我们八点开始上课。 = Der Unterricht beginnt um acht.
+== Schulfächer
+数学 = Mathematik
+历史 = Geschichte
+体育 = Sport
+科学 = Wissenschaft
+汉语 = Chinesisch
+外语 = Fremdsprache
+语文 = Sprache und Literatur (Schulfach)
+英语 = Englisch
+德语 = Deutsch
+地理 = Geografie
+生物 = Biologie
+物理 = Physik
+化学 = Chemie
+美术 = Kunst (Schulfach)
+> 我最喜欢的课是地理。 = Mein Lieblingsfach ist Geografie.
+> 我对历史很感兴趣。 = Ich interessiere mich sehr für Geschichte.
+> 学外语需要很多时间。 = Eine Fremdsprache zu lernen braucht viel Zeit.
+== Labor
+实验 = Experiment
+实验室 = Labor
+显微镜 = Mikroskop
+试管 = Reagenzglas
+放大镜 = Lupe
+温度计 = Thermometer
+护目镜 = Schutzbrille
+> 学生们在实验室做实验。 = Die Schüler machen im Labor ein Experiment.
+== Pause
+课间 = Pause (zwischen Stunden)
+操场 = Schulhof, Sportplatz
+食堂 = Kantine, Mensa
+饭盒 = Brotdose
+校服 = Schuluniform
+滑梯 = Rutsche
+秋千 = Schaukel
+> 课间的时候，孩子们在操场上玩。 = In der Pause spielen die Kinder auf dem Schulhof.
+
+# uni | 大学与学习 | Universität und Lernen
+== Universität
+大学 = Universität
+教授 [jiàoshòu] = Professor
+专业 = Studienfach; professionell
+毕业 = den Abschluss machen
+大学生 = Student
+研究生 = Masterstudent
+学位 = akademischer Grad
+论文 = Aufsatz, wissenschaftliche Arbeit
+讲座 = Vortrag, Vorlesung
+学期 = Semester
+奖学金 = Stipendium
+宿舍 = Wohnheim
+留学 = im Ausland studieren
+> 她拿到了去中国留学的奖学金。 = Sie hat ein Stipendium für ein Studium in China bekommen.
+> 你的专业是什么？ = Was ist dein Studienfach?
+> 她大学毕业以后去了中国。 = Nach dem Uniabschluss ging sie nach China.
+== Lernsachen
+书 = Buch
+词典 = Wörterbuch
+铅笔 = Bleistift
+本子 = Heft
+作业 = Hausaufgaben
+圆珠笔 = Kugelschreiber
+橡皮 = Radiergummi
+书包 = Schultasche
+笔记 = Notizen
+课本 = Lehrbuch
+生词 = neue Vokabeln
+> 请打开课本第十页。 = Bitte schlagt das Lehrbuch auf Seite zehn auf.
+> 我可以用一下你的词典吗？ = Darf ich kurz dein Wörterbuch benutzen?
+> 我还没做完作业。 = Ich bin mit den Hausaufgaben noch nicht fertig.
+== Lernen und prüfen
+学习 = lernen
+复习 = wiederholen (Lernstoff)
+预习 = vorbereiten (Lernstoff)
+练习 = üben; Übung
+考试 = Prüfung
+成绩 = Note, Ergebnis
+水平 = Niveau
+提高 = verbessern, erhöhen
+记住 = sich merken
+忘记 = vergessen
+理解 = verstehen
+答案 = Antwort, Lösung
+及格 = bestehen (Prüfung)
+错误 = Fehler
+分数 = Punktzahl, Note
+> 我每天练习写汉字，可是常常忘记。 = Ich übe jeden Tag Schriftzeichen, vergesse sie aber oft.
+> 他的汉语水平提高得很快。 = Sein Chinesisch wird schnell besser.
+
+# berufe | 职业 | Berufe
+== Dienstleistung und Verkehr
+职业 = Beruf
+售货员 = Verkäufer
+厨师 = Koch
+理发师 = Friseur
+导购 = Verkaufsberater
+保安 = Wachmann
+快递员 = Paketbote
+清洁工 = Reinigungskraft
+秘书 = Sekretär
+会计 [kuàijì] = Buchhalter
+> 快递员每天送很多包裹。 = Der Paketbote liefert jeden Tag viele Pakete aus.
+== Handwerk und Technik
+工人 = Arbeiter
+工程师 = Ingenieur
+电工 = Elektriker
+木匠 = Tischler
+水管工 = Klempner
+机械师 = Mechaniker
+农民 = Bauer
+裁缝 [cáifeng] = Schneider
+程序员 = Programmierer
+设计师 = Designer
+> 我的邻居是电工。 = Mein Nachbar ist Elektriker.
+== Wissen, Recht und Medien
+老师 = Lehrer
+律师 = Rechtsanwalt
+记者 = Journalist
+科学家 = Wissenschaftler
+演员 = Schauspieler
+法官 = Richter
+兽医 = Tierarzt
+心理学家 = Psychologe
+摄影师 = Fotograf
+歌手 = Sänger
+政治家 = Politiker
+研究员 = Forscher
+> 我的狗病了，我带它去看兽医。 = Mein Hund ist krank, ich bringe ihn zum Tierarzt.
+> 我姐姐是律师，她丈夫是记者。 = Meine Schwester ist Anwältin, ihr Mann ist Journalist.
+> 老师给我们解释了这个词的意思。 = Der Lehrer hat uns die Bedeutung dieses Wortes erklärt.
+
+# bewerbung | 求职 | Bewerbung und Karriere
+== Bewerbung
+应聘 = sich bewerben
+面试 = Vorstellungsgespräch
+经验 = Erfahrung
+能力 = Fähigkeit
+机会 = Chance, Gelegenheit
+简历 = Lebenslauf
+招聘 = Personal suchen, einstellen
+职位 = Stelle, Position
+证书 = Zeugnis, Zertifikat
+找工作 = Arbeit suchen
+实习 = Praktikum machen
+> 请把简历发到我们的邮箱。 = Bitte schicken Sie den Lebenslauf an unsere E-Mail-Adresse.
+> 他应聘了三家公司。 = Er hat sich bei drei Firmen beworben.
+> 你有这方面的工作经验吗？ = Haben Sie Berufserfahrung in diesem Bereich?
+== Karriere
+工资 = Lohn, Gehalt
+奖金 = Bonus, Prämie
+成功 = Erfolg; gelingen
+升职 = befördert werden
+辞职 = kündigen (selbst)
+失业 = arbeitslos sein
+解雇 = entlassen
+兼职 = Nebenjob, Teilzeitarbeit
+全职 = Vollzeit
+退休金 = Rente
+> 他辞职以后开了一家咖啡馆。 = Nach seiner Kündigung hat er ein Café eröffnet.
+== Organigramm
+公司 = Firma
+经理 = Manager
+老板 = Chef
+总经理 = Geschäftsführer
+员工 = Mitarbeiter
+部门 = Abteilung
+人事部 = Personalabteilung
+销售部 = Vertrieb
+财务部 = Finanzabteilung
+市场部 = Marketingabteilung
+股东 = Aktionär, Gesellschafter
+> 我们部门有十二个员工。 = Unsere Abteilung hat zwölf Mitarbeiter.
+
+# buero | 办公室 | Büro
+== Büromöbel
+办公室 = Büro
+办公桌 = Büroschreibtisch
+办公椅 = Bürostuhl
+文件柜 = Aktenschrank
+复印机 = Kopierer
+碎纸机 = Aktenvernichter
+饮水机 = Wasserspender
+> 复印机又坏了。 = Der Kopierer ist schon wieder kaputt.
+> 我把钥匙忘在办公室了。 = Ich habe den Schlüssel im Büro vergessen.
+> 经理在办公室等你。 = Der Manager wartet im Büro auf dich.
+== Bürobedarf
+打印 = drucken
+复印 = kopieren
+材料 = Unterlagen, Material
+文件夹 = Ordner, Mappe
+订书机 = Hefter
+回形针 = Büroklammer
+信封 = Umschlag
+便利贴 = Haftnotiz
+计算器 = Taschenrechner
+印章 = Stempel
+笔 = Stift
+纸 = Papier
+> 请把这些纸放在文件夹里。 = Bitte leg diese Blätter in den Ordner.
+> 请把会议的材料打印出来。 = Bitte druck die Unterlagen für die Besprechung aus.
+== Besprechungsraum
+会议 = Besprechung, Konferenz
+同事 = Kollege
+会议室 = Besprechungsraum
+投影仪 = Beamer
+白板 = Whiteboard
+开会 = eine Besprechung haben
+报告 = Bericht; berichten
+日程 = Tagesordnung, Terminplan
+> 我们下午两点在会议室开会。 = Wir haben um zwei Uhr eine Besprechung im Besprechungsraum.
+== Büroalltag
+工作 = arbeiten; Arbeit
+上班 = zur Arbeit gehen
+下班 = Feierabend machen
+加班 = Überstunden machen
+请假 = sich freinehmen
+出差 [chūchāi] = auf Dienstreise gehen
+忙 = beschäftigt
+完成 = fertigstellen
+负责 = verantwortlich sein für
+任务 = Aufgabe
+午休 = Mittagspause
+名片 = Visitenkarte
+客户 = Kunde (geschäftlich)
+合作 = zusammenarbeiten
+> 这是我的名片，希望我们合作愉快。 = Hier ist meine Karte, auf gute Zusammenarbeit.
+> 他今天又加班，八点才下班。 = Er macht heute wieder Überstunden und hat erst um acht Feierabend.
+> 我下个星期要去北京出差。 = Nächste Woche muss ich auf Dienstreise nach Peking.

@@ -41,3 +41,154 @@
 有空	yǒukòng
 网上	wǎngshang
 吃饱	chībǎo
+侄子	zhízi
+下巴	xiàba
+地垫	dìdiàn
+扫地	sǎodì
+拖地	tuōdì
+锯子	jùzi
+长椅	chángyǐ
+篱笆	líba
+耙子	pázi
+种花	zhònghuā
+橙子	chéngzi
+桃子	táozi
+炸鸡	zhájī
+吧台	bātái
+哨子	shàozi
+骰子	tóuzi
+肠子	chángzi
+琵琶	pípa
+狐狸	húli
+度数	dùshu
+染发	rǎnfà
+直发	zhífà
+切	qiē
+相册	xiàngcè
+冬奥会	dōng'àohuì
+弹吉他	tán jítā
+弹钢琴	tán gāngqín
+晕机	yùnjī
+系好	jìhǎo
+得倒	děi dào
+得找人	děi zhǎo rén
+打得很好	dǎ de hěn hǎo
+拉得	lā de
+拍得不	pāi de bù
+中国电视剧	Zhōngguó diànshìjù
+看中国电视剧	kàn Zhōngguó diànshìjù
+把手机	bǎ shǒujī
+是非常	shì fēicháng
+这只	zhè zhī
+上山	shàngshān
+吃坏	chīhuài
+停着	tíngzhe
+东西	dōngxi
+好汉	hǎohàn
+西安	Xī'ān
+内蒙古	Nèiměnggǔ
+学生们	xuéshengmen
+中文	Zhōngwén
+外国人	wàiguórén
+德国人	Déguórén
+中国人	Zhōngguórén
+上下班	shàngxiàbān
+手里	shǒuli
+老年人	lǎoniánrén
+国球	guóqiú
+昏倒	hūndǎo
+创可贴	chuāngkětiē
+单人间	dānrénjiān
+双人间	shuāngrénjiān
+公交车站	gōngjiāo chēzhàn
+婴儿	yīng'ér
+婴儿车	yīng'érchē
+婴儿床	yīng'érchuáng
+胎儿	tāi'ér
+第二	dì'èr
+海岸	hǎi'àn
+企鹅	qǐ'é
+新生儿	xīnshēng'ér
+欧洲	Ōuzhōu
+亚洲	Yàzhōu
+非洲	Fēizhōu
+北美洲	Běi Měizhōu
+南美洲	Nán Měizhōu
+大洋洲	Dàyángzhōu
+太平洋	Tàipíngyáng
+大西洋	Dàxīyáng
+印度洋	Yìndùyáng
+奥地利	Àodìlì
+瑞士	Ruìshì
+意大利	Yìdàlì
+西班牙	Xībānyá
+荷兰	Hélán
+波兰	Bōlán
+希腊	Xīlà
+俄罗斯	Éluósī
+瑞典	Ruìdiǎn
+韩国	Hánguó
+印度	Yìndù
+泰国	Tàiguó
+越南	Yuènán
+新加坡	Xīnjiāpō
+印度尼西亚	Yìndùníxīyà
+蒙古	Měnggǔ
+土耳其	Tǔ'ěrqí
+香港	Xiānggǎng
+高尔夫球	gāo'ěrfūqiú
+高尔夫球场	gāo'ěrfū qiúchǎng
+瑞士军刀	Ruìshì jūndāo
+火星	Huǒxīng
+汉堡包	hànbǎobāo
+意大利面	Yìdàlìmiàn
+量体温	liáng tǐwēn
+摇滚乐	yáogǔnyuè
+管弦乐团	guǎnxián yuètuán
+交响乐	jiāoxiǎngyuè
+仰卧起坐	yǎngwò qǐzuò
+平板电脑	píngbǎn diànnǎo
+抽油烟机	chōuyóuyānjī
+有轨电车	yǒuguǐ diànchē
+乒乓球台	pīngpāngqiútái
+乒乓球拍	pīngpāngqiúpāi
+儿童座椅	értóng zuòyǐ
+叫醒服务	jiàoxǐng fúwù
+心理学家	xīnlǐxuéjiā
+山体滑坡	shāntǐ huápō
+妇科医生	fùkē yīshēng
+烤面包机	kǎomiànbāojī
+自行车道	zìxíngchēdào
+摆桌子	bǎi zhuōzi
+洗衣服	xǐ yīfu
+晾衣服	liàng yīfu
+熨衣服	yùn yīfu
+倒垃圾	dào lājī
+肚子疼	dùzi téng
+流鼻涕	liú bítì
+拉肚子	lā dùzi
+生孩子	shēng háizi
+接电话	jiē diànhuà
+挂电话	guà diànhuà
+做手工	zuò shǒugōng
+逛公园	guàng gōngyuán
+织毛衣	zhī máoyī
+找工作	zhǎo gōngzuò
+靠过道	kào guòdào
+早上好	zǎoshang hǎo
+在家里	zài jiālǐ
+人际关系	rénjì guānxi
+配饰与鞋	pèishì yǔ xié
+起居室	qǐjūshì
+洗澡间	xǐzǎojiān
+家庭手工间	jiātíng shǒugōngjiān
+肉类与鱼类	ròulèi yǔ yúlèi
+膳食与菜肴	shànshí yǔ càiyáo
+市中心	shìzhōngxīn
+球类运动	qiúlèi yùndòng
+球拍类运动	qiúpāilèi yùndòng
+水上运动	shuǐshàng yùndòng
+冬季与其他运动	dōngjì yǔ qítā yùndòng
+牙科与眼镜店	yákē yǔ yǎnjìngdiàn
+数字与度量	shùzì yǔ dùliàng
+度量	dùliàng

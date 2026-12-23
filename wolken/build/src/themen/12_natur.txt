@@ -1,0 +1,255 @@
+## natur | 地球与自然界 | Erde und Natur
+
+# weltraum | 太空与地球 | Weltraum und Erde
+== Weltraum
+太阳 = Sonne
+月亮 = Mond
+星星 = Stern
+天空 = Himmel
+太空 = Weltraum
+宇宙 = Universum
+行星 = Planet
+火星 = Mars
+银河 [yínhé] = Milchstraße
+流星 = Sternschnuppe
+火箭 = Rakete
+宇航员 = Astronaut
+卫星 = Satellit
+空间站 = Raumstation
+望远镜 = Fernrohr
+黑洞 = schwarzes Loch
+> 看到流星的时候可以许愿。 = Wenn man eine Sternschnuppe sieht, darf man sich etwas wünschen.
+> 太阳从东边出来。 = Die Sonne geht im Osten auf.
+> 今天晚上的月亮真圆。 = Der Mond ist heute Abend richtig rund.
+== Erde
+地球 = Erde (Planet)
+地震 = Erdbeben
+火山 = Vulkan
+赤道 = Äquator
+北极 = Nordpol
+南极 = Südpol
+大气层 = Atmosphäre
+岩石 = Gestein
+> 地球一年绕太阳一圈。 = Die Erde umkreist die Sonne einmal im Jahr.
+
+# weltkarte | 世界地图 | Weltkarte
+== Kontinente und Meere
+世界 = Welt
+国家 = Land, Staat
+大陆 = Kontinent, Festland
+欧洲 = Europa
+亚洲 = Asien
+非洲 = Afrika
+北美洲 = Nordamerika
+南美洲 = Südamerika
+大洋洲 = Ozeanien
+太平洋 = Pazifik
+大西洋 = Atlantik
+印度洋 = Indischer Ozean
+首都 = Hauptstadt
+边境 = Grenze
+> 太平洋是世界上最大的海洋。 = Der Pazifik ist der größte Ozean der Welt.
+== Europa
+德国 = Deutschland
+奥地利 = Österreich
+瑞士 = Schweiz
+法国 = Frankreich
+英国 = Großbritannien
+意大利 = Italien
+西班牙 = Spanien
+荷兰 = Niederlande
+波兰 = Polen
+希腊 = Griechenland
+俄罗斯 = Russland
+瑞典 = Schweden
+> 我是德国人，住在柏林。 = Ich bin Deutscher und wohne in Berlin.
+== Asien
+中国 = China
+日本 = Japan
+韩国 = Südkorea
+印度 = Indien
+泰国 = Thailand
+越南 = Vietnam
+新加坡 = Singapur
+印度尼西亚 = Indonesien
+蒙古 = Mongolei
+土耳其 = Türkei
+台湾 = Taiwan
+香港 = Hongkong
+> 泰国的海滩非常漂亮。 = Die Strände in Thailand sind sehr schön.
+
+# wetter | 天气 | Wetter
+== Wetter
+天气 = Wetter
+云 = Wolke
+下雨 = regnen
+下雪 = schneien
+刮风 = windig sein, stürmen
+晴 = heiter, klar
+阴 = bedeckt
+雨伞 = Regenschirm
+温度 = Temperatur
+雾 = Nebel
+闪电 = Blitz
+打雷 = donnern
+彩虹 = Regenbogen
+冰雹 = Hagel
+度 = Grad
+> 雨停了，天上出现了彩虹。 = Der Regen hat aufgehört und am Himmel ist ein Regenbogen erschienen.
+> 今天可能下雨，带上雨伞吧。 = Heute regnet es vielleicht, nimm einen Schirm mit.
+> 明天是晴天，温度也很高。 = Morgen ist es klar und die Temperaturen sind hoch.
+> 春天来了，天气越来越暖和。 = Der Frühling ist da, es wird immer wärmer.
+== Wie fühlt es sich an?
+冷 = kalt
+热 = heiß
+暖和 [nuǎnhuo] = angenehm warm
+凉快 = angenehm kühl
+干燥 = trocken
+湿润 = feucht
+闷热 = schwül
+舒服 = angenehm, bequem
+> 南方的夏天很闷热。 = Im Süden sind die Sommer schwül.
+> 山上比城里凉快。 = In den Bergen ist es kühler als in der Stadt.
+> 北京的冬天又冷又干燥。 = Der Winter in Peking ist kalt und trocken.
+== Jahreszeiten
+季节 = Jahreszeit
+春天 = Frühling
+夏天 = Sommer
+秋天 = Herbst
+冬天 = Winter
+== Naturkatastrophen
+自然灾害 = Naturkatastrophe
+台风 = Taifun
+洪水 = Hochwasser
+干旱 = Dürre
+龙卷风 = Tornado
+暴雨 = Starkregen
+海啸 = Tsunami
+森林火灾 = Waldbrand
+山体滑坡 = Erdrutsch
+> 台风来了，今天不要出门。 = Ein Taifun kommt, geh heute nicht aus dem Haus.
+
+# landschaft | 景色 | Landschaft
+== Landschaft
+自然 = Natur; natürlich
+山 = Berg
+河 = Fluss
+海 = Meer
+湖 = See
+森林 = Wald
+山谷 = Tal
+岛 = Insel
+沙漠 = Wüste
+瀑布 = Wasserfall
+草原 = Grasland, Steppe
+海岸 = Küste
+悬崖 = Klippe
+山洞 = Höhle
+小溪 = Bach
+田野 = Felder
+> 内蒙古有很大的草原。 = In der Inneren Mongolei gibt es weite Steppen.
+== Umwelt
+空气 = Luft
+环境 = Umwelt, Umgebung
+污染 = verschmutzen; Verschmutzung
+保护 = schützen
+环保 = Umweltschutz; umweltfreundlich
+气候变化 = Klimawandel
+回收 = recyceln
+塑料 = Plastik
+能源 = Energie
+垃圾分类 = Mülltrennung
+浪费 = verschwenden
+> 请不要浪费水。 = Bitte kein Wasser verschwenden.
+> 我们应该保护动物。 = Wir sollten Tiere schützen.
+
+# tiere | 动物 | Tiere
+== Haustiere und Hof
+动物 = Tier
+狗 = Hund
+猫 = Katze
+鸟 = Vogel
+马 = Pferd
+牛 = Rind
+羊 = Schaf, Ziege
+猪 = Schwein
+鸡 = Huhn
+兔子 = Hase, Kaninchen
+宠物 = Haustier
+鸭子 = Ente
+金鱼 = Goldfisch
+仓鼠 = Hamster
+驴 = Esel
+公鸡 = Hahn
+乌龟 = Schildkröte
+> 公鸡每天早上五点叫。 = Der Hahn kräht jeden Morgen um fünf.
+> 我家有一只狗和两只猫。 = Wir haben einen Hund und zwei Katzen.
+> 这儿不可以带宠物进去。 = Hier darf man keine Haustiere mit hineinnehmen.
+== Wilde Tiere
+熊猫 = Panda
+老虎 = Tiger
+狮子 = Löwe
+猴子 = Affe
+大象 = Elefant
+蛇 = Schlange
+老鼠 = Maus, Ratte
+动物园 = Zoo
+熊 = Bär
+狼 = Wolf
+狐狸 = Fuchs
+鹿 = Hirsch
+长颈鹿 = Giraffe
+斑马 = Zebra
+鲨鱼 = Hai
+鲸鱼 = Wal
+海豚 = Delfin
+企鹅 = Pinguin
+鳄鱼 = Krokodil
+青蛙 = Frosch
+蝴蝶 = Schmetterling
+蜜蜂 = Biene
+蜘蛛 = Spinne
+蚂蚁 = Ameise
+> 海豚是非常聪明的动物。 = Delfine sind sehr kluge Tiere.
+> 熊猫最喜欢吃竹子。 = Pandas fressen am liebsten Bambus.
+> 孩子们在动物园看到了老虎和大象。 = Die Kinder haben im Zoo Tiger und Elefanten gesehen.
+== Verben rund um Tiere
+养 = halten, aufziehen
+喂 = füttern
+飞 = fliegen
+游 = schwimmen
+跑 = rennen
+咬 = beißen
+叫 = rufen; bellen
+爬 = kriechen, klettern
+抓 = fangen, greifen
+> 别怕，这只狗不咬人。 = Keine Angst, dieser Hund beißt nicht.
+
+# pflanzen | 植物 | Pflanzen
+== Pflanzen
+植物 = Pflanze
+树 = Baum
+叶子 = Blatt
+竹子 = Bambus
+根 = Wurzel
+树枝 = Ast, Zweig
+树皮 = Rinde
+果实 = Frucht
+开花 = blühen
+仙人掌 = Kaktus
+苔藓 = Moos
+> 春天公园里的树都开花了。 = Im Frühling blühen im Park alle Bäume.
+> 秋天，树上的叶子都黄了。 = Im Herbst sind die Blätter an den Bäumen gelb.
+== Bäume und Blumen
+松树 = Kiefer
+橡树 = Eiche
+柳树 = Weide
+银杏 [yínxìng] = Ginkgo
+樱花 = Kirschblüte
+梅花 = Pflaumenblüte
+荷花 = Lotusblüte
+菊花 = Chrysantheme
+牡丹 = Pfingstrose
+向日葵 = Sonnenblume
+兰花 = Orchidee
+> 夏天湖里的荷花很美。 = Im Sommer sind die Lotusblüten im See sehr schön.

@@ -1,0 +1,296 @@
+## essen | 食品与饮料 | Essen und Trinken
+
+# fleisch | 肉类与鱼类 | Fleisch und Fisch
+== Fleisch
+牛肉 = Rindfleisch
+羊肉 = Lammfleisch
+肉 = Fleisch
+猪肉 = Schweinefleisch
+牛排 = Steak
+香肠 = Wurst
+火腿 = Schinken
+培根 = Speck, Bacon
+肉末 = Hackfleisch
+排骨 = Rippchen
+> 我不吃猪肉，牛肉可以。 = Schweinefleisch esse ich nicht, Rindfleisch geht.
+== Geflügel
+鸡肉 = Hühnerfleisch
+鸡腿 = Hähnchenkeule
+鸡翅 = Hähnchenflügel
+鸡胸肉 = Hähnchenbrust
+鸭肉 = Entenfleisch
+烤鸭 = gebratene Ente
+鹅 = Gans
+> 来北京一定要吃烤鸭。 = Wer nach Peking kommt, muss Pekingente essen.
+== Fisch
+鱼 = Fisch
+三文鱼 = Lachs
+金枪鱼 = Thunfisch
+鳕鱼 = Kabeljau
+鳟鱼 = Forelle
+鱼片 = Fischfilet
+鱼刺 = Gräte
+> 小心鱼刺！ = Pass auf die Gräten auf!
+== Meeresfrüchte
+海鲜 = Meeresfrüchte
+虾 = Garnele
+螃蟹 = Krabbe
+龙虾 = Hummer
+贝壳 = Muschelschale
+牡蛎 = Auster
+鱿鱼 = Tintenfisch, Kalmar
+> 我对海鲜过敏。 = Ich bin allergisch gegen Meeresfrüchte.
+
+# gemuese | 蔬菜与水果 | Gemüse und Obst
+== Gemüse
+蔬菜 = Gemüse
+西红柿 = Tomate
+土豆 = Kartoffel
+胡萝卜 = Karotte
+黄瓜 = Gurke
+白菜 = Chinakohl
+菠菜 = Spinat
+生菜 = Blattsalat
+茄子 = Aubergine
+青椒 = grüne Paprika
+洋葱 = Zwiebel
+玉米 = Mais
+南瓜 = Kürbis
+蘑菇 = Pilz
+豆子 = Bohne
+西兰花 = Brokkoli
+> 妈妈让我去买土豆和洋葱。 = Mama hat mich losgeschickt, Kartoffeln und Zwiebeln zu kaufen.
+> 多吃水果和蔬菜对身体好。 = Viel Obst und Gemüse zu essen ist gut für den Körper.
+== Obst
+水果 = Obst
+苹果 = Apfel
+香蕉 = Banane
+西瓜 = Wassermelone
+梨 = Birne
+橙子 = Orange
+桃子 = Pfirsich
+葡萄 = Weintraube
+草莓 = Erdbeere
+樱桃 = Kirsche
+柠檬 = Zitrone
+菠萝 = Ananas
+芒果 = Mango
+猕猴桃 = Kiwi
+荔枝 = Litschi
+坚果 = Nüsse
+> 这些草莓又大又甜。 = Diese Erdbeeren sind groß und süß.
+
+# vorraete | 基本食品 | Vorräte
+== Milchprodukte und Eier
+鸡蛋 = Hühnerei
+牛奶 = Milch
+酸奶 = Joghurt
+奶酪 = Käse
+黄油 = Butter
+奶油 = Sahne
+奶粉 = Milchpulver
+蛋黄 = Eigelb
+蛋白 = Eiweiß
+> 德国的奶酪种类很多。 = In Deutschland gibt es viele Käsesorten.
+> 我早上一般吃面包和鸡蛋。 = Morgens esse ich meistens Brot und Ei.
+== Getreide und Mehl
+米饭 = gekochter Reis
+面条 = Nudeln
+面包 = Brot
+大米 = Reis (roh)
+面粉 = Mehl
+小麦 = Weizen
+燕麦 = Hafer
+意大利面 = Spaghetti, italienische Nudeln
+米粉 = Reisnudeln
+豆腐 = Tofu
+> 做面包需要面粉和水。 = Zum Brotbacken braucht man Mehl und Wasser.
+== Kräuter und Gewürze
+姜 = Ingwer
+大蒜 = Knoblauch
+葱 = Frühlingszwiebel
+香菜 = Koriander
+辣椒 = Chili
+胡椒 = Pfeffer
+花椒 = Sichuanpfeffer
+桂皮 = Zimt
+> 请不要放香菜。 = Bitte keinen Koriander.
+== Würzmittel und Soßen
+盐 = Salz
+白糖 = Zucker (weiß)
+酱油 = Sojasoße
+醋 = Essig
+油 = Öl
+番茄酱 = Ketchup
+芥末 = Senf, Wasabi
+蜂蜜 = Honig
+果酱 = Marmelade
+沙拉酱 = Salatsoße
+> 汤里再放一点儿盐吧。 = Gib noch etwas Salz in die Suppe.
+
+# getraenke | 饮料 | Getränke
+== Erfrischungsgetränke
+水 = Wasser
+果汁 = Saft
+饮料 = Getränk
+矿泉水 = Mineralwasser
+可乐 = Cola
+橙汁 = Orangensaft
+柠檬水 = Limonade
+汽水 = Sprudel, Brause
+豆浆 = Sojamilch
+冰块 = Eiswürfel
+> 可乐里不要放冰块。 = Bitte keine Eiswürfel in die Cola.
+> 天气太热了，我想喝一杯果汁。 = Es ist zu heiß, ich möchte ein Glas Saft trinken.
+== Heißgetränke
+茶 = Tee
+咖啡 = Kaffee
+绿茶 = grüner Tee
+红茶 = schwarzer Tee
+奶茶 = Milchtee
+花茶 = Blütentee
+热巧克力 = heiße Schokolade
+开水 = abgekochtes Wasser
+> 中国人喜欢喝绿茶。 = Chinesen trinken gern grünen Tee.
+> 你想喝茶还是喝咖啡？ = Möchtest du Tee oder Kaffee trinken?
+== Alkoholische Getränke
+啤酒 = Bier
+酒 = Alkohol
+红酒 = Rotwein
+白酒 = chinesischer Schnaps
+香槟 = Champagner
+威士忌 = Whisky
+鸡尾酒 = Cocktail
+喝醉 = sich betrinken
+> 开车的人不能喝酒。 = Wer fährt, darf keinen Alkohol trinken.
+
+# kochen | 烹饪 | Kochen und Ernährung
+== Zubereitung
+做饭 = kochen
+炒 = pfannenrühren
+煮 = in Wasser kochen
+蒸 = dämpfen
+烤 = backen, grillen
+炸 [zhá] = frittieren
+切 = schneiden
+削皮 = schälen
+搅拌 = umrühren
+加热 = erhitzen
+菜谱 = Kochrezept
+> 先把菜切好，然后再炒。 = Erst das Gemüse schneiden, dann anbraten.
+== Geschmack
+甜 = süß
+辣 = scharf
+酸 = sauer
+苦 = bitter
+咸 = salzig
+新鲜 = frisch
+味道 = Geschmack
+清淡 = mild, leicht (Essen)
+油腻 = fettig
+香 = duftend, lecker
+好吃 = lecker
+难吃 = schlecht schmeckend
+> 这个菜有点儿咸，不过味道不错。 = Dieses Gericht ist etwas salzig, schmeckt aber gut.
+> 你能吃辣的吗？ = Kannst du Scharfes essen?
+> 森林里的空气很新鲜。 = Die Luft im Wald ist sehr frisch.
+== Ernährung
+营养 = Nährstoffe, Ernährung
+蛋白质 = Eiweiß, Protein
+脂肪 = Fett
+糖分 = Zuckergehalt
+维生素 = Vitamin
+热量 = Kalorien
+素食 = vegetarisches Essen
+过敏 = allergisch sein
+有机 = biologisch (Lebensmittel)
+> 水果里有很多维生素。 = Obst enthält viele Vitamine.
+> 我吃素食，不吃肉。 = Ich esse vegetarisch, kein Fleisch.
+
+# mahlzeiten | 膳食与菜肴 | Mahlzeiten
+== Frühstück
+早饭 = Frühstück
+包子 = gefüllte Dampfbrötchen
+油条 = frittierte Teigstange
+粥 = Reisbrei
+煎蛋 = Spiegelei
+麦片 = Müsli, Haferflocken
+豆沙包 = Dampfbrötchen mit roter Bohnenpaste
+> 我早饭喜欢吃包子、喝豆浆。 = Zum Frühstück esse ich gern Baozi und trinke Sojamilch.
+== Snacks und Knabbereien
+蛋糕 = Kuchen
+零食 = Snacks
+饼干 = Kekse
+巧克力 = Schokolade
+薯片 = Kartoffelchips
+爆米花 = Popcorn
+冰淇淋 = Eis
+糖果 = Süßigkeiten
+瓜子 = Sonnenblumenkerne
+花生 = Erdnüsse
+> 看电影的时候我喜欢吃爆米花。 = Im Kino esse ich gern Popcorn.
+== Fastfood
+快餐 = Fastfood
+汉堡包 = Hamburger
+薯条 = Pommes
+比萨饼 = Pizza
+三明治 = Sandwich
+热狗 = Hotdog
+炸鸡 = frittiertes Hähnchen
+外卖 = Essen zum Mitnehmen, Lieferessen
+> 今天不想做饭，我们叫外卖吧。 = Ich habe heute keine Lust zu kochen, lass uns etwas liefern.
+== Hauptmahlzeit
+午饭 = Mittagessen
+晚饭 = Abendessen
+主菜 = Hauptgericht
+汤 = Suppe
+沙拉 = Salat
+火锅 = Feuertopf
+炒饭 = gebratener Reis
+炒面 = gebratene Nudeln
+甜点 = Nachtisch
+凉菜 = kalte Vorspeise
+> 冬天吃火锅最舒服。 = Im Winter ist Feuertopf am schönsten.
+> 吃完晚饭，我们去公园散步吧。 = Lass uns nach dem Abendessen im Park spazieren gehen.
+
+# restaurant | 在餐馆 | Restaurant und Café
+== Im Restaurant
+饭馆 = Restaurant
+菜单 = Speisekarte
+服务员 = Bedienung, Kellner
+点菜 = Essen bestellen
+饿 = hungrig
+饱 = satt
+买单 = die Rechnung bezahlen
+账单 = Rechnung
+小费 = Trinkgeld
+打包 = einpacken lassen
+预订 = reservieren
+推荐 = empfehlen
+尝 = probieren
+请客 = jemanden einladen, ausgeben
+> 服务员，买单！ = Die Rechnung, bitte!
+> 你能推荐一个菜吗？ = Können Sie ein Gericht empfehlen?
+> 服务员，请给我菜单。 = Entschuldigung, die Speisekarte bitte.
+== Geschirr und Besteck
+筷子 = Essstäbchen
+碗 = Schale
+盘子 = Teller
+杯子 = Tasse, Glas
+勺子 = Löffel
+叉子 = Gabel
+刀 = Messer
+茶壶 = Teekanne
+酒杯 = Weinglas
+吸管 = Strohhalm
+牙签 = Zahnstocher
+> 请给我一双筷子和一个勺子。 = Bitte geben Sie mir ein Paar Stäbchen und einen Löffel.
+== Cafés und Bars
+咖啡馆 = Café
+酒吧 = Bar
+茶馆 = Teehaus
+面包店 = Bäckerei
+吧台 = Theke
+拿铁 = Latte macchiato
+浓缩咖啡 = Espresso
+> 我们在咖啡馆见面吧。 = Treffen wir uns im Café.

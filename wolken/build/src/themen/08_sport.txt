@@ -1,0 +1,189 @@
+## sport | 运动与健身 | Sport und Fitness
+
+# ballsport | 球类运动 | Ballsport
+== Fußball
+足球 = Fußball
+队 = Mannschaft
+踢球 = Fußball spielen, kicken
+足球场 = Fußballplatz
+球门 = Tor (Fußball)
+进球 = ein Tor schießen
+守门员 = Torwart
+前锋 = Stürmer
+点球 = Elfmeter
+红牌 = rote Karte
+裁判 = Schiedsrichter
+世界杯 = Weltmeisterschaft (Fußball)
+> 裁判给了他一张红牌。 = Der Schiedsrichter hat ihm die rote Karte gezeigt.
+== Handball
+手球 = Handball
+传球 = den Ball zuspielen
+射门 = aufs Tor schießen
+防守 = verteidigen
+> 手球在德国很受欢迎。 = Handball ist in Deutschland sehr beliebt.
+== Volleyball
+排球 = Volleyball
+沙滩排球 = Beachvolleyball
+球网 = Netz
+发球 = Aufschlag machen
+扣球 = schmettern
+> 中国女子排球队很有名。 = Die chinesische Volleyballmannschaft der Frauen ist berühmt.
+== Basketball
+篮球 = Basketball
+篮筐 = Basketballkorb
+投篮 = auf den Korb werfen
+运球 = dribbeln
+篮板球 = Rebound
+> 他打篮球打得很好。 = Er spielt sehr gut Basketball.
+== Weitere Ballsportarten
+棒球 = Baseball
+橄榄球 = Rugby, American Football
+冰球 = Eishockey
+保龄球 = Bowling
+台球 = Billard
+水球 = Wasserball
+> 我们晚上去打保龄球吧。 = Lass uns heute Abend bowlen gehen.
+
+# schlaeger | 球拍类运动 | Schläger und Golf
+== Badminton
+羽毛球 = Badminton
+球拍 = Schläger
+羽毛球场 = Badmintonfeld
+单打 = Einzel
+双打 = Doppel
+> 你会打羽毛球吗？ = Kannst du Badminton spielen?
+== Tennis
+网球 = Tennis
+网球场 = Tennisplatz
+正手 = Vorhand
+反手 = Rückhand
+比分 = Spielstand
+> 现在比分是多少？ = Wie steht es gerade?
+== Tischtennis
+乒乓球 = Tischtennis
+乒乓球台 = Tischtennisplatte
+乒乓球拍 = Tischtennisschläger
+旋转 = sich drehen; Spin
+> 乒乓球是中国的国球。 = Tischtennis ist Chinas Nationalsport.
+== Golf
+高尔夫球 = Golf
+球杆 = Golfschläger
+高尔夫球场 = Golfplatz
+球洞 = Loch (Golf)
+球童 = Caddie
+> 打高尔夫球比较贵。 = Golf spielen ist eher teuer.
+
+# wassersport | 水上运动 | Wasser und Natur
+== Wassersport
+游泳 = schwimmen
+游泳池 = Schwimmbecken
+泳衣 = Badeanzug
+泳镜 = Schwimmbrille
+自由泳 = Kraulschwimmen
+蛙泳 = Brustschwimmen
+跳水 = Turmspringen
+冲浪 = surfen
+划船 = rudern
+皮划艇 = Kajak, Kanu
+> 我只会蛙泳，不会自由泳。 = Ich kann nur Brustschwimmen, nicht Kraulen.
+> 我每个星期游泳两次。 = Ich gehe zweimal pro Woche schwimmen.
+== Segeln
+帆船 = Segelboot
+帆 = Segel
+桅杆 = Mast
+绳子 = Seil
+舵 = Steuerruder
+> 今天风很大，适合玩帆船。 = Heute ist viel Wind, ideal zum Segeln.
+== Tauchen
+潜水 = tauchen
+氧气瓶 = Sauerstoffflasche
+潜水服 = Taucheranzug
+呼吸管 = Schnorchel
+脚蹼 = Schwimmflossen
+珊瑚 = Koralle
+> 潜水的时候能看到很多珊瑚。 = Beim Tauchen sieht man viele Korallen.
+== Reitsport
+骑马 = reiten
+马术 = Reitsport
+马鞍 = Sattel (Pferd)
+马场 = Reitplatz
+赛马 = Pferderennen
+> 她从七岁开始学骑马。 = Sie lernt seit ihrem siebten Lebensjahr reiten.
+== Angeln
+钓鱼 = angeln
+鱼竿 = Angelrute
+鱼钩 = Angelhaken
+鱼饵 = Köder
+渔网 = Fischernetz
+> 爷爷坐在河边，手里拿着鱼竿。 = Opa sitzt mit der Angel in der Hand am Fluss.
+
+# wintersport | 冬季与其他运动 | Winter und Sonstiges
+== Wintersport
+滑雪 = Ski fahren
+滑冰 = Schlittschuh laufen
+滑雪板 = Ski, Snowboard
+滑雪场 = Skigebiet
+雪橇 = Schlitten
+缆车 = Seilbahn, Lift
+花样滑冰 = Eiskunstlauf
+冬奥会 = Olympische Winterspiele
+> 坐缆车上山要十分钟。 = Mit dem Lift dauert es zehn Minuten nach oben.
+== Sonstige Sportarten
+运动 = Sport; Sport treiben
+跑步 = joggen, laufen
+爬山 = bergsteigen, wandern
+散步 = spazieren gehen
+田径 = Leichtathletik
+马拉松 = Marathon
+体操 = Turnen
+武术 = Kampfkunst
+太极拳 = Taijiquan
+拳击 = Boxen
+柔道 = Judo
+射箭 = Bogenschießen
+攀岩 = Klettern
+滑板 = Skateboard
+跳高 = Hochsprung
+跳远 = Weitsprung
+> 早上公园里有很多人打太极拳。 = Morgens machen im Park viele Leute Taijiquan.
+
+# fitness | 健身 | Fitness und Wettkampf
+== Fitness
+锻炼 = trainieren, sich bewegen
+减肥 = abnehmen
+健身房 = Fitnessstudio
+哑铃 = Hantel
+跑步机 = Laufband
+瑜伽 = Yoga
+俯卧撑 = Liegestütze
+仰卧起坐 = Sit-ups
+深蹲 = Kniebeugen
+热身 = sich aufwärmen
+拉伸 = dehnen
+出汗 = schwitzen
+> 运动以前应该先热身。 = Vor dem Sport sollte man sich aufwärmen.
+> 每天锻炼是一个好习惯。 = Sich jeden Tag zu bewegen ist eine gute Gewohnheit.
+== Sporthalle
+更衣室 = Umkleide
+跳绳 = Seilspringen
+哨子 = Trillerpfeife
+看台 = Tribüne
+单杠 = Reck
+平衡木 = Schwebebalken
+> 更衣室在体育馆的左边。 = Die Umkleide ist links von der Sporthalle.
+== Wettkampf
+比赛 = Wettkampf, Spiel
+赢 = gewinnen
+输 = verlieren
+参加 = teilnehmen
+教练 [jiàoliàn] = Trainer
+观众 = Zuschauer
+冠军 = Meister, erster Platz
+金牌 = Goldmedaille
+奥运会 = Olympische Spiele
+运动员 = Sportler
+平局 = Unentschieden
+决赛 = Finale
+纪录 = Rekord
+> 她在奥运会上拿了金牌。 = Sie hat bei den Olympischen Spielen Gold gewonnen.
+> 昨天的足球比赛谁赢了？ = Wer hat gestern das Fußballspiel gewonnen?

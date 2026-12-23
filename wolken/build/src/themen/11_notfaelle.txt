@@ -1,0 +1,71 @@
+## notfaelle | 紧急情况 | Notfälle
+
+# hilfe | 急救 | Hilfe rufen
+== Erste Hilfe
+急救 = Erste Hilfe
+救命 = Hilfe!
+绷带 = Verband
+急救箱 = Verbandskasten
+人工呼吸 = künstliche Beatmung
+昏倒 = ohnmächtig werden
+中毒 = sich vergiften
+消毒 = desinfizieren
+触电 = einen Stromschlag bekommen
+心脏病 = Herzkrankheit
+> 救命！有人昏倒了！ = Hilfe! Jemand ist ohnmächtig geworden!
+== Polizei
+警察 = Polizist
+报警 = die Polizei rufen
+小偷 = Dieb
+偷 = stehlen
+抢劫 = rauben; Raubüberfall
+证人 = Zeuge
+手铐 = Handschellen
+证件 = Ausweis
+罚款 = Geldstrafe
+犯罪 = eine Straftat begehen
+> 我的钱包被偷了，我要报警。 = Mein Geldbeutel wurde gestohlen, ich will die Polizei rufen.
+> 他从小就想当警察。 = Er wollte schon als Kind Polizist werden.
+== Feuerwehr
+消防员 = Feuerwehrmann
+着火 = brennen, Feuer fangen
+灭火器 = Feuerlöscher
+火灾 = Brand
+烟 = Rauch; Zigarette
+警报 = Alarm
+紧急出口 = Notausgang
+消防栓 = Hydrant
+> 着火了，快从紧急出口出去！ = Es brennt, schnell durch den Notausgang raus!
+
+# gefahr | 遇险 | In Gefahr
+== In den Bergen
+危险 = gefährlich; Gefahr
+雪崩 = Lawine
+救援 = Rettung; retten
+救援队 = Rettungsteam
+登山鞋 = Bergschuhe
+冻伤 = Erfrierung
+落石 = Steinschlag
+山路 = Bergweg
+> 一个人去爬山很危险。 = Allein in die Berge zu gehen ist gefährlich.
+== Auf dem Meer
+溺水 = ertrinken
+救生圈 = Rettungsring
+救生员 = Rettungsschwimmer
+救生艇 = Rettungsboot
+沉船 = Schiffbruch, gesunkenes Schiff
+求救 = um Hilfe rufen
+漩涡 = Strudel
+> 救生员把溺水的孩子救上来了。 = Der Rettungsschwimmer hat das ertrinkende Kind herausgeholt.
+== Weitere Notsituationen
+车祸 = Autounfall
+爆炸 = explodieren; Explosion
+事故 = Unfall
+失踪 = vermisst sein
+丢 = verlieren
+逃跑 = fliehen
+避难所 = Schutzraum
+紧急 = dringend
+安全 = sicher; Sicherheit
+> 高速公路上发生了一场车祸。 = Auf der Autobahn gab es einen Unfall.
+> 我把手机丢了。 = Ich habe mein Handy verloren.

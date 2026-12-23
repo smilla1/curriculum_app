@@ -1,0 +1,207 @@
+## kommunikation | 通讯 | Kommunikation
+
+# computer | 电脑 | Computer
+== Desktop-Computer
+电脑 = Computer
+屏幕 = Bildschirm
+键盘 = Tastatur
+鼠标 = Maus (Computer)
+主机 = Rechner (Gehäuse)
+笔记本电脑 = Laptop
+开机 = hochfahren, einschalten
+关机 = ausschalten
+> 我的笔记本电脑不能开机了。 = Mein Laptop lässt sich nicht mehr einschalten.
+> 这台电脑的屏幕坏了。 = Der Bildschirm dieses Computers ist kaputt.
+== Hardware und Zubehör
+打印机 = Drucker
+扫描仪 = Scanner
+硬盘 = Festplatte
+内存 = Arbeitsspeicher
+处理器 = Prozessor
+显卡 = Grafikkarte
+优盘 = USB-Stick
+数据线 = Datenkabel
+摄像头 = Webcam
+路由器 = Router
+> 打印机没有纸了。 = Der Drucker hat kein Papier mehr.
+== Am Computer arbeiten
+软件 = Software, App
+程序 = Programm (Software)
+保存 = speichern
+删除 = löschen
+复制 = kopieren (Datei)
+粘贴 [zhāntiē] = einfügen
+打字 = tippen
+点击 = anklicken
+安装 = installieren
+死机 = abstürzen
+病毒 = Virus
+> 别忘了保存文件。 = Vergiss nicht, die Datei zu speichern.
+
+# internet | 网络与手机 | Internet und Handy
+== Internet
+互联网 = Internet
+上网 = ins Internet gehen
+网站 = Website
+密码 = Passwort
+下载 [xiàzài] = herunterladen
+搜索 = suchen (online)
+无线网 = WLAN
+视频 = Video
+上传 = hochladen
+链接 = Link
+用户名 = Benutzername
+登录 = sich einloggen
+注册 = sich registrieren
+社交媒体 = soziale Medien
+网友 = Internetbekanntschaft
+> 请输入用户名和密码。 = Bitte Benutzername und Passwort eingeben.
+> 请问，无线网的密码是什么？ = Entschuldigung, wie lautet das WLAN-Passwort?
+== Mobile Endgeräte
+手机 = Handy
+耳机 = Kopfhörer
+充电器 = Ladegerät
+平板电脑 = Tablet
+智能手表 = Smartwatch
+充电宝 = Powerbank
+手机壳 = Handyhülle
+电池 = Akku, Batterie
+触摸屏 = Touchscreen
+应用 = App, Anwendung
+二维码 = QR-Code
+> 请扫一下这个二维码。 = Bitte scannen Sie diesen QR-Code.
+> 我的手机没电了，你有充电器吗？ = Mein Handy ist leer, hast du ein Ladegerät?
+== Telefon
+打电话 = telefonieren
+号码 = Nummer
+短信 = SMS, Kurznachricht
+电话 = Telefon
+接电话 = ans Telefon gehen
+挂电话 = auflegen
+占线 = besetzt (Leitung)
+留言 = eine Nachricht hinterlassen
+铃声 = Klingelton
+信号 = Empfang, Signal
+> 这里信号不好，我听不清楚。 = Der Empfang ist hier schlecht, ich höre dich nicht richtig.
+> 到家以后给我发个短信。 = Schick mir eine Nachricht, wenn du zu Hause bist.
+> 有问题的话，请给我打电话。 = Wenn es Fragen gibt, ruf mich bitte an.
+
+# medien | 媒体 | Medien
+== Nachrichten
+新闻 = Nachrichten
+消息 = Nachricht, Neuigkeit
+信息 = Information
+广告 = Werbung
+媒体 = Medien
+采访 = interviewen; Interview
+报道 = berichten; Bericht (Presse)
+头条 = Schlagzeile
+> 记者采访了那位科学家。 = Der Journalist hat den Wissenschaftler interviewt.
+> 听到这个消息，她哭了。 = Als sie die Nachricht hörte, weinte sie.
+> 这个节目的广告太多了。 = Diese Sendung hat zu viel Werbung.
+== Fernsehen
+电视 = Fernseher
+节目 = Sendung, Programm
+频道 = Kanal, Sender
+电视剧 = Fernsehserie
+主持人 = Moderator
+纪录片 = Dokumentarfilm
+动画片 = Zeichentrickfilm
+直播 = live übertragen
+天气预报 = Wetterbericht
+字幕 = Untertitel
+> 我看中国电视剧的时候需要字幕。 = Wenn ich chinesische Serien schaue, brauche ich Untertitel.
+== Radio
+广播 = Rundfunk, Durchsage
+收音机 = Radio (Gerät)
+电台 = Radiosender
+播客 = Podcast
+听众 = Zuhörer
+天线 = Antenne
+> 我每天在路上听中文播客。 = Unterwegs höre ich jeden Tag chinesische Podcasts.
+== Printmedien
+报纸 = Zeitung
+杂志 = Zeitschrift
+出版社 = Verlag
+印刷 = drucken (Druckerei)
+标题 = Überschrift
+文章 = Artikel, Text
+读者 = Leser
+订阅 = abonnieren
+漫画 = Comic
+> 这篇文章的标题很有意思。 = Die Überschrift dieses Artikels ist interessant.
+
+# post | 邮政 | Post und Kontakt
+== Post
+信 = Brief
+邮票 = Briefmarke
+包裹 = Paket
+寄 = verschicken
+邮递员 = Briefträger
+快递 = Expresslieferung
+邮筒 = Briefkasten (öffentlich)
+收件人 = Empfänger
+寄件人 = Absender
+邮编 = Postleitzahl
+> 我想寄一个包裹到德国。 = Ich möchte ein Paket nach Deutschland schicken.
+== Kontakt halten
+发 = senden, schicken
+电子邮件 = E-Mail
+地址 = Adresse
+联系 = Kontakt aufnehmen; Kontakt
+回答 = antworten
+邮箱 = Postfach, E-Mail-Konto
+附件 = Anhang
+收到 = erhalten
+回信 = zurückschreiben
+> 你收到我的电子邮件了吗？ = Hast du meine E-Mail bekommen?
+
+# sprechen | 交流 | Sprechen und Denken
+== Sprechen
+说 = sprechen, sagen
+告诉 = mitteilen, erzählen
+问 = fragen
+解释 = erklären
+讨论 = diskutieren
+介绍 = vorstellen
+翻译 = übersetzen; Übersetzer
+普通话 = Hochchinesisch
+语言 = Sprache
+> 这本小说已经翻译成了德语。 = Dieser Roman wurde schon ins Deutsche übersetzt.
+> 请你介绍一下自己。 = Bitte stell dich kurz vor.
+== Denken
+想 = denken; möchten
+觉得 [juéde] = finden, meinen
+认为 [rènwéi] = der Ansicht sein
+知道 = wissen
+明白 = verstehen
+相信 = glauben, vertrauen
+记得 [jìde] = sich erinnern
+怀疑 = bezweifeln, verdächtigen
+> 我觉得你说得对。 = Ich finde, du hast recht.
+> 你还记得我吗？ = Erinnerst du dich noch an mich?
+== Meinung sagen
+意见 = Meinung; Einwand
+同意 = zustimmen
+反对 = dagegen sein
+建议 = Vorschlag; vorschlagen
+支持 = unterstützen
+拒绝 = ablehnen
+决定 = entscheiden; Entscheidung
+原因 = Grund, Ursache
+> 我同意你的意见。 = Ich stimme deiner Meinung zu.
+> 你能给我一些建议吗？ = Kannst du mir ein paar Ratschläge geben?
+== Höflich bleiben
+谢谢 = danke
+对不起 = Entschuldigung
+没关系 = macht nichts
+道歉 = sich entschuldigen
+打扰 = stören
+麻烦 = Mühe machen; lästig
+客气 = höflich, förmlich
+批评 = kritisieren
+表扬 = loben
+> 我吃饱了，谢谢。 = Ich bin satt, danke.
+> 对不起，请原谅我。 = Es tut mir leid, bitte verzeih mir.
+> 不好意思，打扰一下。 = Entschuldigung, darf ich kurz stören?
+> 你应该向她道歉。 = Du solltest dich bei ihr entschuldigen.

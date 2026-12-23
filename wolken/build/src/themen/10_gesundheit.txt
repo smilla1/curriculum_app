@@ -1,0 +1,227 @@
+## gesundheit | 身体与健康 | Körper und Gesundheit
+
+# koerper | 身体 | Körper
+== Körper
+身体 = Körper; Gesundheit
+肚子 = Bauch
+胳膊 = Arm
+腿 = Bein
+背 = Rücken
+胸 = Brust
+肩膀 = Schulter
+腰 = Taille, unterer Rücken
+膝盖 = Knie
+屁股 = Po
+肘 = Ellenbogen
+大腿 = Oberschenkel
+小腿 = Unterschenkel
+> 坐了一天，我的腰很疼。 = Nach einem Tag im Sitzen tut mir der Rücken weh.
+== Kopf
+头 = Kopf
+牙 = Zahn
+脖子 = Hals
+舌头 = Zunge
+喉咙 = Kehle, Rachen
+牙齿 = Zähne
+睫毛 = Wimpern
+脑子 = Gehirn, Verstand
+> 我喉咙疼，不想说话。 = Mir tut der Hals weh, ich möchte nicht sprechen.
+== Hand und Fuß
+手 = Hand
+脚 = Fuß
+手指 = Finger
+拇指 = Daumen
+食指 = Zeigefinger
+小指 = kleiner Finger
+指甲 = Fingernagel
+手掌 = Handfläche
+手腕 = Handgelenk
+拳头 = Faust
+脚趾 = Zeh
+脚跟 = Ferse
+脚踝 = Fußknöchel
+> 他切菜的时候切到了手指。 = Er hat sich beim Gemüseschneiden in den Finger geschnitten.
+> 我走了一天，脚很疼。 = Ich bin den ganzen Tag gelaufen, mir tun die Füße weh.
+
+# koerperinnen | 人体内部 | Im Körper
+== Muskeln
+肌肉 = Muskel
+腹肌 = Bauchmuskeln
+二头肌 = Bizeps
+抽筋 = einen Krampf haben
+肌腱 = Sehne
+力气 = Kraft
+> 游泳的时候我的腿抽筋了。 = Beim Schwimmen hatte ich einen Krampf im Bein.
+== Skelett
+骨头 = Knochen
+骨骼 = Skelett
+头骨 = Schädel
+脊椎 = Wirbelsäule
+肋骨 = Rippe
+关节 = Gelenk
+骨盆 = Becken
+> 老年人的骨头容易断。 = Alte Menschen brechen sich leicht die Knochen.
+== Innere Organe
+心脏 = Herz
+肺 = Lunge
+胃 = Magen
+肝 = Leber
+肾 = Niere
+肠子 = Darm
+大脑 = Gehirn
+膀胱 = Harnblase
+> 抽烟对肺不好。 = Rauchen ist schlecht für die Lunge.
+== Körpersysteme
+血 = Blut
+血管 = Blutgefäß
+神经 = Nerv
+呼吸 = atmen
+消化 = verdauen
+免疫系统 = Immunsystem
+血液循环 = Blutkreislauf
+细胞 = Zelle
+> 晚上吃太多不好消化。 = Abends zu viel zu essen ist schwer zu verdauen.
+
+# schwangerschaft | 怀孕与分娩 | Schwangerschaft und Geburt
+== Geschlechtsorgane
+性别 = Geschlecht
+男性 = männlich; Mann
+女性 = weiblich; Frau
+子宫 = Gebärmutter
+卵巢 = Eierstock
+阴道 = Vagina
+阴茎 = Penis
+睾丸 = Hoden
+乳房 = Brust (weiblich)
+> 请在这里填写你的性别和年龄。 = Bitte tragen Sie hier Geschlecht und Alter ein.
+== Schwangerschaft
+怀孕 = schwanger sein
+孕妇 = Schwangere
+验孕棒 = Schwangerschaftstest
+胎儿 = Fötus
+妇科医生 = Frauenarzt
+超声波 = Ultraschall
+避孕 = verhüten
+> 她怀孕五个月了。 = Sie ist im fünften Monat schwanger.
+== Geburt
+分娩 = entbinden
+生孩子 = ein Kind bekommen
+产房 = Kreißsaal
+助产士 = Hebamme
+新生儿 = Neugeborenes
+脐带 = Nabelschnur
+喂奶 = stillen
+宝宝 = Baby (Kosewort)
+> 宝宝出生的时候三公斤半。 = Das Baby wog bei der Geburt dreieinhalb Kilo.
+
+# krankheiten | 症状与疾病 | Krankheiten
+== Symptome und Krankheiten
+生病 = krank werden
+感冒 = erkältet sein, Erkältung
+发烧 = Fieber haben
+咳嗽 = husten
+疼 = wehtun
+累 = müde, erschöpft
+困 = schläfrig
+头疼 = Kopfschmerzen haben
+肚子疼 = Bauchschmerzen haben
+流鼻涕 = eine laufende Nase haben
+打喷嚏 = niesen
+恶心 [ěxin] = übel; Übelkeit
+呕吐 = sich übergeben
+拉肚子 = Durchfall haben
+头晕 = schwindelig sein
+流感 = Grippe
+传染 = anstecken
+糖尿病 = Diabetes
+高血压 = Bluthochdruck
+> 他昨天吃坏了东西，今天拉肚子。 = Er hat gestern etwas Schlechtes gegessen und hat heute Durchfall.
+> 我感冒了，一直咳嗽。 = Ich bin erkältet und huste ständig.
+== Verletzungen
+受伤 = sich verletzen
+伤口 = Wunde
+流血 = bluten
+骨折 = sich den Knochen brechen
+扭伤 = sich verstauchen
+烫伤 = sich verbrühen
+肿 = geschwollen
+摔倒 = hinfallen
+> 她摔倒了，手臂骨折了。 = Sie ist hingefallen und hat sich den Arm gebrochen.
+== Gesund bleiben
+健康 = gesund; Gesundheit
+休息 = sich ausruhen
+睡觉 [shuìjiào] = schlafen
+习惯 = Gewohnheit; sich gewöhnen an
+戒烟 = mit dem Rauchen aufhören
+体检 = Vorsorgeuntersuchung
+预防 = vorbeugen
+> 医生让他戒烟。 = Der Arzt hat ihm geraten, mit dem Rauchen aufzuhören.
+> 睡觉前别忘了关灯。 = Vergiss nicht, vor dem Schlafen das Licht auszumachen.
+> 你应该多休息，早点儿睡觉。 = Du solltest dich mehr ausruhen und früher schlafen gehen.
+
+# arzt | 看病 | Arzt und Krankenhaus
+== Arztbesuch
+医生 = Arzt
+检查 = untersuchen, prüfen
+看病 = zum Arzt gehen
+病人 = Patient
+预约 = einen Termin vereinbaren
+量体温 = Fieber messen
+听诊器 = Stethoskop
+血压 = Blutdruck
+验血 = eine Blutprobe untersuchen
+诊所 = Arztpraxis
+> 我想预约明天上午看病。 = Ich möchte einen Arzttermin für morgen Vormittag.
+> 医生给我检查了身体。 = Der Arzt hat mich untersucht.
+== Im Krankenhaus
+医院 = Krankenhaus
+护士 = Krankenpflegekraft
+打针 = eine Spritze geben oder bekommen
+住院 = im Krankenhaus liegen
+出院 = aus dem Krankenhaus entlassen werden
+手术 = Operation
+急诊室 = Notaufnahme
+病房 = Krankenzimmer
+轮椅 = Rollstuhl
+拐杖 = Krücke, Gehstock
+输液 = eine Infusion bekommen
+挂号 = sich anmelden (Krankenhaus)
+> 在中国看病要先挂号。 = In China muss man sich beim Arzt erst anmelden.
+== Apotheke
+药 = Medikament
+药片 = Tablette
+药方 = Rezept (Arzt)
+止疼药 = Schmerzmittel
+感冒药 = Erkältungsmittel
+创可贴 = Pflaster
+药膏 = Salbe
+眼药水 = Augentropfen
+抗生素 = Antibiotikum
+副作用 = Nebenwirkung
+口罩 = Mundschutz
+中药 = chinesische Medizin (Arznei)
+> 这种药有副作用吗？ = Hat dieses Medikament Nebenwirkungen?
+
+# zahnarzt | 牙科与眼镜店 | Zahnarzt und Optiker
+== Beim Zahnarzt
+牙医 = Zahnarzt
+牙疼 = Zahnschmerzen haben
+蛀牙 = Karies
+补牙 = einen Zahn füllen
+拔牙 = einen Zahn ziehen
+牙套 = Zahnspange
+牙线 = Zahnseide
+假牙 = Zahnersatz
+洗牙 = Zahnreinigung
+> 我牙疼，得去看牙医。 = Ich habe Zahnschmerzen, ich muss zum Zahnarzt.
+== Beim Augenoptiker
+视力 = Sehkraft
+近视 = kurzsichtig
+远视 = weitsichtig
+隐形眼镜 = Kontaktlinsen
+镜片 = Brillenglas
+镜框 = Brillengestell
+老花镜 = Lesebrille
+度数 = Dioptrien, Grad
+眼镜盒 = Brillenetui
+> 我近视，不戴眼镜看不清楚。 = Ich bin kurzsichtig, ohne Brille sehe ich nicht scharf.

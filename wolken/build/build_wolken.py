@@ -9,7 +9,8 @@ Aufruf: python3 build_wolken.py --schriften ORDNER [--cache ORDNER] [--ohne-audi
   --cache      Ordner für die einzelnen Sprachclips (Vorgabe: ./cache_audio)
   --ohne-audio Audio und a/ unverändert lassen, vorhandene Offsets aus index.html übernehmen
 """
-import argparse, glob, json, os, re, sys
+import argparse, asyncio, glob, hashlib, json, os, re, sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZEI = os.path.join(HERE, "..", "..", "zeichen", "build")
@@ -29,29 +30,54 @@ P.MAXL = max(map(len, P.LEX))
 Z.GLOSSE.update({k: v for k, v in zeilen("zeichen_de.tsv")})
 
 
+def zusammen(wort):
+    """Pinyin für Wörter, die in keiner Liste stehen: bis drei Zeichen zusammengeschrieben (菜刀 càidāo)."""
+    if wort in P.LEX or len(wort) > 3: return
+    o = ""
+    for silbe in P.pinyin(wort).split():
+        o += ("'" if o and P._plain(silbe)[0] in "aeo" else "") + silbe
+    P.LEX[wort] = o
+
+
 def lade():
-    """Format: „# id | 中文 | Deutsch“, „== Gruppe“, „词 [pinyin] = Deutsch“, „> Satz = Übersetzung“."""
-    themen = []
+    """Format: „## id | 中文 | Deutsch“ = Bereich, „# id | 中文 | Deutsch“ = Wolke, „== Gruppe“,
+    „词 [pinyin] = Deutsch“, „> Satz = Übersetzung“. Ergebnis: Bereiche mit ihren Wolken (themen)."""
+    bereiche, wo = [], {}
     for f in sorted(glob.glob(os.path.join(SRC, "themen", "*.txt"))):
-        t = None
         for nr, z in enumerate(open(f, encoding="utf-8"), 1):
             z = z.strip()
             if not z: continue
-            if z.startswith("# "):
-                i, zh, de = [x.strip() for x in z[2:].split("|")]
-                t = {"id": "w-" + i, "zh": zh, "de": de, "gruppen": []}
-            elif z.startswith("== "): t["gruppen"].append({"t": z[3:], "w": [], "b": []})
-            elif " = " not in z: sys.exit(f"{f}:{nr}: „ = “ fehlt: {z}")
-            else:
-                hz, de = z.split(" = ", 1)
-                if hz.startswith(">"): t["gruppen"][-1]["b"].append((hz[1:].strip(), de)); continue
-                m = re.fullmatch(r"(\S+)(?:\s+\[(.+)\])?", hz)
-                t["gruppen"][-1]["w"].append((m[1], m[2] or P.pinyin(m[1]), de))
-        woerter = [w[0] for g in t["gruppen"] for w in g["w"]]
-        doppelt = {w for w in woerter if woerter.count(w) > 1}
-        if doppelt: sys.exit(f"{f}: doppelte Wörter {doppelt}")
-        themen.append(t)
-    return themen
+            if z.startswith("#"):
+                i, zh, de = [x.strip() for x in z.lstrip("#").split("|")]
+                if z.startswith("## "): bereiche.append({"id": "b-" + i, "zh": zh, "de": de, "themen": []})
+                else: bereiche[-1]["themen"].append({"id": "t-" + i, "zh": zh, "de": de, "gruppen": []})
+                continue
+            t = bereiche[-1]["themen"][-1]
+            if z.startswith("== "): t["gruppen"].append({"t": z[3:], "w": [], "b": []}); continue
+            if " = " not in z: sys.exit(f"{f}:{nr}: „ = “ fehlt: {z}")
+            hz, de = z.split(" = ", 1)
+            if hz.startswith(">"): t["gruppen"][-1]["b"].append((hz[1:].strip(), de)); continue
+            m = re.fullmatch(r"(\S+)(?:\s+\[(.+)\])?", hz)
+            if m[1] in wo: sys.exit(f"{f}:{nr}: {m[1]} steht schon in „{wo[m[1]]}“")
+            wo[m[1]] = t["de"]
+            if not m[2]: zusammen(m[1])
+            t["gruppen"][-1]["w"].append((m[1], m[2] or P.pinyin(m[1]), de))
+    P.MAXL = max(map(len, P.LEX))
+    zu_viele = [t["de"] for b in bereiche for t in b["themen"] if len(t["gruppen"]) > 5]
+    if zu_viele: sys.exit(f"Mehr als 5 Untergruppen (nur 5 Farben): {zu_viele}")
+    return bereiche
+
+
+def sprites():
+    """Wie Z.sprites, aber Clips parallel dekodiert; räumt MP3s entfallener Wolken weg."""
+    os.makedirs(Z.CACHE, exist_ok=True)
+    pfade = sorted({Z.cache_pfad(x) for L in CLIPS.pro.values() for x in L})
+    asyncio.run(Z.tts_alle(sorted({x for L in CLIPS.pro.values() for x in L})))
+    with ThreadPoolExecutor() as pool: roh = dict(zip(pfade, pool.map(Z.pcm, pfade)))
+    Z.pcm = roh.__getitem__
+    for f in glob.glob(os.path.join(ZIEL, "a", "*.mp3")):
+        if os.path.basename(f)[:-4] not in CLIPS.pro: os.remove(f)
+    return Z.sprites()
 
 
 def groesse(wort):
@@ -82,10 +108,11 @@ def beispiele(themen):
     return o
 
 
-def thema_html(t, vor, nach, bsp={}):
+def thema_html(t, vor, nach, bereich, bsp={}):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
-    o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" hidden>',
-         f'<div class="tkopf"><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
+    heben = 4 - max(groesse(w[0]) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
+    o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
+         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}">← <span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
          f'<p>{E(t["de"])} · {n} Wörter</p></div>',
          '<div class="sicht" role="group" aria-label="Ansicht"><button data-sicht="wolke">Wolke</button><button data-sicht="liste">Liste</button></div>',
          '<div class="chips" role="group" aria-label="Gruppe hervorheben">']
@@ -99,7 +126,7 @@ def thema_html(t, vor, nach, bsp={}):
             zl = Z.zerlegung(hz, py, "")
             vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="Zeichen von {E(hz)} erklären">{E(hz)}</button>'
                   if zl else f'<span class="vz zh">{E(hz)}</span>')
-            o.append(f'<li data-a="{ref}" data-d="{CLIPS.ref(ti + "-de", Z.DE + Z.de_sprech(de))}" data-s="{groesse(hz)}"'
+            o.append(f'<li data-a="{ref}" data-d="{CLIPS.ref(ti + "-de", Z.DE + Z.de_sprech(de))}" data-s="{groesse(hz) + heben}"'
                      + (f' data-b="{CLIPS.ref(*bsp[ti, hz])}"' if (ti, hz) in bsp else "") + f'>{vz}'
                      f'<span class="vm"><span class="py">{Z.py_bunt(py)}</span><span class="aus">{E(P.aussprache(py))}</span></span>'
                      f'<span class="vd">{E(de)}</span>{Z.hsk_badge(hz)}'
@@ -112,7 +139,7 @@ def thema_html(t, vor, nach, bsp={}):
     o.append(f'</div><a class="ueben" href="#trainer" data-ueben="{ti}"><b>Vokabeln trainieren</b><span>{n} Wörter</span></a>')
     nb = lambda x, text: f'<a class="nb" href="#{x["id"]}">{text}</a>' if x else "<span></span>"
     o.append('<nav class="zeichennav">' + nb(vor, f'← <span class="zh">{E(vor["zh"])}</span>' if vor else "")
-             + '<a class="nb mitte" href="#start">Übersicht</a>'
+             + f'<a class="nb mitte" href="#{bereich["id"]}">{E(bereich["de"])}</a>'
              + nb(nach, f'<span class="zh">{E(nach["zh"])}</span> →' if nach else "") + "</nav></section>")
     return "".join(o)
 
@@ -123,24 +150,34 @@ def main():
     ap.add_argument("--ohne-audio", action="store_true")
     a = ap.parse_args()
     Z.DIST, Z.CACHE, Z.FONTS = ZIEL, a.cache, a.schriften
-    themen = lade()
+    bereiche = lade()
+    themen = [t for b in bereiche for t in b["themen"]]
+    zu = {t["id"]: b for b in bereiche for t in b["themen"]}
     bsp = beispiele(themen)
-    inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, bsp)
+    inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp)
                      for i, t in enumerate(themen))
-    kacheln = "".join(f'<a class="tk" href="#{t["id"]}"><span class="mini" aria-hidden="true"></span><span class="tkt"><b class="zh">{E(t["zh"])}</b>'
-                      f'<span>{E(t["de"])}</span></span><span class="tkb"><i></i></span><small></small></a>' for t in themen)
+    kachel = lambda x, unter="": (f'<a class="tk" href="#{x["id"]}"><span class="mini" aria-hidden="true"></span><span class="tkt"><b class="zh">{E(x["zh"])}</b>'
+                                  f'<span>{E(x["de"])}</span>{unter}</span><span class="tkb"><i></i></span><small></small></a>')
+    kacheln = "".join(kachel(b, f'<em>{len(b["themen"])} Wolken</em>') for b in bereiche)
+    bereich_html = "".join(
+        f'<section class="view bk" id="v-{b["id"]}" data-titel="{E(b["de"])}" data-z="{E(b["zh"])}" data-de="{E(b["de"])}" hidden>'
+        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span> <span class="pyi">{E(P.pinyin(b["zh"]))}</span></h1><p>{E(b["de"])}</p></div>'
+        f'<nav class="tks">{"".join(kachel(t) for t in b["themen"])}</nav>'
+        f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>Ganzen Bereich üben</b><span></span></a></section>' for b in bereiche)
     print(f"Beispielsatz für {len(bsp)} von {sum(len(g['w']) for t in themen for g in t['gruppen'])} Wörtern")
     if P.FEHLEND: print("PINYIN-FALLBACK (prüfen, ggf. in src/pinyin.txt):", " ".join(sorted(P.FEHLEND)))
-    fehlt = {c for t in themen for g in t["gruppen"] for w in g["w"] if len(w[0]) > 1 for c in w[0]} - set(Z.GLOSSE)
+    fehlt = {c for t in themen for g in t["gruppen"] for w in g["w"] if len(w[0]) > 1 for c in w[0] if Z.HZ.match(c)} - set(Z.GLOSSE)
     if fehlt: print("OHNE KURZBEDEUTUNG (src/zeichen_de.tsv):", "".join(sorted(fehlt)))
+    v = hashlib.md5("".join(open(os.path.join(p, f), encoding="utf-8").read() for p, f in
+                            ((WEB, "app.js"), (WEB, "wolken.css"), (os.path.join(ZEI, "web"), "app.css"))).encode()).hexdigest()[:8]
     index = os.path.join(ZIEL, "index.html")
     if a.ohne_audio:
         m = os.path.exists(index) and re.search(r"window\.AUDIO = (.*?);</script>", open(index, encoding="utf-8").read())
         offs = m[1] if m else "{}"
-    else: offs = json.dumps(Z.sprites(), separators=(",", ":"))
+    else: offs = json.dumps(sprites(), separators=(",", ":"))
     woerter = {w[0] for t in themen for g in t["gruppen"] for w in g["w"]}
     h = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
-    for k, v in {"KACHELN": kacheln, "INHALT": inhalt, "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)), "AUDIO": offs}.items():
+    for k, v in {"KACHELN": kacheln, "INHALT": bereich_html + inhalt, "BEREICHE": str(len(bereiche)), "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)), "AUDIO": offs, "V": v}.items():
         h = h.replace("{{" + k + "}}", v)
     open(index, "w", encoding="utf-8").write(h)
     css = open(os.path.join(ZEI, "web", "app.css"), encoding="utf-8").read() + open(os.path.join(WEB, "wolken.css"), encoding="utf-8").read()
@@ -148,7 +185,7 @@ def main():
     js = open(os.path.join(WEB, "app.js"), encoding="utf-8").read()
     open(os.path.join(ZIEL, "app.js"), "w", encoding="utf-8").write(js)
     Z.fonts(h + js)
-    print(f"fertig: {len(themen)} Themen, {len(woerter)} Wörter, {sum(len(v) for v in CLIPS.pro.values())} Clips -> {ZIEL}")
+    print(f"fertig: {len(bereiche)} Bereiche, {len(themen)} Wolken, {len(woerter)} Wörter, {sum(len(v) for v in CLIPS.pro.values())} Clips -> {ZIEL}")
 
 
 if __name__ == "__main__":

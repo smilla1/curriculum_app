@@ -1,0 +1,181 @@
+## zahlen | 数字与度量 | Zahlen und Maße
+
+# zahl | 数字 | Zahlen
+== Kardinalzahlen
+数字 = Zahl, Ziffer
+百 = hundert
+千 = tausend
+万 = zehntausend
+亿 = hundert Millionen
+零 = null
+一 [yī] = eins
+二 = zwei
+两 = zwei (vor Zählwort)
+三 = drei
+四 = vier
+五 = fünf
+六 = sechs
+七 = sieben
+八 = acht
+九 = neun
+十 = zehn
+> 一百二十三加七是一百三十。 = Hundertdreiundzwanzig plus sieben ist hundertdreißig.
+> 这种药一天吃三次。 = Dieses Medikament nimmt man dreimal am Tag.
+> 这本书三十五块钱。 = Dieses Buch kostet 35 Yuan.
+== Ordinalzahlen
+第一 = erster
+第二 = zweiter
+第三 = dritter
+最后 = letzter; zuletzt
+顺序 = Reihenfolge
+其次 = zweitens, danach
+> 这是我第一次来中国。 = Das ist mein erstes Mal in China.
+== Bruchzahlen
+一半 = Hälfte
+百分之 = Prozent (vor der Zahl)
+三分之一 = ein Drittel
+四分之一 = ein Viertel
+半 = halb
+小数 = Dezimalzahl
+点 [diǎn] = Komma (bei Zahlen); Uhr
+> 三分之一的学生是外国人。 = Ein Drittel der Studenten sind Ausländer.
+> 百分之八十的学生通过了考试。 = 80 Prozent der Schüler haben die Prüfung bestanden.
+== Weitere Zahlwörter
+大约 = ungefähr
+双 = Paar
+倍 = -mal, -fach
+几 = wie viele; ein paar
+单数 = ungerade Zahl
+加 = plus, addieren
+减 = minus, abziehen
+乘 = mal, multiplizieren
+除以 = geteilt durch
+等于 = ist gleich
+> 五乘六等于三十。 = Fünf mal sechs ist dreißig.
+
+# uhrzeit | 时间 | Uhrzeit und Tag
+== Uhrzeit
+时间 = Zeit
+小时 = Stunde
+分钟 = Minute
+点钟 = Uhr (Zeitangabe)
+秒 = Sekunde
+一刻 = Viertelstunde
+差 [chà] = fehlen; vor (Uhrzeit)
+> 现在差五分八点。 = Es ist fünf vor acht.
+> 我等了你半个小时。 = Ich habe eine halbe Stunde auf dich gewartet.
+== Tag und Nacht
+早上 = früher Morgen
+上午 = Vormittag
+中午 = Mittag
+下午 = Nachmittag
+晚上 = Abend
+半夜 = Mitternacht, mitten in der Nacht
+白天 = tagsüber
+夜里 = nachts
+日出 = Sonnenaufgang
+日落 = Sonnenuntergang
+傍晚 = früher Abend
+> 他白天睡觉，夜里工作。 = Er schläft am Tag und arbeitet nachts.
+> 我们下午三点见，怎么样？ = Treffen wir uns um drei Uhr nachmittags, einverstanden?
+== Früher und später
+以前 = früher, vorher
+以后 = später, nachdem
+现在 = jetzt
+刚才 = gerade eben
+最近 = in letzter Zeit
+将来 [jiānglái] = Zukunft; künftig
+过去 [guòqù] = Vergangenheit
+后来 = danach, später (Vergangenheit)
+马上 = sofort
+> 我以前住在柏林，现在住在汉堡。 = Früher habe ich in Berlin gewohnt, jetzt in Hamburg.
+> 请等一下，我马上就来。 = Warte kurz, ich komme sofort.
+== Wie oft, wie schnell?
+经常 = häufig
+总是 = immer
+有时候 = manchmal
+从来 = seit jeher; (verneint) nie
+已经 = schon, bereits
+准时 = pünktlich
+提前 = vorzeitig, im Voraus
+推迟 = verschieben
+> 他总是很准时，从来不迟到。 = Er ist immer pünktlich und kommt nie zu spät.
+
+# kalender | 日历 | Kalender
+== Tage und Wochen
+今天 = heute
+明天 = morgen
+昨天 = gestern
+后天 = übermorgen
+前天 = vorgestern
+星期 = Woche
+星期一 = Montag
+星期二 = Dienstag
+星期三 = Mittwoch
+星期四 = Donnerstag
+星期五 = Freitag
+星期六 = Samstag
+星期天 = Sonntag
+每天 = jeden Tag
+> 我每个星期三学中文。 = Ich lerne jeden Mittwoch Chinesisch.
+> 昨天是星期一，今天是星期二。 = Gestern war Montag, heute ist Dienstag.
+== Monate und Datum
+月 = Monat
+年 = Jahr
+日期 = Datum
+世纪 = Jahrhundert
+一月 = Januar
+二月 = Februar
+三月 = März
+四月 = April
+五月 = Mai
+六月 = Juni
+七月 = Juli
+八月 = August
+九月 = September
+十月 = Oktober
+十一月 = November
+十二月 = Dezember
+今年 = dieses Jahr
+明年 = nächstes Jahr
+去年 = letztes Jahr
+> 我的生日是十月三号。 = Ich habe am dritten Oktober Geburtstag.
+> 我去年去过上海。 = Letztes Jahr war ich in Shanghai.
+> 他们的女儿今年五岁了。 = Ihre Tochter ist dieses Jahr fünf geworden.
+> 他们打算明年结婚。 = Sie haben vor, nächstes Jahr zu heiraten.
+> 请在这儿写上日期。 = Bitte schreiben Sie hier das Datum hin.
+
+# masse | 度量 | Maße und Gewicht
+== Maße
+米 = Meter
+厘米 = Zentimeter
+公里 = Kilometer
+平方米 = Quadratmeter
+升 = Liter
+长度 = Länge
+宽度 = Breite
+高度 = Höhe
+深 = tief
+厚 = dick (Gegenstand)
+面积 = Fläche
+距离 = Entfernung
+> 我的房间有二十平方米。 = Mein Zimmer hat zwanzig Quadratmeter.
+== Gewicht
+重量 = Gewicht
+重 = schwer
+轻 = leicht
+公斤 = Kilogramm
+克 = Gramm
+斤 = halbes Kilo (500 g)
+吨 = Tonne
+秤 = Waage
+> 我要买两斤苹果。 = Ich möchte ein Kilo Äpfel kaufen.
+== Mehr oder weniger
+多 = viel
+少 [shǎo] = wenig
+增加 = zunehmen, erhöhen
+减少 [jiǎnshǎo] = abnehmen, verringern
+够 = ausreichen, genug
+超过 [chāoguò] = übersteigen
+至少 [zhìshǎo] = mindestens
+> 从这儿到机场至少要一个小时。 = Von hier zum Flughafen braucht man mindestens eine Stunde.

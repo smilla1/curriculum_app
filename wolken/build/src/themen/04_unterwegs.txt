@@ -1,0 +1,236 @@
+## unterwegs | 出行 | Unterwegs
+
+# strasse | 道路与交通 | Straße und Verkehr
+== Auf der Straße
+路 = Weg, Straße
+堵车 = im Stau stehen
+开车 = Auto fahren
+迷路 = sich verlaufen
+街道 = Straße
+桥 = Brücke
+交通 = Verkehr
+高速公路 = Autobahn
+十字路口 = Kreuzung
+红绿灯 = Ampel
+人行道 = Gehweg
+斑马线 = Zebrastreifen
+隧道 = Tunnel
+过马路 = die Straße überqueren
+行人 = Fußgänger
+停车场 = Parkplatz
+> 过马路的时候要看红绿灯。 = Beim Überqueren der Straße muss man auf die Ampel achten.
+> 路上堵车，我可能会迟到。 = Es ist Stau, ich komme vielleicht zu spät.
+== Verkehrsschilder
+标志 = Schild, Zeichen
+禁止停车 = Parken verboten
+单行道 = Einbahnstraße
+限速 = Tempolimit
+出口 = Ausgang, Ausfahrt
+入口 = Eingang, Einfahrt
+停 = anhalten, stoppen
+施工 = Bauarbeiten
+小心 = vorsichtig, Achtung
+> 这里禁止停车。 = Hier ist Parken verboten.
+== Orientierung
+附近 = in der Nähe
+旁边 = neben, daneben
+对面 = gegenüber
+中间 = in der Mitte, zwischen
+前面 = vorne, vor
+后面 = hinten, hinter
+里面 = drinnen, in
+外面 = draußen
+远 = weit
+近 = nah
+左边 = links
+右边 = rechts
+一直 = geradeaus; ständig
+拐弯 = abbiegen
+> 到了路口往左拐弯。 = An der Kreuzung links abbiegen.
+> 一直往前走，银行就在左边。 = Geh immer geradeaus, die Bank ist dann links.
+> 请问，附近有药店吗？ = Entschuldigung, gibt es hier in der Nähe eine Apotheke?
+> 银行在邮局对面。 = Die Bank ist gegenüber der Post.
+> 我一直想养一只猫。 = Ich wollte schon immer eine Katze halten.
+== Himmelsrichtungen
+东 = Osten
+南 = Süden
+西 = Westen
+北 = Norden
+方向 = Richtung
+地图 = Landkarte, Stadtplan
+指南针 = Kompass
+> 你走错方向了，应该往北走。 = Du läufst in die falsche Richtung, du musst nach Norden.
+
+# auto | 汽车 | Auto
+== Autotypen
+汽车 = Auto
+电动车 = Elektroauto, E-Roller
+越野车 = Geländewagen
+跑车 = Sportwagen
+面包车 = Kleinbus
+敞篷车 = Cabrio
+二手车 = Gebrauchtwagen
+> 他买了一辆二手车。 = Er hat ein gebrauchtes Auto gekauft.
+== Außenansicht
+车门 = Autotür
+车窗 = Autofenster
+车灯 = Scheinwerfer
+轮胎 = Reifen
+车牌 = Nummernschild
+后备箱 = Kofferraum
+雨刷 = Scheibenwischer
+发动机 = Motor
+后视镜 = Rückspiegel
+> 行李放在后备箱里吧。 = Leg das Gepäck in den Kofferraum.
+== Innenausstattung
+方向盘 = Lenkrad
+安全带 = Sicherheitsgurt
+刹车 = Bremse; bremsen
+油门 = Gaspedal
+喇叭 = Hupe
+座位 = Sitz, Platz
+导航 = Navigationssystem
+儿童座椅 = Kindersitz
+> 上车以后请系好安全带。 = Bitte nach dem Einsteigen anschnallen.
+== Tankstelle
+加油站 = Tankstelle
+加油 = tanken; Nur zu!
+汽油 = Benzin
+柴油 = Diesel
+充电 = aufladen
+充电桩 = Ladesäule
+洗车 = das Auto waschen
+打气 = aufpumpen
+> 车快没油了，前面有加油站吗？ = Der Tank ist fast leer, kommt da vorne eine Tankstelle?
+
+# fahrzeuge | 更多车辆 | Bus, Rad und mehr
+== Bus und Taxi
+公共汽车 = Bus
+出租车 = Taxi
+司机 = Fahrer
+公交车站 = Bushaltestelle
+上车 = einsteigen
+下车 = aussteigen
+换车 = umsteigen
+乘客 = Fahrgast
+打车 = ein Taxi nehmen
+车费 = Fahrgeld
+> 我们在下一站下车。 = Wir steigen an der nächsten Haltestelle aus.
+== Motorrad
+摩托车 = Motorrad
+头盔 = Helm
+踏板车 = Motorroller
+皮衣 = Lederjacke
+> 骑摩托车必须戴头盔。 = Beim Motorradfahren muss man einen Helm tragen.
+== Fahrrad
+自行车 = Fahrrad
+骑车 = Rad fahren
+车把 = Lenker
+车座 = Sattel
+踏板 = Pedal
+车铃 = Fahrradklingel
+车锁 = Fahrradschloss
+车筐 = Fahrradkorb
+自行车道 = Radweg
+> 我的自行车没气了。 = Mein Fahrrad hat keine Luft mehr in den Reifen.
+> 我每天骑自行车上班。 = Ich fahre jeden Tag mit dem Rad zur Arbeit.
+== Lkw und weitere Fahrzeuge
+卡车 = Lastwagen
+拖拉机 = Traktor
+救护车 = Krankenwagen
+消防车 = Feuerwehrauto
+警车 = Polizeiauto
+垃圾车 = Müllwagen
+挖掘机 = Bagger
+房车 = Wohnmobil
+三轮车 = Dreirad
+> 救护车马上就到。 = Der Krankenwagen ist gleich da.
+
+# zug | 火车 | Zug
+== Zug und U-Bahn
+火车 = Zug
+高铁 = Hochgeschwindigkeitszug
+地铁 = U-Bahn
+车厢 = Waggon
+卧铺 = Schlafwagenplatz
+硬座 = Sitzplatz 2. Klasse
+餐车 = Speisewagen
+列车员 = Zugbegleiter
+有轨电车 = Straßenbahn
+> 我买了一张去西安的卧铺票。 = Ich habe ein Schlafwagenticket nach Xi'an gekauft.
+> 坐高铁去上海要四个小时。 = Mit dem Schnellzug dauert es vier Stunden nach Shanghai.
+== Am Bahnhof
+火车站 = Bahnhof
+票 = Ticket
+站台 = Bahnsteig
+售票处 = Fahrkartenschalter
+候车室 = Wartesaal
+时刻表 = Fahrplan
+单程票 = einfache Fahrkarte
+往返票 = Hin- und Rückfahrkarte
+晚点 = Verspätung haben
+检票 = Fahrkarten kontrollieren
+> 火车晚点二十分钟。 = Der Zug hat zwanzig Minuten Verspätung.
+
+# flugzeug | 飞机 | Flugzeug
+== Flugzeug
+飞机 = Flugzeug
+起飞 = abheben, starten
+到达 = ankommen
+出发 = aufbrechen, abfahren
+降落 = landen
+机翼 = Tragfläche
+飞行员 = Pilot
+直升机 = Hubschrauber
+航空公司 = Fluggesellschaft
+航班 = Flug
+> 飞机已经降落了。 = Das Flugzeug ist schon gelandet.
+> 飞机几点起飞？ = Um wie viel Uhr startet das Flugzeug?
+== Im Flugzeug
+靠窗 = am Fenster
+靠过道 = am Gang
+空姐 = Stewardess
+飞机餐 = Bordessen
+救生衣 = Schwimmweste
+时差 = Zeitverschiebung
+晕机 = flugkrank sein
+> 我想要一个靠窗的座位。 = Ich hätte gern einen Fensterplatz.
+== Am Flughafen
+机场 = Flughafen
+护照 = Reisepass
+签证 = Visum
+行李箱 = Koffer
+迟到 = zu spät kommen
+登机牌 = Bordkarte
+登机口 = Gate
+登机 = an Bord gehen
+行李 = Gepäck
+安检 = Sicherheitskontrolle
+海关 = Zoll
+转机 = umsteigen (Flug)
+免税店 = Duty-free-Shop
+> 请出示您的护照和登机牌。 = Bitte zeigen Sie Ihren Pass und Ihre Bordkarte.
+> 别忘了带护照和签证。 = Vergiss nicht, Pass und Visum mitzunehmen.
+> 会议推迟到明天上午了。 = Die Besprechung wurde auf morgen Vormittag verschoben.
+
+# schiff | 轮船 | Schiff
+== Schiff
+船 = Schiff, Boot
+轮船 = Dampfer, großes Schiff
+渡轮 = Fähre
+游艇 = Jacht
+船长 = Kapitän
+水手 = Matrose
+船舱 = Kabine
+甲板 = Deck
+晕船 = seekrank sein
+> 我一坐船就晕船。 = Sobald ich auf einem Schiff bin, werde ich seekrank.
+== Hafen
+港口 = Hafen
+码头 = Kai, Anleger
+灯塔 = Leuchtturm
+集装箱 = Container
+货物 = Fracht, Ware
+起重机 = Kran
+锚 = Anker
+> 港口里停着很多大船。 = Im Hafen liegen viele große Schiffe.

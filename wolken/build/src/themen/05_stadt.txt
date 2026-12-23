@@ -1,0 +1,190 @@
+## stadt | 在城市 | In der Stadt
+
+# innenstadt | 市中心 | Innenstadt
+== Gebäude
+图书馆 = Bibliothek
+邮局 = Postamt
+药店 = Apotheke
+电影院 = Kino
+博物馆 = Museum
+体育馆 = Sporthalle
+警察局 = Polizeiwache
+学校 = Schule
+大楼 = Hochhaus, großes Gebäude
+市政府 = Stadtverwaltung
+教堂 = Kirche
+法院 = Gericht
+大使馆 = Botschaft
+幼儿园 = Kindergarten
+购物中心 = Einkaufszentrum
+> 大使馆在市中心。 = Die Botschaft ist im Stadtzentrum.
+> 图书馆旁边有一个很大的公园。 = Neben der Bibliothek gibt es einen großen Park.
+> 我家离学校很近。 = Meine Wohnung ist nah an der Schule.
+> 参观这个博物馆是免费的。 = Der Besuch dieses Museums ist kostenlos.
+== Im Straßenbild
+广场 = Platz
+路灯 = Straßenlaterne
+喷泉 = Springbrunnen
+雕像 = Statue
+广告牌 = Werbetafel
+公共厕所 = öffentliche Toilette
+小巷 = Gasse
+> 广场中间有一个喷泉。 = In der Mitte des Platzes ist ein Springbrunnen.
+> 晚上广场上很热闹。 = Abends ist auf dem Platz viel los.
+== Leben in der Stadt
+城市 = Stadt
+公园 = Park
+郊区 = Vorort, Stadtrand
+农村 = Land, ländliche Gegend
+热闹 = lebhaft, belebt
+安静 = ruhig, still
+方便 = praktisch, bequem
+居民 = Bewohner
+市民 = Bürger einer Stadt
+噪音 = Lärm
+拥挤 = überfüllt
+> 上下班的时候地铁很拥挤。 = Im Berufsverkehr ist die U-Bahn sehr voll.
+> 住在城市很方便，可是不安静。 = In der Stadt zu wohnen ist praktisch, aber nicht ruhig.
+> 这个城市大约有三百万人。 = Diese Stadt hat ungefähr drei Millionen Einwohner.
+
+# hotel | 宾馆 | Hotel
+== Empfang
+宾馆 = Hotel
+前台 = Rezeption
+入住 = einchecken
+退房 = auschecken
+单人间 = Einzelzimmer
+双人间 = Doppelzimmer
+房卡 = Zimmerkarte
+大堂 = Lobby
+> 明天几点以前要退房？ = Bis wann muss man morgen auschecken?
+== Im Zimmer
+保险箱 = Safe
+叫醒服务 = Weckdienst
+客房服务 = Zimmerservice
+房间号 = Zimmernummer
+请勿打扰 = Bitte nicht stören
+> 你的房间号是多少？ = Wie ist deine Zimmernummer?
+
+# bank | 银行与货币 | Bank und Geld
+== Bank
+银行 [yínháng] = Bank
+信用卡 = Kreditkarte
+取款机 = Geldautomat
+取钱 = Geld abheben
+存钱 = Geld einzahlen, sparen
+账户 = Konto
+转账 = überweisen
+利息 = Zinsen
+贷款 = Kredit
+银行卡 = Bankkarte
+> 我要去银行取钱。 = Ich muss zur Bank Geld abheben.
+> 我没带现金，可以用信用卡吗？ = Ich habe kein Bargeld dabei, kann ich mit Karte zahlen?
+== Geld und Währung
+钱 = Geld
+元 = Yuan (geschrieben)
+块 = Yuan (gesprochen); Stück
+角 [jiǎo] = Zehntel-Yuan (geschrieben)
+现金 = Bargeld
+零钱 = Kleingeld
+人民币 = Renminbi, chinesische Währung
+硬币 = Münze
+纸币 = Geldschein
+欧元 = Euro
+美元 = US-Dollar
+汇率 = Wechselkurs
+换钱 = Geld wechseln
+> 今天欧元的汇率是多少？ = Wie steht heute der Eurokurs?
+> 你的钱够不够？ = Reicht dein Geld?
+== Bezahlen und sparen
+付款 = bezahlen
+借 = leihen
+还 [huán] = zurückgeben
+换 = wechseln, tauschen
+赚 = verdienen
+存 = einzahlen, sparen
+节约 = sparsam sein
+免费 = kostenlos
+收入 = Einkommen
+花钱 = Geld ausgeben
+发票 = Quittung, Rechnung
+退钱 = Geld zurückgeben
+扫码 = einen QR-Code scannen
+> 在中国，很多人扫码付款。 = In China zahlen viele per QR-Code.
+> 这个软件可以免费下载。 = Diese App kann man kostenlos herunterladen.
+> 他把借的钱都还了。 = Er hat das geliehene Geld komplett zurückgegeben.
+
+# einkaufen | 购物 | Einkaufen
+== Läden und Geschäfte
+商店 = Geschäft, Laden
+逛街 = bummeln gehen
+市场 = Markt
+书店 = Buchhandlung
+服装店 = Modegeschäft
+鞋店 = Schuhgeschäft
+花店 = Blumenladen
+理发店 = Friseursalon
+水果店 = Obstladen
+眼镜店 = Optiker
+百货商店 = Kaufhaus
+网店 = Onlineshop
+> 花店几点关门？ = Um wie viel Uhr schließt der Blumenladen?
+== Supermarkt
+超市 = Supermarkt
+购物车 = Einkaufswagen
+购物袋 = Einkaufstüte
+收银台 = Kasse
+货架 = Regal (im Laden)
+排队 = Schlange stehen
+冷冻食品 = Tiefkühlkost
+保质期 = Haltbarkeitsdatum
+> 收银台前面排队的人很多。 = Vor der Kasse stehen viele Leute an.
+== Kiosk
+小卖部 = Kiosk
+香烟 = Zigaretten
+打火机 = Feuerzeug
+彩票 = Lotterielos
+口香糖 = Kaugummi
+明信片 = Postkarte
+> 你可以在小卖部买明信片。 = Postkarten kannst du am Kiosk kaufen.
+== Kaufen und handeln
+买 = kaufen
+卖 = verkaufen
+价格 = Preis
+便宜 [piányi] = billig
+贵 = teuer
+打折 = Rabatt geben
+质量 = Qualität
+顾客 = Kunde
+讲价 = feilschen
+退货 = umtauschen, zurückgeben
+特价 = Sonderangebot
+收据 = Kassenbon
+> 在市场上可以讲价。 = Auf dem Markt kann man handeln.
+> 能不能便宜一点儿？ = Geht es etwas günstiger?
+
+# sehenswertes | 景观与建筑 | Sehenswertes
+== Sehenswürdigkeiten
+景点 = Sehenswürdigkeit
+长城 = Große Mauer
+故宫 = Verbotene Stadt
+兵马俑 = Terrakotta-Armee
+天安门 = Tor des Himmlischen Friedens
+寺庙 = Tempel
+宫殿 = Palast
+城堡 = Burg, Schloss
+游客 = Tourist
+门票 = Eintrittskarte
+> 不到长城非好汉。 = Wer nicht auf der Großen Mauer war, ist kein echter Kerl.
+== Architektur
+建筑 = Gebäude, Architektur
+建筑师 = Architekt
+塔 = Turm, Pagode
+柱子 = Säule
+拱门 = Bogen (Tor)
+圆顶 = Kuppel
+四合院 = Pekinger Hofhaus
+摩天大楼 = Wolkenkratzer
+现代 = modern
+古老 = alt, uralt
+> 北京还有一些古老的四合院。 = In Peking gibt es noch einige alte Hofhäuser.
