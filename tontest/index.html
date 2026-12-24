@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15120f">
+<meta name="robots" content="noindex">
+<title>Tontest</title>
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header><h1>Tontest</h1><span id="stand"></span></header>
+<main>
+  <section id="start">
+    <p>Du sprichst einzelne Silben nach. Die Seite zeigt, welchen Ton sie gehört hat, und vergleicht deine Tonkurve mit der einer Muttersprachlerin.</p>
+    <p>Zuerst misst sie mit 8 Silben deine Stimmlage ein. Sprich dabei in deiner normalen Tonlage und an einem ruhigen Ort.</p>
+    <p class="klein">Deine Aufnahmen bleiben auf dem Gerät. Beim ersten Mal fragt Safari nach dem Mikrofon.</p>
+    <button class="haupt" id="los">Einmessen starten</button>
+    <button class="neben" id="direkt" hidden>Mit gespeicherter Stimmlage üben</button>
+  </section>
+  <section id="test" hidden>
+    <div class="karte">
+      <div id="zh" lang="zh-CN"></div><div id="py"></div><div id="de"></div>
+    </div>
+    <p id="meld" aria-live="polite"></p>
+    <div id="erg" hidden>
+      <svg id="kurve" viewBox="0 0 320 170" role="img" aria-label="Tonkurven im Vergleich"></svg>
+      <p class="leg"><span class="l-ich">du</span><span class="l-sie">Muttersprachlerin</span></p>
+      <div id="proz"></div>
+      <button class="neben" id="eigen">Eigene Aufnahme anhören</button>
+    </div>
+  </section>
+  <section id="bilanz" hidden>
+    <h2>Bisherige Ergebnisse</h2>
+    <div class="tabelle"><table id="tab"></table></div>
+    <button class="neben" id="kopie">Ergebnisse kopieren</button>
+    <button class="neben" id="neu">Neu einmessen</button>
+    <button class="neben" id="leer">Ergebnisse löschen</button>
+    <textarea id="text" readonly hidden aria-label="Ergebnisse als Text"></textarea>
+  </section>
+  <p class="klein quelle">Stimme: Yue Tan (Shtooka, <a href="https://github.com/hugolpz/audio-cmn">audio-cmn</a>), CC BY-SA.</p>
+</main>
+<nav id="tasten" hidden>
+  <button id="hoeren">Anhören</button><button id="mik">Nachsprechen</button><button id="weiter">Weiter</button>
+</nav>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

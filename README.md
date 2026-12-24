@@ -20,3 +20,4 @@ Die App-Dateien liegen im Hauptverzeichnis (GitHub Pages: Branch `main`, Ordner 
 
 - `zeichen/`: Zeichen & Wortfamilien
 - `wolken/`: Wortwolken, 13 Bereiche mit 73 Wolken und 2253 Wörtern, Audio und eigenem Vokabeltrainer (Build siehe `wolken/build/README.md`)
+- `tontest/`: Testseite, erkennt beim Nachsprechen einzelner Silben den Ton (siehe `tontest/README.md`)
