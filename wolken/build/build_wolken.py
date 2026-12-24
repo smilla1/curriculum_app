@@ -109,11 +109,35 @@ def beispiele(themen):
     return o
 
 
+def bilder(bereiche):
+    """src/bilder.txt → Wort: (Bildname, eindeutig). Format steht im Kopf der Datei."""
+    name = lambda e: e if e in ("grau", "rosa") else "-".join(f"{ord(c):04x}" for c in e if c != "\ufe0f")
+    themen, eigen, gruppe, frei, t = {x["id"][2:]: x for b in bereiche for x in b["themen"]}, {}, {}, {}, None
+    for z in open(os.path.join(SRC, "bilder.txt"), encoding="utf-8"):
+        z = z.strip()
+        if re.fullmatch(r"# [a-z]+", z): t = z[2:]; continue
+        if not z or z.startswith("#"): continue
+        if z.startswith("g:"): gruppe[t] = [name(e) for e in z[2:].split()]; continue
+        for x in z.split():
+            w, art, e = re.fullmatch(r"([^=~]+)([=~])(.+)", x).groups()
+            if not any(w == v[0] for g in themen[t]["gruppen"] for v in g["w"]): sys.exit(f"bilder.txt: {w} steht nicht in „{t}“")
+            if art == "=" and frei.setdefault(name(e), w) != w: sys.exit(f"bilder.txt: {e} steht mit „=“ bei {frei[name(e)]} und {w}")
+            eigen[w] = (name(e), art == "=")
+    o = {}
+    for k, x in themen.items():
+        if len(gruppe.get(k, [])) != len(x["gruppen"]): sys.exit(f"bilder.txt: „{k}“ braucht {len(x['gruppen'])} Gruppenbilder")
+        for g, p in zip(x["gruppen"], gruppe[k]): o.update({v[0]: eigen.get(v[0], (p, False)) for v in g["w"]})
+    fehlt = {b for b, _ in o.values() if not os.path.exists(os.path.join(ZIEL, "b", b + ".webp"))}
+    if fehlt: sys.exit(f"Bilder fehlen, zuerst bilder.js laufen lassen: {' '.join(sorted(fehlt))}")
+    print(f"Bilder: {sum(e for _, e in o.values())} Wörter nur mit Bild, {sum(not e for _, e in o.values())} mit deutschem Wort darunter")
+    return o
+
+
 def hoeren(x, text):
     return f'<a class="hoer" href="#hoeren" data-hoeren="{x["id"]}">{Z.PLAY}<b>{text}</b><span></span></a>'
 
 
-def thema_html(t, vor, nach, bereich, bsp={}):
+def thema_html(t, vor, nach, bereich, bsp, bild):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
     heben = 4 - max(groesse(w[0]) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
@@ -121,10 +145,10 @@ def thema_html(t, vor, nach, bereich, bsp={}):
          f'<p>{E(t["de"])} · {n} Wörter</p></div>',
          hoeren(t, "Wolke anhören"),
          f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>Vokabeln trainieren</b><span>{n} Wörter</span></a>',
-         '<div class="sicht" role="group" aria-label="Ansicht"><button data-sicht="wolke">Wolke</button><button data-sicht="liste">Liste</button></div>',
+         '<div class="sicht" role="group" aria-label="Ansicht"><button data-sicht="wolke">Wolke</button><button data-sicht="liste">Liste</button><button data-sicht="mosaik">Mosaik</button></div>',
          '<div class="chips" role="group" aria-label="Gruppe hervorheben">']
     o += [f'<button class="chip g{i}" data-chip="{i}" aria-pressed="false">{E(g["t"])}</button>' for i, g in enumerate(t["gruppen"], 1)]
-    o.append('</div><div class="wolke"></div><div class="liste">')
+    o.append('</div><div class="wolke"></div><div class="mosaik"></div><div class="liste">')
     for i, g in enumerate(t["gruppen"], 1):
         refs = [CLIPS.ref(ti, w[0]) for w in g["w"]]
         o.append(f'<div class="gruppe" data-g="{i}"><div class="gkopf"><h3 class="g{i}">{E(g["t"])}</h3>'
@@ -133,7 +157,7 @@ def thema_html(t, vor, nach, bereich, bsp={}):
             zl = Z.zerlegung(hz, py, "")
             vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="Zeichen von {E(hz)} erklären">{E(hz)}</button>'
                   if zl else f'<span class="vz zh">{E(hz)}</span>')
-            o.append(f'<li data-a="{ref}" data-d="{CLIPS.ref(ti + "-de", Z.DE + Z.de_sprech(de))}" data-s="{groesse(hz) + heben}"'
+            o.append(f'<li data-a="{ref}" data-d="{CLIPS.ref(ti + "-de", Z.DE + Z.de_sprech(de))}" data-s="{groesse(hz) + heben}" data-i="{bild[hz][0]}"' + (" data-iu" if bild[hz][1] else "")
                      + (f' data-b="{CLIPS.ref(*bsp[ti, hz])}"' if (ti, hz) in bsp else "") + f'>{vz}'
                      f'<span class="vm"><span class="py">{Z.py_bunt(py)}</span><span class="aus">{E(P.aussprache(py))}</span></span>'
                      f'<span class="vd">{E(de)}</span>{Z.hsk_badge(hz)}'
@@ -160,8 +184,8 @@ def main():
     bereiche = lade()
     themen = [t for b in bereiche for t in b["themen"]]
     zu = {t["id"]: b for b in bereiche for t in b["themen"]}
-    bsp = beispiele(themen)
-    inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp)
+    bsp, bild = beispiele(themen), bilder(bereiche)
+    inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp, bild)
                      for i, t in enumerate(themen))
     kachel = lambda x, unter="": (f'<a class="tk" href="#{x["id"]}"><span class="mini" aria-hidden="true"></span><span class="tkt"><b class="zh">{E(x["zh"])}</b>'
                                   f'<span>{E(x["de"])}</span>{unter}</span><span class="tkb"><i></i></span><small></small></a>')
@@ -182,7 +206,8 @@ def main():
     else: offs = json.dumps(sprites(), separators=(",", ":"))
     woerter = {w[0] for t in themen for g in t["gruppen"] for w in g["w"]}
     h = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
-    for k, v in {"KACHELN": kacheln, "INHALT": bereich_html + inhalt, "BEREICHE": str(len(bereiche)), "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)), "AUDIO": offs}.items():
+    for k, v in {"KACHELN": kacheln, "INHALT": bereich_html + inhalt, "BEREICHE": str(len(bereiche)), "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)), "AUDIO": offs,
+                 "HELL": json.dumps(open(os.path.join(SRC, "bilder_hell.txt"), encoding="utf-8").read().split())}.items():
         h = h.replace("{{" + k + "}}", v)
     open(index, "w", encoding="utf-8").write(h)
     css = open(os.path.join(ZEI, "web", "app.css"), encoding="utf-8").read() + open(os.path.join(WEB, "wolken.css"), encoding="utf-8").read()

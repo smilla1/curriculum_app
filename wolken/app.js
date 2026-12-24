@@ -116,7 +116,45 @@ function baueWolke(v) {
   }
   lege(el, el.clientWidth, innerWidth > 700 ? 14 : 9);
 }
-function wolkeNeu() { const v = document.querySelector(".zk:not([hidden])"); if (v && sicht === "wolke") baueWolke(v); }
+function wolkeNeu() {
+  const v = document.querySelector(".zk:not([hidden])"); if (!v) return;
+  if (sicht === "wolke") baueWolke(v);
+  if (sicht === "mosaik" && !v.querySelector(".mosaik").children.length) baueMosaik(v.querySelector(".mosaik"), AUSWAHL[v.id.slice(2)].w);
+}
+
+/* ---------- Mosaik: Bilder in Dreierreihen; Tippen deckt auf, nochmal tippen deckt wieder zu ---------- */
+const HELL = new Set(window.HELL); // dunkle Motive bekommen eine helle Karte
+function baueMosaik(el, woerter) {
+  const zahl = neuEl("span"), zu = neuEl("button", "", "alle zudecken"), kopf = neuEl("div", "mo-kopf"), feld = neuEl("div", "mo-feld");
+  const offen = () => feld.querySelectorAll(".auf").length;
+  const zaehle = () => { zahl.textContent = `${offen()} von ${woerter.length} aufgedeckt`; zu.hidden = !offen(); };
+  const decke = (k, auf) => { k.classList.toggle("auf", auf); k.setAttribute("aria-pressed", auf); };
+  zu.type = "button"; zu.addEventListener("click", () => { feld.querySelectorAll(".auf").forEach(k => decke(k, false)); lauf++; stopp(); zaehle(); });
+  for (const w of woerter) {
+    const k = neuEl("button", "mk g" + w.li.closest(".gruppe").dataset.g + (HELL.has(w.bild) ? " hell" : "")), img = neuEl("img");
+    k.type = "button"; k.setAttribute("aria-pressed", "false"); k.setAttribute("aria-label", w.eindeutig ? "Bild" : w.de);
+    img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = bildAdresse(w.bild);
+    img.addEventListener("error", () => k.classList.add("ohne"));
+    const vorn = neuEl("span", "mv", w.de), hinten = neuEl("span", "mh"), zh = neuEl("span", "mz zh", w.zh);
+    vorn.lang = "de"; if (w.eindeutig) k.classList.add("nurbild");
+    zh.style.setProperty("--n", Math.min(5, Math.max(2, w.zh.length)));
+    const de = neuEl("span", "md", w.de); de.lang = "de";
+    const py = neuEl("span", "mp"); py.innerHTML = w.li.querySelector(".vm .py").innerHTML; // mit Tonfarben
+    hinten.append(zh, py, de);
+    k.append(img, vorn, hinten);
+    k.addEventListener("click", () => {
+      const auf = !k.classList.contains("auf"); decke(k, auf); zaehle();
+      if (auf) { kontext(); spiele(w.ton.zh, null); } else { lauf++; stopp(); }
+    });
+    feld.append(k);
+  }
+  kopf.append(zahl, zu); el.replaceChildren(kopf, feld); zaehle();
+}
+let mosaikWahl = null; // Auswahl aus dem Trainer
+function mosaikAnsicht() {
+  $("mo-name").innerHTML = mosaikWahl.z ? `<span class="zh">${esc(mosaikWahl.z)}</span>` : "Alle Bereiche";
+  if (mosaikWahl.neu) { baueMosaik($("mo-feld"), mosaikWahl.w); mosaikWahl.neu = false; }
+}
 let breiteAlt = innerWidth;
 addEventListener("resize", () => {
   if (innerWidth === breiteAlt) return;
@@ -197,7 +235,7 @@ const bereichY = {}; // Scrollstand je Bereich, für den Rückweg aus einer Wolk
 let sicht = speicher.get("sicht", "wolke");
 function setzeSicht(s) {
   sicht = s; speicher.set("sicht", s);
-  body.classList.toggle("in-liste", s === "liste");
+  body.classList.toggle("in-liste", s === "liste"); body.classList.toggle("in-mosaik", s === "mosaik");
   document.querySelectorAll("[data-sicht]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sicht === s));
   karteZu(); schalterStand();
 }
@@ -267,7 +305,7 @@ $("suche").addEventListener("input", e => {
 
 /* ---------- Schalter: Wolke und Liste merken sich Pinyin und Deutsch getrennt ---------- */
 const klassen = { py: ["py-aus", false], de: ["de-aus", false], ton: ["ton-an", true] };
-const schalterName = k => k !== "ton" && sicht === "wolke" ? k + "-w" : k;
+const schalterName = k => k !== "ton" && sicht === "wolke" ? k + "-w" : k !== "ton" && sicht === "mosaik" ? k + "-m" : k;
 function schalterStand() {
   document.querySelectorAll("[data-sw]").forEach(b => {
     const k = b.dataset.sw, [kl, positiv] = klassen[k], an = speicher.get(schalterName(k), !(k === "de" && sicht === "wolke"));
@@ -281,7 +319,7 @@ document.querySelectorAll("[data-sw]").forEach(b => b.addEventListener("click", 
 
 /* ---------- Vokabeltrainer (wie in der Zeichen-App) ----------
    Lernstand in ww-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst. */
-const TRAINER = ["trainer", "frage", "fertig", "hoeren"]; // Ansichten mit ✕ statt Themenleiste
+const TRAINER = ["trainer", "frage", "fertig", "hoeren", "mosaik"]; // Ansichten mit ✕ statt Themenleiste
 const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -291,7 +329,7 @@ const tagIn = n => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.
 const vok = speicher.get("vok", {});
 const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z, de: v.dataset.de, v, w: [...v.querySelectorAll(".vok li[data-d]")].map(li => {
   const zh = li.querySelector(".vz").textContent.trim(), py = li.querySelector(".vm .py").textContent.trim();
-  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, li, ton: { zh: li.dataset.a, de: li.dataset.d } };
+  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, li, bild: li.dataset.i, eindeutig: "iu" in li.dataset, ton: { zh: li.dataset.a, de: li.dataset.d } };
 }) }));
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
 const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });
@@ -302,13 +340,14 @@ let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio 
 
 // wird von zeige() bei jedem Ansichtswechsel gerufen
 function trainerAnsicht(h) {
-  if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
+  if ((h === "frage" || h === "fertig") && !runde || h === "mosaik" && !mosaikWahl) h = "trainer";
   if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx && ctx.state === "suspended") ctx.resume(); }
   if (h !== "hoeren") hoAus();
   if (TRAINER.includes(h)) { /* vtHer bleibt: dorthin führt ✕ zurück */ }
   else vtHer = h && document.getElementById("v-" + h) ? h : "start";
   if (h === "trainer") vtFormular();
   if (h === "hoeren") hoZeige();
+  if (h === "mosaik") mosaikAnsicht();
   return h;
 }
 $("vt-x").addEventListener("click", () => { vtZurueck = location.hash === "#hoeren" ? null : vtHer; location.hash = vtHer; });
@@ -474,6 +513,7 @@ const vtMenge = () => {
   const w = AUSWAHL[$("vt-zei").value].w;
   return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(faellig) };
 };
+const HINWEIS = $("vt-hin").textContent;
 function vtFormular() {
   $("vt-zei").value = vtWahl.zei || (AUSWAHL[vtHer] ? vtHer : "alle");
   vtWahl.zei = $("vt-zei").value;
@@ -489,7 +529,11 @@ function vtZahlen() {
   $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + " aus allen Themen" : "gerade keine";
   for (const k of ["n", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
   $("vt-pause-t").textContent = vtEinst.pause + " Sekunden";
-  $("vt-start").textContent = "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
+  const mosaik = vtEinst.r === "mo", bild = vtEinst.r === "bi";
+  $("vt-wann-f").hidden = mosaik || bild; // bei Bildern deckt immer der Tipp auf
+  $("vt-hin").textContent = mosaik ? "Tippen deckt eine Karte auf, nochmal tippen deckt sie wieder zu. Das Mosaik ändert deinen Lernstand nicht."
+    : bild ? "Die Reihenfolge ist immer zufällig. Tippen dreht die Karte um. Wörter mit „Nochmal“ kommen in derselben Runde wieder." : HINWEIS;
+  $("vt-start").textContent = mosaik ? "Mosaik öffnen · " + zahl(m[vtWahl.w].length) : "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
 }
 $("vt-form").addEventListener("change", e => {
   if (e.target.id === "vt-laden") return;
@@ -505,6 +549,10 @@ const mische = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 $("vt-form").addEventListener("submit", e => {
   e.preventDefault();
   tonAn(); // muss im Tipp laufen (iOS)
+  if (vtEinst.r === "mo") {
+    mosaikWahl = { z: vtWahl.w === "f" ? "" : AUSWAHL[vtWahl.zei].z, w: vtMenge()[vtWahl.w], neu: true };
+    location.hash = "mosaik"; return;
+  }
   // bei begrenzter Runde zuerst Fälliges, dann der Rest, jeweils zufällig ausgewählt
   const w = mische([...vtMenge()[vtWahl.w]]).sort((a, b) => faellig(b) - faellig(a)).slice(0, +vtEinst.anz);
   runde = { ...vtEinst, q: mische(w), n: w.length, ok: 0, fehl: new Set() };
@@ -594,6 +642,10 @@ function wachAus() { if (wach) { wach.release().catch(() => {}); wach = null; } 
 document.addEventListener("visibilitychange", () => { if (!document.hidden && location.hash === "#frage" && runde) wachAn(); });
 
 /* Runde */
+function vtFertig(w, gewusst) { // merken; Wörter mit „Nochmal“ kommen am Ende der Runde wieder
+  vtMerke(w, gewusst); runde.q.shift();
+  if (gewusst) runde.ok++; else { runde.fehl.add(w.key); runde.q.push(w); }
+}
 function vtStatus(t, k = "") { $("vt-stat").textContent = t; $("vt-stat").className = "vt-stat " + k; }
 function vtTasten(u) { $("vt-noch").classList.toggle("an", u === "noch"); $("vt-gew").classList.toggle("an", u === "gew"); }
 function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? "Fortsetzen" : "Pause"); }
@@ -606,13 +658,44 @@ function vtMerke(w, gewusst) {
   }
   speicher.set("vok", vok);
 }
+/* Bildkarte: Frage = Bild (bei Piktogrammen mit deutschem Wort), Tippen dreht um, dann „Nochmal“ oder „Gewusst“ */
+async function bildFrage(w, an, id) {
+  const k = $("vt-dreh"), url = bildAdresse(w.bild), ok = i => i.decode().then(() => true, () => false);
+  k.classList.add("sofort"); k.classList.remove("um"); // zurückdrehen ohne Bewegung, sonst blitzt die neue Lösung auf
+  k.classList.toggle("hell", HELL.has(w.bild));
+  $("vt-img").src = $("vt-img2").src = url;
+  for (const e of ["vt-izh", "vt-ipy", "vt-ide2"]) $(e).textContent = "";
+  $("vt-ide").textContent = w.eindeutig ? "" : w.de;
+  k.setAttribute("aria-label", w.eindeutig ? "Bild, tippen dreht um" : w.de + ", tippen dreht um");
+  $("vt-noch").disabled = $("vt-gew").disabled = true;
+  if (an) new Image().src = bildAdresse(an.bild);
+  vtStatus("Tippen dreht um");
+  ok($("vt-img")).then(da => { if (!da && S_aktuell(w, id)) $("vt-ide").textContent = w.de; }); // ohne Netz: Wort statt Bild
+  void k.offsetWidth; k.classList.remove("sofort");
+  while (id === vtLauf && !tipp) await nap(30);
+  if (id !== vtLauf) return;
+  tipp = false; runde.frage = false; urteil = null;
+  $("vt-izh").textContent = w.zh; $("vt-ipy").textContent = w.py; $("vt-ide2").textContent = w.de;
+  $("vt-izh").style.setProperty("--n", Math.max(2, w.zh.length));
+  k.classList.add("um"); k.setAttribute("aria-label", [w.zh, w.py, w.de].join(", "));
+  $("vt-noch").disabled = $("vt-gew").disabled = false; vtStatus("Gewusst?", "lsg");
+  await sprich(w, "zh", id);
+  while (id === vtLauf && !urteil) await nap(30);
+}
+const S_aktuell = (w, id) => id === vtLauf && runde && runde.q[0] === w;
 async function ablauf() {
   const id = ++vtLauf, S = runde, vonDe = S.r === "de";
   vtHalt = false; vtHaltTaste(); $("vt-meld").textContent = ""; wachAn();
+  const mitBild = S.r === "bi"; $("v-frage").classList.toggle("bild", mitBild); $("vt-noch").disabled = $("vt-gew").disabled = false;
   while (S.q.length) {
     const w = S.q[0], an = S.q[1]; urteil = null; tipp = false; S.frage = true;
     vorladen(w); if (an) vorladen(an);
     $("vt-zahl").textContent = S.ok + " von " + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
+    if (mitBild) {
+      vtTasten(null); await bildFrage(w, an, id); vtStumm();
+      if (id !== vtLauf) return;
+      vtFertig(w, urteil === "gew"); continue;
+    }
     $("vt-f").className = S.r === "zh" ? "zh" : ""; $("vt-f").textContent = vonDe ? w.de : S.r === "zh" ? w.zh : "Was hörst du?";
     $("vt-l").innerHTML = ""; vtTasten(null); vtStatus("Frage");
     await sprich(w, vonDe ? "de" : "zh", id);
@@ -643,10 +726,7 @@ async function ablauf() {
       while (id === vtLauf && !urteil) await nap(50);
     }
     if (id !== vtLauf) return;
-    const gewusst = (urteil || frueh) === "gew";
-    vtMerke(w, gewusst);
-    S.q.shift();
-    if (gewusst) S.ok++; else { S.fehl.add(w.key); S.q.push(w); }
+    vtFertig(w, (urteil || frueh) === "gew");
   }
   const g = S.n - S.fehl.size, f = S.fehl.size;
   $("vt-satz").textContent = `${g} von ${S.n} ${S.n === 1 ? "Wort" : "Wörtern"} auf Anhieb gewusst`;
