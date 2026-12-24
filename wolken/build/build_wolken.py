@@ -120,6 +120,7 @@ def thema_html(t, vor, nach, bereich, bsp={}):
          f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}">← <span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
          f'<p>{E(t["de"])} · {n} Wörter</p></div>',
          hoeren(t, "Wolke anhören"),
+         f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>Vokabeln trainieren</b><span>{n} Wörter</span></a>',
          '<div class="sicht" role="group" aria-label="Ansicht"><button data-sicht="wolke">Wolke</button><button data-sicht="liste">Liste</button></div>',
          '<div class="chips" role="group" aria-label="Gruppe hervorheben">']
     o += [f'<button class="chip g{i}" data-chip="{i}" aria-pressed="false">{E(g["t"])}</button>' for i, g in enumerate(t["gruppen"], 1)]
@@ -142,7 +143,7 @@ def thema_html(t, vor, nach, bereich, bsp={}):
             o.append(f'<li class="dz" data-a="{CLIPS.ref(ti, hz)}"><div class="satz"><span class="zh">{E(hz)}</span>'
                      f'<span class="py dpy">{Z.py_bunt(P.pinyin(hz))}</span><span class="de">{E(de)}</span></div></li>')
         o.append("</ul></div>")
-    o.append(f'</div><a class="ueben" href="#trainer" data-ueben="{ti}"><b>Vokabeln trainieren</b><span>{n} Wörter</span></a>')
+    o.append("</div>")
     nb = lambda x, text: f'<a class="nb" href="#{x["id"]}">{text}</a>' if x else "<span></span>"
     o.append('<nav class="zeichennav">' + nb(vor, f'← <span class="zh">{E(vor["zh"])}</span>' if vor else "")
              + f'<a class="nb mitte" href="#{bereich["id"]}">{E(bereich["de"])}</a>'
@@ -168,8 +169,8 @@ def main():
     bereich_html = "".join(
         f'<section class="view bk" id="v-{b["id"]}" data-titel="{E(b["de"])}" data-z="{E(b["zh"])}" data-de="{E(b["de"])}" hidden>'
         f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span> <span class="pyi">{E(P.pinyin(b["zh"]))}</span></h1><p>{E(b["de"])}</p></div>{hoeren(b, "Ganzen Bereich anhören")}'
-        f'<nav class="tks">{"".join(kachel(t) for t in b["themen"])}</nav>'
-        f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>Ganzen Bereich üben</b><span></span></a></section>' for b in bereiche)
+        f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>Ganzen Bereich üben</b><span></span></a>'
+        f'<nav class="tks">{"".join(kachel(t) for t in b["themen"])}</nav></section>' for b in bereiche)
     print(f"Beispielsatz für {len(bsp)} von {sum(len(g['w']) for t in themen for g in t['gruppen'])} Wörtern")
     if P.FEHLEND: print("PINYIN-FALLBACK (prüfen, ggf. in src/pinyin.txt):", " ".join(sorted(P.FEHLEND)))
     fehlt = {c for t in themen for g in t["gruppen"] for w in g["w"] if len(w[0]) > 1 for c in w[0] if Z.HZ.match(c)} - set(Z.GLOSSE)
