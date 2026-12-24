@@ -1,0 +1,465 @@
+# Zusatzdaten für die Tipp-Übungen, in der Reihenfolge der Aufgaben in lektionen/lNN.yaml.
+# @N Lektion · S Satzbau: Deutsch | Tipp | weitere richtige Sätze (;) | Kärtchen, falls anders als in der YAML
+# F Richtig/Falsch: Deutsch | Begründung | satz=… | neu=… (ersetzt den Satz bzw. die Korrektur aus der YAML; neu=- heißt: Satz ist richtig)
+# L Wörter zur Auswahl: Wort{pīnyīn}=Hinweis ; …   danach je Aufgabe: Deutsch | weitere richtige Wörter je Lücke (, zwischen Wörtern, ; zwischen Lücken)
+@1
+S
+Ich habe die Kleidung ins Schlafzimmer gelegt. | 把 + Ding steht vor dem Verb, der Ort danach. || 我/把/衣服/放在/卧室里/了
+Bring bitte den Computer ins Arbeitszimmer. | 请你 zuerst, dann 把 + Ding, dann Verb + Ziel. || 请/你/把/电脑/搬到/书房
+Stell den Müll nicht vor die Tür. | 别 steht vor 把. || 别/把/垃圾/放在/门口
+Er hat die Hausaufgaben nicht fertig gemacht. | 没 steht vor 把, nicht vor dem Verb. || 他/没/把/作业/做完
+Frau Wang hat Thomas die Jiaozi gegeben. | 把 + Ding + 给 + Person. || 王阿姨/把/饺子/给/托马斯/了
+F
+Ich habe das Buch zu Ende gelesen. | Im 把-Satz braucht das Verb ein Ergebnis, hier 完.
+Wohin hast du die Schlüssel gelegt? | 把 + Ding + 放在 + Ort: alles an seinem Platz.
+Ich mag ihn sehr. | 喜欢 ist keine Handlung, die etwas verändert. Deshalb kein 把.
+Er hat die Kiste nicht nach oben gebracht. | 没 steht vor 把.
+Häng das Foto bitte an die Wand. | 请 + 把 + Ding + Verb + Ort.
+L 刚=刚 steht direkt vor dem Verb: Etwas ist gerade erst passiert, auch vor Tagen oder Wochen. ; 刚才=刚才 heißt vorhin, vor ein paar Minuten. Es kann auch vor dem Subjekt stehen.
+Ich bin erst vor zwei Wochen nach Peking gezogen.
+Vorhin hat jemand für dich angerufen.
+Wo warst du vorhin? Ich habe dich ewig gesucht.
+Er ist neu in der Firma und kennt noch nicht alle.
+@2
+S
+Ich höre beim Kochen Musik. | Subjekt zuerst, dann vor jede Handlung ein 一边. | 我一边做饭一边听音乐。
+Er duscht erst und geht dann schlafen. | 先 + erste Handlung, 再 + zweite Handlung.
+Wir treffen uns morgen früh um acht an der Schule. | Zeit vor Ort vor Verb. Bei der Zeit das Große vor dem Kleinen. | 明天早上八点我们在学校见。;明天早上我们八点在学校见。
+Sie geht normalerweise gegen elf schlafen. | 一般 steht nach dem Subjekt, die Uhrzeit vor dem Verb.
+Mach erst deine Hausaufgaben und schau danach fern. | 先 + erste Handlung, 然后 + zweite Handlung.
+F
+Ich stehe um sieben auf. | Die Zeit steht vor dem Verb.
+Er sieht beim Essen fern. | Zwei Handlungen gleichzeitig, vor jeder steht 一边.
+Ich singe fröhlich. | 高兴 ist ein Zustand, keine Handlung. 一边 braucht zwei Handlungen.
+Wir essen erst und gehen dann in den Park. | 先 … 再 …: erst, dann.
+Gestern ist er schon wieder zu spät gekommen. | Bei Vergangenem heißt wieder 又. 再 gilt für Künftiges.
+L 一边=一边 steht vor jeder von zwei Handlungen, die gleichzeitig laufen. ; 先=先 steht vor der Handlung, die zuerst kommt. ; 再=再 steht direkt vor dem Verb der zweiten Handlung, nie vor dem Subjekt. ; 然后=然后 leitet ein, was danach passiert. Es kann auch vor dem Subjekt stehen. ; 左右=左右 steht hinter einer Uhrzeit oder Menge und heißt ungefähr.
+Er telefoniert beim Gehen.
+Wir gehen erst in den Supermarkt und dann nach Hause kochen. | ;然后
+Der Film beginnt gegen acht.
+Mach du erst deine Hausaufgaben, danach gehen wir in den Park.
+@3
+S
+Das hier ist teurer als das dort. | A + 比 + B + Eigenschaft.
+Ich bin drei Jahre jünger als mein Bruder. | Der Unterschied (三岁) steht ganz hinten.
+Die im Supermarkt sind nicht so frisch wie die auf dem Markt. | A + 没有 + B + 那么 + Eigenschaft.
+Mein Handy ist das gleiche wie deins. | A + 跟 + B + 一样.
+Heute ist es viel heißer als gestern. | 得多 steht hinter der Eigenschaft und heißt viel mehr.
+F
+Das hier ist billiger als das dort. | Im Satz mit 比 steht kein 很 vor der Eigenschaft.
+Er ist zehn Zentimeter größer als ich. | Der Unterschied steht richtig hinter 高.
+Ich bin nicht so groß wie er. | Nicht so … wie heißt 没有. 不比 bedeutet nur: nicht größer als. | neu=我没有他高。
+Dieses Kleidungsstück passt mir gut. | 合适 ist ein Adjektiv und nimmt kein Objekt. Die Person steht mit 对 davor. | neu=这件衣服对我很合适。
+Meine Idee ist anders als deine. | 跟 … 不一样: anders als.
+L 比=比 steht zwischen zwei Dingen, das erste ist mehr. ; 没有=没有 im Vergleich heißt nicht so … wie, oft mit 那么. ; 跟=跟 verbindet zwei Dinge, die gleich oder verschieden sind. Danach folgt 一样. ; 一样=一样 heißt gleich und steht nach 跟 + B. ; 更=更 heißt noch mehr und steht direkt vor der Eigenschaft.
+In Peking ist es kälter als in Shanghai.
+Mein Chinesisch ist nicht so gut wie deins.
+Dieses Buch ist genauso teuer wie jenes.
+Das hier ist gut, das dort ist noch besser.
+@4
+S
+Ich bin mit dem Essen fertig. | Das Ergebnis 完 klebt am Verb: 吃完. | 我饭吃完了。;饭我吃完了。
+Hast du es verstanden? | 听 + 懂, die Frage endet mit 了没有.
+Ich habe meinen Schlüssel nicht gefunden. | 没 + Verb + Ergebnis: 没找到. | 我的钥匙我没找到。
+Er hat die Speisekarte durchgelesen. | 把 + Ding, dann Verb + Ergebnis + 了.
+Die Bedienung hat den falschen Preis genannt. | 错 steht direkt hinter 说. | 服务员价格说错了。;服务员说错价格了。
+F
+Ich habe den Lehrer nicht verstanden. | Verb und Ergebnis werden mit 没 verneint: 没听懂.
+Ich bin mit dem Essen fertig. | 完 steht direkt hinter dem Verb, das Objekt danach.
+Hast du mein Handy gesehen? | 看 + 见: sehen mit Ergebnis.
+Dieses Zeichen habe ich falsch geschrieben. | 写错: falsch schreiben.
+Geben Sie mir bitte eine Schale Reis. | Reis zählt man mit 碗, der Schale.
+L 完=完: fertig, zu Ende. ; 好=好: fertig und in Ordnung. ; 到=到: Ziel erreicht, etwa finden oder bekommen. ; 懂=懂: verstehen, nach 听 oder 看. ; 错=错: falsch gemacht. ; 见=见: wahrgenommen, nach 看 oder 听.
+Dieses Buch habe ich noch nicht zu Ende gelesen.
+Entschuldigung, ich habe mich in der Tür geirrt, das ist nicht meine Wohnung.
+Der Lehrer spricht zu schnell, ich habe es nicht verstanden.
+Das Essen ist fertig, komm schnell essen! | 完
+@5
+S
+Das Wetter wird immer heißer. | 越来越 + Eigenschaft, 了 am Ende.
+Es schneit immer stärker. | 越 + Verb + 越 + Eigenschaft.
+Ich mag chinesisches Essen immer lieber. | 越来越 steht vor 喜欢.
+Draußen regnet es jetzt. | Ort zuerst, 了 zeigt die neue Situation.
+Je mehr man Chinesisch lernt, desto interessanter wird es. | 越 + Verb + 越 + Eigenschaft.
+F
+Es wird immer kälter. | Nach 越来越 steht kein 很.
+Es regnet jetzt. | Regnen heißt 下雨. Das Verb 下 kommt zuerst.
+Er redet immer schneller. | 越 + Verb + 越 + Eigenschaft.
+Heute sind es drei Grad unter null. | 零下 steht vor der Zahl.
+Mir ist nicht mehr kalt. | Nicht mehr heißt 不 … 了. 越来越 lässt sich nicht so mit 没有 verbinden.
+L 越来越=越来越 steht vor einer Eigenschaft: immer mehr. ; 越=越 … 越 …: je mehr, desto mehr. Es steht zweimal. ; 了=了 zeigt, dass sich etwas geändert hat. ; 下=下 ist das Verb für Regen und Schnee.
+Der Frühling ist da, es wird immer wärmer.
+Immer mehr Leute lernen Chinesisch.
+Wird es morgen schneien?
+Je öfter ich dieses Lied höre, desto besser gefällt es mir.
+@6
+S
+Sie ist klug und hübsch. | Vor jede Eigenschaft kommt ein 又. | 她又漂亮又聪明。
+Wie sieht dein Bruder aus? | 长 + 什么样: wie jemand aussieht.
+Er sieht müde aus. | 看起来 steht vor der Eigenschaft.
+Meine kleine Schwester sieht aus wie meine Mutter. | Person + 长得 + 像 + Person.
+Dieser Apfel ist groß und süß. | Vor jede Eigenschaft kommt ein 又. | 这个苹果又甜又大。
+F
+Er ist groß und gut aussehend. | Nach 又 steht kein 很.
+Das Restaurant ist billig, aber das Essen schmeckt nicht. | 又 … 又 … verbindet nur Gleiches: zweimal gut oder zweimal schlecht.
+Sie sieht sehr hübsch aus. | 长得 + Beschreibung des Aussehens.
+Er trägt eine Brille. | Brillen, Mützen und Schmuck trägt man mit 戴. 穿 gilt für Kleidung und Schuhe.
+Mein Vater ist groß gewachsen. | 大 heißt bei Menschen alt. Körpergröße: 个子高. | satz=我爸爸很大。
+L 又=又 … 又 … verbindet zwei passende Eigenschaften. ; 长得{zhǎngde}=长得 beschreibt, wie jemand von Natur aus aussieht. ; 看起来=看起来 heißt wirken, einen Eindruck machen. ; 戴=戴 ist das Verb für Brille, Mütze oder Uhr. ; 其实=其实 heißt eigentlich, in Wirklichkeit.
+Sie sieht ihrem Vater sehr ähnlich.
+Du siehst müde aus. Hast du schlecht geschlafen?
+Er wirkt sehr ernst, ist aber eigentlich sehr witzig.
+Das Zimmer ist sauber und ruhig.
+@7
+S
+Wenn es regnet, bleiben wir zu Hause und schauen einen Film. | 要是 + Bedingung, dann Subjekt + 就. | 我们要是下雨就在家看电影。
+Außer Kaffee trinkt er auch Tee. | 除了 … 以外 + 还: außerdem auch. | 他除了咖啡以外还喝茶。
+Außer mir sind alle hingegangen. | 除了 … 以外 + 都: alle, nur einer nicht. | 大家除了我以外都去了。
+Komm zu mir, wenn du Zeit hast. | 要是 … 就 …: wenn, dann. | 要是你有空，就来我家。
+Verschieben wir es auf nächste Woche. | 改到 + neue Zeit, 吧 am Ende.
+F
+Wenn du keine Zeit hast, gehe ich eben allein. | 就 steht nach dem Subjekt, nicht davor.
+Außer Xiao Lin sind alle gekommen. | 除了 … 以外 + 都: alle, nur einer nicht.
+Außer Chinesisch spricht er auch Englisch. | Kommt etwas dazu, steht 还. 都 passt zu Ausnahmen.
+Wenn es morgen nicht regnet, gehen wir wandern. | 要是 … 就 … ist richtig gebaut.
+Er steht erst um zehn auf, das ist zu spät! | Später als erwartet: 才. 就 heißt früher als erwartet.
+L 要是=要是 leitet die Bedingung ein: wenn, falls. ; 就=就 steht im zweiten Teil nach dem Subjekt: dann. ; 除了=除了 … 以外: außer. ; 还=还 nach 除了: außerdem auch noch. ; 都=都 nach 除了: alle anderen. ; 才=才 heißt erst, später als erwartet.
+Wenn du dich nicht wohlfühlst, geh doch früher nach Hause.
+Außer in Peking war ich auch schon in Shanghai.
+Außer ihm essen wir alle gern scharf.
+Der Film fängt um sieben an, er kam erst um halb acht.
+@8
+S
+Mein Handy wurde gestohlen. | Ding + 被 + Verb + 了. Der Täter kann fehlen.
+Ich bin vom Regen nass geworden. | 被 + Verursacher + Verb mit Ergebnis.
+Der Kuchen wurde von meinem Bruder aufgegessen. | 被 + Person + Verb mit Ergebnis.
+Mein Fahrrad wurde nicht weggefahren. | 没 steht vor 被.
+Er hat sich bei einem Kollegen angesteckt. | 被 + Person + 传染 + 了.
+F
+Mein Portemonnaie wurde gestohlen. | Das Verb steht im 被-Satz nicht allein, hier fehlt 了.
+Mein Computer ist nicht kaputt gemacht worden. | 没 steht vor 被.
+Dieses Medikament nimmt man dreimal am Tag. | Verb + Zahl + 次: wie oft.
+Ich habe seit zwei Tagen Kopfschmerzen. | Die Dauer steht hinter dem Verb.
+Ich habe ein bisschen Fieber. | 有点儿 steht vor Unangenehmem.
+L 被=被 steht vor dem, der es getan hat: Passiv. ; 次=次 zählt, wie oft etwas passiert. ; 了=了 zeigt eine Veränderung oder einen Abschluss. ; 有点儿=有点儿 steht vor einer Eigenschaft, meist etwas Unangenehmem. ; 一点儿=一点儿 steht hinter der Eigenschaft: ein bisschen mehr als vorher.
+Mein Buch hat sich ein Freund ausgeliehen.
+Dieses Medikament nimmt man zweimal am Tag.
+Nach der Medizin geht es mir etwas besser.
+Ich bin heute etwas müde und will früh schlafen.
+@9
+S
+Bitte komm herein. | 进 + 来: herein, zum Sprecher hin.
+Er ist von oben heruntergekommen. | 从 + Ort vor dem Verb, die Richtung 下来 dahinter.
+Hol das Buch heraus. | 把 + Ding + 拿 + 出来.
+Ich lerne seit zwei Jahren Chinesisch. | Mit Objekt wird das Verb wiederholt: 学汉语学了 + Dauer.
+Wir müssen weitermachen und durchhalten. | 下去 heißt hier weiter so.
+F
+Er ist ins Klassenzimmer hereingekommen. | Der Ort steht zwischen 进 und 来.
+Der Drachen ist heruntergefallen. | 掉 + 下来: herunter, zum Sprecher hin.
+Ich habe zwei Jahre Chinesisch gelernt. | Die Dauer steht hinter dem Verb.
+Ich war noch nie auf der Großen Mauer. | 从来没 + Verb + 过: noch nie.
+Komm schnell hoch, ich warte oben auf dich. | Der Sprecher ist schon oben, also Richtung zu ihm: 上来.
+L 来=来: zum Sprecher hin. ; 去=去: vom Sprecher weg. ; 下去=下去: hinunter, oder etwas weiter tun. ; 起来=起来: hinauf, oder etwas beginnt. ; 出来=出来: heraus, oder etwas erkennen.
+Ich bin unten, komm herunter!
+Das Buch ist sehr interessant, ich möchte weiterlesen.
+Als sie den Witz hörten, fingen alle an zu lachen.
+Ich habe es herausgehört, das ist die Stimme von Frau Wang.
+@10
+S
+Ich bin gestern angekommen. | 是 vor der Zeit, 的 am Ende.
+Er ist mit dem Flugzeug gekommen. | 是 vor dem Verkehrsmittel, 的 am Ende.
+Dieses Kleidungsstück wurde in Shanghai gekauft. | 是 vor dem Ort, 的 am Ende.
+Wir haben uns im Internet kennengelernt. | 是 vor dem Ort, 的 am Ende.
+Wie bist du hergekommen? | 是 vor dem Fragewort, 的 am Ende.
+F
+Ich fahre morgen nach Peking. | 是 … 的 gilt nur für Vergangenes.
+Ich bin nicht mit dem Flugzeug gekommen. | Verneint wird mit 不是 … 的.
+Ich bin gestern zurückgekommen. | In 是 … 的 steht kein zusätzliches 了.
+Das hat meine Mutter gemacht. | 是 betont, wer es war.
+Ich bin nicht allein hingefahren. | 是 wird immer mit 不 verneint, nie mit 没.
+L 是=是 steht vor dem, was betont wird: Zeit, Ort, Art oder Person. ; 的=的 am Satzende schließt 是 … 的 ab. ; 因为=因为 nennt den Grund. ; 所以=所以 nennt die Folge. ; 为了=为了 nennt das Ziel: um zu.
+Mit wem bist du hingegangen?
+Weil es regnete, sind wir nicht in den Park gegangen.
+Um eine gute Arbeit zu finden, lernt er jeden Tag bis spät.
+Wo hast du dieses Buch gekauft?
+@11
+S
+Ich verstehe nicht, was er sagt. | 听不懂: akustisch oder inhaltlich nicht verstehen können. | 他说的话我听不懂。
+So viel Essen schaffen wir nicht. | 吃不完: nicht aufessen können. | 我们吃不完这么多菜。
+Tickets bekommt man schon nicht mehr. | 已经 steht vor dem Verb, 了 am Ende. | 已经买不到票了。
+Kannst du die Schrift an der Tafel sehen? | 看得见 + Objekt + 吗. | 黑板上的字你看得见吗？
+Morgen habe ich etwas vor und kann nicht kommen. | Erst der Grund, dann 来不了. | 我明天有事，来不了。;我有事，明天来不了。
+F
+Ich kann den Reis nicht aufessen. | Verb + 不 + Ergebnis geht nicht zusammen mit 把.
+Der Lehrer spricht zu schnell, ich verstehe es nicht. | 听不懂: nicht verstehen können.
+Es hat stark geschneit, wir können nicht zur Großen Mauer. | Es fehlt 了 (liǎo): 去不了 heißt nicht hinkönnen.
+Kannst du es verstehen? | Die Ja-Nein-Frage stellt beide ganzen Formen nebeneinander.
+Es ist zu scharf, ich kann das nicht essen. | 吃不了: nicht essen können.
+L 得{de}=得 zwischen Verb und Ergebnis: Es klappt. ; 不=不 zwischen Verb und Ergebnis: Es klappt nicht. ; 了{liǎo}=了 (liǎo) nach 不 oder 得: etwas schaffen können. ; 恐怕=恐怕 heißt leider wohl, ich fürchte. ; 还是=还是 vor dem Verb: dann doch lieber.
+Die Schrift ist zu klein, ich kann sie nicht sehen.
+Wenn du etwas langsamer sprichst, verstehe ich es.
+Ich bin erkältet, ich kann heute nicht hingehen.
+Ich fürchte, morgen regnet es. Gehen wir ein andermal.
+Fliegen ist zu teuer, ich nehme dann doch lieber den Zug.
+@12
+S
+Meine Wohnung liegt ganz nah an der Firma. | A + 离 + B + 近 oder 远.
+Geh geradeaus. | 往 + Richtung steht vor dem Verb.
+Wie komme ich von hier zum Bahnhof? | 从 + Start + 到 + Ziel, dann die Frage. | 到火车站从这儿怎么走？
+Bis zur Prüfung sind es noch drei Tage. | 离 + Zeitpunkt + 还有 + Dauer.
+Bieg an der zweiten Kreuzung rechts ab. | Erst der Ort, dann die Handlung.
+F
+Meine Wohnung ist weit von der Schule entfernt. | Abstand zwischen zwei Punkten: 离, nicht 从.
+Geh nach links. | 往 + Richtung steht vor dem Verb.
+Von Peking nach Shanghai braucht der Schnellzug gut vier Stunden. | 从 … 到 …: von, bis.
+Bis zum Frühlingsfest sind es noch zehn Tage. | 离 geht auch mit Zeitpunkten.
+Die Bank ist gegenüber vom Supermarkt. | Erst der Bezugspunkt, dann 对面.
+L 离=离: Abstand zwischen zwei Orten oder bis zu einem Zeitpunkt. ; 往=往: in Richtung. ; 从=从: Startpunkt. ; 到=到: Zielpunkt, bis. ; 来得及=来得及: Es ist noch genug Zeit.
+Geh fünf Minuten geradeaus, dann bist du da.
+Das Krankenhaus ist nicht weit von hier.
+Von mir zu Hause bis zur Firma braucht man eine halbe Stunde.
+Der Film beginnt um sieben. Wenn wir jetzt losgehen, schaffen wir es noch.
+Bis zum Wochenende sind es noch zwei Tage. | 到
+@13
+S
+Ich habe noch nie meinen Pass verloren. | 从来没 + Verb + 过: noch nie. | 护照我从来没丢过。
+Hast du schon einmal Jiaozi gegessen? | Verb + 过 für Erfahrungen, 吗 am Ende. | 饺子你吃过吗？
+Ich lerne seit drei Jahren Chinesisch. | Zweimal 了: Es dauert bis jetzt an. | 我汉语学了三年了。
+Die Waschmaschine ist kaputtgegangen. | 了 am Ende: Die Lage ist neu.
+Ich habe noch nicht gegessen. | 还没 … 呢: noch nicht.
+F
+Ich bin nicht nach Peking gefahren. | Nach 没 steht kein 了.
+Ich war schon zweimal in Shanghai. | Verb + 过 + Zahl + 次.
+Gestern war ich im Supermarkt und habe Obst gekauft. | Ein einzelnes Ereignis zu bestimmter Zeit: 了, nicht 过.
+Ich habe noch nie Pekingente gegessen. | 从来没 verlangt 过, nicht 了.
+Ich warte seit einer Stunde auf dich. | Zweimal 了: Ich warte immer noch.
+L 了=了: Eine Handlung ist abgeschlossen. ; 过=过 nach dem Verb: Man hat es schon einmal erlebt. ; 没=没 verneint Vergangenes. ; 原来=原来: Ach so, das ist mir jetzt klar. ; 怎么了=怎么了: Was ist los?
+Warst du schon einmal auf der Großen Mauer? – Ja.
+Gestern habe ich ein Buch gekauft.
+Ich war noch nie in China.
+Was ist mit dir? Geht es dir nicht gut?
+Ach, du bist Deutscher! Ich dachte, du wärst Engländer!
+@14
+S
+Du musst dich nur anstrengen, dann schaffst du es. | 只要 + Bedingung + 就 + Folge. | 你只要努力，就能成功。
+Er spricht nicht nur Englisch, sondern auch Deutsch. | 不但 … 而且 …: nicht nur, sondern auch. | 他不但会说德语，而且会说英语。
+Ich habe drei Jahre bei einer Bank gearbeitet. | Ort vor dem Verb, Dauer dahinter.
+Ich bin hauptsächlich für den Kontakt mit den Kunden zuständig. | 主要 steht vor 负责, die Aufgabe danach.
+Sobald ich Zeit habe, gehe ich schwimmen. | 只要 + Bedingung, dann Subjekt + 就. | 我只要有时间就去游泳。
+F
+Wenn du dich nur anstrengst, kannst du gut Chinesisch lernen. | 就 steht nach dem Subjekt.
+Er ist nicht nur klug, sondern auch fleißig. | 不但 … 而且 … ist richtig gebaut.
+Ich habe zwei Jahre in dieser Firma gearbeitet. | Der Ort steht vor dem Verb.
+Sobald es regnet, gehen wir nicht wandern. | 只要 … 就 …: Die Bedingung genügt.
+Die Arbeit ist gut bezahlt, aber anstrengend. | Bei einem Gegensatz steht 虽然 … 但是 …
+L 只要=只要 nennt eine Bedingung, die schon genügt. Es folgt 就. ; 就=就 nennt die Folge: dann. ; 不但=不但: nicht nur. ; 而且=而且: sondern auch, außerdem. ; 负责=负责: zuständig sein für.
+Wenn du willst, kannst du gleich morgen anfangen.
+Dieses Restaurant ist nicht nur günstig, sondern auch lecker.
+Xiao Wang ist in der Firma für den Einkauf zuständig.
+Immer wenn ich Zeit habe, rufe ich meine Mutter an.
+@15
+S
+Chinesisch ist zwar schwer, aber interessant. | 虽然 … 但是 …: zwar, aber.
+Sobald ich nach Hause komme, dusche ich. | 一 + Verb + 就 + Verb.
+Ich interessiere mich sehr für chinesisches Essen. | 对 + Sache + 很感兴趣.
+Er ist zwar sehr beschäftigt, lernt aber jeden Tag. | 虽然 kann vor oder nach dem Subjekt stehen. | 虽然他很忙，可是每天都学习。
+Sobald es dunkel wird, gehen die Straßenlampen an. | Jeder Teil hat sein Subjekt, 一 und 就 stehen danach.
+F
+Ich bin zwar müde, arbeite aber noch. | Zu 虽然 gehört 但是, nicht 所以.
+Sobald ich zu Hause bin, rufe ich dich an. | 一 … 就 …: sobald.
+Ich interessiere mich für chinesische Geschichte. | Das Thema steht mit 对 davor: 对 … 感兴趣.
+Sobald der Lehrer es erklärte, verstand ich es. | 就 steht nach dem Subjekt.
+Er ist zwar Ausländer, spricht aber sehr gut Chinesisch. | 虽然 … 但是 … ist richtig gebaut.
+L 虽然=虽然: zwar, obwohl. Steht im ersten Teil. ; 但是=但是: aber. Steht am Anfang des zweiten Teils. ; 一=一 … 就 …: sobald. 一 steht vor dem ersten Verb. ; 就=就 steht vor dem zweiten Verb. ; 对=对 + Sache + 感兴趣: sich interessieren für.
+Heute ist es zwar kalt, aber wir waren trotzdem joggen.
+Sobald ich Kaffee trinke, kann ich nicht schlafen.
+Für welchen Sport interessierst du dich?
+Er ist gleich nach der Arbeit nach Hause gegangen.
+@16
+S
+Für mich ist das Handy sehr wichtig. | 对 … 来说: für jemanden, aus seiner Sicht. | 手机对我来说很重要。
+Ich habe ein Buch über chinesisches Essen gekauft. | 关于 + Thema steht vor dem Nomen, 一本 ganz vorn.
+Was diese Sache angeht, überlege ich noch mal. | 关于 + Thema an den Satzanfang.
+Zu lange aufs Handy zu schauen ist schlecht für die Augen. | Erst die Handlung mit Dauer, dann 对 + Sache + 不好.
+Probier diese Funktion mal aus. | Verb + 一 + Verb: mal kurz. | 这个功能你试一试。
+F
+Für mich sind chinesische Zeichen schwer. | Aus jemandes Sicht heißt 对 … 来说.
+Zu dieser Frage habe ich eine Idee. | 关于 + Thema steht am Satzanfang.
+Das ist ein Film über Peking. | 关于 + Thema + 的 + Nomen.
+Stell dich bitte kurz vor. | Zweisilbige Verben verdoppelt man ohne 一: 介绍介绍.
+Für ältere Leute ist Einkaufen im Internet nicht so bequem. | 对 … 来说 ist richtig gebaut.
+L 对=对 + Sache oder Person: für, gegenüber. ; 来说=来说 schließt 对 + Person ab: aus der Sicht von. ; 关于=关于: über ein Thema. ; 刷=刷 heißt hier durchs Handy scrollen. ; 一下=一下 nach dem Verb: mal kurz.
+Für Studenten ist dieses Buch zu teuer.
+Das ist ein Buch über chinesischen Tee.
+Täglicher Sport ist gut für den Körper.
+Sobald er Zeit hat, scrollt er durch Kurzvideos.
+Warte bitte kurz, ich komme sofort.
+@17
+S
+Diese Geschichte hat mich sehr berührt. | Auslöser + 让 + Person + Gefühl.
+Mama lässt mich nicht am Handy spielen. | Nicht erlauben: 不 steht vor 让.
+Ich halte diese Methode für sehr gut. | Subjekt + 认为 + Meinung. | 这个办法我认为很好。
+Wie findest du dieses Lied? | Person + 觉得 + Sache + 怎么样. | 这首歌你觉得怎么样？
+Dieses Lied hat mich an meine Kindheit erinnert. | Auslöser + 让 + Person + 想起了. | 这首歌让我想起小时候了。
+F
+Ich finde es heute kalt. | Gefühle und Eindrücke: 觉得. 认为 ist für begründete Meinungen.
+Dieser Film hat mich sehr berührt. | 让 + Person + Gefühl.
+Der Lehrer lässt uns kein Englisch sprechen. | 不 steht vor 让, nicht dahinter. | satz=老师让不我们说英语。 | neu=老师不让我们说英语。
+Diese Nachricht hat mich sehr gefreut. | 很 steht vor der Eigenschaft. | satz=这个消息让我高兴很。 | neu=这个消息让我很高兴。
+Ich finde den Film dagegen nicht schlecht. | 倒 zeigt eine andere Meinung und steht vor 觉得.
+L 让=让 + Person + Gefühl oder Handlung: lassen, bewirken. ; 觉得=觉得: finden, fühlen. Für persönliche Eindrücke. ; 认为=认为: der Ansicht sein. Für begründete, sachliche Meinungen. ; 有道理=有道理: Das leuchtet ein. ; 无聊=无聊: langweilig.
+Diese Musik entspannt einen.
+Ich bin etwas müde und möchte mich ausruhen.
+Experten meinen, man solle täglich eine halbe Stunde Sport treiben.
+Was du sagst, leuchtet ein. Ich stimme zu.
+Die Sendung ist zu langweilig, schauen wir etwas anderes.
+@18
+S
+Selbst wenn es regnet, gehen wir wandern. | 即使 + Annahme, dann Subjekt + 也. | 我们即使下雨也去爬山。
+Egal wer kommt, jeder kann teilnehmen. | 无论 + Fragewort, danach 都.
+Die Luft in der Stadt ist nicht so gut wie auf dem Land. | A + 不如 + B: A ist schlechter als B.
+Egal wie beschäftigt er ist, er treibt jeden Tag Sport. | 不管 + 多 + Eigenschaft, danach 都. | 他不管多忙都每天运动。
+An das Essen hier kann ich mich nicht gewöhnen. | 吃不惯: geschmacklich nicht gewohnt sein. | 我吃不惯这里的菜。
+F
+Egal ob es regnet oder nicht, ich gehe hin. | Nach 无论 muss eine offene Frage stehen: 下不下雨.
+Selbst wenn du nicht kommst, warte ich auf dich. | 即使 … 也 … ist richtig gebaut.
+Selbst wenn ich müde bin, muss ich arbeiten. | 也 steht nach dem Subjekt.
+Egal was du sagst, ich höre nicht zu. | Zu 无论 gehört 都 im zweiten Teil.
+Zugfahren ist nicht so schnell wie Fliegen. | A + 不如 + B + Eigenschaft.
+L 即使=即使: selbst wenn. Es folgt 也. ; 也=也 im zweiten Teil: trotzdem auch. ; 无论=无论: egal, mit Fragewort oder Auswahl. Es folgt 都. ; 都=都 im zweiten Teil: in jedem Fall. ; 不如=不如: nicht so gut wie.
+Selbst wenn es morgen kalt ist, gehe ich joggen.
+Egal wohin du gehst, ich gehe mit. | ;也
+Dieses Handy ist nicht so praktisch wie jenes.
+Ob Stadt oder Land, Umweltschutz ist überall wichtig.
+@19
+S
+Heute lade ich dich zum Essen ein. | 请 + Person + 吃饭. | 我今天请你吃饭。
+Könntest du bitte kurz für mich nachsehen? | 麻烦你 + Bitte, 一下 nach dem Verb.
+Könnten Sie bitte etwas langsamer sprechen? | 能不能请您 + Verb + 慢一点儿. | 能不能请您慢一点儿说？
+Ich habe Ihnen Umstände gemacht. | 给 + Person + 添麻烦 + 了.
+Es ist schon spät, ich will nicht länger stören. | 就 steht nach dem Subjekt.
+F
+Dein Chinesisch ist wirklich gut! – Ach was. | Auf ein Lob antwortet man bescheiden. Zustimmen wirkt unhöflich. | neu=你的汉语真好！—— 哪里哪里。
+Danke für deine Hilfe! – Gern geschehen. | 不客气 ist die übliche Antwort auf Danke.
+Das wäre doch nicht nötig gewesen! – Das gehört sich so. | 应该的 ist eine bescheidene Antwort.
+Ich habe dir Umstände gemacht. – Gar nicht. | Zustimmen wäre unhöflich. Man sagt 不麻烦 oder 没关系. | neu=给你添麻烦了。—— 不麻烦。
+Ich gehe dann, tschüss! – Kommen Sie gut heim! | 慢走 sagt der Gastgeber beim Abschied. | satz=我走了，再见！—— 慢走！ | neu=-
+L 请=请: bitte, vor dem Verb. ; 麻烦=麻烦 + Person: Dürfte ich Sie bemühen. ; 客气=客气: höflich, förmlich. 别客气: Greif zu. ; 打扰=打扰: stören. 打扰一下: Entschuldigen Sie kurz. ; 慢走=慢走 sagt der Gastgeber zum Gast, der geht.
+Bitte kommen Sie herein, bitte setzen Sie sich!
+Könnten Sie mir bitte mit diesem Koffer helfen? | 请
+Greif zu, iss noch etwas!
+Entschuldigen Sie die Störung, wo ist die Toilette?
+Auf Wiedersehen! Kommen Sie gut heim!
+@20
+S
+Ich habe vor, nächstes Jahr nach China zu reisen. | 打算 + Zeit + Ort + Verb. | 明年我打算去中国旅行。;我明年打算去中国旅行。
+Ich hoffe, du kannst zu meiner Geburtstagsfeier kommen. | 希望 + ganzer Satz, 能 vor 来.
+Wenn es morgen regnet, bleiben wir zu Hause. | 如果 … 的话 umschließt die Bedingung, dann 就. | 明天如果下雨的话，我们就在家。
+Mein Traum ist es, Arzt zu werden. | A + 是 + B.
+Wenn ich die Gelegenheit habe, möchte ich nach Tibet. | … 的话: wenn. Danach der Wunsch. | 我有机会的话，想去西藏。;我想有机会的话去西藏。
+F
+Wenn du Zeit hast, dann komm. | 就 steht nach dem Subjekt.
+Ich hoffe, dass es morgen nicht regnet. | 希望 + ganzer Satz.
+Ich habe vor, nach Peking zu fahren. | Ein Plan liegt in der Zukunft, also kein 了.
+Ruf mich an, wenn du Zeit hast. | … 的话 geht auch ohne 如果.
+Falls es morgen regnet, gehen wir nicht. | Falls heißt 如果. 因为 nennt einen feststehenden Grund.
+L 打算=打算: vorhaben, Plan. ; 希望=希望: hoffen, wünschen. ; 如果=如果: wenn, falls. ; 的话=的话 steht am Ende der Bedingung. ; 梦想=梦想: der große Traum.
+Was hast du in den Winterferien vor?
+Ich wünsche dir Gesundheit und ein frohes neues Jahr!
+Wenn du dich nicht wohlfühlst, geh früher nach Hause und ruh dich aus.
+Mein Traum ist es, um die ganze Welt zu reisen.
+@21
+S
+Probier doch mal diese Schuhe an. | Verb verdoppelt: mal kurz. | 这双鞋你试试吧。 | 你/试试/这双鞋/吧
+Gehen wir ins Café und ruhen uns ein bisschen aus. | Zweisilbige Verben verdoppelt man als Ganzes: 休息休息. || 我们/去/咖啡馆/休息/休息
+Er hat das Zimmer blitzsauber geputzt. | Verdoppelte Adjektive enden hier mit 的. || 他/把/房间/打扫得/干干净净/的
+Zieh dich schön warm an, bevor du rausgehst. | Erst anziehen, dann 再 + zweite Handlung. || 你/穿得/暖暖和和的/再/出去
+Der Lehrer überlegte kurz und sagte … | Verb + 了 + Verb: kurz und schon vorbei. || 老师/想/了/想/说
+F
+Ruhen wir uns ein bisschen aus. | Verben verdoppelt man als Ganzes: ABAB. AABB gilt für Adjektive.
+Ihr Zimmer ist blitzsauber. | Die Verdopplung enthält schon das sehr, also kein 很.
+Er trägt eine rote Mütze. | Mützen trägt man mit 戴, gezählt wird mit 顶.
+Ich trage eine Brille. | Brillen trägt man mit 戴, gezählt wird mit 副.
+Ich habe kurz überlegt und das Hemd nicht gekauft. | 想了想: kurz überlegt.
+L 件=件: Oberteile, Hemden, Jacken. ; 条=条: Langes und Schmales, etwa Hosen, Röcke, Schals. ; 双=双: ein Paar. ; 顶=顶: Mützen und Hüte.
+Ich habe eine schwarze Hose gekauft.
+Diese Schuhe sind ein bisschen klein.
+Im Winter sollte man eine Mütze tragen.
+Das blaue Hemd dort sieht gut aus.
+Oma hat mir einen Schal gestrickt.
+@22
+S
+Er ist schon um sechs Uhr morgens aufgestanden. | Früher als erwartet: Zeit + 就 + Verb + 了. | 早上六点他就起床了。
+Ich bin erst um elf Uhr abends mit den Hausaufgaben fertig geworden. | Später als erwartet: Zeit + 才 + Verb, ohne 了. | 晚上十一点我才写完作业。
+Dieses Zeichen konnte ich mir erst nach zehnmal Schreiben merken. | Mit Mühe: 才 steht vor dem Ergebnis. | 我这个字写了十遍才记住。;我写了十遍才记住这个字。
+Meine Schwester hat es nach einmal Lesen verstanden. | Schnell und leicht: 就.
+Er lernt erst seit drei Monaten Chinesisch. | 才 vor der Menge: nur, erst.
+F
+Er ist erst um zehn Uhr abends nach Hause gekommen. | Nach 才 steht kein 了.
+Sag es bitte noch einmal. | Künftige Wiederholung und Bitten: 再.
+Gestern war er schon wieder nicht im Unterricht. | Wiederholung in der Vergangenheit: 又.
+Ich war schon um sieben in der Schule. | Früher als erwartet: 就 … 了.
+Letzte Woche war ich noch einmal in der Bibliothek. | Schon passiert, also 又.
+L 才=才: erst, später oder mühsamer als erwartet. ; 就=就: schon, früher oder leichter als erwartet. ; 再=再: noch einmal, in Zukunft oder als Bitte. ; 又=又: schon wieder, es ist bereits passiert.
+Wieso kommst du schon wieder zu spät? Gestern auch schon!
+Diese Aufgabe ist leicht, ich war in fünf Minuten fertig.
+Der Film fängt um acht an, er kam erst um halb neun.
+Ich habe es nicht richtig gehört, sagen Sie es bitte noch einmal.
+Er ist zu erschöpft und will nie wieder Überstunden machen.
+@23
+S
+An der Wand hängt ein Foto. | Ort + Verb + 着 + Ding. Vor dem Ort steht kein 在.
+Auf dem Tisch liegt ein Wörterbuch. | Ort + Verb + 着 + Ding.
+Vor der Tür stehen zwei Leute. | Ort + Verb + 着 + Personen.
+Unten gibt es einen Supermarkt. | Ort + 有 + Ding.
+Gegenüber vom Aufzug ist die Treppe. | Ort + 是 + Ding.
+F
+An der Wand hängt eine Landkarte. | Der Satz beginnt direkt mit dem Ort, ohne 在.
+Das Buch liegt auf dem Tisch. | Bekanntes wie 那本书 steht vorn, nicht hinter 着.
+Gegenüber der Halle ist die Treppe. | Ort + 是 + Ding.
+Die Toilette ist neben dem Aufzug. | Ding + 在 + Ort.
+Ich wohne im siebten Stock. | Beim Stockwerk sagt man im Gespräch nur 八楼, ohne 第. China zählt das Erdgeschoss als 一楼.
+L 着{zhe}=着 nach dem Verb: Der Zustand dauert an. ; 有=Ort + 有 + Ding: Dort gibt es etwas. ; 是=Ort + 是 + Ding: Das, was dort ist, ist … ; 在=Ding + 在 + Ort: Etwas befindet sich dort. ; 朝=朝 + Himmelsrichtung: nach … gehen.
+Mein Fenster geht nach Norden, im Winter ist es etwas kalt.
+Vor der Tür steht ein älterer Mensch.
+Die Toilette ist neben dem Aufzug.
+Unten gibt es ein sehr gutes Restaurant. | 是
+Im Erdgeschoss ist der Supermarkt, im ersten Stock das Restaurant. | 有
+@24
+S
+Es fängt gleich an zu regnen. | 快要 … 了: gleich, bald.
+Der Zug fährt gleich um zehn ab. | Bei genauer Uhrzeit: 就要 … 了. | 十点火车就要开了。
+Im Park ist kein einziger Mensch. | 一 + Zählwort + Nomen + 也 + Verneinung.
+Ich habe keinen einzigen Schluck Wasser getrunken. | 一口水 steht vor 也没.
+Dieses Gericht ist überhaupt nicht scharf. | 一点儿也不 + Eigenschaft.
+F
+Morgen ist schon die Prüfung. | Mit genauer Zeitangabe steht 就要, nicht 快要.
+Die Sonne geht gleich unter. | Zu 快要 gehört 了 am Ende.
+Ich habe kein einziges Buch gekauft. | 一本书 steht vor 也没.
+Es ist gleich zwölf, lass uns essen. | 快 + Uhrzeit + 了: gleich.
+Ich habe überhaupt keinen Hunger. | 一点儿也不: überhaupt nicht.
+L 条=条: Langes, etwa Flüsse und Straßen. ; 座=座: Großes und Festes, etwa Berge und Brücken. ; 棵=棵: Bäume und Pflanzen. ; 只{zhī}=只: Vögel und viele Tiere. ; 朵=朵: Blumen und Wolken.
+Südlich der Stadt gibt es einen großen Berg.
+Auf dem Baum sitzt ein Vögelchen.
+Vor meiner Haustür steht ein großer Baum.
+Im Park gibt es einen kleinen Fluss.
+Am Himmel ist eine weiße Wolke.
+@25
+S
+Trinkst du Tee oder Kaffee? | Oder in einer Frage: 还是. | 你喝咖啡还是喝茶？
+Am Wochenende lese ich oder gehe in den Park. | Oder in einer Aussage: 或者. | 我周末看书或者去公园。;周末我去公园或者看书。;我周末去公园或者看书。
+Bist du Chinese oder Japaner? | 是 A 还是 B? | 你是日本人还是中国人？
+Wir können mit dem Zug fahren oder fliegen, beides geht. | A 或者 B 都可以. | 我们坐飞机或者坐火车都可以。
+Ich weiß nicht, ob er kommt oder nicht. | Auch in der indirekten Frage: 还是.
+F
+Magst du den Sommer oder den Winter? | Oder in einer Frage: 还是.
+Fährst du nach Peking oder nach Shanghai? | 还是 macht den Satz schon zur Frage, also kein 吗.
+Nach der Arbeit gehe ich oft joggen oder schwimmen. | Oder in einer Aussage: 或者.
+Deutschland hat 84 Millionen Einwohner. | 84 000 000 = 8400 × 万.
+Diese Stadt hat 100 000 Einwohner. | 100 000 = 10 × 万, also 十万.
+L 三万=万 hat vier Nullen: 三万 ist 30 000. ; 五十万=五十万: 50 × 10 000, also 500 000. ; 两百万=两百万: 200 × 10 000, also 2 Millionen. ; 一千三百万=一千三百万: 1300 × 10 000, also 13 Millionen. ; 八亿=亿 hat acht Nullen: 八亿 ist 800 Millionen. ; 三十万=三十万: 30 × 10 000, also 300 000. ; 八千万=八千万: 8000 × 10 000, also 80 Millionen.
+dreißigtausend
+fünfhunderttausend
+zwei Millionen
+dreizehn Millionen
+achthundert Millionen

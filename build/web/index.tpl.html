@@ -19,6 +19,7 @@
 <header class="bar" id="bar">
   <button class="zur" id="zurueck" aria-label="Zurück" hidden>←</button>
   <div class="bt" id="bartitel">学中文</div>
+  <button class="ue-py" id="ue-py" hidden>Pinyin</button>
 </header>
 
 <main>
@@ -80,6 +81,14 @@
   </details>
 </form></div>
 
+<div class="view" id="v-uebung" data-titel="Übungen" hidden><div class="ue-run">
+  <div class="vt-fort"><i id="ue-fort"></i></div>
+  <div class="ue-bild" id="ue-bild"></div>
+  <div class="ue-fuss" id="ue-fuss"><div class="ue-text" id="ue-text" role="status"></div><div class="ue-tasten" id="ue-tasten"></div></div>
+</div></div>
+
+<div class="view" id="v-ergebnis" data-titel="Auswertung" hidden><div class="inhalt ue-erg" id="ue-erg"></div></div>
+
 <div class="view" id="v-frage" data-titel="Vokabeltrainer" hidden><div class="vt-run">
   <div class="vt-fort"><i id="vt-fort"></i></div>
   <div class="vt-bild"><div id="vt-zahl" class="klein"></div><div id="vt-f"></div><div id="vt-l" aria-live="polite"></div><div class="vt-stat" id="vt-stat"></div><button type="button" class="vt-zeig" id="vt-zeig">Tippen zeigt die Lösung</button><p class="klein" id="vt-meld"></p></div>
@@ -112,6 +121,7 @@
 </div>
 <audio id="audio" preload="metadata"></audio>
 <script>window.TRACKS = {{TRACKS}};</script>
+<script src="uebungen.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

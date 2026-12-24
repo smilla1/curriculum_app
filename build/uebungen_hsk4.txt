@@ -1,0 +1,383 @@
+# Aufbau wie uebungen_hsk3.txt
+@1
+S
+Nur wenn man dauerhaft Sport treibt, nimmt man erfolgreich ab. | 只有 + Bedingung + 才 + Folge.
+Du musst die Medizin pünktlich nehmen, sonst wirst du nicht gesund. | 要不然 leitet ein, was sonst passiert.
+Nur wenn man gut schläft, hat man tagsüber Energie. | 只有 + Bedingung, 才 nach der Zeitangabe.
+Iss weniger Süßes, sonst nimmst du zu. | 否则 steht am Anfang des zweiten Teils.
+Ich gehe jeden Tag mindestens zehntausend Schritte. | 至少 steht vor Verb und Menge. | 每天我至少走一万步。
+F
+Nur wenn du mehr Sport treibst, nimmst du ab. | Zu 只有 gehört 才. 就 passt zu 只要.
+Nur am Wochenende habe ich Zeit zum Schwimmen. | 只有 … 才 … ist richtig gebaut.
+Geh früh schlafen, sonst bist du morgen müde. | 否则 steht im zweiten Teil.
+Nur wenn man dranbleibt, entwickelt man gute Gewohnheiten. | 才 steht nach dem Subjekt.
+Komm doch lieber morgen, heute habe ich keine Zeit. | 要不然 kann auch einen Vorschlag einleiten.
+L 只有=只有 + Bedingung + 才: nur wenn. ; 只要=只要 + Bedingung + 就: Es genügt, wenn. ; 否则=否则: sonst. Steht am Anfang des zweiten Teils. ; 至少=至少: mindestens, vor einer Menge.
+Wenn du nur lernen willst, bringe ich es dir bei.
+Nur wenn man die Ursache der Schlaflosigkeit findet, kann man das Problem wirklich lösen.
+Nimm schnell die Medizin, sonst wird die Erkältung immer schlimmer.
+Erwachsene sollten jeden Tag mindestens sieben Stunden schlafen.
+Nur wer mehr Gemüse und weniger Fettiges isst, nimmt langsam ab.
+@2
+S
+Schneide die Kartoffeln bitte in Scheiben. | 把 + Ding + 切成 + neue Form.
+Er hat mich für einen Chinesen gehalten. | 把 A 当作 B: A für B halten.
+Mama hat die Küche sehr sauber geputzt. | Verb + 得 + Beschreibung.
+Mach das Essen nicht zu salzig. | 别 vor 把, dann Verb + 得 + Beschreibung.
+Kannst du diesen Satz ins Deutsche übersetzen? | 能 steht vor 把.
+F
+Ich habe die Gurke in feine Streifen geschnitten. | Nach 成 muss stehen, was daraus wird.
+Sie hat Salz mit Zucker verwechselt und hineingetan. | 把 A 当作 B: A für B halten.
+Ich habe die Eier nicht durchgebraten. | 没 steht vor 把.
+Wasch zuerst den Topf ab, schneide danach das Gemüse. | 首先 kommt zuerst, 其次 danach. | satz=其次把锅洗干净，首先切菜。 | neu=首先把锅洗干净，其次切菜。
+Er hat das Zimmer sehr ordentlich aufgeräumt. | 把 + Ding + Verb + 得 + Beschreibung.
+L 成=成 nach dem Verb: zu etwas werden. ; 当作=当作: für etwas halten, behandeln wie. ; 得{de}=得 nach dem Verb: Es folgt eine Beschreibung. ; 掉=掉 nach dem Verb: weg, ab.
+Schneide dieses Fleisch in kleine Stücke.
+Er behandelt mich immer wie ein kleines Kind.
+Schäl zuerst die Kartoffeln.
+Du hast das Essen zu scharf gemacht.
+Übersetze diesen Satz bitte ins Chinesische.
+@3
+S
+Wenn du schon müde bist, dann ruh dich früh aus. | 既然 + Tatsache, dann 就. | 你既然累了，就早点儿休息吧。
+Diese Frage ist gar nicht kompliziert. | 并 verstärkt die Verneinung: 并不.
+Ich möchte fünfhundert Euro in Renminbi wechseln. | 把 A 换成 B.
+Wenn wir es nicht brauchen, kaufen wir es eben nicht. | 既然 … 就 …, danach 别 … 了.
+Er hat mir davon gar nichts erzählt. | 并没有 steht vor dem Verb.
+F
+Wenn du schon Chinesisch lernen willst, dann übe mehr. | Zu 既然 gehört 就, nicht 所以.
+Dieses Kleidungsstück ist gar nicht teuer. | 并 steht nur vor einer Verneinung.
+Da alle einverstanden sind, machen wir es so. | 既然 … 就 … ist richtig gebaut.
+Ich habe deinen Geburtstag keineswegs vergessen. | 并 + 没有: keineswegs.
+Da es nun regnet, gehen wir lieber nicht raus. | 就 steht nach dem Subjekt.
+L 既然=既然 + bekannte Tatsache + 就: wenn schon, dann. ; 因为=因为 nennt einen Grund, danach folgt 所以. ; 并=并 verstärkt eine Verneinung, die schon dasteht. ; 并不=并不: gar nicht, vor einer Eigenschaft.
+Da du dich schon entschieden hast, sage ich nichts mehr.
+Weil es gestern stark geregnet hat, fiel der Wettkampf aus.
+Er wirkt reich, ist es aber gar nicht.
+Das habe ich überhaupt nie gesagt.
+Wenn es dir gefällt, schenke ich es dir.
+@4
+S
+Mein Fahrrad wurde gestohlen. | 叫 braucht immer einen Handelnden, hier 人.
+Der Kuchen wurde von meinem Bruder aufgegessen. | 让 + Person + Verb mit Ergebnis.
+Das Glas ist zerbrochen. | 给 steht direkt vor dem Verb.
+Er ist kein Deutscher, sondern Österreicher. | 不是 A，而是 B: nicht A, sondern B.
+Das Paket wurde vom Boten falsch zugestellt. | 被 + Person + 给 + Verb.
+F
+Mein Handy wurde gestohlen. | Nach 叫 muss der Handelnde stehen.
+Dieses Buch hat sich ein Freund ausgeliehen. | 让 + Person + Verb mit Ergebnis.
+Nicht dass ich nicht wollte, ich habe keine Zeit. | Zu 不是 gehört 而是.
+Der Rock ist schmutzig geworden. | 给 kann ohne Handelnden vor dem Verb stehen.
+Mein Paket hat jemand anderes mitgenommen. | Das Verb braucht ein Ergebnis: 拿走了.
+L 叫=叫 + Person + Verb: umgangssprachliches Passiv. ; 给=给 direkt vor dem Verb verstärkt das Passiv. ; 而是=而是: sondern, nach 不是. ; 根本=根本 + Verneinung: überhaupt nicht.
+Jemand hat meinen Kuchen gegessen! | 给
+Was er spricht, ist kein Englisch, sondern Deutsch.
+Ich kenne diese Person überhaupt nicht.
+Der Wind hat das Fenster aufgeweht.
+Das Problem ist nicht die Zeit, sondern das Geld.
+@5
+S
+Diese Nachricht ist erstaunlich. | 令人 + Gefühl: löst bei allen dieses Gefühl aus.
+Die Katze liegt auf dem Bett. | Ort vor dem Verb, 着 dahinter.
+Beim Lesen ist das Kind eingeschlafen. | Verb着 Verb着 就: mitten in der Handlung passiert etwas.
+Sport hat ihn gesünder gemacht. | Ursache + 使 + Sache + Eigenschaft.
+Sie kam mit einem Hündchen im Arm herein. | 抱着 beschreibt, wie sie hereinkommt.
+F
+Dieser Film ist bewegend. | Nach 令 muss die Person stehen: 令人.
+Die Tür ist offen. | Verb + 着 + 呢: Der Zustand dauert an.
+Wir liefen und liefen, und schon waren wir da. | Verb着 Verb着 就 …
+Die Tür ist nicht offen. | Zustände mit 着 verneint man mit 没.
+Diese Nachricht hat alle sehr gefreut. | 使 + Person + Gefühl.
+L 使=使 + Person oder Sache: bewirken, eher schriftlich. ; 令人=令人 + Gefühl: Es macht einen … ; 着{zhe}=着 nach dem Verb: Ein Zustand oder eine Handlung dauert an.
+Der Anblick von Pandas entspannt einen.
+An der Wand hängt ein Foto.
+Wir redeten und redeten und vergaßen die Zeit.
+Durch diese Reise habe ich viele neue Freunde kennengelernt.
+Dieses Ergebnis ist wirklich enttäuschend.
+@6
+S
+Heute ist es wahnsinnig heiß. | Eigenschaft + 死了.
+Er hat doch tatsächlich seinen eigenen Geburtstag vergessen. | 竟然 steht nach dem Subjekt.
+Als sie die Nachricht hörte, sprang sie vor Freude auf. | Gefühl + 得 + was man deshalb tut. | 她听到这个消息，高兴得跳了起来。
+Das Essen in diesem Restaurant ist äußerst lecker. | Eigenschaft + 极了.
+Du hast tatsächlich allein den ganzen Kuchen aufgegessen. | 居然 steht nach dem Subjekt. | 你一个人居然吃完了整个蛋糕。;整个蛋糕你居然一个人吃完了。
+F
+Ich bin äußerst müde. | Mit 极了 steht kein 很.
+Er ist doch tatsächlich nicht gekommen. | 居然 steht nach dem Subjekt.
+Draußen ist es sehr kalt. | Eigenschaft + 得很: sehr.
+Ich freue mich überhaupt nicht. | 极了 lässt sich nicht mit 不 verneinen.
+Sie war so aufgeregt, dass sie kein Wort herausbrachte. | Gefühl + 得 + Folge.
+L 极了=Eigenschaft + 极了: äußerst. ; 得很{de hěn}=Eigenschaft + 得很: sehr. ; 死了=Eigenschaft + 死了: wahnsinnig, umgangssprachlich und meist negativ. ; 竟然=竟然 nach dem Subjekt: doch tatsächlich, unerwartet.
+Nach fünf Stunden Wandern bin ich todmüde! | 极了,得很
+So ein teures Handy, und er hat es doch tatsächlich verloren!
+Die Landschaft hier ist wunderschön. | 得很
+Diese Aufgabe ist sehr schwer, ich habe lange überlegt und kann sie nicht. | 极了,死了
+Wir haben ihm nichts gesagt, und er wusste es trotzdem.
+@7
+S
+Kennst du ihn etwa nicht? | 难道 … 吗: etwa, doch wohl nicht. | 你难道不认识他吗？
+Ach, du bist der Bruder von Xiao Lin! | 原来: Jetzt wird es mir klar. | 你原来是小林的哥哥！
+Eigentlich wollte ich hingehen, aber es fing an zu regnen. | 本来 … 可是 …: eigentlich, aber. | 本来我想去，可是下雨了。
+Er hat kein einziges Wort gesagt. | 一 + Zählwort + Nomen + 都没.
+Ist das etwa meine Schuld? | 难道 … 吗: etwa. | 这难道是我的错吗？
+F
+Ach so ist das! Jetzt verstehe ich. | Eine plötzliche Erkenntnis: 原来. | neu=原来是这样！我明白了。
+Weißt du das etwa nicht? | 难道 … 吗 ist richtig gebaut.
+Unter Freunden sollte man sich natürlich helfen. | Von Natur aus, selbstverständlich: 本来.
+Ich bin sauer auf ihn. | Die Person steht mitten im Ausdruck: 生他的气.
+Ich kenne keinen einzigen Menschen. | 一个人 + 也不: kein einziger.
+L 原来=原来: ach so. Oder: ursprünglich, früher. ; 本来=本来: eigentlich. Oder: selbstverständlich. ; 难道=难道: etwa, in ungläubigen Fragen.
+Ach, er ist dein Freund! Ich dachte, er sei dein Bruder.
+Eigentlich wollte ich verreisen, aber ich wurde krank. | 原来
+Kannst du etwa nicht einmal das?
+Schüler sollen natürlich fleißig lernen.
+Die Tür ist offen, hast du etwa nicht abgeschlossen?
+@8
+S
+Sie ist sowohl klug als auch hübsch. | 既 … 又 …: sowohl, als auch. | 她既漂亮又聪明。
+Obwohl es regnete, ist er gekommen. | 尽管 … 还是 …: obwohl, trotzdem. | 他尽管下雨，还是来了。
+Er ist reich, aber nicht glücklich. | 却 steht vor dem Verb oder der Eigenschaft.
+Dieses Restaurant ist sowohl günstig als auch sauber. | 既 … 也 …: sowohl, als auch. | 这家饭馆既干净也便宜。
+Die Gäste kommen einer nach dem anderen herein. | 一个一个地: einer nach dem anderen.
+F
+Obwohl es kalt war, gingen wir schwimmen. | 却 steht nach dem Subjekt.
+Er kann sowohl singen als auch tanzen. | 既 … 又 … ist richtig gebaut.
+Er ist klug, aber faul. | 既 … 又 … verbindet nur Gleichgerichtetes. Bei Gegensatz: 却.
+Obwohl er viel zu tun hatte, kam er zur Hochzeit. | 尽管 … 还是 … ist richtig gebaut.
+Mein Vater hat meine Mutter geheiratet. | Der Mann 娶 die Frau, die Frau 嫁给 den Mann.
+L 既=既 … 又 …: sowohl, als auch. ; 尽管=尽管: obwohl. ; 却=却 nach dem Subjekt: aber, dagegen. ; 还是=还是 im zweiten Teil: trotzdem.
+Er spricht sowohl Englisch als auch Deutsch.
+Obwohl die Eltern dagegen waren, hat sie ihn geheiratet.
+Es ist schon zehn, aber er ist noch nicht aufgestanden.
+Obwohl ich müde bin, möchte ich es mir ansehen. | 却
+Dieses Kleidungsstück ist schön und günstig.
+@9
+S
+Zu dieser Frage haben alle unterschiedliche Ansichten. | 对于 + Thema: was … angeht. | 大家对于这个问题有不同的看法。
+Für Kinder ist Spielen sehr wichtig. | 对于 + Person + 来说: für. | 玩儿对于孩子来说很重要。
+Einerseits will ich arbeiten, andererseits auch studieren. | 一方面 … 另一方面 …: einerseits, andererseits. | 我一方面想工作，另一方面也想读书。;一方面想工作，另一方面我也想读书。
+Iss, was du willst. | Dasselbe Fragewort zweimal: 什么 … 就 … 什么.
+Er ist streng zu den Kindern. | Gegenüber Personen: 对.
+F
+Meine Oma ist sehr gut zu mir. | Verhalten gegenüber einer Person: nur 对, nicht 对于.
+Dazu habe ich keine Einwände. | 对于 + Thema am Satzanfang.
+Einerseits ist er beschäftigt, andererseits will er nicht hin. | 一方面 … 另一方面 … ist richtig gebaut.
+Für mich ist die Familie am wichtigsten. | 对于 … 来说: für jemanden.
+Einerseits mag ich die Stadt, andererseits auch das Land. | 另一方面 steht am Anfang des zweiten Teils. | satz=一方面我喜欢城市，农村另一方面也喜欢。 | neu=一方面我喜欢城市，另一方面也喜欢农村。
+L 对=对 + Person: zu, gegenüber. Geht auch bei Themen. ; 对于=对于 + Thema: was … angeht. Nicht für Verhalten gegenüber Personen. ; 一方面=一方面: einerseits. ; 另一方面=另一方面: andererseits, im zweiten Teil.
+Was meinst du zu diesem Plan? | 对
+Der Lehrer hat viel Geduld mit den Schülern.
+Einerseits will ich sparen, andererseits möchte ich verreisen.
+Einerseits ist die Arbeit anstrengend, andererseits ist auch das Gehalt nicht hoch.
+Für junge Leute sind Wohnungen zu teuer. | 对
+@10
+S
+Er kann nicht einmal einen Satz Chinesisch. | 连 + Beispiel + 都 + Verneinung.
+Das weiß nicht einmal der Lehrer. | 连 + Person + 也 + Verneinung. | 连老师也不知道这个问题。
+Er kann kochen, sogar Jiaozi machen. | 甚至 leitet die Steigerung ein.
+Ich hatte so viel zu tun, dass ich nicht einmal gegessen habe. | 忙得 + Folge mit 连 … 都.
+Sie ging, ohne auch nur hinzusehen. | 连 + Verb + 都没 + Verb.
+F
+Nicht einmal ich weiß es. | Zu 连 gehört immer 都 oder 也.
+Er hat nicht einmal gefrühstückt. | Das Beispiel steht zwischen 连 und 都.
+Hier ist es im Winter kalt, manchmal schneit es sogar. | 甚至: sogar.
+Das weiß doch jedes Kind. | 连 … 都 … ist richtig gebaut.
+Er hat sogar seinen eigenen Geburtstag vergessen. | 甚至 und 连 dürfen zusammenstehen.
+L 连=连 + Beispiel + 都 oder 也: sogar, nicht einmal. ; 都=都 folgt auf 连 + Beispiel. ; 甚至=甚至: sogar, als Steigerung. ; 人情=人情: ein Gefallen, den man schuldet.
+Er ist so müde, dass er nicht einmal reden will. | 甚至
+Das weiß nicht einmal seine Mutter.
+Er lernt zehn Stunden am Tag, sogar am Wochenende macht er keine Pause. | 连
+Du hast mir geholfen, ich schulde dir einen Gefallen.
+Sogar Dreijährige können ein Handy bedienen. | 甚至
+@11
+S
+Es regnet, wir müssen wohl oder übel nach Hause. | 不得不 + Handlung: gezwungen sein.
+Das musst du ihm unbedingt sagen. | 非 … 不可 umschließt die Handlung. | 你这件事非告诉他不可。
+Vergiss auf keinen Fall deinen Pass. | 千万别: auf keinen Fall.
+Es gibt niemanden, der sie nicht mag. | Doppelte Verneinung: 没有人不 …
+Er will unbedingt heute hingehen. | 非要 … 不可: unbedingt wollen. | 他今天非要去不可。;今天他非要去不可。
+F
+Er kommt bestimmt. | 千万 steht nur in Aufforderungen. Für Vermutungen: 一定.
+Das Auto ist kaputt, ich musste zu Fuß in die Firma. | 不得不 + Handlung: gezwungen sein.
+Diesen Wettkampf müssen wir unbedingt gewinnen. | Zu 非 gehört 不可 am Ende.
+Sag es auf keinen Fall jemandem! | 千万别 + Verb.
+Ich muss wohl oder übel hin. | Nach 不得不 steht eine Handlung, nicht 想.
+L 不得不=不得不: wohl oder übel müssen. ; 千万=千万: auf jeden oder keinen Fall, nur in Aufforderungen. ; 一定=一定: bestimmt, unbedingt. ; 非=非 … 不可: unbedingt müssen. 非 steht vor dem Verb. ; 不可=不可 schließt 非 … 不可 ab.
+Der Flug hatte Verspätung, wir mussten fünf Stunden am Flughafen warten.
+Schau beim Autofahren auf keinen Fall aufs Handy! | 一定
+Der Film ist großartig, den musst du unbedingt sehen.
+Die Besprechung morgen ist wichtig, er kommt bestimmt.
+Das Geld reicht nicht, wir müssen wohl oder übel weniger kaufen.
+@12
+S
+Fast hätte ich deinen Geburtstag vergessen. | 差点儿 + Unerwünschtes: Es ist nicht passiert.
+Nach einer Stunde Warten kam endlich der Bus. | 终于 steht nach dem Subjekt.
+Er hätte fast den Flug verpasst. | 差点儿没 + Erwünschtes: Es hat gerade noch geklappt.
+Die Prüfung ist endlich vorbei. | 总算: endlich, mit Erleichterung.
+Wir haben den Gegner zwei zu eins besiegt. | 以 + Ergebnis steht vor dem Verb.
+F
+Am Ende ist er doch nicht gekommen. | 终于 steht für lang Erhofftes. Sonst: 最后还是.
+Ich wäre fast hingefallen. | 差点儿 + Unerwünschtes: Es ist nicht passiert.
+Wir haben gegen den Gegner verloren. | Verlieren gegen: 输给 + Sieger.
+Nach langem Suchen habe ich endlich den Schlüssel gefunden. | 总算 steht nach dem Subjekt.
+Fast wäre ich zu spät gekommen. | 差点儿 darf auch am Satzanfang stehen.
+L 差点儿=差点儿: fast, beinahe. ; 终于=终于: endlich, nach langem Hoffen. ; 总算=总算: endlich, zum Glück doch noch. ; 输给=输给 + Sieger: verlieren gegen.
+Die Straße war so glatt, dass ich fast hingefallen wäre.
+Nach drei Jahren Mühe hat er es endlich auf die Uni geschafft. | 总算
+Unsere Mannschaft hat gegen den Gegner verloren.
+Eine Woche hat es geregnet, heute ist es endlich sonnig. | 终于
+Er rannte so schnell, dass er fast jemanden umgerannt hätte.
+@13
+S
+Wenn du nicht gehst, gehe ich auch nicht. | 除非 A，否则 B: nur wenn A, sonst B.
+Er will gar nichts essen. | 什么 + 都不: gar nichts.
+Diese Aufgabe kann niemand. | 谁 + 都不: niemand. | 谁都不会这个问题。
+Am Wochenende war ich nirgends. | 哪儿 + 也没: nirgendwohin. | 我周末哪儿也没去。
+Ich ziehe nicht um, es sei denn, die Miete ist zu hoch. | 除非: es sei denn. | 除非房租太贵，我不会搬家。
+F
+Ich will gar nichts essen. | Das Fragewort steht vor 都.
+Wenn du dich nicht anstrengst, bestehst du nicht. | 除非 A，否则 B ist richtig gebaut.
+Niemand ist gekommen. | 谁 + 也没: niemand.
+Wenn du nicht zustimmst, unterschreibe ich den Vertrag nicht. | Nach 否则 steht, was ohne die Bedingung passiert.
+Er war schon überall. | 哪儿 + 都: überall.
+L 除非=除非: nur wenn, es sei denn. ; 否则=否则: sonst. ; 什么=什么 + 都: alles. Mit Verneinung: nichts. ; 谁=谁 + 都: jeder. Mit Verneinung: niemand.
+Nur wenn Sie einen Monat vorher kündigen, bekommen Sie die Kaution zurück.
+Wenn du nicht persönlich kommst, unterschreibe ich nicht.
+Ich habe Hunger, ich könnte alles essen.
+Das weiß jeder, nur du nicht.
+Nur wenn der Vermieter zustimmt, darfst du eine Katze halten.
+@14
+S
+Wegen starken Schneefalls wurde die Autobahn gesperrt. | 由于 + Grund, 因此 + Folge.
+Ich hatte Hunger, also habe ich mir ein Brot gekauft. | 于是: und so, daraufhin.
+Er übt jeden Tag, deshalb macht er schnell Fortschritte. | 因此 + Folge, Verb + 得 + Beschreibung.
+Beim Autofahren muss man sich unbedingt anschnallen. | … 的时候 steht vorn, dann die Regel.
+Aus Wettergründen wurde der Flug gestrichen. | 由于 + Grund steht vorn. | 航班由于天气原因取消了。
+F
+Weil ich krank war, bin ich nicht zur Arbeit gegangen. | 由于 steht nur im ersten Teil. | neu=由于我生病了，因此我没去上班。
+Es ist kalt, deshalb solltest du dich wärmer anziehen. | Für Ratschläge steht 所以. 于是 erzählt, was dann geschah.
+Wegen Stau kam ich zu spät. | 由于 … 因此 … ist richtig gebaut.
+Die Tür war offen, also ging ich hinein. | 于是: daraufhin.
+Er hat Alkohol getrunken, deshalb darf er nicht fahren. | 因此 + Folge.
+L 由于=由于: wegen, weil. Steht im ersten Teil. ; 因此=因此: deshalb, eher schriftlich. ; 于是=于是: daraufhin. Erzählt, was dann geschah. ; 所以=所以: deshalb, passt fast immer, auch bei Ratschlägen.
+Weil es unterwegs einen Unfall gab, kamen wir eine Stunde zu spät an.
+Er ist in China aufgewachsen, deshalb spricht er gut Chinesisch. | 所以
+Ich fand den Weg nicht, also rief ich einen Freund an. | 所以,因此
+Morgen soll es regnen, also nimm am besten einen Schirm mit. | 因此
+Sie hörte, das Restaurant sei gut, und ging gleich am Wochenende hin. | 所以,因此
+@15
+S
+Mit der wirtschaftlichen Entwicklung wird das Leben der Menschen immer besser. | 随着 + Entwicklung, dann die Folge mit 越来越.
+Er kann nicht nur Chinesisch sprechen, sondern auch Zeichen schreiben. | 不仅 … 还 …: nicht nur, sondern auch.
+Nicht nur die Schüler mögen diesen Lehrer, auch die Eltern. | Zwei Subjekte: 不仅 steht vor dem ersten.
+Ich komme ohne mein Handy nicht aus. | 离不开: nicht ohne … können.
+Mit dem kälteren Wetter erkälten sich immer mehr Leute. | 随着 + Entwicklung, dann die Folge.
+F
+Als er kam, fingen wir an zu essen. | 随着 steht nur bei allmählichen Entwicklungen. Sonst: 以后.
+Diese Software ist nicht nur kostenlos, sondern auch praktisch. | 不仅 … 而且 … ist richtig gebaut.
+Er kann nicht nur kochen, sondern auch Kuchen backen. | Gleiches Subjekt vor 不仅, dann 还.
+Er kann nicht nur schwimmen, sondern auch Ski fahren. | Bei gleichem Subjekt steht es vor 不仅.
+Mit dem technischen Fortschritt werden Handys immer billiger. | 随着 + Entwicklung.
+L 随着{suízhe}=随着 + Entwicklung: mit, im Zuge von. ; 不仅=不仅: nicht nur. ; 还=还: sondern auch, im zweiten Teil. ; 代替=代替: ersetzen.
+Mit zunehmendem Alter ist seine Gesundheit nicht mehr so gut wie früher.
+Dieser Roboter kann nicht nur den Boden kehren, sondern auch sprechen.
+Sie kann nicht nur Klavier spielen, sondern auch singen.
+Viele Arbeiten sind schon durch Maschinen ersetzt worden.
+Mit der Verbreitung des Onlinekaufs haben Paketboten immer mehr zu tun.
+@16
+S
+Angeblich fährt die U-Bahn morgen vorübergehend nicht. | 据说 steht am Satzanfang. | 据说地铁明天暂时停运。
+Da bist du wohl wieder hereingefallen. | 看来 leitet eine Schlussfolgerung ein.
+Laut Nachrichten haben viele Flüge Verspätung. | 据 + Quelle + 报道.
+Er scheint nicht besonders froh zu sein. | 似乎 steht nach dem Subjekt.
+Leite unsichere Nachrichten nicht weiter. | Das Thema steht vorn, dann 别 + Verb. | 别转发不确定的消息。
+F
+Angeblich heiratet er nächsten Monat. | Vor 据说 steht kein Subjekt.
+Das Essen in diesem Restaurant soll sehr gut sein. | 据说 am Satzanfang.
+Er ist nicht zum Unterricht gekommen, er ist wohl krank. | 看来 zieht einen Schluss.
+Sie sieht hübsch aus. | Aussehen: 看起来. 看来 zieht einen Schluss.
+Draußen scheint es zu regnen. | 似乎: scheinbar.
+L 据说=据说: angeblich, man sagt. ; 似乎=似乎: scheinen, wirken. ; 看来=看来: offenbar. Man schließt es aus dem, was man sieht. ; 上当=上当: hereinfallen, betrogen werden.
+Angeblich läuft dieser Film nächsten Monat an.
+Die Tür ist zu und das Licht aus, offenbar ist er nicht zu Hause. | 似乎
+Diese Sache scheint nicht so einfach zu sein. | 看来
+Glaub dieser Werbung nicht, sonst fällst du noch herein!
+Angeblich wird dieser Winter besonders kalt.
+@17
+S
+Seit er nach Peking gegangen ist, war er nicht mehr zu Hause. | 自从 … 以来: seit. | 他自从去北京以来，一直没回家。
+Als ich am Flughafen ankam, war das Flugzeug schon weg. | 当 … 的时候 umschließt den Zeitpunkt.
+Damals fanden sie den Weg mithilfe der Sterne. | 靠 + Hilfsmittel + Verb. | 他们当时靠星星找方向。
+Konfuzius lernte schon als Kind gern. | 从小就: schon von klein auf.
+Die Weisheit der Alten ist bewundernswert. | 让人 + Gefühl.
+F
+Ab nächstem Jahr will ich fleißig lernen. | 自从 gilt nur für die Vergangenheit. Ab künftig: 从 … 开始.
+Als er nach Hause kam, regnete es. | 当 steht vor dem Subjekt.
+Seit er verheiratet ist, hat er nie wieder geraucht. | 自从 … 以后 ist richtig gebaut.
+Damals war ich noch Schüler. | 当时: damals.
+Als sie zwanzig war, ging sie zum Studium ins Ausland. | 当 … 时 ist die schriftliche Form.
+L 自从=自从 … 以来 oder 以后: seit, seitdem. ; 以来=以来 steht am Ende: seit. ; 当=当 … 的时候: als. 当 steht vor dem Subjekt. ; 当时=当时: damals, steht allein.
+Seit ich Chinesisch lerne, habe ich viele chinesische Freunde gefunden.
+Als ich die Tür öffnete, riefen alle zusammen: Alles Gute zum Geburtstag!
+Mit zehn bin ich umgezogen, damals wollte ich überhaupt nicht weg.
+Seit er da ist, ist es im Büro viel lebhafter.
+Als er seine Heimat verließ, war er erst achtzehn.
+@18
+S
+Die Große Mauer ist einer der berühmtesten Orte Chinas. | … 之一 steht am Ende: eines von.
+Der Bus ist zu langsam, fahren wir lieber mit dem Rad. | 不如 + besserer Vorschlag.
+Zum Glück hast du mich erinnert, sonst hätte ich es vergessen. | 幸亏 … 要不然 …: zum Glück, sonst.
+Die Landschaft hier ist wie ein Gemälde. | 像 … 一样: wie.
+Schwimmen ist eine meiner Lieblingssportarten. | … 之一 steht am Ende. | 我最喜欢的运动之一是游泳。
+F
+Der Huangshan ist einer der berühmtesten Berge Chinas. | Vor 之一 steht kein Zählwort.
+Heute ist es zu heiß, gehen wir lieber morgen. | 不如 + besserer Vorschlag.
+Sie ist meine Mutter. | 之一 heißt eine von mehreren. Das passt hier nicht.
+Statt zu Hause zu schlafen, geh lieber ein bisschen raus. | 与其 A，不如 B: statt A lieber B.
+Dieses Buch ist eines meiner Lieblingsbücher. | … 之一 am Ende.
+L 不如=不如: lieber, besser wäre. ; 之一=之一 am Ende: eines von. ; 幸亏=幸亏: zum Glück. ; 怪不得{guàibude}=怪不得: kein Wunder, dass.
+Zum Glück hatte ich einen Schirm dabei, sonst wäre ich klatschnass geworden.
+Die Schlange ist zu lang, gehen wir lieber in ein anderes Restaurant.
+Er hat zehn Jahre in China gelebt, kein Wunder, dass er so gut Chinesisch spricht.
+Der Westsee ist einer der schönsten Orte in Hangzhou.
+Statt herumzusitzen und zu warten, such lieber selbst.
+@19
+S
+Egal wie viel Arbeit man hat, man muss frühstücken. | 再 + Eigenschaft + 也: noch so …, trotzdem.
+Wohin willst du denn nun eigentlich? | 到底 steht vor dem Verb, in Fragen mit Fragewort. | 到底你想去哪儿？
+Was ist hier eigentlich los? | 究竟 steht vor dem Verb: eigentlich, denn nun.
+Das ist eine Lösung, die zwei Fliegen mit einer Klappe schlägt. | 一举两得的 beschreibt 办法 und steht davor.
+Egal wie gut die Sachen sind, ich brauche sie nicht. | 再 + Eigenschaft + Subjekt + 也.
+F
+Kommst du nun oder nicht? | 到底 passt nicht zu 吗. Frage mit 来不来.
+Egal wie müde ich bin, ich mache die Hausaufgaben fertig. | 再 … 也 … ist richtig gebaut.
+Wie löst man dieses Problem denn nun? | 究竟 mit Fragewort ist richtig.
+Egal wie kalt es ist, er geht joggen. | Zu 再 gehört 也.
+Er bereitet sich voll und ganz auf die Prüfung vor. | 一心一意地 + Verb: mit ganzem Herzen.
+L 再=再 + Eigenschaft + 也: egal wie. ; 也=也 im zweiten Teil: trotzdem. ; 到底=到底: denn nun, eigentlich. In Fragen. ; 反而=反而: im Gegenteil, sogar.
+Was willst du denn nun essen? Sag schon!
+Egal wie teuer es ist, er will es kaufen.
+Egal wie stark es regnet, wir müssen los.
+Nach der Medizin wurde seine Krankheit sogar schlimmer.
+Wer hat das denn nun getan?
+@20
+S
+Außerdem möchte ich noch Kalligrafie lernen. | 此外 steht am Satzanfang.
+Kurz gesagt, diese Reise hat sich sehr gelohnt. | 总之 leitet das Fazit ein.
+Wenn du nur jeden Tag dranbleibst, bestehst du. | 只要 … 就 …: Es genügt, wenn. | 每天只要坚持，就能通过。
+Dieses Buch hat er ausgeliehen. | Ding + 被 + Person + Verb mit Ergebnis.
+Ich habe dem Lehrer die Hausaufgaben abgegeben. | 把 + Ding + 交给 + Person.
+F
+Außerdem möchte ich noch nach Tibet. | 此外 steht am Satzanfang.
+Wenn du krank bist, ruh dich gut aus. | 既然 … 就 … ist richtig gebaut.
+Nicht einmal er weiß davon. | 连 … 都 … ist richtig gebaut.
+Er kam, und alle freuten sich. | 随着 steht nur bei allmählichen Entwicklungen.
+Gehst du nun oder nicht? | 到底 passt nicht zu 吗. Frage mit 去不去.
+L 只有=只有 … 才 …: nur wenn. ; 除非=除非 … 否则 …: nur wenn, sonst. ; 难道=难道 … 吗: etwa. ; 据说=据说: angeblich. ; 不如=不如: lieber. ; 自从=自从 … 以来: seit. ; 总之=总之: kurz gesagt.
+Nur wer viel übt, spricht gut. | 除非
+Weißt du etwa nicht, dass sie heute Geburtstag hat?
+Morgen soll es stark schneien.
+Seit ich hierhergezogen bin, jogge ich jeden Tag.
+Draußen ist es zu kalt, essen wir lieber zu Hause Feuertopf.
+Nur bei starkem Regen wird der Wettkampf abgesagt.
+Kurz gesagt, dieses Jahr war sehr erfüllt.

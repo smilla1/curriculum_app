@@ -23,6 +23,7 @@ function zeige() {
   $("zurueck").setAttribute("aria-label", tr ? "Trainer verlassen" : "Zurück");
   $("bartitel").textContent = lek ? lek.dataset.band + " · L" + lek.dataset.nr + " · " + lek.querySelector(".lkopf h1").textContent
     : $("v-" + id).dataset.titel || "学中文";
+  $("ue-py").hidden = id !== "uebung";
   const ziel = suchAnsicht(id);
   if (lek) {
     const pos = speicher.get("pos", null);
@@ -204,7 +205,7 @@ function zeichne() {
     const l = lekZu(e.dataset.f), g = gelesen(l);
     e.innerHTML = fort.fertig[l.id] ? "Abgeschlossen" : g ? segs(l) + `${g} von ${l.sek.length} Abschnitten` : "";
   });
-  zeichneStart(jetzt); zeichneHeft(); zeichneVok();
+  zeichneStart(jetzt); zeichneHeft(); zeichneVok(); zeichneTippen();
   if (aktLek) zeichneAbschluss(false);
 }
 function zeichneStart(l) {
@@ -321,7 +322,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) zeic
 
 /* ---------- Vokabeltrainer ----------
    Lernstand in lb-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst. */
-const TRAINER = ["trainer", "frage", "fertig"];
+const TRAINER = ["trainer", "frage", "fertig", "uebung", "ergebnis"];
 const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
 const vok = speicher.get("vok", {});
 const WOERTER = LEK.map(l => ({ l, w: [...l.v.querySelectorAll(".vok li[data-b]")].map(li => {
@@ -339,6 +340,7 @@ let vtNr = 0, vtOffen = false; // laufende Frage, Lösung noch verdeckt
 // wird von zeige() bei jedem Ansichtswechsel gerufen
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
+  if ((h === "uebung" || h === "ergebnis") && !ueRunde) h = "start";
   if (h !== "frage") { vtLauf++; stumm(); mikAus(); wachAus(); }
   if (TRAINER.includes(h)) { audio.pause(); $("player").hidden = true; }
   else if (vtPos && vtPos.view === h && body.classList.contains("trainer")) speicher.set("pos", vtPos); // beim Verlassen genau dorthin zurück
@@ -596,7 +598,7 @@ document.querySelector(".vt-bild").addEventListener("click", () => {
 /* Lernstand als Datei sichern und wieder laden */
 $("vt-sichern").addEventListener("click", async () => {
   const name = "Lernstand_" + tagKey(new Date()) + ".json";
-  const datei = new File([JSON.stringify({ app: "lehrbuch", version: 1, fort, vok })], name, { type: "application/json" });
+  const datei = new File([JSON.stringify({ app: "lehrbuch", version: 1, fort, vok, ueb })], name, { type: "application/json" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [datei] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [datei] });
     else {
@@ -618,12 +620,180 @@ $("vt-laden").addEventListener("change", async e => {
       if (Array.isArray(s)) fort.sek[l.id] = [...new Set([...(fort.sek[l.id] || []), ...s.filter(k => l.sek.some(x => x.k === k))])];
       if (tag(t) && !fort.fertig[l.id]) fort.fertig[l.id] = t;
     }
+    // Tipp-Übungen: was auf einem der Geräte richtig war, bleibt richtig
+    for (const [l, x] of Object.entries(d.ueb || {})) if (window.UEBUNGEN[l] && x) for (const a of window.UEBUNGEN[l].a) if (x[a.id] === 0 || x[a.id] === 1)
+      (ueb[l] = ueb[l] || {})[a.id] = Math.max(x[a.id], ueb[l][a.id] || 0);
+    speicher.set("ueb", ueb);
     fort.tage = [...new Set([...fort.tage, ...(d.fort.tage || []).filter(tag)])];
     speicher.set("vok", vok); sichern(); zeichne(); vtZahlen();
     $("vt-smeld").textContent = "Lernstand geladen, " + Object.keys(vok).length + " Wörter.";
   } catch { $("vt-smeld").textContent = "Das ist keine Sicherungsdatei dieser App."; }
   e.target.value = "";
 });
+
+/* ---------- Übungen zum Tippen ----------
+   Aufgaben: uebungen.js { l02: { w: [[Wort, Pinyin, Hinweis]], a: [Aufgabe] } }, typ L Lücke, S Satzbau, F Richtig/Falsch.
+   Lernstand in lb-ueb: { l02: { S1: 1 auf Anhieb richtig | 0 mit Fehler } }, es zählt der letzte Durchgang. */
+const ueb = speicher.get("ueb", {});
+let ueRunde = null;
+const UE_AUFG = { L: "Welches Wort passt?", S: "Bau den Satz.", F: "Richtig oder falsch?" };
+const UE_LAUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.2v7.6a4.5 4.5 0 0 0 0-7.6z"/></svg>';
+const ueWort = t => `<span class="zh">${esc(t[0])}</span>${t[1] ? `<span class="py">${esc(t[1])}</span>` : ""}`;
+const ueSatz = ws => `<div class="ue-satz">${ws.map(t => `<span class="ue-w">${ueWort(t)}</span>`).join("")}</div>`;
+const ueKern = s => s.replace(/[^\u3400-\u9fffA-Za-z0-9]/g, "");
+const ueZahl = n => n + (n === 1 ? " Aufgabe" : " Aufgaben");
+
+function zeichneTippen() {
+  if (!aktLek) return;
+  const l = aktLek.id.slice(2), a = window.UEBUNGEN[l].a, st = ueb[l] || {}, da = a.filter(x => x.id in st).length;
+  aktLek.querySelector(".tippen span").textContent = da ? `${a.filter(x => st[x.id]).length} von ${a.length} richtig` : ueZahl(a.length);
+}
+document.querySelector("main").addEventListener("click", e => {
+  const b = e.target.closest("[data-tippen]"); if (!b) return;
+  const l = b.dataset.tippen, u = +b.dataset.u;
+  vtPos = { view: l, sek: b.closest("section").id, label: "Übungen" };
+  ueStart(l, window.UEBUNGEN[l].a.filter(a => !u || a.u === u));
+});
+function ueStart(l, liste) {
+  tonAn(); // muss im Tipp laufen (iOS)
+  ueRunde = { l, liste, i: 0, gut: 0, fehl: [], woerter: window.UEBUNGEN[l].w };
+  if (location.hash === "#ergebnis") location.replace("#uebung"); else location.hash = "uebung";
+  ueFrage();
+}
+const ueClip = (a, satz) => ({ datei: `audio/uebungen/${ueRunde.l}.mp3`, ton: { zh: a.t[ueKern(satz)] } });
+const ueLoesungsknopf = () => [["Lösung zeigen", () => { ueRunde.patzer++; ueLoesen(true); }, "leise"]];
+function ueFrage() {
+  const R = ueRunde, a = R.liste[R.i];
+  Object.assign(R, { a, patzer: 0, fertig: false, sperre: false, gesagt: a.zh });
+  $("ue-fort").style.width = R.i / R.liste.length * 100 + "%";
+  ueFuss("", "", "", a.typ === "F" ? [] : ueLoesungsknopf());
+  const kopf = `<div class="klein">${R.i + 1} von ${R.liste.length} · ${a.antw ? "Passt die Antwort?" : UE_AUFG[a.typ]}</div>`, de = `<p class="ue-de">${esc(a.de)}</p>`;
+  if (a.typ === "L") {
+    R.voll = [];
+    $("ue-bild").innerHTML = kopf + de + `<div id="ue-ziel"></div><div class="ue-vorrat">${R.woerter.map((w, i) => `<button class="ue-k" data-wort="${i}">${ueWort(w)}</button>`).join("")}</div>`;
+    ueMaleL();
+  } else if (a.typ === "S") {
+    do R.vor = mische([...a.teile]); while (a.ok.includes(R.vor.map(t => t[0]).join("")));
+    R.bau = []; R.fest = 0;
+    $("ue-bild").innerHTML = kopf + de + `<div class="ue-bau${a.teile.length > 7 ? " viele" : ""}" id="ue-ziel"></div><div class="ue-vorrat${a.teile.length > 7 ? " viele" : ""}" id="ue-vorrat"></div>`;
+    ueMaleS();
+  } else {
+    const j = a.antw ? ["Passt", "Passt nicht"] : ["Richtig", "Falsch"];
+    // Gemeinte Bedeutung vorab, weil manche Sätze nur für diese Bedeutung falsch sind
+    $("ue-bild").innerHTML = kopf + `<p class="ue-de">${a.antw ? "" : "Gemeint ist: "}${esc(a.de)}</p>` + ueSatz(a.satz) +
+      `<div class="ue-rf"><button class="ue-k" data-rf="1">${j[0]}</button><button class="ue-k" data-rf="0">${j[1]}</button></div><div id="ue-korr"></div>`;
+  }
+  $("ue-bild").scrollTop = 0;
+  ton(ueClip(a, a.typ === "L" && a.satz.length === 2 ? a.l[0][0] : a.zh), "zh").catch(() => {}); // vorladen
+}
+function ueFuss(art, titel, text, tasten) {
+  $("ue-fuss").className = "ue-fuss " + art;
+  $("ue-text").innerHTML = (titel ? `<b>${esc(titel)}</b>` : "") + esc(text);
+  $("ue-tasten").innerHTML = "";
+  for (const [t, f, k, label] of tasten) {
+    const b = document.createElement("button"); b.type = "button"; b.className = k; b.innerHTML = t; if (label) b.setAttribute("aria-label", label);
+    b.addEventListener("click", f); $("ue-tasten").append(b);
+  }
+}
+async function ueSprich() {
+  const R = ueRunde, a = R.a; stumm(); ac.resume();
+  let buf; try { buf = await ton(ueClip(a, R.gesagt), "zh"); }
+  catch { if (R.a === a && R.fertig) $("ue-text").insertAdjacentHTML("beforeend", '<span class="klein"> Ton nicht geladen.</span>'); return; }
+  if (ueRunde !== R || R.a !== a || location.hash !== "#uebung") return; // schon weiter
+  stumm(); const q = ac.createBufferSource(); q.buffer = buf; q.connect(ac.destination); q.start(ac.currentTime + .05); quelle = q;
+}
+function ueFertig(titel, text) {
+  const R = ueRunde; if (R.fertig) return;
+  R.fertig = true;
+  const gut = !R.patzer;
+  if (gut) R.gut++; else R.fehl.push(R.a);
+  (ueb[R.l] = ueb[R.l] || {})[R.a.id] = gut ? 1 : 0; speicher.set("ueb", ueb);
+  heuteGelernt(); sichern();
+  $("ue-fort").style.width = (R.i + 1) / R.liste.length * 100 + "%";
+  ueFuss(gut || R.a.typ !== "F" ? "gut" : "schlecht", titel, text, [[UE_LAUT, ueSprich, "ue-ton", "Satz anhören"], [R.i + 1 < R.liste.length ? "Weiter" : "Auswertung", ueWeiter, "gross"]]);
+  ueSprich();
+}
+function ueWeiter() { stumm(); if (++ueRunde.i < ueRunde.liste.length) ueFrage(); else { ueErgebnis(); location.replace("#ergebnis"); } }
+const ueHinweise = a => [...new Set(a.l.map((l, i) => ueRunde.voll[i] || l[0]))].map(w => ueRunde.woerter.find(x => x[0] === w)[2]).join(" ");
+function ueLoesen(gezeigt) {
+  const R = ueRunde, a = R.a; let text = a.tipp;
+  if (a.typ === "L") {
+    a.l.forEach((l, i) => { if (!R.voll[i]) R.voll[i] = l[0]; });
+    ueMaleL(); text = ueHinweise(a);
+    let n = 0; // vorgelesen wird der Satz mit den gewählten Wörtern
+    R.gesagt = a.satz.length === 2 && a.l.length === 1 && /\d/.test(a.satz[0][0]) ? R.voll[0] : a.satz.map(t => t === 0 ? R.voll[n++] : t[0]).join("");
+  } else {
+    if (gezeigt) { // Kärtchen in die Reihenfolge der Lösung bringen
+      const lege = (rest, ziel) => { if (!rest.length) return ziel ? null : [];
+        for (const t of rest) if (ziel.startsWith(t[0])) { const r = lege(rest.filter(x => x !== t), ziel.slice(t[0].length)); if (r) return [t, ...r]; } return null; };
+      R.bau = lege(R.vor, a.ok[0]);
+    }
+    R.fest = R.bau.length; ueMaleS(); R.gesagt = R.bau.map(t => t[0]).join("");
+  }
+  ueFertig(gezeigt ? "So heißt der Satz" : R.patzer ? "Jetzt stimmt es" : "Richtig", text);
+}
+function ueMaleL() {
+  const R = ueRunde; let n = 0;
+  $("ue-ziel").innerHTML = `<div class="ue-satz">${R.a.satz.map(t => {
+    if (t !== 0) return `<span class="ue-w">${ueWort(t)}</span>`;
+    const i = n++, v = R.voll[i], l = R.a.l[i];
+    return `<span class="ue-w ue-l ${v ? "ok" : i === R.voll.length ? "dran" : ""}">${v ? ueWort(v === l[0] ? l : R.woerter.find(w => w[0] === v)) : '<span class="zh" role="img" aria-label="Lücke">&nbsp;</span>'}</span>`;
+  }).join("")}</div>`;
+}
+function ueTippL(b) {
+  const R = ueRunde, w = R.woerter[b.dataset.wort], l = R.a.l[R.voll.length];
+  if (w[0] === l[0] || l[2].includes(w[0])) {
+    R.voll.push(w[0]);
+    if (R.voll.length === R.a.l.length) return ueLoesen(false);
+    ueMaleL(); ueFuss("", "", "", ueLoesungsknopf());
+  } else {
+    R.patzer++; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); setTimeout(() => b.classList.remove("bad"), 900);
+    ueFuss("schlecht", "Passt hier nicht", w[2], ueLoesungsknopf());
+  }
+}
+function ueMaleS() {
+  const R = ueRunde;
+  $("ue-ziel").innerHTML = R.bau.length ? R.bau.map((t, i) => `<button class="ue-k ${i < R.fest ? "ok" : ""}" data-ab="${i}">${ueWort(t)}</button>`).join("") : "<p>Hier entsteht dein Satz</p>";
+  $("ue-vorrat").innerHTML = R.vor.map((t, i) => `<button class="ue-k ${R.bau.includes(t) ? "weg" : ""}" data-zu="${i}">${ueWort(t)}</button>`).join("");
+}
+function uePruefS() {
+  const R = ueRunde, ist = R.bau.map(t => t[0]);
+  if (R.a.ok.includes(ist.join(""))) return ueLoesen(false);
+  let n = 0; // so viele Kärtchen stimmen vom Anfang her
+  while (R.a.ok.some(o => o.startsWith(ist.slice(0, n + 1).join("")))) n++;
+  R.patzer++; R.fest = n; R.sperre = true; ueMaleS();
+  $("ue-ziel").querySelectorAll(".ue-k").forEach((k, i) => { if (i >= n) k.classList.add("bad"); });
+  ueFuss("schlecht", n ? `Bis ${ist.slice(0, n).join("")} stimmt es` : "Der Anfang stimmt noch nicht", R.a.tipp, ueLoesungsknopf());
+  const a = R.a;
+  setTimeout(() => { if (ueRunde !== R || R.a !== a) return; R.sperre = false; if (!R.fertig) { R.bau.length = n; ueMaleS(); } }, 1100);
+}
+$("ue-bild").addEventListener("click", e => {
+  const R = ueRunde, b = e.target.closest(".ue-k"); if (!b || !R || R.fertig || R.sperre) return;
+  const d = b.dataset;
+  if (d.wort) ueTippL(b);
+  else if (d.zu) { R.bau.push(R.vor[d.zu]); ueMaleS(); if (R.bau.length === R.vor.length) uePruefS(); }
+  else if (d.ab) { if (+d.ab >= R.fest) { R.bau.splice(+d.ab, 1); ueMaleS(); } }
+  else {
+    const a = R.a, ja = (d.rf === "1") === a.stimmt;
+    b.classList.add(ja ? "ok" : "bad"); if (!ja) R.patzer++;
+    if (!a.stimmt) $("ue-korr").innerHTML = '<div class="klein">Richtig heißt es:</div>' + ueSatz(a.neu);
+    ueFertig(ja ? "Genau" : a.antw ? (a.stimmt ? "Doch, die Antwort passt" : "Die Antwort passt nicht") : a.stimmt ? "Doch, der Satz ist richtig" : "Der Satz ist falsch", a.warum);
+  }
+});
+function ueErgebnis() {
+  const R = ueRunde, n = R.liste.length, f = R.fehl;
+  $("ue-erg").innerHTML = `<div class="vt-gross zh">完成了</div><p class="ue-de">${R.gut} von ${n} auf Anhieb richtig</p><span class="balken"><i style="width:${R.gut / n * 100}%;background:var(--jade)"></i></span>` +
+    (f.length ? `<h3>Noch einmal ansehen</h3><ul class="ue-liste">${f.map(a => `<li><span class="zh">${esc(a.zh)}</span><span class="py">${esc(a.py)}</span><span class="klein">${esc(a.de)}</span></li>`).join("")}</ul>
+      <button class="gross" data-ue="nochmal">${f.length === 1 ? "Diese Aufgabe" : `Diese ${f.length} Aufgaben`} wiederholen</button>` : "") +
+    `<button class="${f.length ? "leise" : "gross"}" data-ue="zurueck">Zurück zur Lektion</button>`;
+}
+$("ue-erg").addEventListener("click", e => {
+  const b = e.target.closest("[data-ue]"); if (!b) return;
+  if (b.dataset.ue === "nochmal") ueStart(ueRunde.l, ueRunde.fehl); else location.hash = vtHer;
+});
+const uePy = () => $("ue-py").setAttribute("aria-pressed", !body.classList.contains("py-aus"));
+$("ue-py").addEventListener("click", () => { $("s-py").click(); uePy(); });
+$("s-py").addEventListener("click", uePy); uePy();
 
 /* ---------- Suche ----------
    Durchsucht den fertigen Text der Seite; der Index entsteht beim ersten Suchen.
