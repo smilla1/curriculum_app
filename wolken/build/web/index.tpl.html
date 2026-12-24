@@ -32,6 +32,7 @@
     <p class="klein">Je größer ein Wort in der Wolke, desto grundlegender ist es im Vergleich zu den anderen dieser Wolke (nach HSK-Stufe). Die Farbe zeigt die Untergruppe. Ein Ring neben dem Wort heißt „in Arbeit“, ein gefüllter Punkt „sitzt“ (ab Stufe 3 im Trainer).</p>
     <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
     <p class="klein">HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Audio: synthetische Stimme.</p>
+    <p class="klein">Bilder: <a href="b/LIZENZ.txt">Fluent Emoji</a> von Microsoft.</p>
   </details>
   </section>
   {{INHALT}}
@@ -40,8 +41,10 @@
     <fieldset><legend>Abfrage</legend><div class="vt-w">
       <label><input type="radio" name="r" value="de">Deutsch → Mandarin</label>
       <label><input type="radio" name="r" value="zh">Mandarin → Deutsch</label>
-      <label><input type="radio" name="r" value="au">Nur hören<small>Mandarin zweimal hören ohne Text, Bedeutung sagen</small></label></div></fieldset>
-    <fieldset><legend>Wann kommt die Lösung?</legend><div class="vt-w zwei">
+      <label><input type="radio" name="r" value="au">Nur hören<small>Mandarin zweimal hören ohne Text, Bedeutung sagen</small></label>
+      <label><input type="radio" name="r" value="bi">Bild<small>Bild sehen, Mandarin sagen, zum Umdrehen tippen</small></label>
+      <label><input type="radio" name="r" value="mo">Mosaik<small>alle Bilder in Dreierreihen, frei aufdecken</small></label></div></fieldset>
+    <fieldset id="vt-wann-f"><legend>Wann kommt die Lösung?</legend><div class="vt-w zwei">
       <label><input type="radio" name="a" value="mic">Nach dem Sprechen<small>wartet per Mikrofon</small></label>
       <label><input type="radio" name="a" value="pau">Nach fester Pause<small id="vt-pause-t"></small></label></div></fieldset>
     <fieldset><legend>Wörter</legend><select id="vt-zei" aria-label="Thema"></select><div class="vt-w">
@@ -49,7 +52,7 @@
       <label><input type="radio" name="w" id="vt-w-l" value="l">Ganze Auswahl<small id="vt-zl"></small></label>
       <label><input type="radio" name="w" id="vt-w-f" value="f">Alles Fällige<small id="vt-zf"></small></label></div></fieldset>
     <button class="vt-go" id="vt-start">Start</button>
-    <p class="klein vt-hin">Die Reihenfolge ist immer zufällig. Tippst du während der Frage auf den Bildschirm, kommt die Lösung sofort. Danach wartet der Trainer, bis du „Gewusst“ oder „Nochmal“ tippst.</p>
+    <p class="klein vt-hin" id="vt-hin">Die Reihenfolge ist immer zufällig. Tippst du während der Frage auf den Bildschirm, kommt die Lösung sofort. Danach wartet der Trainer, bis du „Gewusst“ oder „Nochmal“ tippst.</p>
     <details><summary>Einstellungen</summary>
       <label class="vt-e">Wörter pro Runde<select id="vt-anz"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="999">Alle</option></select></label>
       <label class="vt-e">Feste Pause<select id="vt-pause"><option value="2">2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="5">5 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option></select></label>
@@ -67,7 +70,8 @@
 
   <section class="view" id="v-frage" data-titel="Vokabeltrainer" hidden><div class="vt-run">
     <div class="vt-fort"><i id="vt-fort"></i></div>
-    <div class="vt-bild" id="vt-bild"><div id="vt-zahl" class="klein"></div><div id="vt-f"></div><div id="vt-l" aria-live="polite"></div><div class="vt-stat" id="vt-stat"></div><p class="klein" id="vt-meld"></p></div>
+    <div class="vt-bild" id="vt-bild"><div id="vt-zahl" class="klein"></div><div id="vt-f"></div><div id="vt-l" aria-live="polite"></div>
+      <button type="button" class="dreh" id="vt-dreh" aria-label="Karte umdrehen"><span class="seite vorn"><img id="vt-img" alt=""><b id="vt-ide" lang="de"></b></span><span class="seite hinten" aria-live="polite"><img id="vt-img2" alt=""><b class="zh" id="vt-izh"></b><i id="vt-ipy"></i><span id="vt-ide2" lang="de"></span></span></button><div class="vt-stat" id="vt-stat"></div><p class="klein" id="vt-meld"></p></div>
     <div class="vt-tasten"><button id="vt-noch">Nochmal</button><button id="vt-halt" aria-label="Pause"></button><button id="vt-gew">Gewusst</button></div>
   </div></section>
 
@@ -82,6 +86,8 @@
     <div class="vt-tasten ho-t"><button id="ho-vor" aria-label="Voriges Wort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z"/></svg></button><button id="ho-halt"></button><button id="ho-nach" aria-label="Nächstes Wort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5l9.5 7L5 19z"/></svg></button></div>
   </div></section>
 
+  <section class="view" id="v-mosaik" data-titel="Mosaik" hidden><div class="tkopf"><h1 id="mo-name"></h1></div><div class="mosaik" id="mo-feld"></div></section>
+
   <section class="view" id="v-fertig" data-titel="Runde beendet" hidden><div class="vt-erg">
     <div class="vt-gross zh">完成了</div><p id="vt-satz"></p><span class="vt-balken"><i id="vt-ebalken"></i></span><div class="klein" id="vt-wann"></div>
     <button class="vt-go" id="vt-zurueck">Zurück zur Wolke</button><button class="vt-k" id="vt-neu">Noch eine Runde</button>
@@ -95,7 +101,7 @@
     <button data-sw="ton" aria-pressed="true">Tonfarben</button>
   </div>
 </div>
-<script>window.AUDIO = {{AUDIO}};</script>
+<script>window.AUDIO = {{AUDIO}}; window.HELL = {{HELL}};</script>
 <script src="offline.js"></script>
 <script src="app.js"></script>
 </body>

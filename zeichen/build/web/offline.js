@@ -1,11 +1,13 @@
 /* Offline-Nutzung, gemeinsam für Zeichen- und Wortwolken-App. Die Zeile davor (window.OFFLINE) schreibt build/offline.py:
-   { app: Name, ton: { Datei ohne .mp3: [Prüfsumme, Bytes] } }. Die Prüfsumme steht in der Adresse, deshalb
+   { app: Name, ton: { Datei ohne .mp3: [Prüfsumme, Bytes] } }. Bilder (Wortwolken) stehen als "b/name" in derselben Liste. Die Prüfsumme steht in der Adresse, deshalb
    lädt ein Update nur geänderte Tondateien neu. */
 {
 const { app, ton } = window.OFFLINE, namen = Object.keys(ton);
 const block = document.getElementById("offline"), teil = k => block.querySelector(".off-" + k);
 const mb = n => Math.round(n / 1e6) + " MB", GESAMT = namen.reduce((s, z) => s + ton[z][1], 0);
-const adresse = z => "a/" + z + ".mp3" + (ton[z] ? "?v=" + ton[z][0] : "");
+const adresse = z => (z.startsWith("b/") ? z + ".webp" : "a/" + z + ".mp3") + (ton[z] ? "?v=" + ton[z][0] : "");
+const WAS = namen.some(z => z.startsWith("b/")) ? "Ton und Bilder" : "Ton";
+window.bildAdresse = name => adresse("b/" + name); // der Service Worker legt geladene Bilder im selben Speicher ab
 const oeffne = () => self.caches ? caches.open("ton-" + app).catch(() => null) : Promise.resolve(null);
 const merk = {
   get an() { try { return localStorage.getItem("off-" + app) === "1"; } catch { return false; } },
@@ -37,9 +39,9 @@ function zeige(text, knopf, fertig = null) {
 async function stand() {
   const rest = await fehlende();
   block.classList.toggle("da", !rest.length);
-  if (!rest.length) zeige("Bereit. Alles liegt auf diesem Gerät, auch der Ton (" + mb(GESAMT) + ").");
-  else zeige("Lesen geht schon ohne Netz. Für " + (app === "wolken" ? "Vorlesen, Trainer und Hörmodus" : "Vorlesen und Trainer") + " einmal den Ton laden, am besten im WLAN.",
-    "Ton laden · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
+  if (!rest.length) zeige("Bereit. Alles liegt auf diesem Gerät, auch " + (WAS === "Ton" ? "der Ton" : WAS) + " (" + mb(GESAMT) + ").");
+  else zeige("Lesen geht schon ohne Netz. Für " + (app === "wolken" ? "Vorlesen, Trainer, Bilder und Hörmodus" : "Vorlesen und Trainer") + " einmal " + (WAS === "Ton" ? "den Ton" : WAS) + " laden, am besten im WLAN.",
+    WAS + " laden · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
   return rest;
 }
 async function lade() {

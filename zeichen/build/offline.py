@@ -26,6 +26,9 @@ def offline(ordner):
     for f in sorted(glob.glob(pfad("a", "*.mp3"))):
         b = lies(f)
         ton[os.path.basename(f)[:-4]] = [summe(b), len(b)]
+    for f in sorted(glob.glob(pfad("b", "*.webp"))):   # Bilder der Wortwolken, Schlüssel „b/name“
+        b = lies(f)
+        ton["b/" + os.path.basename(f)[:-5]] = [summe(b), len(b)]
     kopf = "window.OFFLINE = " + json.dumps({"app": app, "ton": ton}, separators=(",", ":")) + ";\n"
     schreibe(pfad("offline.js"), kopf + lies(os.path.join(WEB, "offline.js")).decode())
 
@@ -41,7 +44,7 @@ def offline(ordner):
     for k, v in {"APP": app, "VERSION": version, "DATEIEN": json.dumps(["./"] + dateien)}.items():
         sw = sw.replace("{{" + k + "}}", v)
     schreibe(pfad("sw.js"), sw)
-    print(f"offline: {app}-{version}, {len(ton)} Tondateien, {sum(g for _, g in ton.values()) / 1e6:.1f} MB")
+    print(f"offline: {app}-{version}, {len(ton)} Ton- und Bilddateien, {sum(g for _, g in ton.values()) / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":
