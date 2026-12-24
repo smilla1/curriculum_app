@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>汉字 · Zeichen & Wortfamilien</title>
 <meta name="claude:search" content="Lern-App für chinesische Schriftzeichen im Dunkelmodus: über 100 häufige Zeichen nach Themen, jeweils mit Herkunft, Geschichte und heutigem Gebrauch, dazu Wortfamilien als Vokabelliste mit Pinyin, Tonfarben, deutscher Bedeutung, HSK-Stufe und Audio. Ähnlich einem Zeichenlexikon oder einer Vokabel-App für HSK 3 und 4.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -21,6 +23,10 @@
   <div class="suche"><input id="suche" type="search" placeholder="Suchen: Zeichen, Pinyin oder Deutsch" autocomplete="off" aria-label="Zeichen suchen"></div>
   <p class="klein" id="keintreffer" hidden>Kein Zeichen gefunden.</p>
   {{UEBERSICHT}}
+  <section class="off" id="offline" aria-label="Offline nutzen" hidden><h2>Offline nutzen</h2>
+    <p class="off-ios" hidden>Auf dem iPhone zuerst in Safari „Teilen“ → „Zum Home-Bildschirm“ wählen und den Ton dann in der App vom Home-Bildschirm laden. Safari selbst löscht gespeicherte Daten nach einigen Tagen ohne Besuch. Der Lernstand zieht nicht von selbst um: vorher im Vokabeltrainer „Lernstand sichern“, danach in der App laden.</p>
+    <p class="off-text" aria-live="polite"></p><span class="off-balken" hidden><i></i></span><button type="button" class="vt-k off-knopf" hidden></button>
+  </section>
   <details class="hilfe"><summary>Legende</summary>
     <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
     <p class="klein">HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk ziel">HSK 3</span> und <span class="hsk ziel">HSK 4</span> sind Zielwortschatz. <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Tippe auf eine Zeile oder ein Beispiel, um es zu hören. Audio: synthetische Stimme.</p>
@@ -76,6 +82,7 @@
   </div>
 </div>
 <script>window.AUDIO = {{AUDIO}};</script>
+<script src="offline.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

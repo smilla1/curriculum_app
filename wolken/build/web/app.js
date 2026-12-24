@@ -15,7 +15,7 @@ function kontext() {
   return ctx;
 }
 function lade(zid) {
-  if (!puffer[zid]) puffer[zid] = fetch("a/" + zid + ".mp3").then(r => r.arrayBuffer())
+  if (!puffer[zid]) puffer[zid] = tonDatei(zid)
     .then(b => new Promise((ok, fehler) => kontext().decodeAudioData(b, ok, fehler)))
     .catch(e => { delete puffer[zid]; throw e; });
   return puffer[zid];
@@ -336,7 +336,7 @@ const ho = { id: speicher.get("ho-id", null), a: new Audio(), teile: [], url: nu
 const rahmen = s => Math.round(s / RS);
 const roh = {};
 function ladeRoh(zid) { // Bytes ab dem ersten Tonrahmen (ohne ID3 und Info-Rahmen)
-  if (!roh[zid]) roh[zid] = fetch("a/" + zid + ".mp3").then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => {
+  if (!roh[zid]) roh[zid] = tonDatei(zid).then(b => {
     const u = new Uint8Array(b); let p = 0;
     if (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) p = 10 + (u[6] << 21 | u[7] << 14 | u[8] << 7 | u[9]);
     const kbit = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160][u[p + 2] >> 4];
