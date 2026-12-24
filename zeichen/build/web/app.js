@@ -15,7 +15,7 @@ function kontext() {
   return ctx;
 }
 function lade(zid) {
-  if (!puffer[zid]) puffer[zid] = fetch("a/" + zid + ".mp3").then(r => r.arrayBuffer())
+  if (!puffer[zid]) puffer[zid] = tonDatei(zid)
     .then(b => new Promise((ok, fehler) => kontext().decodeAudioData(b, ok, fehler)))
     .catch(e => { delete puffer[zid]; throw e; });
   return puffer[zid];

@@ -186,3 +186,11 @@ body.trainer{padding-bottom:env(safe-area-inset-bottom)}body.trainer .unten{disp
 #vt-noch{color:var(--gold)}#vt-gew{color:var(--jade)}#vt-noch.an,#vt-gew.an{border-color:currentColor}
 .vt-erg{max-width:520px;margin:0 auto;display:grid;gap:14px;padding-top:12vh}.vt-gross{font-size:72px;color:var(--rot);font-weight:700;line-height:1.1}#vt-satz{font-size:20px;margin:0}
 .vt-balken{display:block;height:6px;border-radius:3px;background:var(--fl2);overflow:hidden}.vt-balken i{display:block;height:100%;width:0;background:var(--jade);transition:width .7s}
+
+/* Offline-Block auf der Startseite */
+.off{margin:22px 0;padding:14px 16px;border-radius:14px;background:var(--fl)}
+.off h2{margin:0 0 4px;font-size:17px}.off.da h2{color:var(--jade)}
+.off p{margin:0 0 10px;font-size:15px;color:var(--grau)}.off p:last-child{margin-bottom:0}.off .vt-k{margin:0 0 10px}
+.off-balken{display:block;height:6px;margin:0 0 12px;border-radius:3px;background:var(--fl2);overflow:hidden}
+.off-balken i{display:block;height:100%;width:0;background:var(--jade)}
+.off [hidden]{display:none}

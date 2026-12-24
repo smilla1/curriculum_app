@@ -2,10 +2,13 @@
 const CACHE = "lehrbuch-{{VERSION}}";
 const DATEIEN = {{DATEIEN}};
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.keys().then(da => {
+    const hat = new Set(da.map(r => r.url)); // nach Abbruch oder bei gleichem Stand nur Fehlendes laden
+    return c.addAll(DATEIEN.filter(d => !hat.has(new URL(d, self.location).href)));
+  })).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("lehrbuch-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;

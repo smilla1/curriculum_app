@@ -19,7 +19,7 @@ kommt aus `../../zeichen/build`.
     python3 build_wolken.py --schriften PFAD/lehrbuch/src/fonts                # mit Audio (edge-tts)
     python3 build_wolken.py --schriften PFAD/lehrbuch/src/fonts --ohne-audio   # nur Layout und Texte
 
-Das Ergebnis landet direkt in `wolken/`. Nach Änderungen an Wörtern oder Sätzen immer mit Audio bauen.
+Das Ergebnis landet direkt in `wolken/`, samt `sw.js` und `offline.js` (Offline-Nutzung, siehe `../../zeichen/build/offline.py`). Nach Änderungen an Wörtern oder Sätzen immer mit Audio bauen.
 Lernstand im Browser: `ww-vok`, getrennt von Lehrbuch (`lb-`) und Zeichen-App (`zw-`).
 
 Hörmodus („Wolke anhören“, „Ganzen Bereich anhören“): `web/app.js` setzt die Clips aus `a/` im Browser zu einer MP3 zusammen

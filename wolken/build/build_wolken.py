@@ -9,7 +9,7 @@ Aufruf: python3 build_wolken.py --schriften ORDNER [--cache ORDNER] [--ohne-audi
   --cache      Ordner für die einzelnen Sprachclips (Vorgabe: ./cache_audio)
   --ohne-audio Audio und a/ unverändert lassen, vorhandene Offsets aus index.html übernehmen
 """
-import argparse, asyncio, glob, hashlib, json, os, re, sys
+import argparse, asyncio, glob, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +17,7 @@ ZEI = os.path.join(HERE, "..", "..", "zeichen", "build")
 SRC, WEB, ZIEL = (os.path.join(HERE, "src"), os.path.join(HERE, "web"), os.path.abspath(os.path.join(HERE, "..")))
 sys.path.insert(0, ZEI)
 import build_zeichen as Z
+from offline import offline
 P, E, CLIPS = Z.P, Z.E, Z.CLIPS
 
 
@@ -173,8 +174,6 @@ def main():
     if P.FEHLEND: print("PINYIN-FALLBACK (prüfen, ggf. in src/pinyin.txt):", " ".join(sorted(P.FEHLEND)))
     fehlt = {c for t in themen for g in t["gruppen"] for w in g["w"] if len(w[0]) > 1 for c in w[0] if Z.HZ.match(c)} - set(Z.GLOSSE)
     if fehlt: print("OHNE KURZBEDEUTUNG (src/zeichen_de.tsv):", "".join(sorted(fehlt)))
-    v = hashlib.md5("".join(open(os.path.join(p, f), encoding="utf-8").read() for p, f in
-                            ((WEB, "app.js"), (WEB, "wolken.css"), (os.path.join(ZEI, "web"), "app.css"))).encode()).hexdigest()[:8]
     index = os.path.join(ZIEL, "index.html")
     if a.ohne_audio:
         m = os.path.exists(index) and re.search(r"window\.AUDIO = (.*?);</script>", open(index, encoding="utf-8").read())
@@ -182,7 +181,7 @@ def main():
     else: offs = json.dumps(sprites(), separators=(",", ":"))
     woerter = {w[0] for t in themen for g in t["gruppen"] for w in g["w"]}
     h = open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read()
-    for k, v in {"KACHELN": kacheln, "INHALT": bereich_html + inhalt, "BEREICHE": str(len(bereiche)), "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)), "AUDIO": offs, "V": v}.items():
+    for k, v in {"KACHELN": kacheln, "INHALT": bereich_html + inhalt, "BEREICHE": str(len(bereiche)), "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)), "AUDIO": offs}.items():
         h = h.replace("{{" + k + "}}", v)
     open(index, "w", encoding="utf-8").write(h)
     css = open(os.path.join(ZEI, "web", "app.css"), encoding="utf-8").read() + open(os.path.join(WEB, "wolken.css"), encoding="utf-8").read()
@@ -190,6 +189,7 @@ def main():
     js = open(os.path.join(WEB, "app.js"), encoding="utf-8").read()
     open(os.path.join(ZIEL, "app.js"), "w", encoding="utf-8").write(js)
     Z.fonts(h + js)
+    offline(ZIEL)
     print(f"fertig: {len(bereiche)} Bereiche, {len(themen)} Wolken, {len(woerter)} Wörter, {sum(len(v) for v in CLIPS.pro.values())} Clips -> {ZIEL}")
 
 

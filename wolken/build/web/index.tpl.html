@@ -7,7 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>词云 · Wortwolken</title>
-<link rel="stylesheet" href="app.css?v={{V}}">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="bar"><a class="heim" href="#start" aria-label="Zur Themenübersicht"><span class="logo zh">云</span><span class="ht">Übersicht</span></a><span class="bt" id="bartitel">Wortwolken</span><nav class="leiste" id="leiste" aria-label="Thema wechseln" hidden><a id="l-vor"></a><a id="l-akt" aria-current="page"></a><a id="l-nach"></a></nav><button class="vt-x" id="vt-x" aria-label="Trainer verlassen" hidden>✕</button></header>
@@ -22,6 +24,10 @@
   <ul id="treffer"></ul>
   <nav class="tks" id="kacheln">{{KACHELN}}</nav>
   <a class="ueben" href="#trainer" data-ueben="alle"><b>Alle Bereiche gemischt üben</b><span></span></a>
+  <section class="off" id="offline" aria-label="Offline nutzen" hidden><h2>Offline nutzen</h2>
+    <p class="off-ios" hidden>Auf dem iPhone zuerst in Safari „Teilen“ → „Zum Home-Bildschirm“ wählen und den Ton dann in der App vom Home-Bildschirm laden. Safari selbst löscht gespeicherte Daten nach einigen Tagen ohne Besuch. Der Lernstand zieht nicht von selbst um: vorher im Vokabeltrainer „Lernstand sichern“, danach in der App laden.</p>
+    <p class="off-text" aria-live="polite"></p><span class="off-balken" hidden><i></i></span><button type="button" class="vt-k off-knopf" hidden></button>
+  </section>
   <details class="hilfe"><summary>Legende</summary>
     <p class="klein">Je größer ein Wort in der Wolke, desto grundlegender ist es im Vergleich zu den anderen dieser Wolke (nach HSK-Stufe). Die Farbe zeigt die Untergruppe. Ein Ring neben dem Wort heißt „in Arbeit“, ein gefüllter Punkt „sitzt“ (ab Stufe 3 im Trainer).</p>
     <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
@@ -90,6 +96,7 @@
   </div>
 </div>
 <script>window.AUDIO = {{AUDIO}};</script>
-<script src="app.js?v={{V}}"></script>
+<script src="offline.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
