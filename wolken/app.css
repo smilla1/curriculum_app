@@ -260,6 +260,7 @@ body.mit-karte{padding-bottom:calc(env(safe-area-inset-bottom) + 80px + 40vh)}
 /* Hörmodus */
 .hoer{display:flex;align-items:center;gap:10px;min-height:50px;margin:4px 0 14px;padding:0 16px;border-radius:12px;background:var(--fl2)}
 .hoer svg{width:22px;height:22px;fill:var(--gold);flex:none}.hoer b{flex:1}.hoer span{font-size:14px;color:var(--grau)}
+.hoer+.ueben{margin:0 0 16px}
 #ho-name{font-size:16px;color:var(--grau)}
 #ho-de{font-size:30px;font-weight:700;line-height:1.25;min-height:2.5em;display:flex;align-items:flex-end;overflow-wrap:anywhere}
 #ho-m{min-height:150px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0}#ho-m.da{opacity:1;transition:opacity .2s}
