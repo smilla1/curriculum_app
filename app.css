@@ -251,3 +251,40 @@ mark{background:#e6b86838;color:var(--gold);border-radius:3px}
 .fund{animation:fund 3s;border-radius:8px}
 @keyframes fund{0%,60%{background:#e6b86838;box-shadow:0 0 0 6px #e6b86838}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 .vt-bild{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.vt-zeig{min-height:44px;padding:0 14px;font-size:15px;color:var(--grau)}.vt-zeig.weg{visibility:hidden}
+
+/* Übungen zum Tippen */
+.tippen{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;margin:4px 0 14px;padding:10px 18px;border-radius:14px;background:var(--rot);color:#1a0d09;text-align:left}
+.tippen span{font-size:15px}
+.tippen1{min-height:36px;margin-left:6px;padding:0 14px;border-radius:99px;background:var(--fl2);color:var(--rot);font-size:15px;font-weight:700;vertical-align:middle}
+#bartitel{flex:1}
+.ue-py{min-height:36px;padding:0 14px;border-radius:99px;background:var(--fl);color:var(--grau);font-size:15px}
+.ue-py[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.ue-run{display:flex;flex-direction:column;max-width:600px;margin:0 auto;height:calc(100vh - var(--oben) - env(safe-area-inset-bottom));height:calc(100dvh - var(--oben) - env(safe-area-inset-bottom))}
+.ue-bild{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:14px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ue-bild>*{flex:none}
+.ue-de{font-size:20px;font-weight:400;line-height:1.35;margin:0}
+.ue-satz{display:flex;flex-wrap:wrap;gap:10px 5px;align-items:flex-start}
+.ue-w{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;white-space:nowrap}
+.ue-w .zh{font-size:24px}.ue-w .py,.ue-k .py{font-size:14px;color:var(--jade)}
+.ue-l{min-width:62px;min-height:54px;padding:3px 8px;border-radius:10px;border:2px dashed #6b6054;justify-content:center}
+.ue-l.dran{border-color:var(--gold);background:#e6b8661a}.ue-l.ok{border:2px solid var(--jade);background:#6fcfac1f}
+.ue-k{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;min-width:54px;padding:6px 13px;border-radius:12px;background:var(--fl2);border:2px solid #51483d;line-height:1.3;touch-action:manipulation}
+.ue-k .zh{font-size:23px}.viele .ue-k{min-height:52px;min-width:48px;padding:4px 9px}.viele .ue-k .zh{font-size:20px}
+.ue-k:active{transform:scale(.96)}.ue-k.weg{visibility:hidden}
+.ue-k.ok{border-color:var(--jade);background:#6fcfac1f}.ue-k.bad{border-color:var(--rot);background:#ec665026;animation:ue-nein .35s}
+@keyframes ue-nein{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.ue-vorrat{display:flex;flex-wrap:wrap;gap:9px}
+.ue-bau{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:152px;padding:10px;border-radius:14px;background:var(--fl)}
+.ue-bau.viele{min-height:136px}
+.ue-bau p{margin:auto;color:var(--grau);font-size:15px}
+.ue-rf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ue-rf .ue-k{min-height:64px;font-weight:700}
+.ue-fuss{flex:none;min-height:166px;padding:14px 16px 16px;border-top:1px solid var(--linie);display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.ue-fuss.gut{background:#1c3029;border-color:var(--jade)}.ue-fuss.schlecht{background:#38201a;border-color:var(--rot)}
+.ue-text{flex:1;font-size:16px;line-height:1.45}.ue-text b{display:block;font-size:18px}
+.gut .ue-text b{color:var(--jade)}.schlecht .ue-text b{color:var(--rot)}
+.ue-tasten{display:flex;gap:10px}.ue-tasten .gross{flex:1}
+.ue-ton{width:54px;height:54px;flex:none;border-radius:14px;background:var(--fl2)}.ue-ton svg{width:24px;height:24px;fill:currentColor;display:block;margin:auto}
+.ue-erg{max-width:520px;padding-top:8vh;padding-bottom:32px}.ue-erg .leise{margin-top:12px}
+.ue-liste{list-style:none;padding:0;margin:8px 0 22px}.ue-liste li{padding:10px 0;border-bottom:1px solid var(--linie)}.ue-liste span{display:block}
+.ue-liste .zh{font-size:20px}.ue-liste .py{color:var(--jade);font-size:15px}
+@media(prefers-reduced-motion:reduce){.ue-k.bad{animation:none}}

@@ -6,6 +6,8 @@ Bände und Lektionen: Liste BAENDE."""
 import os, re, sys, functools, json, html, shutil, subprocess, hashlib, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import uebungen_tippen
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "lehrbuch", "src")  # Fonts kommen aus Band 1
 WEB = os.path.join(HERE, "web")
@@ -82,6 +84,7 @@ def band_setzen(ordner, pfx, lektionen):
     m.FEHLEND = FEHLEND
     PFX, LEKTIONEN = pfx, lektionen
     LISTE = "lektionen" + ("-" + pfx.rstrip("-") if pfx else "")
+    return m
 
 E = html.escape
 HZ = r"[\u3400-\u9fff][\u3400-\u9fff\u3000-\u303f\uff00-\uffef…]*"
@@ -190,7 +193,7 @@ def hoerteil(L):
                {"track": hu["track"] if hu else 6, "titel": f"Hörübung (Übung {nr})"}])
 
 
-def lektion(L, tracks):
+def lektion(L, tracks, tipp):
     n = L["nr"]
     sek = []  # (id, label, html)
 
@@ -274,11 +277,14 @@ def lektion(L, tracks):
     sek.append(("lesetext", "Lesetext", "".join(o)))
 
     # Übungen
-    o = [h2("练习", "Übungen")]
+    zahl = lambda k: f"{k} Aufgabe" + ("n" if k != 1 else "")
+    je = {u: sum(a["u"] == u for a in tipp["a"]) for u in {a["u"] for a in tipp["a"]}}  # Aufgaben je Übung
+    o = [h2("练习", "Übungen"), f'<button class="tippen" data-tippen="{PFX}l{n:02d}"><b>Übungen tippen</b><span>{zahl(len(tipp["a"]))}</span></button>']
     loes = []
     for i, u in enumerate(L["uebungen"], 1):
         tb = f' <button class="tbtn klein" data-track="{u["track"]}" aria-label="Audio abspielen">{PLAY}</button>' if u.get("track") else ""
-        o.append(f'<div class="ueb" id="{PFX}l{n}-u{i}"><h3><span class="un">Ü{i}</span>{md(u["titel"])}{tb}</h3>')
+        kn = f' <button class="tippen1" data-tippen="{PFX}l{n:02d}" data-u="{i}">Tippen</button>' if i in je else ""
+        o.append(f'<div class="ueb" id="{PFX}l{n}-u{i}"><h3><span class="un">Ü{i}</span>{md(u["titel"])}{tb}{kn}</h3>')
         lz = []
         if u["typ"] == "schreiben":
             o.append(f'<p>{md(u["aufgabe"])}</p><div class="loes">{zhb(u["muster"])}</div>')
@@ -412,10 +418,10 @@ def dauer(mp3):
 
 
 def band(nr, ordner, kurz, pfx, aud, lektionen):
-    band_setzen(ordner, pfx, lektionen)
+    werkzeug = band_setzen(ordner, pfx, lektionen)
     B = yaml.safe_load(open(os.path.join(ROOT, ordner, "src", "buch.yaml"), encoding="utf-8"))
     os.makedirs(os.path.join(OUT, aud), exist_ok=True)
-    navs, bodies, trackdata = {}, {}, {}
+    navs, bodies, trackdata, tippen = {}, {}, {}, {}
     for n in LEKTIONEN:
         L = yaml.safe_load(open(os.path.join(ROOT, ordner, "src", "lektionen", f"l{n:02d}.yaml"), encoding="utf-8"))
         tracks = {}
@@ -440,7 +446,8 @@ def band(nr, ordner, kurz, pfx, aud, lektionen):
         nv = len(L["vokabeln"])
         tracks[3]["zeilen"] = satzanfaenge(os.path.join(OUT, tracks[3]["datei"]), nv, 1.3, schritt=3, max_n=3 * nv + 1)
         tracks[3]["bytes"] = wortbytes(os.path.join(OUT, tracks[3]["datei"]), nv)
-        navs[n], bodies[n] = lektion(L, tracks)
+        tipp = tippen[f"{pfx}l{n:02d}"] = uebungen_tippen.lektion(L, pfx, werkzeug)
+        navs[n], bodies[n] = lektion(L, tracks, tipp)
         trackdata[f"{pfx}{n}"] = {t: {"datei": v["datei"], "titel": v["titel"]} for t, v in tracks.items()}
 
     liste = (f'<div class="view" id="v-{LISTE}" data-titel="Band {nr} · {E(kurz)}" hidden><div class="inhalt">'
@@ -448,14 +455,15 @@ def band(nr, ordner, kurz, pfx, aud, lektionen):
     lek_html = "".join(
         f'<div class="view lektion" id="v-{pfx}l{n:02d}" data-l="{pfx}{n}" data-nr="{n}" data-band="{E(kurz)}" data-liste="{LISTE}" hidden>'
         f'<nav class="sekbar" aria-label="Abschnitte">{navs[n]}</nav><div class="inhalt">{bodies[n]}</div></div>' for n in LEKTIONEN)
-    return B, liste + lek_html, trackdata, stempelseite(B, kurz)
+    return B, liste + lek_html, trackdata, stempelseite(B, kurz), tippen
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    views, tracks, stempel = "", {}, ""
+    views, tracks, stempel, tippen = "", {}, "", {}
     for b in BAENDE:
-        B, v, t, st = band(*b)
+        B, v, t, st, ti = band(*b)
+        tippen.update(ti)
         stempel += st
         if b[0] == 1:
             B1 = B
@@ -471,7 +479,19 @@ def main():
     for f in ("app.css", "app.js", "manifest.json"):
         shutil.copy(os.path.join(WEB, f), os.path.join(OUT, f))
 
-    fonts(html_out + open(os.path.join(WEB, "app.js"), encoding="utf-8").read(), os.path.join(OUT, "fonts"))
+    # Tipp-Übungen: je Satz die Byte-Position in audio/uebungen/<lektion>.mp3 (siehe vertonen.py)
+    ton = json.load(open(os.path.join(HERE, "uebungen_ton.json"), encoding="utf-8"))
+    for l, d in tippen.items():
+        if not os.path.exists(os.path.join(OUT, "audio", "uebungen", l + ".mp3")):
+            sys.exit(f"audio/uebungen/{l}.mp3 fehlt – vertonen.py ausführen")
+        for a in d["a"]:
+            if fehlt := [k for k in a["t"] if k not in ton[l]]:
+                sys.exit(f"{l} {a['id']}: ohne Ton {fehlt} – vertonen.py ausführen")
+            a["t"] = {k: ton[l][k] for k in a["t"]}
+    ueb_js = "window.UEBUNGEN = {\n" + ",\n".join(f'"{l}": ' + json.dumps(d, ensure_ascii=False, separators=(",", ":")) for l, d in tippen.items()) + "\n};\n"
+    open(os.path.join(OUT, "uebungen.js"), "w", encoding="utf-8").write(ueb_js)
+
+    fonts(html_out + ueb_js + open(os.path.join(WEB, "app.js"), encoding="utf-8").read(), os.path.join(OUT, "fonts"))
     icons(OUT)
 
     # Service Worker mit Dateiliste + Versions-Hash (für Offline-Nutzung bei eigenem Hosting)
