@@ -21,3 +21,6 @@ kommt aus `../../zeichen/build`.
 
 Das Ergebnis landet direkt in `wolken/`. Nach Änderungen an Wörtern oder Sätzen immer mit Audio bauen.
 Lernstand im Browser: `ww-vok`, getrennt von Lehrbuch (`lb-`) und Zeichen-App (`zw-`).
+
+Hörmodus („Wolke anhören“, „Ganzen Bereich anhören“): `web/app.js` setzt die Clips aus `a/` im Browser zu einer MP3 zusammen
+(Deutsch, Pause, zweimal Mandarin). Das setzt die Sprites als MP3 mit fester Bitrate voraus (48 kbit/s, 24 kHz, mono).

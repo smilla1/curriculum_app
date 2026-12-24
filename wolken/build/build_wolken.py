@@ -108,12 +108,17 @@ def beispiele(themen):
     return o
 
 
+def hoeren(x, text):
+    return f'<a class="hoer" href="#hoeren" data-hoeren="{x["id"]}">{Z.PLAY}<b>{text}</b><span></span></a>'
+
+
 def thema_html(t, vor, nach, bereich, bsp={}):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
     heben = 4 - max(groesse(w[0]) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
          f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}">← <span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
          f'<p>{E(t["de"])} · {n} Wörter</p></div>',
+         hoeren(t, "Wolke anhören"),
          '<div class="sicht" role="group" aria-label="Ansicht"><button data-sicht="wolke">Wolke</button><button data-sicht="liste">Liste</button></div>',
          '<div class="chips" role="group" aria-label="Gruppe hervorheben">']
     o += [f'<button class="chip g{i}" data-chip="{i}" aria-pressed="false">{E(g["t"])}</button>' for i, g in enumerate(t["gruppen"], 1)]
@@ -161,7 +166,7 @@ def main():
     kacheln = "".join(kachel(b, f'<em>{len(b["themen"])} Wolken</em>') for b in bereiche)
     bereich_html = "".join(
         f'<section class="view bk" id="v-{b["id"]}" data-titel="{E(b["de"])}" data-z="{E(b["zh"])}" data-de="{E(b["de"])}" hidden>'
-        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span> <span class="pyi">{E(P.pinyin(b["zh"]))}</span></h1><p>{E(b["de"])}</p></div>'
+        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span> <span class="pyi">{E(P.pinyin(b["zh"]))}</span></h1><p>{E(b["de"])}</p></div>{hoeren(b, "Ganzen Bereich anhören")}'
         f'<nav class="tks">{"".join(kachel(t) for t in b["themen"])}</nav>'
         f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>Ganzen Bereich üben</b><span></span></a></section>' for b in bereiche)
     print(f"Beispielsatz für {len(bsp)} von {sum(len(g['w']) for t in themen for g in t['gruppen'])} Wörtern")

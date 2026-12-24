@@ -281,7 +281,7 @@ document.querySelectorAll("[data-sw]").forEach(b => b.addEventListener("click", 
 
 /* ---------- Vokabeltrainer (wie in der Zeichen-App) ----------
    Lernstand in ww-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst. */
-const TRAINER = ["trainer", "frage", "fertig"];
+const TRAINER = ["trainer", "frage", "fertig", "hoeren"]; // Ansichten mit ✕ statt Themenleiste
 const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -304,12 +304,14 @@ let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio 
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
   if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx && ctx.state === "suspended") ctx.resume(); }
-  if (TRAINER.includes(h)) { $("bartitel").textContent = "Vokabeltrainer"; }
+  if (h !== "hoeren") hoAus();
+  if (TRAINER.includes(h)) { /* vtHer bleibt: dorthin führt ✕ zurück */ }
   else vtHer = h && document.getElementById("v-" + h) ? h : "start";
   if (h === "trainer") vtFormular();
+  if (h === "hoeren") hoZeige();
   return h;
 }
-$("vt-x").addEventListener("click", () => { vtZurueck = vtHer; location.hash = vtHer; });
+$("vt-x").addEventListener("click", () => { vtZurueck = location.hash === "#hoeren" ? null : vtHer; location.hash = vtHer; });
 $("vt-zurueck").addEventListener("click", () => { vtZurueck = vtHer; location.hash = vtHer; });
 $("vt-neu").addEventListener("click", () => location.replace("#trainer"));
 
@@ -321,6 +323,139 @@ function zeichneVok() {
     sp.textContent = [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
   }
   zeichneStand();
+}
+
+/* ---------- Hörmodus: Deutsch, Pause, zweimal Mandarin, nächstes Wort ----------
+   Alle Wörter der Auswahl werden zu einer einzigen MP3 zusammengesetzt und über <audio> abgespielt. Nur so läuft der Ton
+   auf dem iPhone bei gesperrtem Bildschirm weiter; Web Audio und Timer hält iOS dann an.
+   Die Sprite-MP3s haben feste Rahmen (48 kbit/s, 24 kHz, mono): 144 Byte = 24 ms, deshalb genügt Kopieren ohne Dekodieren. */
+const RB = 144, RS = .024, VERZUG = 1105 / 24000; // Rahmenbytes, Rahmendauer, Encoder-Verzug
+const HO = { vor: .4, zwischen: 1, nach: 1.2 };  // Stille in s: vor dem Wort, zwischen den beiden Mandarin-Clips, danach
+const hoEinst = Object.assign({ pause: "2", folge: "reihe", ende: "neu" }, speicher.get("ho", {}));
+const ho = { id: speicher.get("ho-id", null), a: new Audio(), teile: [], url: null, bau: 0, i: -1, ab: null, bereit: false };
+const rahmen = s => Math.round(s / RS);
+const roh = {};
+function ladeRoh(zid) { // Bytes ab dem ersten Tonrahmen (ohne ID3 und Info-Rahmen)
+  if (!roh[zid]) roh[zid] = fetch("a/" + zid + ".mp3").then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => {
+    const u = new Uint8Array(b); let p = 0;
+    if (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) p = 10 + (u[6] << 21 | u[7] << 14 | u[8] << 7 | u[9]);
+    const kbit = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160][u[p + 2] >> 4];
+    if (/Info|Xing/.test(String.fromCharCode(...u.subarray(p, p + 40)))) p += 3 * kbit + (u[p + 2] >> 1 & 1);
+    return u.subarray(p);
+  }).catch(e => { delete roh[zid]; throw e; });
+  return roh[zid];
+}
+function schnitt(u, [start, dauer]) { // 3 Rahmen Vorlauf (Stille im Sprite): spätere Rahmen greifen auf Bytes davor zurück
+  const von = Math.max(0, Math.floor((start + VERZUG) / RS) - 3), bis = Math.ceil((start + dauer + VERZUG) / RS) + 1;
+  return u.subarray(von * RB, Math.min(bis * RB, u.length - u.length % RB));
+}
+async function hoBaue(woerter, pause) { // → { blob, teile: [{ w, t: Beginn, z: Beginn Mandarin }] }
+  const zids = [...new Set(woerter.flatMap(w => [clipInfo(w.ton.de)[0], clipInfo(w.ton.zh)[0]]))];
+  const daten = Object.fromEntries(await Promise.all(zids.map(async z => [z, await ladeRoh(z)])));
+  const kopf = daten[zids[0]].slice(0, 4), still = new Uint8Array(RB); still.set(kopf); still[2] &= 0xfd; // leerer Rahmen = Stille
+  const stuecke = [], teile = []; let n = 0;
+  const dazu = u => { stuecke.push(u); n += u.length / RB; };
+  const stille = s => { const k = rahmen(s), u = new Uint8Array(k * RB); for (let i = 0; i < k; i++) u.set(still, i * RB); dazu(u); };
+  for (const w of woerter) {
+    const [dz, d] = clipInfo(w.ton.de), [mz, m] = clipInfo(w.ton.zh);
+    if (!d || !m) continue;
+    const teil = { w, t: n * RS }, mandarin = schnitt(daten[mz], m);
+    stille(HO.vor); dazu(schnitt(daten[dz], d)); stille(pause);
+    teil.z = n * RS;
+    dazu(mandarin); stille(HO.zwischen); dazu(mandarin); stille(HO.nach);
+    teile.push(teil);
+  }
+  return { blob: new Blob(stuecke, { type: "audio/mpeg" }), teile };
+}
+const hoDauer = x => { // geschätzte Länge als Text
+  const s = x.w.reduce((s, w) => { const d = clipInfo(w.ton.de)[1], m = clipInfo(w.ton.zh)[1]; return d && m ? s + d[1] + 2 * m[1] + .3 : s; }, 0)
+    + x.w.length * (+hoEinst.pause + HO.vor + HO.zwischen + HO.nach);
+  return Math.max(1, Math.round(s / 60)) + " min";
+};
+const hoZeiten = () => document.querySelectorAll("[data-hoeren]").forEach(b => b.querySelector("span").textContent = hoDauer(AUSWAHL[b.dataset.hoeren]));
+function hoAus() { ho.bau++; ho.a.pause(); ho.bereit = false; ho.i = -1; if ("mediaSession" in navigator) navigator.mediaSession.metadata = null; }
+function hoZeige() {
+  if (!AUSWAHL[ho.id]) ho.id = BEREICHE[0].id;
+  const x = AUSWAHL[ho.id];
+  $("ho-name").innerHTML = `<span class="zh">${esc(x.z)}</span> ${esc(x.de)}`;
+  if (!ho.teile.length || ho.i < 0) { $("ho-zahl").textContent = x.w.length + " Wörter · " + hoDauer(x); $("ho-fort").style.width = 0; }
+  hoTaste();
+}
+function hoTaste() {
+  const an = !ho.a.paused;
+  $("ho-halt").innerHTML = an ? IC_PAUSE : IC_PLAY; $("ho-halt").setAttribute("aria-label", an ? "Pause" : "Abspielen");
+}
+/* Muss im Tipp beginnen: iOS erlaubt play() nach dem Laden nur, wenn das Element schon im Tipp gestartet wurde. */
+let stummUrl = null;
+function hoFrei() {
+  if (!stummUrl) { const k = 20, u = new Uint8Array(k * RB); for (let i = 0; i < k; i++) u.set([0xff, 0xf3, 0x64, 0xc4], i * RB); stummUrl = URL.createObjectURL(new Blob([u], { type: "audio/mpeg" })); }
+  ho.a.loop = true; ho.a.src = stummUrl; ho.a.play().catch(() => {});
+}
+async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
+  const id = ++ho.bau, x = AUSWAHL[ho.id];
+  ho.bereit = false; ho.i = -1; ho.ab = null;
+  lauf++; stopp(); sitzung("playback"); hoFrei();
+  if (ctx) ctx.suspend().catch(() => {});
+  $("ho-meld").textContent = "Lädt …";
+  const w = hoEinst.folge === "misch" ? mische([...x.w]) : x.w;
+  let neu;
+  try { neu = await hoBaue(w, +hoEinst.pause); }
+  catch { if (id === ho.bau) { ho.a.pause(); $("ho-meld").textContent = "Ton nicht geladen. Bist du offline?"; hoTaste(); } return; }
+  if (id !== ho.bau) return;
+  if (ho.url) URL.revokeObjectURL(ho.url);
+  ho.url = URL.createObjectURL(neu.blob); ho.teile = neu.teile;
+  ho.a.src = ho.url; ho.a.loop = hoEinst.ende === "neu"; ho.bereit = true;
+  const i = ab ? ho.teile.findIndex(t => t.w === ab) : 0;
+  if (i > 0) ho.a.currentTime = ho.teile[i].t;
+  $("ho-meld").textContent = ""; hoWort(Math.max(0, i));
+  try { await ho.a.play(); } catch { if (id === ho.bau) hoTaste(); }
+}
+function hoWort(i) { // Anzeige in der App und auf dem Sperrbildschirm
+  ho.i = i;
+  const { w } = ho.teile[i], x = AUSWAHL[ho.id];
+  $("ho-zahl").textContent = `${i + 1} von ${ho.teile.length}`; $("ho-fort").style.width = (i + 1) / ho.teile.length * 100 + "%";
+  $("ho-de").textContent = w.de; $("ho-zh").textContent = w.zh; $("ho-py").textContent = w.py;
+  $("ho-m").classList.remove("da");
+  if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: w.de, artist: w.zh + " " + w.py, album: x.de });
+}
+function hoTakt() {
+  if (!ho.bereit) return;
+  const t = ho.a.currentTime; let i = ho.teile.findLastIndex(x => x.t <= t + .01); if (i < 0) i = 0;
+  if (i !== ho.i) hoWort(i);
+  $("ho-m").classList.toggle("da", t >= ho.teile[i].z);
+}
+function hoSprung(d) {
+  if (!ho.bereit) return;
+  hoTakt();
+  const n = ho.teile.length;
+  if (d < 0 && ho.a.currentTime - ho.teile[ho.i].t > 2.5) d = 0; // erst zum Anfang des Wortes, dann eins zurück
+  const i = (ho.i + d + n) % n;
+  ho.a.currentTime = ho.teile[i].t; hoWort(i);
+}
+function hoHalt() { if (!ho.bereit) hoStart(ho.ab); else if (ho.a.paused) { sitzung("playback"); ho.a.play().catch(() => {}); } else ho.a.pause(); }
+for (const e of ["play", "pause", "ended"]) ho.a.addEventListener(e, hoTaste);
+for (const e of ["timeupdate", "seeked"]) ho.a.addEventListener(e, hoTakt);
+if ("mediaSession" in navigator) for (const [k, f] of [["play", () => ho.a.paused && hoHalt()], ["pause", () => ho.a.pause()], ["previoustrack", () => hoSprung(-1)], ["nexttrack", () => hoSprung(1)]])
+  try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-hoeren]"); if (!b) return;
+  ho.id = b.dataset.hoeren; speicher.set("ho-id", ho.id);
+  $("ho-de").textContent = $("ho-zh").textContent = $("ho-py").textContent = "";
+  hoStart();
+});
+$("ho-halt").addEventListener("click", hoHalt);
+$("ho-vor").addEventListener("click", () => hoSprung(-1));
+$("ho-nach").addEventListener("click", () => hoSprung(1));
+for (const k of ["pause", "folge", "ende"]) {
+  const s = $("ho-" + k); s.value = hoEinst[k];
+  s.addEventListener("change", () => {
+    hoEinst[k] = s.value; speicher.set("ho", hoEinst); hoZeiten();
+    if (k === "ende") { if (ho.bereit) ho.a.loop = s.value === "neu"; }
+    else if (ho.bereit) {
+      const ab = k === "pause" && hoEinst.folge === "reihe" ? ho.teile[ho.i].w : null;
+      if (ho.a.paused) { ho.bereit = false; ho.ab = ab; } else hoStart(ab); // angehalten: erst bei Play neu zusammensetzen
+    } else hoZeige();
+  });
 }
 
 /* Auswahlseite */
@@ -560,5 +695,6 @@ $("vt-laden").addEventListener("change", async e => {
 });
 
 setzeSicht(sicht);
+hoZeiten();
 zeige();
 }

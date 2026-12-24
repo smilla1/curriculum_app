@@ -65,6 +65,17 @@
     <div class="vt-tasten"><button id="vt-noch">Nochmal</button><button id="vt-halt" aria-label="Pause"></button><button id="vt-gew">Gewusst</button></div>
   </div></section>
 
+  <section class="view" id="v-hoeren" data-titel="Hören" hidden><div class="vt-run">
+    <div class="vt-fort"><i id="ho-fort"></i></div>
+    <div class="vt-bild"><div id="ho-name"></div><div id="ho-zahl" class="klein"></div>
+      <div id="ho-de"></div><div id="ho-m"><b class="zh" id="ho-zh"></b><i id="ho-py"></i></div><p class="klein" id="ho-meld" aria-live="polite"></p></div>
+    <div class="ho-e">
+      <label>Pause<select id="ho-pause"><option value="1">1 s</option><option value="2">2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="6">6 s</option></select></label>
+      <label>Reihenfolge<select id="ho-folge"><option value="reihe">wie in der Liste</option><option value="misch">gemischt</option></select></label>
+      <label>Am Ende<select id="ho-ende"><option value="neu">von vorn</option><option value="stopp">aufhören</option></select></label></div>
+    <div class="vt-tasten ho-t"><button id="ho-vor" aria-label="Voriges Wort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z"/></svg></button><button id="ho-halt"></button><button id="ho-nach" aria-label="Nächstes Wort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5l9.5 7L5 19z"/></svg></button></div>
+  </div></section>
+
   <section class="view" id="v-fertig" data-titel="Runde beendet" hidden><div class="vt-erg">
     <div class="vt-gross zh">完成了</div><p id="vt-satz"></p><span class="vt-balken"><i id="vt-ebalken"></i></span><div class="klein" id="vt-wann"></div>
     <button class="vt-go" id="vt-zurueck">Zurück zur Wolke</button><button class="vt-k" id="vt-neu">Noch eine Runde</button>
