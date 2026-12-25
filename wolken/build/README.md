@@ -30,4 +30,7 @@ Hörmodus („Wolke anhören“, „Ganzen Bereich anhören“): `web/app.js` se
 `src/bilder.txt` ordnet jedem Wort ein Fluent Emoji zu: `Wort=Bild` zeigt nur das Bild, `Wort~Bild` setzt das deutsche Wort darunter.
 Wörter ohne Eintrag bekommen das Piktogramm ihrer Untergruppe und das deutsche Wort. Neue Untergruppen brauchen ein Piktogramm in der Zeile `g:`.
 Kommt ein Bild neu dazu, zuerst `bilder.js` laufen lassen (Anleitung im Kopf der Datei), dann `build_wolken.py`.
+
+Eigene 3D-Symbole (`=3d`, `~3d`) entstehen in `symbole/` mit Blender als Python-Modul (`pip install bpy pillow`):
+`w_*.py` enthält je Wort eine Funktion, `python3 rendern.py ORDNER` rendert sie, `python3 einbauen.py ORDNER WOLKE …` übernimmt sie nach `../b/s-*.webp`.
 Bilder liegen in `../b/`, Lizenz in `../b/LIZENZ.txt`.
