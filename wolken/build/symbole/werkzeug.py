@@ -23,7 +23,9 @@ def mat(f):
     m = bpy.data.materials.new(f); m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"].inputs
     b["Roughness"].default_value = .38
-    if f == "klar":
+    if f.startswith("bild:"):
+        t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f[5:]); m.node_tree.links.new(t.outputs["Color"], b["Base Color"])
+    elif f == "klar":
         b["Base Color"].default_value = lin("#d8f0ff"); b["Alpha"].default_value = .1; b["Roughness"].default_value = .05
     elif f == "glas":
         b["Base Color"].default_value = lin("#bfe6ff"); b["Alpha"].default_value = .32; b["Roughness"].default_value = .08
@@ -176,6 +178,16 @@ def platte(p, d, f, x=0, y=0, z=0, rx=90, ry=0, rz=0, r=.03):
 
 def kreis(r, n=40, x=0, z=0, von=0, bis=360):
     return [(x + r * math.cos(math.radians(von + (bis - von) * i / n)), z + r * math.sin(math.radians(von + (bis - von) * i / n))) for i in range(n + (bis - von < 360))]
+
+
+def bildflaeche(pfad, x, y, z, b, h, welle=0, n=24):
+    """Aufrechte Bildfläche (Flagge), leicht gewellt."""
+    v = [(x + b * (i / n - .5), y + welle * math.sin(i / n * 7), z + h * (j / 6 - .5)) for j in range(7) for i in range(n + 1)]; k = n + 1
+    fl = [(j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i) for j in range(6) for i in range(n)]
+    o = netz(v, fl); uv = o.data.uv_layers.new().data
+    for p in o.data.polygons:
+        for li in p.loop_indices: q = o.data.loops[li].vertex_index; uv[li].uv = (q % k / n, q // k / 6)
+    return fertig(o, "bild:" + pfad)
 
 
 def text(s, g, f, x=0, y=0, z=0, rx=90, ry=0, rz=0, d=.03):
