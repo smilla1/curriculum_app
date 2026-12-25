@@ -1,4 +1,4 @@
-from essen import *
+from essen2 import *
 from w_e2gemuese import *
 from w_e3vorrat import loeffel, schuessel, nudeln, reis, staebchen
 from w_e5kochen import baozi, topf_, pfanne
@@ -43,12 +43,21 @@ def _(): keks(-.35, .15, .25, .85, 75); keks(.65, -.5, -.3, .62, 60)
 @w("巧克力", 20, 26)
 def _():
     [box(-.6 + .42 * i, -.45 + .42 * j, 0, .4, .4, .2, "#6b3518", .06) for i in range(5) for j in range(3)]; box(.2, 0, -.06, 2.15, 1.3, .1, "#4f2510", .03); box(-.55, 0, .02, 1.05, 1.42, .28, R, .04); box(.02, 0, .02, .16, 1.38, .25, "metall", .02)
-@w("薯片", 14, 16)
-def _(): tuete(-.3, .3, .2, .95); zyl(-.3, -.05, .25, .42, .06, "gelb", "y"); [chips(x, y, z, r, .36) for x, y, z, r in ((.75, -.4, -.55, 10), (.35, -.75, -.72, 70), (1.05, -.7, -.7, 130), (.75, -.9, -.6, 40))]
-@w("爆米花", 14, 14)
+@w("薯片", 12, 14)
 def _():
-    [platte([(-.16, .3), (.16, .3), (.115, -1.0), (-.115, -1.0)], .06, R if i % 2 else "weiss", .72 * math.sin(a), -.72 * math.cos(a), 0, rz=math.degrees(a), rx=97, r=.01) for i, a in enumerate([2 * math.pi * i / 14 for i in range(14)])]; rot([(0, -.98), (.52, -.98), (.68, .2), (0, .2)], "creme")
-    q = random.Random(3); [[kugel(x + .1 * math.cos(b), y + .1 * math.sin(b), z + .05 * (k % 2), .13, q.choice(("#fff3cf", "#ffe49a", "#fffaf0"))) for k, b in enumerate((0, 2.1, 4.2))] for x, y, z in [(.62 * math.sqrt(i / 22) * math.cos(i * 2.4), .62 * math.sqrt(i / 22) * math.sin(i * 2.4), .3 + .45 * (1 - i / 22)) for i in range(22)]]; [kugel(1.0 + a, -.4 + b, -.9, .14, "#ffe49a") for a, b in ((0, 0), (.14, .05), (.05, -.13))]
+    with T(-.35, .3, .1):
+        platte([(-.68, -1.05), (.68, -1.05), (.62, -.2), (.7, .72), (-.7, .72), (-.62, -.2)], .34, R, r=.14); kugel(0, 0, -.2, 1, R, (.66, .36, .8)); [platte([(-.7 + .1 * i, 0), (-.65 + .1 * i, .1), (-.6 + .1 * i, 0)], .3, R, 0, 0, .7) for i in range(14)]; zyl(0, -.32, -.2, .46, .06, "#e8dcc0", "y"); chip(0, -.42, -.2, 78, 0, 0, .3)
+        [chip(x, y, z, 70, r, 20, .36) for x, y, z, r in ((-.32, .02, .9, 15), (.08, -.02, 1.02, -20), (.4, .04, .88, 30))]
+    [chip(x, y, z, a, b_, c, .42) for x, y, z, a, b_, c in ((.55, -.75, -.88, 12, 5, 10), (1.05, -.45, -.86, -8, 10, 70), (.95, -.95, -.72, 25, -18, 130), (.1, -.95, -.9, 5, -10, 40))]
+@w("爆米花", 14, 16)
+def _():
+    gedimmt(-0.8)
+    [platte([(-.16, .3), (.16, .3), (.115, -1.0), (-.115, -1.0)], .06, R if i % 2 else "#d5d1da", .72 * math.sin(a), -.72 * math.cos(a), 0, rz=math.degrees(a), rx=97, r=.01) for i, a in enumerate([2 * math.pi * i / 14 for i in range(14)])]; rot([(0, -.98), (.52, -.98), (.68, .2), (0, .2)], "#a87a30")
+    q = random.Random(3)
+    def pop(x, y, z, s=1):
+        for k in range(5): a, e = k * 1.257 + q.random(), q.uniform(-.3, .9); kugel(x + s * .1 * math.cos(a) * math.cos(e), y + s * .1 * math.sin(a) * math.cos(e), z + s * .1 * math.sin(e), s * q.uniform(.075, .11), q.choice(("#dcc48c", "#d2b06a", "#e0cfa4")))
+        kugel(x, y - .02, z - .02, s * .08, "#a8691e")
+    [pop(.68 * math.sqrt(i / 34) * math.cos(i * 2.4), .68 * math.sqrt(i / 34) * math.sin(i * 2.4), .26 + .52 * (1 - i / 34), 1.15) for i in range(34)]; [pop(x, y, -.9, 1.15) for x, y in ((.95, -.4), (1.2, -.15), (.8, -.75))]
 @w("冰淇淋", 14, 8)
 def _(): rot([(0, -1.3), (.06, -1.28), (.5, 0), (.54, .02), (.5, .06), (0, .06)], "#e0a04c"); [rohr([(.5 * (1 - t) * math.sin(a + k * t * 1.6) * 1.0 + .0, -.5 * (1 - t) * math.cos(a + k * t * 1.6), -1.28 * t) for t in [j / 8 for j in range(9)]], .016, "#a86c24", weich=True) for a in [2 * math.pi * i / 9 for i in range(9)] for k in (-1, 1)]; kugel(-.3, 0, .32, .42, "rosa"); kugel(.3, .05, .32, .42, "#7a4522"); kugel(0, -.05, .85, .42, "#fff3d6"); kugel(0, -.05, 1.33, .13, R)
 @w("糖果", 14, 14)
@@ -78,11 +87,16 @@ def _(): pommes()
 @w("比萨饼", 14, 36)
 def _():
     p = [(0, -1.0), (.72, .85), (-.72, .85)]; scheibe(p, .14, "#ffcf4a", r=.05); rohr([(-.78, .88, .06), (0, 1.08, .08), (.78, .88, .06)], .17, "#d98d3a", weich=True); [zyl(x, y, .09, .2, .07, "#d8301f") for x, y in ((-.28, .45), (.28, .55), (.05, -.05))]; [kugel(x, y, .1, .07, "gruen", (1.5, .8, .5), rz=r) for x, y, r in ((.0, .7, 20), (-.1, .2, 70), (.27, .15, -30), (0, -.45, 0))]
-@w("三明治", 18, 20)
+@w("三明治", 12, 16)
 def _():
-    p = [(-1.0, -.55), (1.0, -.55), (0, .6)]
-    for i, (f, d, k) in enumerate((("#f3d9a8", .3, 1), ("#5fcf4d", .08, 1.07), (R, .1, .98), ("gelb", .08, 1.05), ("#ff9fae", .1, 1.0), ("#f3d9a8", .3, 1))): z = [0, .2, .3, .4, .5, .7][i]; platte([(a * k, b * k) for a, b in p], d, f, 0, z - .35, 0, r=.03)
-    [platte([(a * 1.03, b * 1.04) for a, b in p], .27, "#b8702c", 0, y - .35, -.02, r=.03) for y in (.012, .712)]
+    gedimmt(-0.45)
+    def drei(k=1.0): return [(-1.15 * k, -.5), (1.15 * k, -.5), (0, .72 * k)]
+    BR, KR = "#dcbf8a", "#9c5f28"
+    def toast(z): platte([(a, b_ + .01) for a, b_ in drei(1.0)], .3, KR, 0, 0, z, rx=0, r=.05); platte([(-1.06, -.515), (1.06, -.515), (0, .62)], .24, BR, 0, 0, z, rx=0, r=.03); platte([(-1.0, -.45), (1.0, -.45), (0, .58)], .32, BR, 0, 0, z, rx=0, r=.03)
+    toast(-.5); toast(.52)
+    haut(lambda u, v: ((u - .5) * 2.5 * (1 - .0 * v), -.62 + .25 * v, -.3 + .06 * math.sin(u * 48) * (1 - v)), "#4cab3a", 120, 5, .05); platte(drei(1.02), .07, "#4cab3a", 0, 0, -.31, rx=0)
+    [zyl(x, -.2, -.17, .36, .14, R) for x in (-.62, 0, .62)]; platte(drei(1.0), .1, "#e0a92a", 0, -.04, -.03, rx=0, r=.02); platte([(-.55, 0), (-.2, 0), (-.38, -.22)], .05, "#e0a92a", 0, -.56, -.02)
+    [platte(drei(1.03), .09, "#e58a92", 0, -.03, z, rx=0, r=.03) for z in (.08, .18)]; haut(lambda u, v: ((u - .5) * 2.5, -.62 + .25 * v, .3 + .06 * math.sin(u * 44 + 1) * (1 - v)), "#4cab3a", 120, 5, .05); platte(drei(1.02), .07, "#4cab3a", 0, 0, .3, rx=0)
 @w("热狗", 14, 28)
 def _(): [kugel(0, k * .32, 0, .42, "#dc9a48", (3.0, .85, .95)) for k in (-1, 1)]; rohr([(-1.35, 0, .3), (0, 0, .24), (1.35, 0, .3)], .24, "#c9472f", weich=True); [kugel(k * 1.35, 0, .3, .24, "#c9472f") for k in (-1, 1)]; rohr([(-1.15 + .2 * i, .12 * (-1) ** i, .5) for i in range(12)], .055, "gelb", weich=True)
 @w("炸鸡", 14, 14)
@@ -110,8 +124,12 @@ def _():
     [box(.65 + .0 * i, -.35 + .16 * i, .0 + .02 * i, .5, .11, .11, "gelb", .02, rz=20 - 12 * i) for i in range(4)]; [kugel(-.6 + .2 * i, -.7 + .03 * i, .0, .12, "gruen") for i in range(4)]; gabel(-1.75, 0, -.15, 1.5); messer(1.75, 0, -.15, 1.5)
 @w("汤", 14, 26)
 def _(): schale(0, 0, -.85, 1.0, "weiss", R); zyl(0, 0, -.16, .86, .08, "#f08a24"); [kugel(x, y, -.1, r, f, (1, 1, .5)) for x, y, r, f in ((-.3, -.2, .15, "#ff5a2a"), (.2, -.35, .12, "gruen"), (.35, .2, .15, "#ff5a2a"), (-.1, .3, .12, "gruen"), (0, -.05, .1, "gelb"))]; loeffel(.45, .15, .02, None, .9, 25); dampfen(-.15, .3, .15)
-@w("沙拉", 14, 24)
-def _(): schale(0, 0, -.9, 1.0, "holz", "holz"); [kugel(r * math.cos(a), r * math.sin(a), z, .32, f, (1.1, .5, .8), rz=math.degrees(a) + 90, rx=-25) for r, z, n, f in ((.68, -.05, 9, "#4cb648"), (.4, .12, 6, "#7fd35c")) for a in [2 * math.pi * i / n + r for i in range(n)]]; [tomate(x, y, z, .24) for x, y, z in ((-.3, -.4, .28), (.35, -.1, .32), (-.15, .25, .35))]; [zyl(x, y, z, .22, .07, "#2f9a45", rx=50, ry=r) for x, y, z, r in ((.15, -.55, .25, 10), (-.6, -.05, .3, -30))]; [zyl(x, y - .02, z + .02, .19, .07, "#d8f5b0", rx=50, ry=r) for x, y, z, r in ((.15, -.55, .25, 10), (-.6, -.05, .3, -30))]
+@w("沙拉", 14, 28)
+def _():
+    schale(0, 0, -.9, 1.0, "blau", PORZ); kugel(0, 0, -.25, .8, "#3f8f35", (1, 1, .45))
+    for n, L, W, k, f, z, r0, s in ((8, .75, .42, 58, "#3f9a35", -.35, .35, 0), (6, .65, .38, 38, "#6cc04a", -.15, .2, 25), (4, .5, .3, 20, "#9ed565", .0, .08, 50)):
+        for i in range(n): salatblatt(s + 360 / n * i, L, W, k, f, z, r0, seed=i * 2.1 + s)
+    [tomate(x, y, z, .23) for x, y, z in ((-.35, -.5, .22), (.5, -.2, .3), (-.1, .2, .52))]; [(zyl(x, y, z, .24, .08, "#1f7a35", rx=rx, ry=ry), zyl(x + .02 * math.sin(math.radians(ry)), y - .02, z + .02, .205, .08, "#c3d99a", rx=rx, ry=ry)) for x, y, z, rx, ry in ((.12, -.62, .22, 50, 8), (-.6, .0, .35, 35, -30), (.35, .25, .5, 30, 25))]
 @w("火锅", 14, 30)
 def _():
     rot([(0, -.45), (.95, -.45), (1.05, -.3), (1.1, .25), (1.14, .28), (1.08, .3), (1.02, .1), (0, .1)], "gold"); platte(kreis(1.02, 20, von=90, bis=270), .06, "#e0301c", 0, 0, .14, rx=0, r=.01); platte(kreis(1.02, 20, von=-90, bis=90), .06, "#ffeec8", 0, 0, .14, rx=0, r=.01); rohr([(0, -1.0, .2), (.18, -.5, .2), (0, 0, .2), (-.18, .5, .2), (0, 1.0, .2)], .05, "gold", weich=True); [ring(k * 1.12, 0, .1, .17, .05, "gold", "z", -90 if k > 0 else 90, 90 if k > 0 else 270) for k in (-1, 1)]

@@ -1,4 +1,4 @@
-from essen import *
+from essen2 import *
 def tomate(x=0, y=0, z=0, s=1, f=R):
     with T(x, y, z, s=s): kugel(0, 0, 0, .8, f, (1.05, 1.05, .88)); [blatt_(0, 0, .68, .48, .1, "dgruen", rz=72 * i, ry=12) for i in range(5)]; stiel(0, 0, .68, .25, "dgruen")
 def moehre(x=0, y=0, z=0, s=1, ry=0, f="orange", rz=0):
@@ -33,8 +33,11 @@ def _():
     for a, h, ry in ((-1.6, .9, -42), (-.8, 1.05, -20), (0, 1.15, 0), (.8, 1.05, 20), (1.6, .9, 42)):
         with T(0, .05 * abs(a), -.8, ry=ry): stab((0, 0, 0), (0, 0, h * .7), .06, "#9ed36a", .04); platte(weichform([(0, .45), (.3, .5), (.36, .85), (.2, 1.3), (0, 1.55), (-.2, 1.3), (-.36, .85), (-.3, .5)]), .09, "#238a3e", r=.04); stab((0, -.06, .5), (0, -.06, 1.35), .02, "#7fcf6a")
     kugel(0, -.02, -.8, .15, "#e0708a", (1.1, 1, .8))
-@w("生菜", 14, 36)
-def _(): [kugel(r * math.cos(a), r * math.sin(a), z, .42, f, (1.1, .5, .8), rz=math.degrees(a) + 90, rx=k) for r, z, n, f, k in ((.72, -.15, 9, "#4cb648", -40), (.5, .05, 7, "#7fd35c", -25), (.27, .2, 5, "#b8ea80", -10)) for a in [2 * math.pi * i / n + r for i in range(n)]]; kugel(0, 0, .25, .28, "#dcf5a8")
+@w("生菜", 14, 34)
+def _():
+    for n, L, W, k, f, z, r0, ro, s in ((7, 1.15, .62, 66, "#3f9a35", -.1, .1, .3, 0), (6, 1.05, .56, 44, "#5cb845", 0, .08, .35, 25), (5, .9, .46, 24, "#8fd05a", .02, .05, .3, 50), (4, .75, .34, 8, "#bfe080", .04, .03, .15, 10)):
+        for i in range(n): salatblatt(s + 360 / n * i, L, W, k, f, z, r0, roll=ro, seed=i * 1.7 + s)
+    zyl(0, 0, -.12, .2, .16, "#d5e6b0")
 @w("茄子", 14, 10)
 def _():
     with T(ry=32): rot(rund([(0, -1.0), (.4, -.88), (.56, -.45), (.4, .15), (.26, .6), (0, .72)]), "#5b2a8c"); kugel(0, 0, .62, .29, "gruen", (1, 1, .55)); [blatt_(0, 0, .72, .5, .1, "gruen", rz=72 * i + 20, ry=48) for i in range(5)]; stiel(0, 0, .7, .4, "gruen", .1, .08)
@@ -70,8 +73,15 @@ def orange_(x=0, y=0, z=0, s=1, f="orange"):
 def _(): schale(0, 0, -.75, 1.15, "hblau"); apfel(-.5, -.25, .42, .58); orange_(.42, -.3, .4, .62); banane(0, .42, .75, .8); trauben(.0, -.72, .42, .5)
 @w("苹果", 14, 12)
 def _(): apfel()
-@w("香蕉", 14, 8)
-def _(): banane()
+@w("香蕉", 14, 10)
+def _():
+    def ban(y, dreh_, f):
+        with T(-.95, y, .78, ry=dreh_):
+            def p(u, v):
+                t = v; w = math.radians(200 + 118 * t); a = u * 6.28318; R_ = 1.35; r = .29 * min(1, (.28 + 3.2 * max(0, t - .06)) if t < .3 else 1) * (1 if t < .72 else max(.22, 1 - ((t - .72) / .28) ** 2.2 * .8)) * (1 + .045 * math.cos(5 * a)); m = R_ + r * math.cos(a)
+                return (1.27 + m * math.cos(w), r * math.sin(a), -.32 + m * math.sin(w))
+            haut(p, f, 50, 44, .01); q = [p(i / 8, 0) for i in range(8)]; c0 = [sum(k[i] for k in q) / 8 for i in range(3)]; q = [p(i / 8, 1) for i in range(8)]; c1 = [sum(k[i] for k in q) / 8 for i in range(3)]; kugel(*c1, .085, "dbraun"); q = [p(i / 8, .05) for i in range(8)]; c2 = [sum(k[i] for k in q) / 8 for i in range(3)]; e = [c0[i] + (c0[i] - c2[i]) * 3.2 for i in range(3)]; stab(c2, e, .1, "#8f9a35", .085); kugel(*e, .1, "dbraun")
+    [ban(y, d, f) for y, d, f in ((.28, -14, "#e0aa1c"), (-.12, 6, "#eeb91f"))]
 @w("西瓜", 16, 12)
 def _():
     p = lambda r: [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(180, 361, 9)]
@@ -101,7 +111,9 @@ def _(): kugel(-.2, .2, .1, .72, "#ffab2e", (1.25, .9, .88), ry=-22); kugel(-.42
 def _(): kugel(-.4, .3, 0, .62, "#8a6236", (1.2, .95, .95)); zyl(.55, -.35, -.08, .6, .25, "#8a6236", "y"); zyl(.55, -.42, -.08, .55, .2, "#8fd13c", "y"); zyl(.55, -.45, -.08, .2, .2, "#f1f7c8", "y"); [kugel(.55 + .3 * math.cos(a), -.53, -.08 + .3 * math.sin(a), .04, "schwarz", (1, .5, 1)) for a in [2 * math.pi * i / 14 for i in range(14)]]
 @w("荔枝", 14, 12)
 def _(): haufen("#e0405a", -.45, .2, -.05, .55, .55, 50, .1); haufen("#e0405a", -.45, .2, -.05, .55, -.55, 50, .1); stiel(-.45, .2, .5, .4, "dbraun"); blatt_(-.4, .2, .8, .55, .18, "gruen", ry=-10); kugel(.6, -.35, -.12, .48, "#f6f1fa"); rot(rund([(0, -.56), (.3, -.48), (.54, -.1), (.56, .0)]), "#e0405a", .6, -.35, -.12); [platte([(-.12, 0), (.12, 0), (0, .16)], .05, "#e0405a", .6 + .54 * math.sin(a), -.35 - .54 * math.cos(a), -.14, rz=math.degrees(a)) for a in [2 * math.pi * i / 13 for i in range(13)]]
-@w("坚果", 14, 24)
+@w("坚果", 12, 24)
 def _():
-    kugel(-.6, .15, .05, .52, "#c08850", (1.1, .95, .95)); rohr([(-.6 + .53 * 1.08 * math.cos(a), .12 - .5 * abs(math.sin(a)) * .9, .05 + .52 * math.sin(a) * .5) for a in [math.pi * i / 8 for i in range(9)]], .03, "#8a5a2a", weich=True); [rohr([(-.95 + .22 * i, -.32, .3 - .05 * i), (-.88 + .22 * i, -.36, .1), (-.92 + .22 * i, -.3, -.12)], .02, "#8a5a2a", weich=True) for i in range(4)]
-    rot(rund([(0, -.42), (.3, -.35), (.4, 0), (.25, .32), (0, .5)]), "#a5602c", .4, .25, 0); rot(rund([(0, -.46), (.36, -.38), (.42, -.12), (.4, -.08)]), "#dcb27a", .4, .25, 0); rot(rund([(0, -.5), (.2, -.35), (.28, 0), (.12, .4), (0, .52)]), "#b56a35", .55, -.6, -.22, ry=70, rz=15); rohr([(-.45, -.7, -.2), (-.2, -.85, -.2), (0, -.7, -.15), (.05, -.55, -.15)], .14, "#f0d3a0", weich=True)
+    nussschale(-.62, .25, .12, .66)
+    with T(.6, .35, .1, ry=8): rot(rund([(0, -.4), (.4, -.3), (.5, .05), (.36, .42), (.1, .62), (0, .66)], 7), "#9a5324"); rot(rund([(0, -.44), (.38, -.36), (.5, -.12), (.505, -.02), (.47, -.02)], 6), "#cfa874")
+    with T(.62, -.75, -.32, rz=20): haut(lambda u, v: (lambda t, a: (-.62 + 1.24 * t, .3 * math.sin(math.pi * t ** .72) ** .85 * math.cos(a) * (1 + .035 * math.cos(9 * a)), .2 * math.sin(math.pi * t ** .72) ** .85 * math.sin(a) * (1 + .035 * math.cos(9 * a))))(.001 + .998 * v, u * 6.28318), "#a8602e", 80, 40, .01)
+    with T(-.45, -.85, -.35, rz=-15): haut(lambda u, v: (lambda t, a, r: ((.42 + r * math.cos(a)) * math.cos(math.radians(200 + 180 * t)), (.42 + r * math.cos(a)) * math.sin(math.radians(200 + 180 * t)) + .2, r * math.sin(a)))(v, u * 6.28318, .02 + .19 * math.sin(math.pi * (.04 + .9 * v)) ** .55 * (1.15 - .4 * v)), "#dcb987", 30, 40, .01)

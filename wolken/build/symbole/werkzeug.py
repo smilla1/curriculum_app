@@ -27,6 +27,8 @@ def mat(f):
         t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f[5:]); m.node_tree.links.new(t.outputs["Color"], b["Base Color"])
     elif f == "klar":
         b["Base Color"].default_value = lin("#d8f0ff"); b["Alpha"].default_value = .1; b["Roughness"].default_value = .05
+    elif f == "eis":
+        b["Base Color"].default_value = lin("#a8dcf8"); b["Alpha"].default_value = .45; b["Roughness"].default_value = .12; b["Emission Color"].default_value = lin("#8fd0ff"); b["Emission Strength"].default_value = .35
     elif f == "glas":
         b["Base Color"].default_value = lin("#bfe6ff"); b["Alpha"].default_value = .32; b["Roughness"].default_value = .08
     elif f == "wasser":
@@ -59,7 +61,7 @@ def blass(farbe=True):
 
 def fertig(o, f, lok=Matrix(), glatt=True, kante=0, seg=3):
     o.matrix_world = STAPEL[-1] @ lok
-    if GRAU[0] and f not in ("glas", "klar"):
+    if GRAU[0] and f not in ("glas", "klar", "eis"):
         h = F.get(f.split(":")[-1], f if f[0] == "#" else "#c9ced9"); l = sum(int(h[i:i + 2], 16) * k for i, k in ((1, .3), (3, .59), (5, .11))) / 255
         g = int(105 + 78 * l); f = "#%02x%02x%02x" % (g, g, min(255, g + 7))
     o.data.materials.append(mat(f))

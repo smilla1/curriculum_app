@@ -1,4 +1,4 @@
-from essen import *
+from essen2 import *
 from w_e2gemuese import *
 from w_e3vorrat import loeffel, schuessel, nudeln, reis, staebchen
 from w_e4getraenke import weinglas, weinflasche, with_bier, tasse
@@ -18,11 +18,13 @@ def messer_v(x, y, z, s=1, f="dgrau"): stab((x, y, z - .5 * s), (x, y, z), .045 
 def _(): box(0, 0, 0, 1.45, .12, 1.95, R, .06); box(0, -.07, 0, 1.2, .05, 1.7, "creme", .03); gabel_v(-.12, -.12, .58, .5, "gold"); messer_v(.12, -.12, .58, .5, "gold"); [(stab((-.45, -.11, .15 - .22 * i), (.12, -.11, .15 - .22 * i), .03, "dgrau"), stab((.35, -.11, .15 - .22 * i), (.47, -.11, .15 - .22 * i), .03, R)) for i in range(4)]
 @w("服务员", 14, 8)
 def _(): kellner(); zyl(.5, -.5, 1.28, .42, .05, "metall"); glas(.38, -.5, 1.3, .32, "orange", 1.3); glas(.65, -.5, 1.3, .32, "#a3182e", 1.3)
-@w("点菜", 14, 8, 1)
-def _(): 
-    mensch(-.75, 0, 0, hemd=R, sitzt=True, re=(.35, -.45, 1.2), mund="o", **FRAU); box(-.75, .05, .24, .6, .5, .45, "holz"); box(-.45, -.55, 1.0, .42, .06, .52, R, .02)
-    with blass(): kellner(.75, .1, 0, li=(-.12, -.42, .95), re=(.18, -.42, 1.0)); box(.78, -.35, 1.05, .3, .05, .4, "weiss", .02)
-    schuessel_klein(.05, -.1, 2.2)
+@w("点菜", 10, 8, 1)
+def _():
+    mensch(-.85, 0, 0, rz=62, hemd=R, sitzt=True, re=(.3, -.5, 1.15), li=(-.25, -.5, 1.0), mund="o", **FRAU)
+    with T(-.85, 0, 0, rz=62): box(0, .05, .24, .6, .5, .45, "holz"); box(0, -.62, 1.08, .5, .05, .5, R, .02, rx=-20)
+    with blass(): kellner(.8, 0, 0, rz=-55, li=(-.12, -.42, .95), re=(.18, -.42, 1.0))
+    with T(.8, 0, 0, rz=-55): box(0, -.5, 1.05, .3, .05, .4, "weiss", .02)
+    schuessel_klein(-.05, .1, 2.35)
 def schuessel_klein(x, y, z): kugel(x, y + .1, z + .12, .45, "weiss", (1.35, .3, .9)); kugel(x - .45, y + .1, z - .35, .1, "weiss"); schale(x, y - .15, z - .1, .3, "blau"); haufen("gelb", x, y - .15, z + .1, .22, .12, 14, .06)
 @w("饿", 14, 8)
 def _(): mensch(0, 0, 0, hemd="hblau", li=(-.12, -.36, .72), re=(.12, -.36, .72), mund="traurig", augen="seite", **MANN); keule_w(1.0)
@@ -49,11 +51,11 @@ def _(): tisch(0, 0, -.9, 1.9, 1.1, .95, "holz"); platte([(-.55, 0), (.55, 0), (
 def _(): schale(-.35, 0, -.9, .9, "blau"); nudeln("#ffd76a", -.35, 0, -.2, .75, .35, 20, .055); [platte([((.17 if i % 2 == 0 else .07) * math.sin(math.pi * i / 5), (.17 if i % 2 == 0 else .07) * math.cos(math.pi * i / 5)) for i in range(10)], .07, "gelb", -.95 + .4 * k, -.1, .75, r=.01) for k in range(4)]; daumen(1.05, -.4, -.25, .75)
 @w("尝", 14, 8, 1)
 def _(): kopf(-.2, 0, 0, 1, mund="o", augen="auf"); loeffel(.35, -1.25, -.45, "#f08a24", .75, 0)
-@w("请客", 14, 10, 1)
+@w("请客", 8, 10, 1)
 def _():
-    tisch(0, -.25, 0, 1.5, .8, .75, "holz"); mensch(-.95, .15, 0, hemd=R, re=(.4, -.35, 1.25), mund="froh", **MANN); zyl(-.5, -.25, 1.38, .17, .06, "gold", "y"); 
-    with blass(): mensch(.95, .15, 0, mund="froh", rock="grau", **FRAU)
-    platter(.0, -.3, .82, .45); burger(0, -.3, 1.02, .22)
+    tisch(0, 0, 0, 1.3, .8, .75, "holz"); mensch(-1.05, 0, 0, rz=68, hemd=R, re=(.3, -.5, 1.2), li=(-.4, -.15, .7), mund="froh", **MANN); muenze(-.42, -.42, 1.5, .24, 0, 0)
+    with blass(): mensch(1.05, 0, 0, rz=-68, mund="froh", rock="grau", **FRAU)
+    platter(0, 0, .82, .45); burger(0, 0, 1.02, .22)
 @w("筷子", 14, 26)
 def _(): [platte([(-1.35, -.03), (1.35, -.075), (1.35, .075), (-1.35, .03)], .12, R, 0, y, .1, rx=0, rz=r, r=.03) for y, r in ((.14, 24), (-.18, 18))]; box(.85, .2, -.08, .2, .75, .2, "weiss", .07, rz=20)
 @w("碗", 14, 20)

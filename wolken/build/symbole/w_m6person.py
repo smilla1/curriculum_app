@@ -48,13 +48,14 @@ def _():
 def _(): mensch(0, 0, 0, hemd=R, neig=10, augen="zu", li=(-.42, -.15, .68), re=(.0, -.42, 1.0), **MANN); platte([(-.5, 0), (.5, 0), (.5, .35), (-.5, .35)], .5, "grau", .95, .1, 0); rot([(0, 0), (.2, 0), (.06, .08), (.06, .2), (.2, .35), (.24, .6), (0, .55)], "gold", .95, .1, .38)
 @w("大方", 14, 8, 1)
 def _(): mensch(-.6, 0, 0, rz=35, hemd=R, li=(-.2, -.5, .9), re=(.35, -.5, .95), mund="froh", **MANN); [geschenk(-.1 + .25 * i, -.55, .75 + .32 * j, .28, f, "weiss") for i, j, f in ((0, 0, "blau"), (0, 1, "gelb"), (1, .0, "gruen"))]; grau(1.05, .1, 0, rz=-40, s=.9, li=(-.3, -.4, .95), re=(.3, -.4, .95), mund="froh", **JUNGE)
-@w("懒", 14, 14)
+@w("懒", 14, 16)
 def _():
-    with blass(): sofa(0, 0, 0, 0, 1.3)
-    with T(-.95, -.25, .85, ry=90): mensch(0, 0, -.35, rz=0, hemd=R, s=.95, augen="zu", mund="o", li=(-.2, -.36, .8), re=(.2, -.42, 1.12), **MANN)
+    with blass():
+        with T(s=(1.55, 1.2, 1.2)): sofa(0, 0, 0, 0, 1)
+    with T(-1.17, -.3, 1.14, ry=90): mensch(0, 0, 0, rz=0, hemd=R, s=1.15, augen="zu", mund="o", li=(-.2, -.36, .8), re=(.12, -.44, 1.1), **MANN)
 @w("笨", 10, 6, 1)
 def _():
-    kopf(mund="schief", brauen="hoch"); text("?", 1.5, R, 0, -.1, 1.75, d=.12)
+    kopf(mund="traurig", brauen="hoch"); text("?", 1.5, R, 0, -.1, 1.75, d=.12)
 @w("粗心", 12, 10, 1)
 def _():
     mensch(-.45, 0, 0, rz=28, hemd=R, li=(-.3, -.42, 1.05), re=(.3, -.42, 1.05), mund="traurig", augen="unten", brauen="sorge", rx=20, **MANN)
