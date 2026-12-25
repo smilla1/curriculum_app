@@ -47,3 +47,21 @@ def frage(x, y, z, g=.8, f=R): text("?", g, f, x, y, z, d=.06)
 def geld_(x, y, z, s=.45, **k): schein(x, y, z, s, **k)
 def bauhelm(x, y, z, r=.44, f="gelb"):
     from w_s5sehenswertes import bauhelm as b; b(x, y, z, r, f)
+
+def handy(x=0, y=0, z=0, s=1, rz=0, ry=0, bild="#a9dcfa", rahmen="schwarz", fn=None):
+    """Smartphone, steht; fn() malt auf den Bildschirm (Nullpunkt Mitte, vorn bei y = -.1, Fläche 1.0 x 1.9)."""
+    with T(x, y, z, ry=ry, rz=rz, s=s): box(0, 0, 0, 1.15, .14, 2.15, rahmen, .13); box(0, -.05, 0, 1.0, .08, 1.95, bild, .08); box(0, -.09, .88, .28, .03, .07, rahmen, .03); fn and fn()
+def rechner_(x=0, y=0, z=0, s=1, fn=None, bild="#a9dcfa", rahmen="schwarz"):
+    """Monitor mit Bild; fn() malt (Mitte 0, vorn bei y = -.1, Fläche 2.0 x 1.2)."""
+    with T(x, y, z, s=s): box(0, 0, 0, 2.2, .12, 1.4, rahmen, .06); box(0, -.05, 0, 2.05, .05, 1.25, bild, .02); stab((0, .05, -.7), (0, .05, -1.0), .09, "dgrau"); box(0, 0, -1.03, .9, .5, .08, "dgrau", .03); fn and fn()
+def seite_(x=0, y=0, z=0, b=1.6, h=1.0, f="weiss", kopf_="blau"): box(x, y, z, b, .05, h, f, .03); box(x, y - .02, z + h / 2 - .09, b, .05, .18, kopf_, .02); [kugel(x - b / 2 + .1 + .11 * i, y - .05, z + h / 2 - .09, .035, c, (1, .5, 1)) for i, c in enumerate((R, "gelb", "gruen"))]
+def zeiger(x, y, z, s=1, f="weiss"): platte([(0, 0), (0, -.62), (.14, -.48), (.24, -.72), (.36, -.67), (.26, -.44), (.45, -.44)], .1, f, x, y, z, r=.02) if s == 1 else zeiger_(x, y, z, s, f)
+def zeiger_(x, y, z, s, f):
+    with T(x, y, z, s=s): zeiger(0, 0, 0, 1, f)
+def app(x, y, z, s=1, f=R, fn=None):
+    with T(x, y, z, s=s): box(0, 0, 0, 1, .16, 1, f, .2); fn and fn()
+def funk(x, y, z, s=1, f="blau", n=3): kugel(x, y, z, .1 * s, f); [rohr([(x + r * s * math.sin(math.radians(a)), y, z + r * s * math.cos(math.radians(a))) for a in range(-45, 46, 15)], .065 * s, f, weich=True) for r in (.34, .6, .86)[:n]]
+def papierkorb(x=0, y=0, z=0, s=1, f=R):
+    with T(x, y, z, s=s): rot([(0, 0), (.36, 0), (.45, .95), (0, .95)], f, x=0, y=0, z=0); zyl(0, 0, 1.0, .52, .1, f); rohr([(-.14, 0, 1.03), (-.14, 0, 1.16), (.14, 0, 1.16), (.14, 0, 1.03)], .04, f); [stab((.4 * math.sin(a) * .98, -.4 * math.cos(a) * .98, .15), (.46 * math.sin(a), -.46 * math.cos(a), .8), .025, "weiss") for a in (-.55, 0, .55)]
+def zeitung(x=0, y=0, z=0, s=1, ry=0, titel="NEWS"):
+    with T(x, y, z, ry=ry, s=s): [box(.03 * i, .05 * i, -.02 * i, 1.6, .05, 2.0, "weiss" if i == 0 else "hgrau", .01) for i in range(2)]; text(titel, .42, R, 0, -.05, .72, d=.01); stab((-.7, -.03, .5), (.7, -.03, .5), .012, "schwarz"); box(-.35, -.03, .1, .7, .03, .6, "hblau", .01); [stab((.1, -.03, .34 - .13 * i), (.7, -.03, .34 - .13 * i), .02, "grau") for i in range(5)]; [stab((-.7, -.03, -.35 - .13 * i), (.7 - .3 * (i == 4), -.03, -.35 - .13 * i), .02, "grau") for i in range(5)]

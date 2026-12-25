@@ -83,9 +83,14 @@ def _(): box(0, 0, 0, 1.5, .08, 1.95, "weiss", .03); text("1+", .75, R, 0, -.07,
 def _(): [box(-1.0 + .5 * i, 0, .2 + .2 * i, .4, .4, .4 + .4 * i, R if i < 3 else "hgrau", .04) for i in range(5)]; pfeil((-.0 , -.35, 1.95), (-.0, -.35, 1.35), "gelb", .06, .2)
 @w("提高", 14, 12, 1)
 def _(): [box(-.95 + .6 * i, 0, .25 + .25 * i, .46, .46, .5 + .5 * i, ("grau", "grau", "grau", R)[i], .04) for i in range(4)]; pfeil((-1.15, -.35, 1.0), (.55, -.35, 2.45), "gruen", .08, .24)
-def gehirn(x, y, z, s=1, f="rosa"):
-    q = random.Random(3)
-    with T(x, y, z, s=s): kugel(0, 0, 0, .62, f, (1.15, .8, .85)); [rohr([(.68 * math.cos(b + t) * math.cos(a), -.5 * math.cos(a) * 1.0 + .06 * math.sin(6 * t), .5 * math.sin(b + t)) for t in [i * .16 for i in range(6)]], .1, "#ff9cc2", weich=True) for a, b in [(q.uniform(-.2, 1.1), q.uniform(-3, 3)) for _ in range(16)]]; stab((.2, .1, -.4), (.3, .1, -.8), .12, f)
+def gehirn(x, y, z, s=1, f="rosa", f2="#f7a0c4"):
+    """Gehirn von der Seite: gewundene Wülste auf einem Ellipsoid, Kleinhirn und Stamm."""
+    def P(a, c): r = max(.02, 1 - a * a - c * c); return (.72 * a, -.45 * math.sqrt(r), .55 * c)
+    with T(x, y, z, s=s):
+        kugel(0, 0, 0, 1, "#d9608f", (.7, .42, .53))
+        for i in range(7):
+            c = -.84 + .28 * i; w_ = math.sqrt(1 - c * c) * .97; n = max(6, int(w_ * 26)); rohr([P(-w_ + 2 * w_ * t / n, max(-.98, min(.98, c + .075 * math.sin(t * 1.15 + i * 2.1)))) for t in range(n + 1)], .088, f if i % 2 else f2, weich=True)
+        kugel(.42, .02, -.5, .26, f, (1.25, .9, .75)); [rohr([(.42 + .3 * t, -.24, -.42 - .09 * j + .04 * t * t) for t in (-.8, -.3, .3, .8)], .03, "#d9608f", weich=True) for j in range(3)]; stab((.12, 0, -.45), (.2, 0, -.88), .11, f2)
 @w("记住", 14, 10, 1)
 def _(): gehirn(0, 0, 0, 1.4); haken(.75, -.95, -.55, 1.1)
 def birne(x, y, z, s=1): 
