@@ -119,7 +119,6 @@ def _():
         for i in range(4):
             with T(0, 0, 0, ry=90 * i + 20): tuch(lambda u, v: ((.1 + .72 * v) * math.sin((u - .5) * (.55 + .85 * math.sin(math.pi * min(1, .25 + v * .72)))), -.02 + .16 * (u - .5), (.1 + .72 * v) * math.cos((u - .5) * (.55 + .85 * math.sin(math.pi * min(1, .25 + v * .72))))), "#ff8a1f", 16, 16, .035)
         zyl(0, -.08, 0, .16, .22, "blau", "y"); zyl(0, -.35, 0, .16, .05, "blau", "y")
-        for z, l in ((.5, .9), (.0, 1.15), (-.5, .9)): rohr([(0 + z * .2, -.75 - l * i / 6, z + .06 * math.sin(i * 1.6)) for i in range(7)], .035, "leucht:#cdeeff", weich=True)
 @w("钟", 14, 4)
 def _():
     zyl(0, 0, 0, 1, .2, "blau", "y"); zyl(0, -.08, 0, .87, .06, "weiss", "y")
