@@ -49,7 +49,11 @@ def _():
 @w("面条", 14, 26)
 def _():
     gedimmt(-.45)
-    schuessel(lambda: straenge(NUDEL, NUDEL_D, 0, 0, -.2, .87, .5, 75, .05), R); staebchen(-.1, -.15, .12)
+    schuessel(lambda: straenge(NUDEL, NUDEL_D, 0, 0, -.2, .87, .5, 75, .05), R)
+    for w, u, d in ((-62, -.62, .05), (-34, -.38, -.04), (-27, -.72, .05), (6, -.5, .04), (38, -.78, -.05), (47, -.45, .04)):
+        q = lambda r, z, k=0: (r * math.sin(math.radians(w)) + k, -r * math.cos(math.radians(w)), z)
+        rohr([q(.45, .24, -.12), q(.75, .1), q(.98, -.03), q(1.07, -.16), q(1.06, (u - .2) / 2, d), q(1.06, u, -d)], .05, NUDEL, weich=True); kugel(*q(1.06, u, -d), .05, NUDEL)
+    staebchen(-.1, -.15, .12)
 @w("面包", 20, 20)
 def _():
     p = weichform([(-.62, -.55), (-.6, .15), (-.72, .4), (-.45, .72), (0, .78), (.45, .72), (.72, .4), (.6, .15), (.62, -.55), (0, -.58)], 5); platte(p, 1.1, "#b8702c", 0, .35, 0, rz=0, r=.1); platte([(a * .9, b * .9) for a, b in p], .12, "#ffe3b0", 0, -.22, 0, r=.03); platte(p, .16, "#b8702c", .35, -.6, -.03, r=.04, ry=8); platte([(a * .88, b * .88) for a, b in p], .19, "#ffe3b0", .35, -.6, -.03, r=.03, ry=8)
@@ -79,7 +83,7 @@ def _():
 @w("意大利面", 14, 30)
 def _():
     gedimmt(-.45)
-    platter(0, 0, 0, 1.3, "hblau", "weiss"); straenge(NUDEL, NUDEL_D, 0, 0, .1, .95, .5, 85, .045); kugel(0, 0, .53, .42, "#b8281a", (1.1, 1.05, .4)); [kugel(x, y, z, .15, "#6e341a") for x, y, z in ((-.2, -.1, .7), (.2, .05, .7), (0, -.3, .62))]; blattwerk(0, .1, .8, .6)
+    platter(0, 0, 0, 1.3, "hblau", "weiss"); straenge(NUDEL, NUDEL_D, 0, 0, .1, .82, .5, 80, .042); [rohr([(r * math.sin(math.radians(w)), -r * math.cos(math.radians(w)), .115 + max(0, r - .8) * .24 + (.03 if j else 0)) for j, (w, r) in enumerate(pp)], .04, NUDEL, weich=True) for pp in (((-75, .7), (-62, 1.0), (-45, 1.18), (-28, 1.1), (-15, 1.2)), ((-10, .72), (2, 1.0), (16, 1.12), (30, 1.05), (42, 1.2)), ((55, .72), (62, 1.0), (78, 1.18), (92, 1.1)), ((-112, .75), (-100, 1.05), (-86, 1.2)))]; kugel(0, 0, .53, .42, "#b8281a", (1.1, 1.05, .4)); [kugel(x, y, z, .15, "#6e341a") for x, y, z in ((-.2, -.1, .7), (.2, .05, .7), (0, -.3, .62))]; blattwerk(0, .1, .8, .6)
 @w("米粉", 14, 26)
 def _():
     gedimmt(-.45)

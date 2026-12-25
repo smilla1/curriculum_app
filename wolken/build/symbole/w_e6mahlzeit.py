@@ -55,8 +55,8 @@ def _():
     [platte([(-.16, .3), (.16, .3), (.115, -1.0), (-.115, -1.0)], .06, R if i % 2 else "#d5d1da", .72 * math.sin(a), -.72 * math.cos(a), 0, rz=math.degrees(a), rx=97, r=.01) for i, a in enumerate([2 * math.pi * i / 14 for i in range(14)])]; rot([(0, -.98), (.52, -.98), (.68, .2), (0, .2)], "#a87a30")
     q = random.Random(3)
     def pop(x, y, z, s=1):
-        for k in range(5): a, e = k * 1.257 + q.random(), q.uniform(-.3, .9); kugel(x + s * .1 * math.cos(a) * math.cos(e), y + s * .1 * math.sin(a) * math.cos(e), z + s * .1 * math.sin(e), s * q.uniform(.075, .11), q.choice(("#dcc48c", "#d2b06a", "#e0cfa4")))
-        kugel(x, y - .02, z - .02, s * .08, "#a8691e")
+        for k in range(5): a, e = k * 1.257 + q.random(), q.uniform(-.3, .9); kugel(x + s * .1 * math.cos(a) * math.cos(e), y + s * .1 * math.sin(a) * math.cos(e), z + s * .1 * math.sin(e), s * q.uniform(.075, .11), q.choice(("#eeebe2", "#f4f2ec", "#e8e0ca")))
+        kugel(x, y - .02, z - .02, s * .07, "#d9ab52")
     [pop(.68 * math.sqrt(i / 34) * math.cos(i * 2.4), .68 * math.sqrt(i / 34) * math.sin(i * 2.4), .26 + .52 * (1 - i / 34), 1.15) for i in range(34)]; [pop(x, y, -.9, 1.15) for x, y in ((.95, -.4), (1.2, -.15), (.8, -.75))]
 @w("冰淇淋", 14, 8)
 def _(): rot([(0, -1.3), (.06, -1.28), (.5, 0), (.54, .02), (.5, .06), (0, .06)], "#e0a04c"); [rohr([(.5 * (1 - t) * math.sin(a + k * t * 1.6) * 1.0 + .0, -.5 * (1 - t) * math.cos(a + k * t * 1.6), -1.28 * t) for t in [j / 8 for j in range(9)]], .016, "#a86c24", weich=True) for a in [2 * math.pi * i / 9 for i in range(9)] for k in (-1, 1)]; kugel(-.3, 0, .32, .42, "rosa"); kugel(.3, .05, .32, .42, "#7a4522"); kugel(0, -.05, .85, .42, "#fff3d6"); kugel(0, -.05, 1.33, .13, R)
