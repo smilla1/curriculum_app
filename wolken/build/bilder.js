@@ -34,10 +34,10 @@ function quelle(c) {
   const soll = new Set();
   for (const z of fs.readFileSync(path.join(__dirname, "src", "bilder.txt"), "utf8").split("\n")) {
     if (!z.trim() || z.startsWith("#")) continue;
-    for (const t of z.replace(/^g:/, "").trim().split(/\s+/)) { const e = t.replace(/^[^=~]*[=~]/, ""); soll.add(EIGEN[e] ? e : code(e)); }
+    for (const t of z.replace(/^g:/, "").trim().split(/\s+/)) { const e = t.replace(/^[^=~]*[=~]/, ""); if (e === "3d") continue; soll.add(EIGEN[e] ? e : code(e)); }
   }
   fs.mkdirSync(ziel, { recursive: true });
-  for (const f of fs.readdirSync(ziel)) if (f.endsWith(".webp") && !soll.has(f.slice(0, -5))) fs.unlinkSync(path.join(ziel, f));
+  for (const f of fs.readdirSync(ziel)) if (f.endsWith(".webp") && !f.startsWith("s-") && !soll.has(f.slice(0, -5))) fs.unlinkSync(path.join(ziel, f));
   const b = await chromium.launch(), p = await b.newPage(), dunkel = [];
   for (const c of soll) {
     const datei = path.join(ziel, c + ".webp");

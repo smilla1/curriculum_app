@@ -121,6 +121,7 @@ def bilder(bereiche):
         for x in z.split():
             w, art, e = re.fullmatch(r"([^=~]+)([=~])(.+)", x).groups()
             if not any(w == v[0] for g in themen[t]["gruppen"] for v in g["w"]): sys.exit(f"bilder.txt: {w} steht nicht in „{t}“")
+            if e == "3d": eigen[w] = ("s-" + "-".join(f"{ord(c):04x}" for c in w), art == "="); continue   # eigenes Symbol aus symbole/
             if art == "=" and frei.setdefault(name(e), w) != w: sys.exit(f"bilder.txt: {e} steht mit „=“ bei {frei[name(e)]} und {w}")
             eigen[w] = (name(e), art == "=")
     o = {}
