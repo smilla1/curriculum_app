@@ -34,7 +34,7 @@ def _(): podest_(3)
 def reihe(rote, n=5, zahl_=True): 
     for i in range(n): f = i in rote; kugel(-1.4 + 2.8 * i / (n - 1), 0, 0, .3, R if f else G); zahl_ and text(str(i + 1), .32, "weiss" if f else "dgrau", -1.4 + 2.8 * i / (n - 1) - .06, -.33, .0, d=.02)
 @w("最后", 14, 8, 1)
-def _(): [mensch(-1.2 + .62 * i, .1 * i, -.8, rz=-60, s=.72, **({**MANN, **BL}) ) for i in range(1, 4)]; mensch(-1.2, 0, -.8, rz=-60, s=.72, hemd=R, **MANN)
+def _(): [mensch(-1.2 + .62 * i, .1 * i, -.8, rz=-60, s=.72, **({**MANN, **BL})) for i in range(3)]; mensch(-1.2 + .62 * 3 + .1, .3, -.8, rz=-60, s=.72, hemd=R, **MANN)
 BL = dict(haut_="hgrau", hemd="grau", hose="dgrau", haar="dgrau", schuh="dgrau")
 @w("顺序", 14, 8, 1)
 def _(): reihe((), 4); [pfeil((-1.4 + .933 * i + .1, -.1, -.62), (-1.4 + .933 * i + .85, -.1, -.62), R, .05, .16) for i in range(3)]

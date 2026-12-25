@@ -3,7 +3,7 @@ import sys, os, argparse, subprocess, glob
 hier = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, hier)
 a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--px", type=int, default=512); a.add_argument("--proben", type=int, default=28); a.add_argument("--nur"); a.add_argument("--datei"); a.add_argument("--teil", type=int); a.add_argument("--bogen"); o = a.parse_args()
 N = 4
-KLAR = "冰块 酒杯 水 杯子 眼镜 温室 量杯 搅拌机 冰箱 淋浴 试管 化学 实验 实验室 放大镜 研究生".split()  # durchsichtig: mehr Proben gegen Rauschen
+KLAR = "够 冰块 酒杯 水 杯子 眼镜 温室 量杯 搅拌机 冰箱 淋浴 试管 化学 实验 实验室 放大镜 研究生".split()  # durchsichtig: mehr Proben gegen Rauschen
 if o.teil is None:
     os.makedirs(o.ziel, exist_ok=True)
     ps = [subprocess.Popen([sys.executable] + sys.argv + ["--teil", str(i)], stdout=open(f"/tmp/r{i}.log", "w"), stderr=subprocess.STDOUT) for i in range(N)]

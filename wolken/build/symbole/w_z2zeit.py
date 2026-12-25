@@ -29,7 +29,7 @@ def szene(himmel, winkel=None, h=None, m=0, mond=False, sonne="gelb", r=.3):
     if mond: platte([(-.55 + .38 * u, .4 + .38 * v) for u, v in mondform()], .1, "leucht:#ffe08a", 0, .15, 0, r=.03); q = random.Random(4); [kugel(q.uniform(-1.3, 1.3), .22, q.uniform(-.3, .9), .025, "leucht:weiss") for _ in range(20)]
     if h is not None: zuhr(h, m, .92, -.15, -.52, .5, rand=R)
 @w("早上", 14, 8)
-def _(): szene(HIMMEL["frueh"], 160, 7)
+def _(): szene("#8fd0ff", 160, 7)
 @w("上午", 14, 8)
 def _(): szene(HIMMEL["tag"], 122, 10)
 @w("中午", 14, 8)

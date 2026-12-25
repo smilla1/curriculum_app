@@ -41,16 +41,18 @@ def hand_o(x, y, z): box(x, y, z, 1.0, .8, .24, "haut", .11); [stab((x - .45, y 
 def _(): gewicht(0, 0, 0, 1.2, "1 kg")
 def waage(x=0, y=0, z=0, s=1, t="500 g", fn=None):
     with T(x, y, z, s=s): box(0, 0, -.55, 1.8, 1.2, .4, G, .1); box(0, -.6, -.55, .95, .06, .26, "schwarz", .02); text(t, .22, "leucht:#7dff9a", 0, -.65, -.55, d=.01); zyl(0, 0, -.28, .3, .14, "dgrau"); zyl(0, 0, -.17, .95, .1, "stahl"); fn and fn()
-@w("克", 14, 32, 1)
-def _(): waage(t="1 g", fn=lambda: from_klammer(0, -.05, .0))
-def from_klammer(x, y, z): rohr([(x - .35, y - .2, z), (x + .4, y - .2, z), (x + .55, y, z), (x + .4, y + .2, z), (x - .45, y + .2, z), (x - .58, y + .04, z), (x - .45, y - .08, z), (x + .28, y - .08, z), (x + .36, y + .0, z), (x + .28, y + .08, z), (x - .25, y + .08, z)], .035, R, weich=True)
+@w("克", 14, 26, 1)
+def _():
+    def f():
+        with T(.05, -.05, .16, rx=-62): feder_(0, 0, 0, .88, R, ry=68)
+    waage(t="1 g", fn=f)
 @w("斤", 14, 12, 1)
 def _(): waage(t="500 g", fn=lambda: [kugel(a, b, c, .22, R) for a, b, c in ((-.3, -.1, .08), (.2, -.2, .08), (0, .25, .08), (-.02, 0, .4))])
 @w("吨", 14, 10)
-def _(): gewicht(-.55, 0, 0, 1.1, "1 t"); elef(1.15, .3, -.75)
-def elef(x, y, z): 
+def _(): gewicht(-1.35, -.5, -.38, .8, "1 t"); elef(.55, .3, -.95, 1.25)
+def elef(x, y, z, s=.62): 
     from w_y5tiere import tier
-    tier(G, l=.82, h=.58, b=.52, bein=.45, br=.19, hals=(.6, .22), hr=.35, k=.45, schn=None, ohr=None, schwanz="quaste", huf="grau", s=.62, x=x, y=y, z=z, fn=lambda K, Z: ([kugel(K.x - .12, j * .52, K.z + .02, .46, "grau", (.25, .85, 1.05), rz=j * 30) for j in (-1, 1)], rohr([(K.x + .35, 0, K.z - .05), (K.x + .62, 0, K.z - .3), (K.x + .62, 0, K.z - .75), (K.x + .82, 0, K.z - .92)], .14, G, weich=True)))
+    tier(G, l=.82, h=.58, b=.52, bein=.45, br=.19, hals=(.6, .22), hr=.35, k=.45, schn=None, ohr=None, schwanz="quaste", huf="grau", s=s, x=x, y=y, z=z, fn=lambda K, Z: ([kugel(K.x - .12, j * .52, K.z + .02, .46, "grau", (.25, .85, 1.05), rz=j * 30) for j in (-1, 1)], rohr([(K.x + .35, 0, K.z - .05), (K.x + .62, 0, K.z - .3), (K.x + .62, 0, K.z - .75), (K.x + .82, 0, K.z - .92)], .14, G, weich=True)))
 @w("秤", 14, 12)
 def _(): box(0, 0, -.55, 1.8, 1.2, .4, R, .1); zyl(0, -.62, -.52, .3, .08, "weiss", "y"); stab((0, -.68, -.52), (.12, -.68, -.36), .02, "schwarz"); zyl(0, 0, -.28, .3, .14, "dgrau"); rot(rund([(0, -.2), (.6, -.18), (1.0, .05), (1.05, .05), (.95, .05), (0, -.12)]), "stahl")
 def haeuf(n, x, z=0, r=.17, f=R): p = []; reihe_ = [1, 2, 3, 4, 5, 6]; [p.append((x + (i - (m - 1) / 2) * r * 2.02, z + (j - 1) * -r * 1.78)) for j, m in enumerate(reihe_) for i in range(m)]; [kugel(a, 0, b, r, f) for a, b in p[-n:]]
@@ -63,10 +65,18 @@ def balken(hs, k): [box(-.9 + .6 * i, 0, -.8 + h / 2, .45, .4, h, R if i == len(
 def _(): balken((.4, .75, 1.1, 1.5), 1)
 @w("减少", 14, 10, 1)
 def _(): balken((1.5, 1.1, .75, .4), -1)
-def fuell(h, linie, f=R, x=0): zyl(x, 0, -.85 + h / 2, .58, h, f); rot([(.66, -.92), (.66, .95), (.6, .95), (.6, -.88), (0, -.88), (0, -.92)], "klar", x, 0, 0); [ring(x, 0, z, .64, .03, "weiss") for z in (-.9, .95)]; stab((x - .95, -.5, linie), (x + .95, -.5, linie), .035, "gelb")
-@w("够", 14, 8, 1)
-def _(): fuell(1.3, .45, x=-.4); haken(1.05, -.25, -.4, .95)
-@w("超过", 14, 8, 1)
-def _(): fuell(1.55, 0.0, x=-.35); pfeil((.95, -.4, .05), (.95, -.4, .75), R, .07, .22)
+def fuell(h, linie, f=R, x=0):
+    """Messglas: Füllhöhe h, Markierung bei z = linie auf das Glas gedruckt."""
+    ob = min(.95, -.85 + h); zyl(x, 0, (-.85 + ob) / 2, .64, ob + .85, f, b=.01); zyl(x, 0, -.89, .66, .08, "#cfe6f5"); ring(x, 0, .95, .65, .03, "#e6f3fb"); ob < .94 and rot([(.65, ob), (.65, .95)], "glas", x, 0, 0)
+    a = lambda w, z: (x + .655 * math.sin(math.radians(w)), -.655 * math.cos(math.radians(w)), z)
+    rohr([a(w, linie) for w in range(-58, 87, 6)], .03, "gelb"); [rohr([a(w, linie + d) for w in range(-14, 15, 4)], .015, "weiss") for d in (-.6, -.4, -.2, .2, .4) if linie + d < ob - .08 and linie + d > -.75]
+@w("够", 14, 10, 1)
+def _(): fuell(1.36, .42, x=-.4); haken(1.05, -.25, -.4, .95)
+@w("超过", 14, 14, 1)
+def _():
+    fuell(1.8, .1, "#a3bdd0"); zyl(0, 0, .525, .646, .82, R, b=.01); kugel(0, 0, .95, .67, R, (1, 1, .22)); platte(weichform([(-1.15, -.2), (-.8, -.75), (0, -.95), (.8, -.85), (1.25, -.3), (.95, .35), (0, .6), (-.9, .4)]), .06, R, 0, 0, -.93, rx=0, r=.02)
+    for w, u, r in ((-48, -.35, .1), (-12, .42, .085), (28, -.78, .115), (62, .3, .08)):
+        q = lambda d, z: (d * math.sin(math.radians(w)), -d * math.cos(math.radians(w)), z)
+        rohr([q(.5, 1.03), q(.66, 1.0), q(.71, .85), q(.7, (u + .85) / 2), q(.7, u)], r, R, weich=True); kugel(*q(.71, u), r * 1.35, R, (1, 1, 1.25))
 @w("至少", 14, 8, 1)
 def _(): text("≥", 1.6, R, -.65, 0, 0, d=.12); text("3", 1.5, "weiss", .65, 0, 0, d=.1)
