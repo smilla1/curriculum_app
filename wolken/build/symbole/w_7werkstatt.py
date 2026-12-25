@@ -73,10 +73,16 @@ def _():
 def _():
     farbdose(-.25, .1, 0, 1.1, "rot"); kugel(.55, -.55, 0, .5, "rot", (1.1, .7, .06))
     with T(.75, -.45, .1, ry=-55, rz=-15): box(0, 0, .2, .42, .14, .3, "rot", .05); box(0, 0, .45, .44, .16, .22, "metall", .02); stab((0, 0, .6), (0, 0, 1.2), .08, "holz")
-@w("刷墙", 22, 14)
+@w("刷墙", 14, 12)
 def _():
-    box(0, .3, 1.1, 2.4, .12, 2.3, "weiss"); box(-.45, .22, 1.2, 1.35, .04, 1.95, "tuerkis", .01); [box(.15 + .15 * i, .22, 1.5 - .1 * i, .18, .04, 1.2 - .1 * i, "tuerkis", .01) for i in range(3)]
-    person(.55, -.4, 0, -25, "orange", li=(-.38, .25, 1.6), re=(.42, -.1, .7)); rolle(.12, .08, 2.05, .55, "tuerkis"); farbdose(1.0, -.75, 0, .4, "tuerkis")
+    with blass(): box(0, .3, 1.2, 3, .12, 2.5, "weiss")
+    for i, (o, u) in enumerate(((2.25, .25), (2.3, .15), (2.2, .3), (2.27, .2))): box(-1.24 + .36 * i, .23, (o + u) / 2, .4, .04, o - u, "tuerkis", .015)
+    box(.2, .23, 2.0, .4, .04, .6, "tuerkis", .015)
+    zyl(.2, .1, 1.66, .13, .48, "#17a5a2", "x"); rohr([(.44, .1, 1.66), (.54, .1, 1.66), (.54, -.02, 1.5), (.34, -.12, 1.42)], .028, "metall"); stab((.34, -.12, 1.42), (.62, -.5, .72), .045, "holz")
+    px, py, r, s = 1.05, -.3, -62, 1.05
+    lok = lambda x, y, z: (((x - px) * math.cos(math.radians(r)) + (y - py) * math.sin(math.radians(r))) / s, (-(x - px) * math.sin(math.radians(r)) + (y - py) * math.cos(math.radians(r))) / s, z / s)
+    person(px, py, 0, r, "orange", s=s, li=lok(.58, -.45, .82), re=lok(.42, -.24, 1.2)); kugel(px, py, 1.86, .4, "weiss", (1.03, 1.03, .62)); box(px - .3, py - .17, 1.84, .35, .4, .05, "weiss", .02, rz=r + 90)
+    farbdose(-.35, -.55, 0, .55, "tuerkis"); kugel(.15, -.6, 0, .14, "tuerkis", (1.2, .8, .1))
 @w("壁纸", 22, 14)
 def _():
     with blass(): box(0, .3, 0, 2.5, .12, 2.4, "stahl")

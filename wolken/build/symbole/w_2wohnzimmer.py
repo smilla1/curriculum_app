@@ -110,14 +110,16 @@ def _():
         for z in (.36, 1.46): box(0, -.46, z, 1.34, .06, .46, "hholz"); kugel(0, -.53, z, .06, "gold")
     box(0, -.44, .91, 1.36, .02, .5, "schwarz", .005); box(0, -1.1, .91, 1.38, .08, .5, "rot"); box(0, -.75, .7, 1.25, .7, .05, "#ff8a8e"); [box(k * .63, -.75, .87, .06, .7, .36, "#ff6a6e") for k in (-1, 1)]; kugel(0, -1.2, .91, .08, "gold")
     zyl(-.3, -.75, .98, .13, .7, "blau", "y", rz=5); zyl(.03, -.75, .98, .13, .7, "gelb", "y"); zyl(.34, -.75, .98, .13, .7, "gruen", "y")
-@w("风扇", 22, 8)
+@w("风扇", 18, 10)
 def _():
-    zyl(0, 0, .05, .5, .1, "blau"); zyl(0, .1, .6, .06, 1.1, "stahl"); zyl(0, .1, 1.35, .2, .4, "blau", "y")
-    for i in range(3):
-        with T(0, -.14, 1.35, ry=120 * i): kugel(0, 0, .38, .36, "hblau", (.68, .1, 1), rz=18)
-    zyl(0, -.2, 1.35, .12, .14, "blau", "y")
-    for r, y in ((.85, -.14), (.83, -.3), (.55, -.35), (.28, -.37)): ring(0, y, 1.35, r, .022 if r < .84 else .04, "weiss", "y")
-    for i in range(12): a = math.pi / 6 * i; rohr([(.12 * math.cos(a), -.37, 1.35 + .12 * math.sin(a)), (.6 * math.cos(a), -.35, 1.35 + .6 * math.sin(a)), (.84 * math.cos(a), -.2, 1.35 + .84 * math.sin(a))], .016, "weiss")
+    zyl(0, .1, .07, .58, .14, "dblau"); zyl(0, .1, .15, .5, .05, "blau"); [zyl(-.2 + .2 * i, -.27, .19, .07, .05, "weiss" if i else "rot") for i in range(3)]; zyl(0, .15, .62, .09, 1.0, "weiss")
+    with T(0, 0, 1.6, rz=-20):
+        zyl(0, .42, 0, .3, .5, "dblau", "y", r2=.2, b=.08); ring(0, .12, 0, .95, .05, "blau", "y"); ring(0, -.12, 0, .95, .05, "blau", "y")
+        for i in range(24): a = math.pi / 12 * i; c, s = math.cos(a), math.sin(a); stab((.95 * c, .12, .95 * s), (.95 * c, -.12, .95 * s), .012, "stahl"); rohr([(.95 * c, -.12, .95 * s), (.75 * c, -.25, .75 * s), (.45 * c, -.32, .45 * s), (.15 * c, -.34, .15 * s)], .009, "weiss", weich=True)
+        for i in range(4):
+            with T(0, 0, 0, ry=90 * i + 20): tuch(lambda u, v: ((.1 + .72 * v) * math.sin((u - .5) * (.55 + .85 * math.sin(math.pi * min(1, .25 + v * .72)))), -.02 + .16 * (u - .5), (.1 + .72 * v) * math.cos((u - .5) * (.55 + .85 * math.sin(math.pi * min(1, .25 + v * .72))))), "#ff8a1f", 16, 16, .035)
+        zyl(0, -.08, 0, .16, .22, "blau", "y"); zyl(0, -.35, 0, .16, .05, "blau", "y")
+        for z, l in ((.5, .9), (.0, 1.15), (-.5, .9)): rohr([(0 + z * .2, -.75 - l * i / 6, z + .06 * math.sin(i * 1.6)) for i in range(7)], .035, "leucht:#cdeeff", weich=True)
 @w("钟", 14, 4)
 def _():
     zyl(0, 0, 0, 1, .2, "blau", "y"); zyl(0, -.08, 0, .87, .06, "weiss", "y")
