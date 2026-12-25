@@ -46,7 +46,9 @@ async function spieleListe(btn) {
   alleBtn = btn; btn.classList.add("on"); btn.querySelector("span").textContent = "stopp";
   const gruppe = btn.closest(".gruppe");
   for (const ref of btn.dataset.liste.split(" ")) {
-    markiere(gruppe.querySelector(`li[data-a="${ref}"]`));
+    const li = gruppe.querySelector(`li[data-a="${ref}"]`);
+    if (li.classList.contains("raus")) continue; // HSK-Filter
+    markiere(li);
     try { await clip(ref); } catch { break; }
     if (n !== lauf) return;
     await new Promise(r => setTimeout(r, 600));
@@ -108,7 +110,7 @@ const reihen = v => [...v.querySelectorAll(".vok li[data-s]")];
 function baueWolke(v) {
   const el = v.querySelector(".wolke");
   if (!el.children.length) for (const li of reihen(v)) {
-    const b = neuEl("button", "wort g" + li.closest(".gruppe").dataset.g);
+    const b = neuEl("button", "wort g" + li.closest(".gruppe").dataset.g + (li.classList.contains("raus") ? " raus" : ""));
     b.append(neuEl("span", "wz zh", li.querySelector(".vz").textContent), neuEl("span", "wp", li.querySelector(".vm .py").textContent),
       neuEl("span", "wd", li.querySelector(".vd").textContent.replace(/\s*\([^)]*\)/g, "").split(/[;,]/)[0]));
     b.style.setProperty("--gr", GRAD[+li.dataset.s] * (innerWidth > 700 ? 1.3 : 1) + "px");
@@ -119,12 +121,13 @@ function baueWolke(v) {
 function wolkeNeu() {
   const v = document.querySelector(".zk:not([hidden])"); if (!v) return;
   if (sicht === "wolke") baueWolke(v);
-  if (sicht === "mosaik" && !v.querySelector(".mosaik").children.length) baueMosaik(v.querySelector(".mosaik"), AUSWAHL[v.id.slice(2)].w);
+  if (sicht === "mosaik" && !v.querySelector(".mosaik").children.length) baueMosaik(v.querySelector(".mosaik"), gefiltert(AUSWAHL[v.id.slice(2)]));
 }
 
 /* ---------- Mosaik: Bilder in Dreierreihen; Tippen deckt auf, nochmal tippen deckt wieder zu ---------- */
 const HELL = new Set(window.HELL); // dunkle Motive bekommen eine helle Karte
 function baueMosaik(el, woerter) {
+  if (!woerter.length) { el.replaceChildren(neuEl("p", "klein", KEINE)); return; }
   const zahl = neuEl("span"), zu = neuEl("button", "", "alle zudecken"), kopf = neuEl("div", "mo-kopf"), feld = neuEl("div", "mo-feld");
   const offen = () => feld.querySelectorAll(".auf").length;
   const zaehle = () => { zahl.textContent = `${offen()} von ${woerter.length} aufgedeckt`; zu.hidden = !offen(); };
@@ -327,13 +330,64 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const tagKey = t => t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
 const tagIn = n => { const t = new Date(); t.setHours(12, 0, 0, 0); t.setDate(t.getDate() + n); return tagKey(t); };
 const vok = speicher.get("vok", {});
+const hskStufe = li => +(li.querySelector(".hsk").textContent.match(/\d$/) || [0])[0]; // „HSK 4“ und „3.0·4“ → 4, „–“ → 0
 const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z, de: v.dataset.de, v, w: [...v.querySelectorAll(".vok li[data-d]")].map(li => {
   const zh = li.querySelector(".vz").textContent.trim(), py = li.querySelector(".vm .py").textContent.trim();
-  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, li, bild: li.dataset.i, eindeutig: "iu" in li.dataset, ton: { zh: li.dataset.a, de: li.dataset.d } };
+  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, li, bild: li.dataset.i, eindeutig: "iu" in li.dataset, h: hskStufe(li), ton: { zh: li.dataset.a, de: li.dataset.d } };
 }) }));
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
 const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });
 const AUSWAHL = Object.fromEntries([...THEMEN, ...BEREICHE, { id: "alle", v: $("v-start"), w: ALLE }].map(x => [x.id, x])); // alles, was sich üben lässt
+
+/* HSK-Filter „von – bis“: eine Einstellung für Trainer, Mosaik, Liste und Anhören. Stufe 7 = HSK 3.0, Stufen 7–9 */
+const HMAX = 7, KEINE = "Keine Wörter in diesen HSK-Stufen.";
+const hsk = Object.assign({ von: 1, bis: HMAX, ohne: true }, speicher.get("hsk", {})); // ohne: auch Wörter ohne HSK-Stufe
+const hskVoll = () => hsk.von === 1 && hsk.bis === HMAX;
+const hskAn = () => !hskVoll() || !hsk.ohne;
+const passt = w => w.h ? w.h >= hsk.von && w.h <= hsk.bis : hsk.ohne;
+const gefiltert = x => x.w.filter(passt);
+const hskFelder = [...document.querySelectorAll(".hf")];
+for (const f of hskFelder) {
+  const wahl = k => `<select data-hsk="${k}" aria-label="HSK ${k}">` + Array.from({ length: HMAX }, (_, i) => `<option value="${i + 1}">${i + 1 === HMAX ? "7+" : i + 1}</option>`).join("") + "</select>";
+  f.innerHTML = `<div class="hfz"><span>HSK</span>${wahl("von")}<span>bis</span>${wahl("bis")}<button type="button" data-hsk="ohne">ohne Stufe</button></div>`
+    + '<p class="klein" hidden><span aria-live="polite"></span><button type="button" data-hsk="alle">Filter aus</button></p>';
+}
+function zeichneHsk() {
+  for (const f of hskFelder) {
+    f.querySelector("[data-hsk=von]").value = hsk.von; f.querySelector("[data-hsk=bis]").value = hsk.bis;
+    f.querySelector("[data-hsk=ohne]").setAttribute("aria-pressed", hsk.ohne);
+    const x = AUSWAHL[f.dataset.hf || (f.closest("#v-hoeren") ? ho.id : $("vt-zei").value)];
+    f.classList.toggle("an", hskAn()); f.querySelector("p").hidden = !hskAn();
+    if (x) f.querySelector("p span").textContent = `${gefiltert(x).length} von ${x.w.length} Wörtern`;
+  }
+}
+function hskMarken() { // Wörter außerhalb des Filters: in der Wolke blass, in der Liste ausgeblendet
+  for (const x of THEMEN) for (const w of x.w) w.li.classList.toggle("raus", !passt(w));
+  document.querySelectorAll(".wort").forEach(b => b.classList.toggle("raus", b.li.classList.contains("raus")));
+  document.querySelectorAll(".gruppe").forEach(g => g.classList.toggle("leer", !g.querySelector(".vok li:not(.raus)")));
+}
+function hskSetze(neu) {
+  Object.assign(hsk, neu); speicher.set("hsk", hsk);
+  if (alleBtn) { lauf++; stopp(); alleAus(); markiere(null); }
+  hskMarken();
+  document.querySelectorAll(".zk .mosaik").forEach(m => m.replaceChildren()); wolkeNeu();
+  vtThemen(); if (vtWahl.w) vtZahlen();
+  zeichneHsk(); hoZeiten(); zeichneVok();
+  if (location.hash === "#hoeren") hoNeu(true);
+}
+document.addEventListener("change", e => {
+  const k = e.target.dataset.hsk; if (!k) return;
+  const n = { ...hsk, [k]: +e.target.value }, voll = hskVoll();
+  if (n.von > n.bis) n[k === "von" ? "bis" : "von"] = n[k];
+  // Wer Stufen eingrenzt, will zunächst nur diese; der volle Bereich nimmt alle Wörter wieder auf
+  const jetztVoll = n.von === 1 && n.bis === HMAX;
+  if (voll !== jetztVoll) n.ohne = jetztVoll;
+  hskSetze(n);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-hsk]"); if (!b) return;
+  hskSetze(b.dataset.hsk === "ohne" ? { ohne: !hsk.ohne } : { von: 1, bis: HMAX, ohne: true });
+});
 const faellig = w => !!vok[w.key] && vok[w.key][1] <= tagKey(new Date());
 let vtHer = "start", vtZurueck = null, vtLauf = 0, vtHalt = false, urteil = null, runde = null;
 let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio und Mikrofon abzuwarten
@@ -358,8 +412,8 @@ $("vt-neu").addEventListener("click", () => location.replace("#trainer"));
 function zeichneVok() {
   for (const x of Object.values(AUSWAHL)) {
     const sp = x.v.querySelector(".ueben span"); if (!sp) continue;
-    const f = x.w.filter(faellig).length, neu = x.w.filter(w => !vok[w.key]).length;
-    sp.textContent = [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
+    const m = gefiltert(x), f = m.filter(faellig).length, neu = m.filter(w => !vok[w.key]).length;
+    sp.textContent = !m.length ? "keine Wörter" : [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
   }
   zeichneStand();
 }
@@ -407,8 +461,9 @@ async function hoBaue(woerter, pause) { // → { blob, teile: [{ w, t: Beginn, z
   return { blob: new Blob(stuecke, { type: "audio/mpeg" }), teile };
 }
 const hoDauer = x => { // geschätzte Länge als Text
-  const s = x.w.reduce((s, w) => { const d = clipInfo(w.ton.de)[1], m = clipInfo(w.ton.zh)[1]; return d && m ? s + d[1] + 2 * m[1] + .3 : s; }, 0)
-    + x.w.length * (+hoEinst.pause + HO.vor + HO.zwischen + HO.nach);
+  const m = gefiltert(x); if (!m.length) return "keine Wörter";
+  const s = m.reduce((s, w) => { const d = clipInfo(w.ton.de)[1], m = clipInfo(w.ton.zh)[1]; return d && m ? s + d[1] + 2 * m[1] + .3 : s; }, 0)
+    + m.length * (+hoEinst.pause + HO.vor + HO.zwischen + HO.nach);
   return Math.max(1, Math.round(s / 60)) + " min";
 };
 const hoZeiten = () => document.querySelectorAll("[data-hoeren]").forEach(b => b.querySelector("span").textContent = hoDauer(AUSWAHL[b.dataset.hoeren]));
@@ -417,12 +472,19 @@ function hoZeige() {
   if (!AUSWAHL[ho.id]) ho.id = BEREICHE[0].id;
   const x = AUSWAHL[ho.id];
   $("ho-name").innerHTML = `<span class="zh">${esc(x.z)}</span> ${esc(x.de)}`;
-  if (!ho.teile.length || ho.i < 0) { $("ho-zahl").textContent = x.w.length + " Wörter · " + hoDauer(x); $("ho-fort").style.width = 0; }
-  hoTaste();
+  if (!ho.teile.length || ho.i < 0) { const n = gefiltert(x).length; $("ho-zahl").textContent = n ? (n === 1 ? "1 Wort" : n + " Wörter") + " · " + hoDauer(x) : KEINE; $("ho-fort").style.width = 0; }
+  zeichneHsk(); hoTaste();
 }
 function hoTaste() {
   const an = !ho.a.paused;
   $("ho-halt").innerHTML = an ? IC_PAUSE : IC_PLAY; $("ho-halt").setAttribute("aria-label", an ? "Pause" : "Abspielen");
+}
+const hoLeer = () => { $("ho-de").textContent = $("ho-zh").textContent = $("ho-py").textContent = $("ho-meld").textContent = ""; };
+/* Neu zusammensetzen, möglichst beim aktuellen Wort weiter; angehalten: erst bei Play */
+function hoNeu(weiter) {
+  const ab = weiter ? ho.bereit ? ho.teile[ho.i].w : ho.ab : null, still = ho.a.paused;
+  if (!still) { hoStart(ab); return; }
+  ho.bau++; ho.bereit = false; ho.i = -1; ho.ab = ab; hoLeer(); hoZeige();
 }
 /* Muss im Tipp beginnen: iOS erlaubt play() nach dem Laden nur, wenn das Element schon im Tipp gestartet wurde. */
 let stummUrl = null;
@@ -431,12 +493,13 @@ function hoFrei() {
   ho.a.loop = true; ho.a.src = stummUrl; ho.a.play().catch(() => {});
 }
 async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
-  const id = ++ho.bau, x = AUSWAHL[ho.id];
+  const id = ++ho.bau, x = AUSWAHL[ho.id], m = gefiltert(x);
   ho.bereit = false; ho.i = -1; ho.ab = null;
+  if (!m.length) { ho.a.pause(); hoLeer(); hoZeige(); return; }
   lauf++; stopp(); sitzung("playback"); hoFrei();
   if (ctx) ctx.suspend().catch(() => {});
   $("ho-meld").textContent = "Lädt …";
-  const w = hoEinst.folge === "misch" ? mische([...x.w]) : x.w;
+  const w = hoEinst.folge === "misch" ? mische(m) : m;
   let neu;
   try { neu = await hoBaue(w, +hoEinst.pause); }
   catch { if (id === ho.bau) { ho.a.pause(); $("ho-meld").textContent = "Ton nicht geladen. Bist du offline?"; hoTaste(); } return; }
@@ -479,8 +542,7 @@ if ("mediaSession" in navigator) for (const [k, f] of [["play", () => ho.a.pause
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hoeren]"); if (!b) return;
   ho.id = b.dataset.hoeren; speicher.set("ho-id", ho.id);
-  $("ho-de").textContent = $("ho-zh").textContent = $("ho-py").textContent = "";
-  hoStart();
+  hoLeer(); hoStart();
 });
 $("ho-halt").addEventListener("click", hoHalt);
 $("ho-vor").addEventListener("click", () => hoSprung(-1));
@@ -504,14 +566,19 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-ueben]");
   if (b) vtWahl = { zei: b.dataset.ueben, w: null };
 });
-$("vt-zei").innerHTML = `<option value="alle">Alle Themen gemischt · ${ALLE.length} Wörter</option>`
-  + BEREICHE.map(b => `<optgroup label="${esc(b.z)} ${esc(b.de)}"><option value="${b.id}">Ganzer Bereich ${esc(b.de)} · ${b.w.length} Wörter</option>`
-    + THEMEN.filter(x => x.b === b.id).map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${x.w.length} Wörter</option>`).join("") + "</optgroup>").join("");
+function vtThemen() { // Auswahlliste mit den Wortzahlen nach HSK-Filter
+  const alt = $("vt-zei").value, zahl = x => { const n = gefiltert(x).length; return n === 1 ? "1 Wort" : n + " Wörter"; };
+  $("vt-zei").innerHTML = `<option value="alle">Alle Themen gemischt · ${zahl(AUSWAHL.alle)}</option>`
+  + BEREICHE.map(b => `<optgroup label="${esc(b.z)} ${esc(b.de)}"><option value="${b.id}">Ganzer Bereich ${esc(b.de)} · ${zahl(b)}</option>`
+    + THEMEN.filter(x => x.b === b.id).map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${zahl(x)}</option>`).join("") + "</optgroup>").join("");
+  if (alt) $("vt-zei").value = alt;
+}
+vtThemen();
 for (const k of ["r", "a"]) document.querySelectorAll(`#vt-form [name=${k}]`).forEach(i => i.checked = i.value === vtEinst[k]);
 for (const k of ["anz", "pause", "max", "ruhe", "sens"]) $("vt-" + k).value = vtEinst[k];
 const vtMenge = () => {
-  const w = AUSWAHL[$("vt-zei").value].w;
-  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(faellig) };
+  const w = gefiltert(AUSWAHL[$("vt-zei").value]);
+  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(w => passt(w) && faellig(w)) };
 };
 const HINWEIS = $("vt-hin").textContent;
 function vtFormular() {
@@ -524,8 +591,9 @@ function vtFormular() {
 function vtZahlen() {
   const m = vtMenge(), zahl = n => n === 1 ? "1 Wort" : n + " Wörter";
   if (!m[vtWahl.w].length) vtWahl.w = m.n.length ? "n" : "l";
+  zeichneHsk();
   $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + " aus dieser Auswahl" : "gerade keine in dieser Auswahl";
-  $("vt-zl").textContent = zahl(m.l.length) + ", auch noch nicht fällige";
+  $("vt-zl").textContent = m.l.length ? zahl(m.l.length) + ", auch noch nicht fällige" : "keine in diesen HSK-Stufen";
   $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + " aus allen Themen" : "gerade keine";
   for (const k of ["n", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
   $("vt-pause-t").textContent = vtEinst.pause + " Sekunden";
@@ -533,10 +601,11 @@ function vtZahlen() {
   $("vt-wann-f").hidden = mosaik || bild; // bei Bildern deckt immer der Tipp auf
   $("vt-hin").textContent = mosaik ? "Tippen deckt eine Karte auf, nochmal tippen deckt sie wieder zu. Das Mosaik ändert deinen Lernstand nicht."
     : bild ? "Die Reihenfolge ist immer zufällig. Tippen dreht die Karte um. Wörter mit „Nochmal“ kommen in derselben Runde wieder." : HINWEIS;
-  $("vt-start").textContent = mosaik ? "Mosaik öffnen · " + zahl(m[vtWahl.w].length) : "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
+  $("vt-start").disabled = !m[vtWahl.w].length;
+  $("vt-start").textContent = $("vt-start").disabled ? "Keine Wörter" : mosaik ? "Mosaik öffnen · " + zahl(m[vtWahl.w].length) : "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
 }
 $("vt-form").addEventListener("change", e => {
-  if (e.target.id === "vt-laden") return;
+  if (e.target.id === "vt-laden" || e.target.dataset.hsk) return;
   const f = new FormData($("vt-form"));
   vtEinst.r = f.get("r"); vtEinst.a = f.get("a");
   for (const k of ["anz", "pause", "max", "ruhe", "sens"]) vtEinst[k] = $("vt-" + k).value;
@@ -774,6 +843,7 @@ $("vt-laden").addEventListener("change", async e => {
   e.target.value = "";
 });
 
+hskMarken(); zeichneHsk();
 setzeSicht(sicht);
 hoZeiten();
 zeige();

@@ -308,3 +308,16 @@ body.py-aus .zk .mp,body.de-aus .zk .md{display:none}
 #v-frage.bild .vt-tasten button{color:#1a0d09;border:0;transition:opacity .2s}#v-frage.bild #vt-noch{background:var(--orange)}#v-frage.bild #vt-gew{background:#5fc98f}
 #v-frage.bild .vt-tasten button:disabled{opacity:.35;cursor:default}
 @media (prefers-reduced-motion:reduce){.seite,.mh{transition:none}}
+
+/* HSK-Filter */
+.hf{margin:0 0 12px}
+.hfz{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--grau)}
+.hf select{font:inherit;font-size:16px;color:var(--ink);background:var(--fl2);border:1px solid var(--linie);border-radius:10px;height:44px;padding:0 6px;margin:0;width:auto;flex:1 1 0;min-width:0}
+.hfz button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--linie);font-size:14px;color:var(--grau);white-space:nowrap}
+.hfz button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.hf.an select{border-color:var(--gold)}
+.hf p{display:flex;justify-content:space-between;align-items:center;margin:0}.hf p[hidden]{display:none}
+.hf p button{min-height:44px;padding:0 0 0 16px;font-size:14px;color:var(--gold)}
+fieldset .hf{margin:10px 0 4px}
+.wort.raus{opacity:.16}.vok li.raus,.gruppe.leer{display:none}
+.vt-go:disabled{opacity:.4;cursor:default}

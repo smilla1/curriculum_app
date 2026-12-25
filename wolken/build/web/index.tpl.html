@@ -23,6 +23,7 @@
   <p class="klein" id="keintreffer" hidden>Kein Wort gefunden.</p>
   <ul id="treffer"></ul>
   <nav class="tks" id="kacheln">{{KACHELN}}</nav>
+  <div class="hf" data-hf="alle"></div>
   <a class="ueben" href="#trainer" data-ueben="alle"><b>Alle Bereiche gemischt üben</b><span></span></a>
   <section class="off" id="offline" aria-label="Offline nutzen" hidden><h2>Offline nutzen</h2>
     <p class="off-ios" hidden>Auf dem iPhone zuerst in Safari „Teilen“ → „Zum Home-Bildschirm“ wählen und den Ton dann in der App vom Home-Bildschirm laden. Safari selbst löscht gespeicherte Daten nach einigen Tagen ohne Besuch. Der Lernstand zieht nicht von selbst um: vorher im Vokabeltrainer „Lernstand sichern“, danach in der App laden.</p>
@@ -32,6 +33,7 @@
     <p class="klein">Je größer ein Wort in der Wolke, desto grundlegender ist es im Vergleich zu den anderen dieser Wolke (nach HSK-Stufe). Die Farbe zeigt die Untergruppe. Ein Ring neben dem Wort heißt „in Arbeit“, ein gefüllter Punkt „sitzt“ (ab Stufe 3 im Trainer).</p>
     <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
     <p class="klein">HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Audio: synthetische Stimme.</p>
+    <p class="klein">HSK-Filter: gilt überall gleichzeitig, für Trainer, Mosaik, Liste und Anhören. Wörter mit <span class="hsk neu">3.0·4</span> zählen mit ihrer neuen Stufe, 7+ steht für die Stufen 7–9. Wörter mit <span class="hsk leer">–</span> sind nur dabei, wenn „ohne Stufe“ an ist. Der Lernstand bleibt unverändert.</p>
     <p class="klein">Bilder: <a href="b/LIZENZ.txt">Fluent Emoji</a> von Microsoft.</p>
   </details>
   </section>
@@ -47,7 +49,7 @@
     <fieldset id="vt-wann-f"><legend>Wann kommt die Lösung?</legend><div class="vt-w zwei">
       <label><input type="radio" name="a" value="mic">Nach dem Sprechen<small>wartet per Mikrofon</small></label>
       <label><input type="radio" name="a" value="pau">Nach fester Pause<small id="vt-pause-t"></small></label></div></fieldset>
-    <fieldset><legend>Wörter</legend><select id="vt-zei" aria-label="Thema"></select><div class="vt-w">
+    <fieldset><legend>Wörter</legend><select id="vt-zei" aria-label="Thema"></select><div class="hf" data-hf=""></div><div class="vt-w">
       <label><input type="radio" name="w" id="vt-w-n" value="n">Neue und fällige<small id="vt-zn"></small></label>
       <label><input type="radio" name="w" id="vt-w-l" value="l">Ganze Auswahl<small id="vt-zl"></small></label>
       <label><input type="radio" name="w" id="vt-w-f" value="f">Alles Fällige<small id="vt-zf"></small></label></div></fieldset>
@@ -79,6 +81,7 @@
     <div class="vt-fort"><i id="ho-fort"></i></div>
     <div class="vt-bild"><div id="ho-name"></div><div id="ho-zahl" class="klein"></div>
       <div id="ho-de"></div><div id="ho-m"><b class="zh" id="ho-zh"></b><i id="ho-py"></i></div><p class="klein" id="ho-meld" aria-live="polite"></p></div>
+    <div class="hf" data-hf=""></div>
     <div class="ho-e">
       <label>Pause<select id="ho-pause"><option value="1">1 s</option><option value="2">2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="6">6 s</option></select></label>
       <label>Reihenfolge<select id="ho-folge"><option value="reihe">wie in der Liste</option><option value="misch">gemischt</option></select></label>
