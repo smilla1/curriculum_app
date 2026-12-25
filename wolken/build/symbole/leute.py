@@ -12,7 +12,7 @@ def herz(x=0, y=0, z=0, s=1, f="rot", d=.3, ry=0, r=.12):
     platte([(s * .062 * 16 * math.sin(t) ** 3, s * .062 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in [math.pi * 2 * i / 44 for i in range(44)]], d * s, f, x, y, z, ry=ry, r=r * s)
 
 
-def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund="lach", augen="auf", brauen=None, wangen=False, bart=None, brille=None, traenen=0, falten=False, haut_="haut", ohren=True, nase=True, lippen=None):
+def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund="lach", augen="auf", brauen=None, wangen=False, bart=None, brille=None, traenen=0, schnauz=None, falten=False, haut_="haut", ohren=True, nase=True, lippen=None):
     with T(x, y, z, rx, ry, rz, s):
         if haut_: kugel(0, 0, 0, 1, haut_)
         if ohren: [kugel(k * .98, .05, -.05, .2, haut_, (.6, 1, 1.2)) for k in (-1, 1)]
@@ -26,6 +26,7 @@ def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund=
             elif augen == "herz": 
                 with T(*auf(X, Z, 1.03), rz=k * 18): herz(s=.24)
             elif augen == "seite": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X + .09, Z - .02, 1.09), .085, "schwarz", (1, .5, 1.1))
+            elif augen == "unten": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X, Z - .1, 1.08), .09, "schwarz", (1, .5, 1.1))
             elif augen == "strich": strich([(X - .15, Z), (X, Z), (X + .15, Z)])
             elif augen == "kreuz": strich([(X - .12, Z - .12), (X, Z), (X + .12, Z + .12)]); strich([(X - .12, Z + .12), (X, Z), (X + .12, Z - .12)])
             if brauen == "wut": strich([(k * .14, .3), (k * .35, .42), (k * .56, .5)], .055, haar)
@@ -54,6 +55,7 @@ def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund=
             haut(g(.4, .38, -.26 if m > 0 else -.62, 1.0), "#7a1f2b"); haut(g(.2, .15, -.5, 1.03) if m > 0 else g(.2, .1, -.58, 1.03), "rot")
             if m > 0: haut(lambda u, v: auf((u - .5) * .66, -.27 - .09 * v, 1.03), "weiss")
         elif mund == "zaehne": haut(lambda u, v: auf((u - .5) * .74, -.34 - .24 * v, 1.0), "weiss", d=.07); [rohr([auf(k * .13, z, 1.05) for z in (-.34, -.46, -.58)], .014, "dgrau") for k in range(-2, 3)]; rohr([auf(x, -.46, 1.05) for x in (-.36, -.18, 0, .18, .36)], .014, "dgrau")
+        if schnauz: [kugel(*auf(k * .17, -.25, 1.04), .19, schnauz, (1.3, .5, .55), ry=k * 16) for k in (-1, 1)]
         if bart: 
             haut(lambda u, v: (lambda a, b: (1.08 * math.sin(a) * math.cos(b), -1.08 * math.cos(a) * math.cos(b), 1.08 * math.sin(b)))((u - .5) * 3.0, -.1 - 1.25 * v - (.42 * math.cos((u - .5) * 3.14) ** 2) * (1 - v)), bart, d=.14); [kugel(*auf(k * .16, -.27, 1.04), .17, bart, (1.25, .5, .6), ry=k * 18) for k in (-1, 1)]
             if mund: bogen(0, -.5, .16, -.07, .05, "#8c2b2b")

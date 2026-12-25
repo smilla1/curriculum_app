@@ -43,8 +43,9 @@ def _():
 def _():
     with blass(): kopf(0, 0, 0, 1, stil="kurz", mund="", augen="", nase=False); rot([(0, 0), (1.0, 0), (.95, .5), (.5, .85), (0, .9)], "grau", 0, .1, -1.75)
     text("?", 1.35, R, 0, -1.02, .0, d=.08)
-@w("熟人", 12, 8, 1)
-def _(): mensch(-.75, 0, 0, hemd="blau", re=(.5, -.2, 1.45), **MANN); mensch(.75, 0, 0, hemd=R, li=(-.5, -.2, 1.45), **{**MANN, "stil": "glatze", "bart": "dbraun"})
+@w("熟人", 8, 8, 1)
+def _():
+    mensch(-.95, 0, 0, rz=62, hemd="blau", li=(-.42, -.1, .7), re=(.42, -.45, 1.4), **MANN); mensch(.95, 0, 0, rz=-62, hemd=R, re=(.42, -.1, .7), li=(-.42, -.45, 1.4), **{**MANN, "stil": "glatze", "bart": "dbraun"})
 @w("信任", 14, 10, 1)
 def _():
     mensch(.55, 0, 0, rz=-90, hemd="blau", li=(-.25, -.6, 1.05), re=(.25, -.6, 1.05), **MANN)
@@ -60,8 +61,9 @@ def _(): baby(f="hblau");
 def _(): mensch(-.5, 0, 0, hemd="blau", re=(.45, -.1, .8), mund="froh", **JUNGE); mensch(.5, 0, 0, hemd=R, rock=R, li=(-.45, -.1, .8), mund="froh", **MAED)
 @w("青少年", 12, 8, 1)
 def _(): mensch(-.42, 0, 0, s=.95, hemd="gruen", hose="dblau", stil="igel", haar="orange"); mensch(.45, 0, 0, s=.95, hemd="lila", stil="schwanz", re=(.35, -.35, 1.05)); box(.8, -.42, 1.12, .16, .05, .3, "schwarz", .02); ring(-.42, .02, 1.63, .4, .035, "rot", "y", 0, 180); [zyl(-.42 + k * .39, .0, 1.6, .12, .1, "rot", "x") for k in (-1, 1)]
-@w("年轻人", 12, 8, 1)
-def _(): mensch(-.45, 0, 0, hemd="blau", mund="froh", li=(-.45, -.1, 1.75), **MANN); mensch(.45, 0, 0, hemd=R, mund="froh", re=(.45, -.1, 1.75), **FRAU)
+@w("年轻人", 10, 8, 1)
+def _():
+    mensch(-.95, .05, 0, hemd="blau", mund="lach", schnauz="dbraun", li=(-.55, -.1, 1.6), **MANN); mensch(.95, .05, 0, hemd="blau", mund="lach", schnauz="schwarz", re=(.55, -.1, 1.6), **{**MANN, "haar": "schwarz"}); mensch(0, -.15, 0, hemd=R, rock=R, mund="froh", **FRAU)
 @w("成年人", 12, 8, 1)
 def _():
     mensch(0, 0, 0, hemd="weiss", hose="dgrau", **{**MANN, "bart": "dbraun"}); platte([(-.07, 0), (.07, 0), (.09, -.4), (0, -.5), (-.09, -.4)], .05, R, 0, -.33, 1.15); box(.5, -.15, .42, .5, .16, .36, "braun")
@@ -100,7 +102,8 @@ def _(): handschlag()
 @w("拥抱", 10, 8)
 def _():
     mensch(-.27, .05, 0, rz=62, hemd="blau", li=(-.12, -.62, 1.0), re=(.3, -.48, 1.05), augen="zu", **MANN); mensch(.3, -.02, 0, rz=-62, hemd=R, li=(-.3, -.5, 1.0), re=(.15, -.62, 1.1), augen="zu", **FRAU)
-@w("告别", 14, 8, 1)
+@w("告别", 12, 8, 1)
 def _():
-    with blass(): box(.95, .4, .95, 1.5, .9, 1.5, "blau", .12); [box(.65 + .6 * i, -.06, 1.2, .45, .04, .5, "weiss", .04) for i in range(2)]; box(.95, -.06, .5, 1.5, .03, .1, "weiss"); [rad(.5 + .9 * i, -.0, .2, .2, ax="y") for i in range(2)]
-    mensch(-.75, -.4, 0, rz=30, hemd=R, re=(.5, -.2, 1.65), mund="traurig", traenen=1, **FRAU)
+    with blass():
+        box(.8, .5, 1.15, 4.4, .9, 1.7, "blau", .16); [box(-.85 + .7 * i, .03, 1.42, .5, .04, .6, "weiss", .05) for i in range(6)]; box(.8, .03, .65, 4.4, .03, .1, "weiss"); [rad(x, .12, .22, .24, ax="y") for x in (-.9, -.3, 2.1, 2.7)]
+    mensch(-1.0, -.7, -.1, rz=30, s=1.3, hemd=R, re=(.5, -.2, 1.65), mund="traurig", traenen=1, **FRAU)

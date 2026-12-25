@@ -12,7 +12,7 @@ def _():
 @w("眼睛", 12, 6)
 def _():
     gk(augen="", stil="kurz")
-    for k in (-1, 1): kugel(*auf(k * .37, .1, .98), .28, "weiss", (1.1, .5, .85)); kugel(*auf(k * .37, .1, 1.09), .15, "blau", (1, .4, 1)); kugel(*auf(k * .37, .1, 1.14), .07, "schwarz", (1, .4, 1)); kugel(*auf(k * .37 + .05, .16, 1.17), .03, "weiss")
+    for k in (-1, 1): kugel(*auf(k * .37, .1, .98), .29, R, (1.1, .5, .85)); kugel(*auf(k * .37, .1, 1.1), .13, "schwarz", (1, .4, 1)); kugel(*auf(k * .37 + .06, .17, 1.17), .04, "weiss")
 @w("耳朵", 30, 6)
 def _():
     gk(ohren=False, stil="glatze"); 
@@ -100,20 +100,25 @@ def _():
 def _(): kopf(stil="lang", augen="froh", wangen=True, lippen=R); bluete(.75, -.75, .75, 1.3, "rosa", "gelb", rx=75); funkel(-1.35, 0, .95, .25); funkel(1.45, 0, -.2, .18)
 @w("帅", 14, 6)
 def _(): kopf(stil="igel", mund="schief", augen=""); [kugel(*auf(k * .38, .1, 1.08), .27, "schwarz", (1.1, .35, .8), rz=k * 20) for k in (-1, 1)]; stab(auf(-.15, .18, 1.12), auf(.15, .18, 1.12), .05, "schwarz"); [stab(auf(k * .6, .15, 1.12), (k * 1.03, .05, .12), .045, "schwarz") for k in (-1, 1)]; funkel(1.25, -.4, .7, .28)
-@w("可爱", 14, 8)
+@w("可爱", 10, 6)
 def _():
-    kugel(0, 0, -.95, .7, "#f3d6b0", (1, .9, .85)); kugel(0, 0, .15, .95, "#f3d6b0", (1.08, .95, .92)); [kugel(k * .8, .1, .85, .3, "#f3d6b0") for k in (-1, 1)]; [kugel(k * .8, -.08, .85, .19, "rosa") for k in (-1, 1)]
-    for k in (-1, 1): kugel(k * .38, -.83, .2, .17, "schwarz", (1, .6, 1.2)); kugel(k * .38 + .05, -.95, .28, .055, "weiss"); kugel(k * .62, -.7, -.15, .16, "rosa", (1, .4, .7)); kugel(k * .55, -.45, -.85, .2, "#f3d6b0")
-    kugel(0, -.95, -.02, .09, "schwarz", (1.2, .7, .8)); rohr([(-.16, -.9, -.2), (-.06, -.93, -.26), (0, -.94, -.18), (.06, -.93, -.26), (.16, -.9, -.2)], .03, "dbraun", weich=True); herz(1.2, -.2, 1.25, .28)
+    C = "#f3d6b0"; kugel(0, 0, -1.15, .55, C, (1, .9, .85)); kugel(0, 0, .1, 1.05, C, (1.12, .95, .95)); [kugel(k * .85, .1, .88, .3, C) for k in (-1, 1)]; [kugel(k * .85, -.1, .88, .19, "rosa") for k in (-1, 1)]
+    for k in (-1, 1): kugel(k * .46, -.86, .0, .33, "schwarz", (1, .45, 1.15), rz=k * 24); kugel(k * .46 + .1, -1.03, .16, .115, "weiss", (1, .5, 1)); kugel(k * .46 - .09, -1.03, -.13, .055, "weiss", (1, .5, 1)); kugel(k * .82, -.62, -.36, .16, "rosa", (1, .4, .7), rz=k * 45); kugel(k * .42, -.4, -1.0, .17, C)
+    kugel(0, -.98, -.3, .075, "schwarz", (1.2, .7, .8)); rohr([(-.12, -.95, -.44), (-.05, -.96, -.49), (0, -.97, -.43), (.05, -.96, -.49), (.12, -.95, -.44)], .025, "dbraun", weich=True); herz(1.3, -.2, 1.25, .28)
 @w("年轻", 10, 6)
-def _(): paarv(lambda: mensch(0, 0, 0, hemd=R, mund="froh", stil="igel"), lambda: mensch(1.0, .1, 0, **OPA))
+def _():
+    mensch(-.1, -.3, 0, hemd=R, mund="froh", **JUNGE)
+    with blass(): mensch(.75, .15, 0, s=1.15, **{**MANN, "bart": "dbraun"})
 @w("老", 10, 6)
 def _(): paarv(lambda: mensch(1.0, 0, 0, hemd=R, **OPA), lambda: mensch(0, .1, 0, stil="igel"))
 @w("个子", 12, 6, 1)
 def _():
     mensch(0, 0, 0, hemd=R, **MANN); box(-.95, .1, 1.1, .3, .1, 2.2, "gelb"); [box(-.86 if i % 2 else -.9, .04, .2 + .2 * i, .12 if i % 2 else .2, .04, .03, "schwarz", .005) for i in range(10)]; box(-.35, .0, 2.08, 1.3, .4, .07, "holz")
 @w("身材", 10, 6, 1)
-def _(): mensch(0, 0, 0, hemd=R, rock=R, **FRAU); [ring(0, 0, z, r, .035, "gelb") for z, r in ((1.0, .42), (.78, .4))]; rohr([(.4, 0, .78), (.65, -.1, .65), (.7, -.1, .4)], .035, "gelb", weich=True)
+def _():
+    rot(rund([(.0, .86), (.2, .88), (.4, 1.02), (.44, 1.14), (.36, 1.34), (.19, 1.58), (.24, 1.76), (.33, 1.94), (.3, 2.1), (.15, 2.22), (.09, 2.28), (0, 2.3)]), R)
+    rot(rund([(.42, 1.1), (.45, 1.0), (.43, .8), (.38, .62), (.36, .62), (.3, .85)]), R); [kugel(k * .15, -.2, 1.93, .16, R) for k in (-1, 1)]
+    [(stab((k * .19, 0, .75), (k * .15, 0, .1), .115, "haut", .07), kugel(k * .15, -.07, .05, .1, R, (.8, 1.5, .6)), stab((k * .3, 0, 2.08), (k * .66, .02, 1.66), .07, "haut"), stab((k * .66, .02, 1.66), (k * .4, -.12, 1.28), .065, "haut"), kugel(k * .4, -.14, 1.28, .085, "haut")) for k in (-1, 1)]; stab((0, 0, 2.2), (0, 0, 2.4), .09, "haut"); kopf(0, 0, 2.62, .3, stil="lang", lippen=R)
 @w("苗条", 10, 6, 1)
 def _():
     with T(0, 0, 0, s=(.62, .7, 1)): mensch(0, 0, 0, hemd=R, rock=R, k=.001, kz=1.2)

@@ -26,14 +26,17 @@ def eltkind(t):
 def _(): eltkind(JUNGE)
 @w("女儿", 10, 8, 1)
 def _(): eltkind(MAED)
-@w("孩子", 14, 8)
-def _(): mensch(0, 0, 0, hemd=R, re=(.5, -.2, 1.45), mund="froh", **JUNGE); kugel(-.55, -.2, .22, .22, "gelb"); ring(-.55, -.2, .22, .215, .02, "blau", "x")
+@w("孩子", 10, 8)
+def _():
+    grau(-.72, .45, 0, **MANN); grau(.72, .45, 0, rock="grau", **FRAU); mensch(0, -.4, 0, hemd=R, re=(.5, -.2, 1.45), mund="froh", **JUNGE)
 @w("父母", 10, 8)
 def _(): mensch(-.42, .1, 0, hemd=R, **MANN); mensch(.42, .1, 0, hemd=R, rock=R, **FRAU); grau(0, -.6, 0, s=.85, **JUNGE)
-@w("兄弟", 12, 8)
-def _(): mensch(0, 0, 0, s=1.12, hemd=R, re=(.6, -.05, 1.1), **JUNGE); mensch(.88, 0, 0, s=.85, hemd="blau", **JUNGE)
-@w("姐妹", 12, 8)
-def _(): mensch(0, 0, 0, s=1.12, hemd=R, rock=R, **MAED); mensch(.92, 0, 0, s=.85, hemd="blau", rock="blau", **MAED)
+@w("兄弟", 10, 8)
+def _():
+    [mensch(x, y, 0, s=s, hemd=R, mund=m, **{**JUNGE, "stil": st}) for x, y, s, m, st in ((-.82, 0, 1.2, "lach", "igel"), (.05, -.1, 1.0, "froh", "kurz"), (.8, -.2, .8, "lach", "igel"))]
+@w("姐妹", 10, 8)
+def _():
+    [mensch(x, y, 0, s=s, hemd=R, rock=R, mund=m, **{**MAED, "stil": st}) for x, y, s, m, st in ((-.95, 0, 1.2, "lach", "zopf"), (.05, -.1, 1.0, "froh", "bob"), (.95, -.2, .8, "lach", "zopf"))]
 @w("双胞胎", 12, 8)
 def _(): [mensch(k * .45, 0, 0, hemd=R, li=(-.42, -.15, .68), **JUNGE) for k in (-1, 1)]
 
@@ -107,7 +110,8 @@ def _():
 @w("夫妻", 12, 8)
 def _(): mensch(-.42, 0, 0, hemd="blau", re=(.45, -.1, .75), **MANN); mensch(.5, 0, 0, hemd=R, rock=R, li=(-.45, -.1, .75), **FRAU); ringe(.04, -.55, 2.25, .42)
 @w("恋爱", 10, 8, 1)
-def _(): kopf(-1.05, 0, 0, 1, rz=20, augen="froh", wangen=True); kopf(1.15, 0, 0, 1, rz=-20, augen="froh", wangen=True, stil="lang"); herz(.05, -.6, 1.3, .5)
+def _():
+    kopf(-1.05, 0, 0, 1, rz=20, augen="froh", wangen=True); kopf(1.15, 0, 0, 1, rz=-20, augen="froh", wangen=True, stil="lang"); [herz(x, -.6, z, s) for x, z, s in ((.05, 1.45, .55), (-.85, 1.65, .34), (.95, 1.65, .34))]
 @w("单身", 12, 10, 1)
 def _():
     mensch(0, 0, 0, hemd=R, **MANN)

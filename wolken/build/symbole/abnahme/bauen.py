@@ -1,4 +1,4 @@
-"""Abnahmeseite bauen: python3 bauen.py 01_menschen PNG-ORDNER ZIEL
+"""Abnahmeseite bauen: python3 bauen.py 01_menschen PNG-ORDNER ZIEL [WORT,WORT RUNDE]
 Bilder liegen je Wolke gebündelt in bilderN.js, damit die Seite mit wenigen Dateien auskommt."""
 import sys, os, re, json, glob, io, base64, html
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +20,14 @@ for l in open(f"{hier}/../../src/themen/{datei}.txt"):
     elif " = " in l and l[0] not in ">#":
         a, d = l.split(" = ", 1); a = a.split("|")[0].strip(); zh = re.split(r"\s*\[", a)[0].strip(); f = re.search(r"\[(.+?)\]", a); n += 1
         W[-1]["g"][-1]["w"].append([f"{n:03d}", zh, py.get(zh) or (f[1] if f else "".join(x[0] for x in pinyin(zh, style=Style.TONE))), d.split("|")[0].strip(), int(zh in ab)])
+if len(sys.argv) > 5:  # NEU-LISTE RUNDE: überarbeitete Wörter als eigene Gruppe nach oben, mit eigener Kennung
+    neu, runde = set(sys.argv[4].split(",")), sys.argv[5]; oben = dict(id="neu" + runde, de="Überarbeitet", g=[])
+    for c in W:
+        x = [[w[0] + "r" + runde] + w[1:] for g in c["g"] for w in g["w"] if w[1] in neu]
+        if x: oben["g"].append(dict(de=c["de"], w=x))
+        for g in c["g"]: g["w"] = [w for w in g["w"] if w[1] not in neu]
+        c["g"] = [g for g in c["g"] if g["w"]]
+    W.insert(0, oben)
 fehlt = [w[1] for c in W for g in c["g"] for w in g["w"] if not os.path.exists(f"{png}/{w[1]}.png")]
 if fehlt: sys.exit("fehlt: " + " ".join(fehlt))
 os.makedirs(ziel, exist_ok=True); s = ""
