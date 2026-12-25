@@ -3,7 +3,7 @@ Schreibt ../../b/s-<Codepunkte des Worts>.webp und tr√§gt in ../src/bilder.txt ‚
 import sys, os, re, glob, importlib
 hier = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, hier)
 from PIL import Image
-import teile
+import teile, leute
 for f in sorted(glob.glob(hier + "/w_*.py")): importlib.import_module(os.path.basename(f)[:-3])
 png, wolken = sys.argv[1], sys.argv[2:]
 themen, t = {}, None

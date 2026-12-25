@@ -1,0 +1,90 @@
+from leute import *
+R = "rot"
+def wolke(x=0, y=0, z=0, s=1, f="weiss"): [kugel(x + a * s, y, z + b * s, r * s, f) for a, b, r in ((-.5, 0, .32), (0, .15, .42), (.48, 0, .34), (0, -.05, .35), (-.22, -.08, .3), (.25, -.08, .3))]
+def ruf(x, y, z, s=1, f=R): rot([(0, 0), (.1, .05), (.2, .75), (.14, .9), (0, .95)], f, x, y, z); kugel(x, y, z - .2, .13, f)
+@w("高兴", 12, 6, 1)
+def _(): kopf(mund="froh", augen="froh", wangen=True)
+@w("快乐", 12, 6, 1)
+def _(): mensch(0, 0, .35, hemd=R, li=(-.6, -.05, 1.7), re=(.6, -.05, 1.7), bein=((-.2, .15), (.25, .15)), mund="froh", augen="froh", **MANN); kugel(0, 0, .0, .45, "dgrau", (1, .6, .04))
+@w("开心", 12, 6, 1)
+def _(): kopf(mund="froh", augen="froh", wangen=True, stil="zopf"); [stab((1.4 * math.cos(a), .3, 1.4 * math.sin(a)), (1.65 * math.cos(a), .3, 1.65 * math.sin(a)), .06, "leucht:gelb") for a in [math.pi / 8 * i for i in range(1, 8)]]
+@w("幸福", 12, 6, 1)
+def _(): kopf(mund="lach", augen="froh", wangen=True, stil="lang"); [herz(x, -.1, z, s) for x, z, s in ((-1.35, .9, .25), (1.4, 1.0, .35), (1.5, .2, .18))]
+def daumen(x=0, y=0, z=0, s=1, f="haut", runter=False):
+    with T(x, y, z, ry=180 if runter else 0, s=s): box(0, 0, 0, .6, .4, .6, f, .12); [stab((.1, -.18, .2 - .14 * i), (-.22, -.24, .2 - .14 * i), .085, f) for i in range(4)]; stab((-.1, 0, .2), (-.12, 0, .68), .12, f); zyl(.48, 0, -.02, .28, .35, "blau", "x")
+@w("满意", 12, 6, 1)
+def _(): kopf(mund="lach", augen="zu", wangen=True); daumen(1.2, -.9, -.6, .85)
+@w("感动", 12, 6, 1)
+def _(): kopf(mund="lach", brauen="sorge", traenen=1, stil="lang"); herz(1.15, -.85, -.65, .42)
+@w("激动", 12, 6, 1)
+def _(): kopf(mund="froh", augen="weit", brauen="hoch", wangen=True, stil="igel"); [stab((k * 1.3, 0, .3 + .35 * i), (k * 1.6, 0, .38 + .42 * i), .05, "leucht:gelb") for k in (-1, 1) for i in (-1, 0, 1)]
+@w("放心", 14, 6, 1)
+def _(): kopf(mund="klein", augen="zu"); [rohr([(.35 + .22 * i + .25 * j, -1.05 - .08 * i, -.55 - .13 * j + .05 * math.sin(i * 2)) for i in range(5)], .05, "hblau", weich=True) for j in (0, 1)]
+@w("轻松", 14, 12, 1)
+def _():
+    [stab((k * 1.75, 0, 0), (k * 1.45, 0, 1.6), .08, "holz") for k in (-1, 1)]; tuch(lambda u, v: ((u - .5) * 2.8, (v - .5) * .8, 1.45 - .85 * (1 - (2 * u - 1) ** 2) + .22 * (2 * v - 1) ** 2), R, 40, 14, .05); 
+    with T(0, -.0, .72, ry=-78): mensch(0, 0, -.95, rz=90, hemd="blau", augen="zu", li=(-.3, .2, 1.6), re=(.3, .2, 1.6), **MANN)
+def note(x, y, z, s=1, f="gelb"):
+    with T(x, y, z, s=s): kugel(0, 0, 0, .16, f, (1.2, .7, .85), ry=-20); stab((.16, 0, .05), (.16, 0, .7), .035, f); rohr([(.16, 0, .7), (.35, 0, .55), (.38, 0, .35)], .04, f, weich=True)
+@w("愉快", 14, 6, 1)
+def _(): kopf(mund="kuss", augen="froh", wangen=True); note(1.15, -.4, .55, 1.1); note(1.5, -.3, -.1, .8, "orange")
+@w("难过", 12, 6, 1)
+def _(): kopf(mund="traurig", brauen="sorge", traenen=1)
+@w("伤心", 12, 6, 1)
+def _(): kopf(mund="traurig", brauen="sorge", augen="zu", traenen=2, stil="lang"); herz(1.3, -.8, -.7, .4); platte([(.05, .35), (-.08, .12), (.07, 0), (-.08, -.15), (.03, -.35), (.02, -.35), (-.02, -.15), (.13, 0), (-.02, .12), (.1, .35)], .1, "schwarz", 1.3, -.96, -.72, r=.005)
+@w("生气", 12, 6)
+def _(): kopf(mund="zaehne", brauen="wut", stil="igel", haut_="#ff7a4a"); [dampf(k * 1.35, 0, .35, .7, r=.07, a=.1) for k in (-1, 1)]
+@w("担心", 12, 6, 1)
+def _(): kopf(mund="welle", brauen="sorge", stil="lang"); tropfen(.95, -.75, .45, .55)
+@w("害怕", 12, 6)
+def _(): kopf(mund="schrei", brauen="sorge", augen="weit", haut_="#c9dcff"); [hand(k * .92, -.72, -.55, rx=0, ry=k * -12, s=.62, f="#c9dcff", aermel=R) for k in (-1, 1)]
+@w("着急", 14, 6, 1)
+def _():
+    zyl(-1.0, .1, 1.3, .5, .12, "weiss", "y"); ring(-1.0, .04, 1.3, .5, .07, R, "y"); stab((-1.0, -.03, 1.3), (-1.0, -.03, 1.65), .035, "schwarz"); stab((-1.0, -.03, 1.3), (-.8, -.03, 1.4), .035, "schwarz")
+    mensch(.35, 0, 0, hemd=R, bein=((-.05, -.35), (.05, .38)), li=(-.38, -.35, 1.45), re=(.38, -.35, 1.45), mund="o", augen="weit", brauen="sorge", **MANN); tropfen(.85, -.2, 1.95, .35)
+@w("紧张", 12, 6, 1)
+def _(): kopf(mund="zaehne", brauen="sorge", augen="weit"); tropfen(-.95, -.7, .5, .4); tropfen(1.0, -.7, .3, .5)
+@w("失望", 12, 2, 1)
+def _(): kopf(rx=14, mund="traurig", brauen="sorge", augen="zu", stil="lang")
+@w("无聊", 14, 6, 1)
+def _(): kopf(ry=16, mund="gerade", augen="strich"); hand(.72, -.72, -.85, ry=-10, s=.75, aermel="blau")
+@w("烦恼", 12, 6, 1)
+def _(): kopf(mund="welle", brauen="sorge"); blitz(-.75, 0, 1.45, .4); blitz(.75, 0, 1.45, .4); wolke(0, .1, 1.55, .75, "dgrau")
+@w("后悔", 12, 6, 1)
+def _():
+    kopf(mund="traurig", augen="zu", brauen="sorge", stil="igel"); [(kugel(*auf(k * .62, .5, 1.12), .22, "haut"), stab(auf(k * .7, .45, 1.15), (k * 1.35, -.5, -.55), .17, "blau")) for k in (-1, 1)]
+@w("孤独", 16, 16, 1)
+def _():
+    box(0, 0, .42, 2.6, .7, .1, "holz"); [box(k * 1.1, 0, .2, .12, .6, .4, "braun") for k in (-1, 1)]; box(0, .33, .85, 2.6, .08, .35, "holz"); mensch(-.85, -.05, -.05, hemd=R, sitzt=True, mund="traurig", li=(-.15, -.45, .7), re=(.15, -.45, .7), s=.95, **MANN)
+@w("嫉妒", 12, 6, 1)
+def _(): kopf(mund="traurig", brauen="wut", augen="seite", haut_="#a9d66b", stil="lang")
+@w("笑", 12, 6)
+def _(): kopf(mund="froh", augen="froh", ry=14); tropfen(-.95, -.55, .1, .45); tropfen(.95, -.55, -.25, .45)
+@w("哭", 12, 6)
+def _(): kopf(mund="schrei", brauen="sorge", augen="zu", traenen=2); [stab(auf(k * .42, -.05, 1.06), (k * .5, -.98, -.95), .09, "wasser") for k in (-1, 1)]
+@w("爱", 12, 6)
+def _(): kopf(augen="herz", mund="froh", wangen=True)
+@w("喜欢", 12, 6, 1)
+def _(): kopf(mund="lach", augen="froh", wangen=True); herz(1.1, -.9, -.5, .48)
+@w("讨厌", 12, 6, 1)
+def _(): kopf(mund="traurig", brauen="wut", augen="strich"); daumen(1.2, -.9, -.5, .85, runter=True)
+@w("羡慕", 14, 8, 1)
+def _():
+    mensch(-.6, -.1, 0, rz=45, hemd=R, augen="weit", mund="o", brauen="hoch", li=(-.15, -.4, .95), re=(.15, -.4, .95), **MANN)
+    with blass(): mensch(.8, .1, 0, re=(.5, -.1, 1.55), **MANN)
+    rot([(0, 0), (.2, 0), (.06, .08), (.06, .2), (.2, .35), (.24, .6), (0, .55)], "gold", 1.3, .0, 1.6)
+@w("想念", 14, 8, 1)
+def _():
+    kopf(-.55, 0, -.45, .8, augen="zu", mund="klein", stil="lang"); wolke(.85, .1, 1.0, 1.05); [kugel(.25 - .22 * i, 0, .5 - .15 * i, .1 - .025 * i, "weiss") for i in range(2)]; kopf(.72, -.45, 1.0, .26); herz(1.2, -.42, 1.05, .16)
+@w("原谅", 12, 10, 1)
+def _(): mensch(-.5, 0, 0, rz=55, hemd="blau", re=(.25, -.55, 1.1), li=(-.3, -.35, .8), mund="lach", **MANN); mensch(.65, 0, 0, rz=-55, hemd=R, li=(-.3, -.35, 1.0), neig=15, mund="traurig", augen="zu", **FRAU); herz(.05, -.1, 2.3, .27)
+@w("心情", 12, 6, 1)
+def _(): [kopf(x, 0, z, .62, stil="glatze", ohren=False, haut_=f, **k) for x, z, f, k in ((-.75, .65, "haut", dict(mund="froh", augen="froh")), (.75, .65, "hblau", dict(mund="traurig", brauen="sorge", traenen=1)), (-.75, -.75, "#ff7a4a", dict(mund="zaehne", brauen="wut")), (.75, -.75, "#a9d66b", dict(mund="gerade")))]
+@w("感觉", 14, 6, 1)
+def _(): mensch(0, 0, 0, hemd="blau", li=(-.42, -.15, .68), re=(.05, -.42, 1.0), augen="zu", **MANN); herz(.0, -.36, 1.02, .2); [ring(0, -.5, 1.05, r, .03, R, "y", a - 25, a + 25) for r in (.5, .68) for a in (0, 180)]
+@w("感情", 12, 6, 1)
+def _(): herz(0, 0, 0, 1.2); kugel(-.35, -.3, .3, .1, "schwarz", (1, .5, 1.3)); kugel(.35, -.3, .3, .1, "schwarz", (1, .5, 1.3)); rohr([(-.25, -.3, 0), (0, -.3, -.12), (.25, -.3, 0)], .045, "dbraun", weich=True)
+@w("压力", 14, 8, 1)
+def _(): mensch(0, 0, 0, s=.95, hemd="blau", li=(-.5, -.05, 1.95), re=(.5, -.05, 1.95), mund="zaehne", brauen="sorge", **MANN); kugel(0, 0, 2.75, .85, "dgrau", (1.2, .9, .85)); [kugel(a, -.5, 2.7 + b, .2, "grau", (1, .5, .8)) for a, b in ((-.4, .1), (.35, -.2), (.2, .3))]
+@w("突然", 12, 6, 1)
+def _(): platte([((1.7 if i % 2 == 0 else 1.05) * math.sin(math.pi * i / 9), (1.35 if i % 2 == 0 else .85) * math.cos(math.pi * i / 9)) for i in range(18)], .2, "leucht:gelb", 0, 0, 0); ruf(0, -.3, -.25, 1)
