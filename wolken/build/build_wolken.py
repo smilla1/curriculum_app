@@ -135,7 +135,7 @@ def bilder(bereiche):
 
 
 def hoeren(x, text):
-    return f'<a class="hoer" href="#hoeren" data-hoeren="{x["id"]}">{Z.PLAY}<b>{text}</b><span></span></a>'
+    return f'<div class="hf" data-hf="{x["id"]}"></div><a class="hoer" href="#hoeren" data-hoeren="{x["id"]}">{Z.PLAY}<b>{text}</b><span></span></a>'
 
 
 def thema_html(t, vor, nach, bereich, bsp, bild):
