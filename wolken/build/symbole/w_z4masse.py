@@ -49,7 +49,7 @@ def _():
 @w("斤", 14, 12, 1)
 def _(): waage(t="500 g", fn=lambda: [kugel(a, b, c, .22, R) for a, b, c in ((-.3, -.1, .08), (.2, -.2, .08), (0, .25, .08), (-.02, 0, .4))])
 @w("吨", 14, 10)
-def _(): gewicht(-1.35, -.5, -.38, .8, "1 t"); elef(.55, .3, -.95, 1.25)
+def _(): gewicht(-1.4, -.5, -.25, 1.0, None); text("1 t", .82, "weiss", -1.4, -1.28, -.42, d=.05, rx=78); elef(.65, .3, -.95, 1.25)
 def elef(x, y, z, s=.62): 
     from w_y5tiere import tier
     tier(G, l=.82, h=.58, b=.52, bein=.45, br=.19, hals=(.6, .22), hr=.35, k=.45, schn=None, ohr=None, schwanz="quaste", huf="grau", s=s, x=x, y=y, z=z, fn=lambda K, Z: ([kugel(K.x - .12, j * .52, K.z + .02, .46, "grau", (.25, .85, 1.05), rz=j * 30) for j in (-1, 1)], rohr([(K.x + .35, 0, K.z - .05), (K.x + .62, 0, K.z - .3), (K.x + .62, 0, K.z - .75), (K.x + .82, 0, K.z - .92)], .14, G, weich=True)))
@@ -74,9 +74,11 @@ def fuell(h, linie, f=R, x=0):
 def _(): fuell(1.36, .42, x=-.4); haken(1.05, -.25, -.4, .95)
 @w("超过", 14, 14, 1)
 def _():
-    fuell(1.8, .1, "#a3bdd0"); zyl(0, 0, .525, .646, .82, R, b=.01); kugel(0, 0, .95, .67, R, (1, 1, .22)); platte(weichform([(-1.15, -.2), (-.8, -.75), (0, -.95), (.8, -.85), (1.25, -.3), (.95, .35), (0, .6), (-.9, .4)]), .06, R, 0, 0, -.93, rx=0, r=.02)
-    for w, u, r in ((-48, -.35, .1), (-12, .42, .085), (28, -.78, .115), (62, .3, .08)):
-        q = lambda d, z: (d * math.sin(math.radians(w)), -d * math.cos(math.radians(w)), z)
-        rohr([q(.5, 1.03), q(.66, 1.0), q(.71, .85), q(.7, (u + .85) / 2), q(.7, u)], r, R, weich=True); kugel(*q(.71, u), r * 1.35, R, (1, 1, 1.25))
+    zyl(0, 0, 0, .56, 1.78, R, b=.01); rot([(.68, -.96), (.68, .92)], "klar", n=64); [ring(0, 0, z, .64, .045, "eis") for z in (-.95, .92)]
+    a = lambda w, z: (.7 * math.sin(math.radians(w)), -.7 * math.cos(math.radians(w)), z)
+    rohr([a(w, .1) for w in range(-58, 87, 6)], .026, "gelb"); [rohr([a(w, .1 + d) for w in range(-14, 15, 4)], .016, "weiss") for d in (-.6, -.4, -.2, .2, .4, .6)]
+    platte(weichform([(.25, -.55), (.55, -1.0), (1.15, -1.05), (1.5, -.6), (1.25, -.1), (.7, -.2)]), .05, R, 0, 0, -1.0, rx=0, r=.02)
+    q = lambda d, z: (d * math.sin(math.radians(52)), -d * math.cos(math.radians(52)), z)
+    rohr([q(.45, .87), q(.62, .93), q(.76, .86), q(.78, .4), q(.77, -.3), q(.79, -.97)], .085, R, weich=True)
 @w("至少", 14, 8, 1)
 def _(): text("≥", 1.6, R, -.65, 0, 0, d=.12); text("3", 1.5, "weiss", .65, 0, 0, d=.1)
