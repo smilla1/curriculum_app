@@ -9,8 +9,17 @@ def tempelbau(zeichen=None, f="weiss", dach="weiss", stufen=3, wand="creme"):
     """Amtliches Gebäude mit Säulen und Giebel."""
     [box(0, .1 - .08 * (stufen - i), .06 + .12 * i, 2.7 - .14 * i, 1.6 - .1 * i, .12, "hgrau", .02) for i in range(stufen)]; z = .12 * stufen
     box(0, .4, z + .65, 2.2, .8, 1.3, wand, .03); saeulen(5, 2.1, 1.25, -.25, z, f=f); box(0, .2, z + 1.36, 2.55, 1.3, .18, f, .03); platte([(-1.3, 0), (1.3, 0), (0, .62)], 1.3, dach, 0, .2, z + 1.45, r=.03); box(0, -.02, z + .5, .45, .05, .95, "dbraun", .02); zeichen and zeichen(0, -.5, z + 1.68)
+def buch_auf(x, y, z, s=1, rx=62, f=R):
+    """Großes aufgeschlagenes Buch mit Textzeilen, der Kamera zugeneigt."""
+    with T(x, y, z, rx, s=s):
+        for k in (-1, 1):
+            h = lambda u: .07 + .2 * math.sin(math.pi * min(1, u * 1.15)) * (1 - u * .3)
+            box(k * .57, 0, -.03, 1.16, 1.62, .07, f, .03); tuch(lambda u, v, k=k: (k * u * 1.05, -.72 + 1.44 * v, h(u)), "weiss", dicke=.07)
+            [tuch(lambda u, v, k=k, i=i: (k * (.2 + .68 * u), .42 - .24 * i + .07 * v, h(.19 + .65 * u) + .04), "dgrau", 10, 2, .012) for i in range(4)]
 @w("图书馆", 18, 12)
-def _(): tempelbau(); [buch(x, -.75, .33 + z, rz=r, rx=90, s=.38, f=f) for x, z, f, r in ((1.35, 0, R, 10), (1.35, .1, "blau", -8), (1.35, .2, "gelb", 15))]; buch(0, -.55, 2.05, s=.55, f=R)
+def _():
+    with blass(): tempelbau()
+    buch_auf(0, -.75, 1.75, .95)
 @w("邮局", 18, 12)
 def _(): laden(lambda: umschlag(0, -.12, 1.62, .55), "gelb"); briefkasten(1.5, -.35, -.85, .7)
 def umschlag(x, y, z, s=1, f="weiss"):
@@ -24,8 +33,12 @@ def _():
     box(0, .4, .8, 2.4, .9, 1.6, "#5b2a8c", .05); box(0, -.05, 1.55, 2.6, .5, .55, R, .05); box(0, -.32, 1.55, 2.2, .05, .36, "leucht:#fff0c0", .03); text("KINO", .36, R, 0, -.36, 1.55, d=.03); [kugel(-1.2 + .2 * i, -.32, z, .045, "leucht:gelb") for i in range(13) for z in (1.32, 1.79)]; [box(k * .8, -.07, .7, .55, .05, .8, f, .02) for k, f in ((-1, "gelb"), (1, "hblau"))]; box(0, -.07, .55, .7, .05, 1.05, "#2c2333", .03)
     film(0, -.05, 2.3, .42)
 def film(x, y, z, r): zyl(x, y, z, r, .14, "dgrau", "y"); [zyl(x + r * .56 * math.cos(a), y - .05, z + r * .56 * math.sin(a), r * .2, .1, "hgrau", "y") for a in [2 * math.pi * i / 5 + .3 for i in range(5)]]; zyl(x, y - .06, z, r * .14, .1, "hgrau", "y")
-@w("博物馆", 18, 12)
-def _(): tempelbau(); vase(0, -.35, 2.42, .45, R); [box(k * .8, -.42, .95, .36, .05, .85, f, .01) for k, f in ((-1, R), (1, R))]
+@w("博物馆", 16, 12)
+def _():
+    with blass(): box(0, .95, 1.1, 3.4, .1, 2.3, "creme", .02); box(0, .1, -.05, 3.4, 1.8, .1, "grau", .02)
+    box(-.75, .87, 1.4, 1.35, .08, 1.05, "gold", .04); box(-.75, .83, 1.4, 1.12, .06, .82, "#8ccdf0", .01); platte([(-.55, -.4), (.55, -.4), (.55, -.05), (.2, .15), (-.1, -.12), (-.35, .05), (-.55, -.1)], .03, "#4f9a55", -.75, .79, 1.4, r=.005); kugel(-.45, .79, 1.62, .1, "gelb", (1, .2, 1))
+    box(.85, .35, .42, .75, .75, .84, "weiss", .04); vase(.85, .35, .84, .75, R)
+    [(zyl(x, -.6, .04, .16, .06, "gold"), stab((x, -.6, .04), (x, -.6, .7), .04, "gold"), kugel(x, -.6, .74, .07, "gold")) for x in (-1.5, 0, 1.5)]; [rohr([(x, -.6, .66), (x + .4, -.6, .42), (x + .75, -.6, .36), (x + 1.1, -.6, .42), (x + 1.5, -.6, .66)], .05, R, weich=True) for x in (-1.5, 0)]
 def vase(x, y, z, s=1, f="blau"):
     with T(x, y, z, s=s): rot(rund([(0, 0), (.3, 0), (.62, .55), (.5, 1.0), (.22, 1.3), (.24, 1.5), (.34, 1.6), (.3, 1.6)]), "gold"); [rot([(r_, z_), (r_ + .012, z_), (r2 + .012, z_ + .1), (r2, z_ + .1)], f) for r_, r2, z_ in ((.6, .62, .45), (.56, .5, .82), (.24, .23, 1.3))]
 @w("体育馆", 22, 18)
@@ -56,9 +69,18 @@ def zaun_(a, b, y, f="dgrau"): [stab((a + .15 * i, y, 0), (a + .15 * i, y, .45),
 @w("幼儿园", 18, 14)
 def _(): box(-.3, .4, .6, 1.9, .9, 1.2, "gelb", .05); platte([(-1.15, 0), (1.15, 0), (0, .7)], 1.1, R, -.3, .4, 1.2, r=.04); box(-.3, -.07, .42, .45, .05, .82, "blau", .03); [zyl(-.3 + k * .62, -.07, .7, .22, .06, f, "y") for k, f in ((-1, "gruen"), (1, "#ff8dc0"))]; sonne_(-.3, -.18, 1.5)
 def sonne_(x, y, z): kugel(x, y, z, .17, "gelb", (1, .4, 1)); [stab((x + .22 * math.cos(a), y, z + .22 * math.sin(a)), (x + .3 * math.cos(a), y, z + .3 * math.sin(a)), .025, "gelb") for a in [math.pi / 4 * i for i in range(8)]]
-@w("购物中心", 20, 14)
+@w("购物中心", 18, 12)
 def _():
-    box(0, .5, .9, 3.2, 1.1, 1.8, "hblau", .05); box(0, -.08, .95, 1.0, .12, 1.9, R, .05); [box(k * 1.05, -.07, z, .85, .05, .5, "leucht:#fff0c0", .02) for k in (-1, 1) for z in (.45, 1.25)]; box(0, -.16, .45, .7, .05, .85, "#a9dcfa", .02); box(0, .5, 1.85, 3.35, 1.2, .1, "weiss", .02); tuete_(0, -.05, 2.35, .7); tuete_(1.75, -.55, .3, .5, "gelb")
+    box(0, .55, 1.0, 3.6, 1.1, 2.0, "hgrau", .05); box(0, .55, 2.03, 3.75, 1.2, .12, "weiss", .03); box(0, .0, 1.0, 3.6, .1, .08, "weiss", .02)
+    for z in (.12, 1.1):
+        for i, x in enumerate((-1.22, 0, 1.22)):
+            if z < 1 and x == 0: continue
+            box(x, -.02, z + .36, 1.0, .06, .68, "#fff0c0", .02); n = 6; f = ("blau", "gruen", "orange", "lila", R, "tuerkis")[i + (3 if z > 1 else 0)] if False else "blau"
+            [platte([(x - .55 + 1.1 / n * j, 0), (x - .55 + 1.1 / n * (j + 1), 0), (x - .55 + 1.1 / n * (j + 1), -.3), (x - .55 + 1.1 / n * j, -.3)], .05, f if j % 2 else "weiss", 0, -.04, z + .82, rx=50, r=.01) for j in range(n)]
+    from w_s4kaufen import shirt
+    shirt(-1.22, -.1, .36, .22, R); shirt(1.22, -.1, .36, .22, "gelb"); buch(0, -.1, 1.38, s=.25, f=R, rz=0); kugel(-1.22, -.1, 1.36, .15, "gelb"); tuete_(1.22, -.1, 1.36, .28, R)
+    box(0, -.06, .45, .95, .1, .9, "dgrau", .03); [box(k * .22, -.12, .43, .38, .05, .8, "#a9dcfa", .02) for k in (-1, 1)]
+    box(0, .3, 2.5, 3.0, .16, .62, R, .06); text("SHOPPING", .46, "weiss", 0, .2, 2.5, d=.025)
 def tuete_(x, y, z, s=1, f=R, schrift=None):
     with T(x, y, z, s=s): platte([(-.5, -.55), (.5, -.55), (.55, .5), (-.55, .5)], .45, f, r=.03); [rohr([(-.25, y_, .48), (-.22, y_, .85), (.22, y_, .85), (.25, y_, .48)], .035, "weiss", weich=True) for y_ in (-.18, .18)]; schrift and schrift()
 @w("广场", 20, 36)

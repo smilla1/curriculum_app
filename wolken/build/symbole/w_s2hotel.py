@@ -10,10 +10,13 @@ def klingel(x, y, z, s=1): zyl(x, y, z, .16 * s, .03, "schwarz"); rot(rund([(0, 
 @w("前台", 18, 12)
 def _(): theke(); mensch(.1, .45, .25, hemd="weiss", **FRAU); klingel(-.75, -.15, 1.1, 1.3); box(.75, .7, 1.75, .1, .1, .1, "gold", .01); box(0, 1.0, 1.9, 2.4, .08, .9, "hholz", .02); [(box(-.85 + .34 * i, .93, 2.1 - .35 * j, .2, .05, .22, "dbraun", .01), kugel(-.85 + .34 * i, .9, 2.12 - .35 * j, .04, "gold")) for i in range(6) for j in range(2)]
 def zimmerschluessel(x, y, z, s=.5): schluessel(x, y, z, s, ry=90)
-@w("入住", 18, 12, 1)
+@w("入住", 14, 12, 1)
 def _():
-    with blass(): theke(); mensch(.55, .45, .25, **FRAU)
-    mensch(-1.55, -.35, 0, rz=60, hemd=R, re=(.3, -.5, 1.1), **MANN); koffer(-2.1, -.4, 0, .7, "blau"); schluessel(-.55, -.4, 1.45, .55, f="gold"); pfeil((-.3, -.6, 1.95), (-1.1, -.6, 1.95), "gruen", .06, .19)
+    with blass():
+        box(.75, 0, .5, 1.3, .6, 1.0, "grau", .05); box(.75, -.03, 1.04, 1.45, .75, .1, "holz", .03)
+        with T(.95, .62, .18): mensch(0, 0, 0, rz=-50, li=(-.4, -.1, .7), **FRAU)
+    mensch(-.75, -.2, 0, rz=62, hemd=R, li=(-.14, -.55, 1.12), **MANN); koffer(-1.6, -.25, 0, .66, "blau"); box(-.02, -.5, 1.2, .5, .04, .34, "weiss", .02, ry=-8); box(-.12, -.53, 1.21, .14, .02, .16, "blau", .01, ry=-8); klingel(1.0, -.15, 1.1, 1.0)
+    pfeil((-1.1, -.3, 2.4), (.65, -.3, 2.4), "gruen", .09, .26)
 @w("退房", 18, 12, 1)
 def _():
     with blass(): theke(); mensch(-.55, .45, .25, **FRAU)
@@ -29,8 +32,14 @@ def _():
 @w("大堂", 20, 20)
 def _():
     box(0, 1.1, 1.05, 3.2, .1, 2.2, "creme", .02); box(0, 0, -.05, 3.2, 2.3, .1, "#e6cfa8", .02); platte(kreis(1.0, 40), .03, R, 0, -.1, .015, rx=0, r=.005); sofa(-.75, .35, 0, 0, .55); pflanze(1.25, .7, 0, .8); box(.55, -.2, .22, .6, .45, .06, "holz", .02); stab((.55, -.2, 0), (.55, -.2, .2), .05, "dgrau"); stab((0, .2, 2.7), (0, .2, 2.3), .03, "gold"); [(rohr([(0, .2, 2.25), (.3 * math.cos(a), .2 + .3 * math.sin(a), 2.1), (.5 * math.cos(a), .2 + .5 * math.sin(a), 2.25)], .025, "gold", weich=True), kugel(.5 * math.cos(a), .2 + .5 * math.sin(a), 2.33, .08, "leucht:gelb")) for a in [2 * math.pi * i / 6 for i in range(6)]]; koffer(.95, -.65, 0, .42, "blau")
-@w("保险箱", 22, 14)
-def _(): box(0, 0, 0, 1.6, 1.1, 1.5, "dgrau", .08); box(0, -.55, 0, 1.4, .1, 1.3, R, .05); zyl(-.2, -.66, 0, .34, .12, "metall", "y"); [stab((-.2, -.74, 0), (-.2 + .42 * math.cos(a), -.74, .42 * math.sin(a)), .04, "metall") for a in [math.pi / 2 * i + .4 for i in range(4)]]; box(.42, -.63, .15, .34, .06, .5, "schwarz", .03); [box(.33 + .09 * i, -.67, .28 - .11 * j, .06, .03, .07, "weiss", .01) for i in range(3) for j in range(4)]; [box(-.72, -.56, z, .12, .12, .26, "metall", .02) for z in (-.42, .42)]
+@w("保险箱", 20, 14)
+def _():
+    k = box(0, .1, 0, 1.7, 1.2, 1.6, "dgrau", .08); loch(k, box(0, -.3, 0, 1.36, 1.5, 1.26, "schwarz", .03))
+    box(0, .42, 0, 1.36, .02, 1.26, "#24222b", .002); box(0, 0, -.05, 1.38, .84, .05, "stahl", .01)
+    [box(-.38 + .3 * i, -.2, -.55 + .0, .26, .5, .15, "gold", .03) for i in range(3)]; [box(-.23 + .3 * i, -.2, -.39, .26, .5, .15, "gold", .03) for i in range(2)]
+    [box(-.28 + .02 * (i % 2), -.15, .02 + .075 * i, .62, .4, .07, "#6fbf7a", .01) for i in range(4)]; box(-.28, -.15, .15, .14, .42, .31, "weiss", .005); [zyl(.38, -.18, .0 + .07 * i, .16, .065, "gold" if i % 2 else "#ffd86a") for i in range(6)]
+    with T(.85, -.52, 0, rz=62):
+        box(.85, 0, 0, 1.66, .16, 1.56, R, .05); box(.85, .1, 0, 1.3, .06, 1.2, "stahl", .03); zyl(.85, -.12, .0, .3, .1, "metall", "y"); [stab((.85, -.2, 0), (.85 + .4 * math.cos(a), -.2, .4 * math.sin(a)), .04, "metall") for a in [math.pi / 2 * i + .4 for i in range(4)]]; [stab((1.6, .02, z), (1.76, .02, z), .06, "metall") for z in (-.45, 0, .45)]
 @w("叫醒服务", 14, 12, 1)
 def _():
     telefon(0, 0, -.2, 1); uhr(.95, -.35, .85, .45, 7, 12, "gelb"); [rohr([(k * (r) * math.cos(a) * .9, 0, .62 + r * math.sin(a)) for a in [.45 + .15 * i for i in range(6)]], .04, "gelb") for k in (-1,) for r in (.75, .98)]

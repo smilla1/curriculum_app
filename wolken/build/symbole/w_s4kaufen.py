@@ -25,8 +25,11 @@ def stand(ware):
     [stab((x, y, 0), (x, y, 1.9), .05, "holz") for x in (-1.15, 1.15) for y in (-.35, .5)]; [platte([(-1.35 + .3 * i, 0), (-1.05 + .3 * i, 0), (-1.05 + .3 * i, 1.15), (-1.35 + .3 * i, 1.15)], .06, R if i % 2 else "weiss", 0, -.6, 1.75, rx=18, r=.01) for i in range(9)]; box(0, 0, .45, 2.4, .8, .1, "holz", .02)
     for i, (f, _w) in enumerate(ware):
         with T(-.78 + .78 * i, -.05, .62, rx=22): box(0, 0, 0, .72, .75, .2, "hholz", .02); [kugel(-.24 + .16 * a + .08 * (b % 2), -.26 + .15 * b, .14 + .03 * ((a + b) % 2), .1, f) for a in range(4) for b in range(4)]
-@w("书店", 16, 10)
-def _(): laden(lambda: (buch(-.22, -.05, 1.62, s=.6, f=R), buch(.35, -.08, 1.58, s=.52, f="gelb", ry=12)), "blau")
+@w("书店", 14, 10)
+def _():
+    from w_s1stadt import buch_auf
+    laden(lambda: buch_auf(0, -.1, 1.72, .62, 66), R); box(-.45, -.12, -.5, 1.0, .2, .06, "holz", .02)
+    [box(-.84 + .13 * i, -.14, -.47 + h / 2, .11, .16, h, f, .01) for i, (h, f) in enumerate(((.42, R), (.36, "blau"), (.44, "gelb"), (.38, "gruen"), (.42, "blau"), (.35, R), (.43, "gruen")))]
 @w("服装店", 16, 10)
 def _(): laden(lambda: shirt(0, -.05, 1.72, .7), "#d84f8f")
 @w("鞋店", 16, 10)
@@ -60,10 +63,14 @@ def _():
 def schuh_(x, y, z, s):
     from w_m8accessoires import halb
     with T(x, y, z, s=s): halb("gelb", "weiss")
-@w("网店", 16, 14)
-def _(): 
-    laptop(0, 0, 0, 1.25)
-    with T(0, .35, .75, rx=0, s=1.0): wagen_(0, -.1, -.35, .62); 
+@w("网店", 16, 12)
+def _():
+    laptop(0, 0, 0, 1.6, schirm="weiss")
+    with T(0, .592, .08, rx=-14, s=1.6):
+        n = 8; [platte([(-.55 + 1.1 / n * i, 0), (-.55 + 1.1 / n * (i + 1), 0), (-.55 + 1.1 / n * (i + 1), -.24), (-.55 + 1.1 / n * i, -.24)], .035, R if i % 2 == 0 else "weiss", 0, -.04, .76, rx=52, r=.006) for i in range(n)]
+        for i, x in enumerate((-.32, 0, .32)): box(x, -.045, .3, .28, .02, .4, "#cfe6f7", .01)
+        shirt(-.32, -.08, .35, .105, "blau"); tuete_(0, -.08, .31, .17, "gelb"); zyl(.31, -.09, .33, .065, .15, "gruen"); ring(.385, -.09, .33, .04, .014, "gruen", "y"); [box(x, -.065, .15, .2, .02, .06, R, .01) for x in (-.32, 0, .32)]
+        platte([(0, 0), (0, -.24), (.055, -.19), (.09, -.27), (.13, -.25), (.095, -.175), (.165, -.17)], .03, "schwarz", .38, -.14, .3, r=.004)
 @w("超市", 18, 12)
 def _(): box(0, .4, .7, 3.0, .9, 1.4, "weiss", .04); box(0, .3, 1.5, 3.2, 1.1, .4, R, .05); text("SUPERMARKT", .3, "weiss", 0, -.27, 1.5, d=.02); box(0, -.07, .5, 2.6, .05, .85, "#a9dcfa", .02); [box(x, -.1, .5, .05, .04, .85, "weiss", .005) for x in (-.7, 0, .7)]; wagen_(1.2, -.8, 0, .55)
 @w("购物车", 26, 16)
@@ -102,8 +109,12 @@ def _(): box(0, 0, -.35, .62, .32, 1.25, R, .12); box(0, 0, .38, .56, .3, .24, "
 def _(): 
     box(-.2, .1, .05, 1.5, .06, 1.7, "gelb", .02); box(-.2, .06, .68, 1.5, .04, .34, R, .01); text("LOTTO", .27, "weiss", -.2, .03, .68, d=.01); [(box(-.72 + .26 * i, .06, .3 - .26 * j, .2, .03, .2, "weiss", .01)) for i in range(5) for j in range(4)]; [text("x", .22, R, -.72 + .26 * i, .03, .32 - .26 * j, d=.01) for i, j in ((0, 0), (3, 1), (1, 2), (4, 3), (2, 0))]
     [(kugel(x, -.6, z, .25, f), text(t, .22, "weiss", x, -.86, z, d=.01)) for x, z, f, t in ((.55, -.65, R, "7"), (1.05, -.6, "blau", "23"), (.8, -.2, "gruen", "8"))]
-@w("口香糖", 18, 18)
-def _(): box(-.25, .1, 0, 1.6, .28, .62, "gruen", .06); box(-.25, -.05, .0, 1.1, .05, .34, "weiss", .03); text("GUM", .28, "gruen", -.25, -.09, .0, d=.01); [box(.75 + .1 * i, -.35 - .2 * i, -.2 + .02 * i, .9, .2, .08, "rosa", .02, rz=-12) for i in range(2)]; kopf(.55, .3, 1.05, .6, mund=""); kugel(.52, -.6, .85, .36, "rosa")
+@w("口香糖", 8, 8)
+def _():
+    kopf(.25, .5, .75, .95, mund="", brauen="hoch"); kugel(.25, -.75, .28, .46, "rosa"); kugel(.1, -1.13, .45, .07, "weiss")
+    with T(-.2, -.9, -.5, rz=8):
+        box(0, 0, 0, 1.75, .3, .58, R, .05); box(-.02, -.15, 0, 1.3, .05, .4, "weiss", .02); text("GUM", .36, R, -.02, -.19, 0, d=.015)
+        [box(.95 + .16 * i, -.08 + .09 * i, .0, .6, .05, .42 - .03 * i, f, .015) for i, f in enumerate(("rosa", "metall"))]
 @w("明信片", 14, 12)
 def _(): 
     with T(ry=-8): box(0, 0, 0, 1.9, .06, 1.25, "weiss", .02); box(-.45, -.03, .02, .85, .04, 1.05, "#8fd0ff", .01); box(-.45, -.05, -.32, .85, .03, .38, "#f0d9a0", .01); box(-.45, -.045, -.1, .85, .03, .2, "wasser", .01); zyl(-.65, -.06, .32, .11, .03, "gelb", "y"); rohr([(-.25, -.07, -.3), (-.22, -.07, .1)], .025, "braun"); [stab((-.22, -.07, .12), (-.22 + .18 * math.cos(a), -.07, .12 + .14 * math.sin(a)), .03, "gruen") for a in (.3, 1.2, 2.2, 3.0)]; box(.02, -.035, 0, .015, .02, 1.05, "grau", .002); box(.72, -.04, .38, .28, .03, .34, R, .01); [stab((.2, -.04, -.0 - .17 * i), (.8, -.04, -.0 - .17 * i), .015, "dgrau") for i in range(3)]
@@ -113,10 +124,15 @@ def haendler(l_kauft):
     if l_kauft: k(); 
     else: v()
     with blass(): v() if l_kauft else k()
-@w("买", 14, 10, 1)
-def _(): haendler(True); shirt(-.05, -.5, 1.4, .33, "blau"); pfeil((.5, -.55, 1.95), (-.5, -.55, 1.95), "gelb", .06, .2)
-@w("卖", 14, 10, 1)
-def _(): haendler(False); shirt(-.05, -.5, 1.4, .33, "blau"); pfeil((.5, -.55, 1.95), (-.5, -.55, 1.95), "gelb", .06, .2)
+@w("买", 8, 8, 1)
+def _():
+    from w_s3bank import gegenueber
+    gegenueber(lambda: shirt(0, -.42, 1.2, .4, "blau"), True, pf=-1)
+    with blass(): box(.33, .12, .42, .42, .6, .84, "grau", .04)
+@w("卖", 8, 8, 1)
+def _():
+    from w_s3bank import gegenueber
+    gegenueber(lambda: shirt(0, -.42, 1.2, .4, "blau"), False, pf=-1); box(.33, .12, .42, .42, .6, .84, "gelb", .04)
 def etikett(z_, f, g=.5, x=0, y=0, z=0, s=1, ry=0):
     with T(x, y, z, 0, ry, 0, s): platte([(-1.0, -.45), (.7, -.45), (1.05, 0), (.7, .45), (-1.0, .45)], .1, f, r=.03); zyl(.72, -.04, 0, .09, .08, "weiss", "y"); text(z_, g, "weiss", -.2, -.07, 0, d=.03); rohr([(.72, 0, 0), (1.15, 0, .2), (1.35, 0, .55)], .025, "creme", weich=True)
 @w("价格", 14, 10, 1)
@@ -135,12 +151,23 @@ def _(): platte([((1.05 if i % 2 == 0 else .85) * math.cos(2 * math.pi * i / 32)
 def _(): [platte([(k * .1, 0), (k * .55, 0), (k * .8, -1.0), (k * .5, -.85), (k * .3, -1.1)], .06, "blau", 0, .08, -.4, r=.01) for k in (-1, 1)]; zyl(0, 0, .15, .78, .16, "gold", "y"); zyl(0, -.05, .15, .62, .14, "#ffd86a", "y"); stern(0, -.13, .15, .42, R)
 @w("顾客", 16, 10)
 def _(): mensch(-.45, 0, 0, rz=55, hemd=R, li=(-.2, -.55, 1.1), re=(.2, -.55, 1.1), **FRAU); wagen_(.85, -.25, 0, .85, "stahl")
-@w("讲价", 14, 10, 1)
+@w("讲价", 8, 10, 1)
 def _():
-    mensch(-.95, 0, 0, hemd=R, re=(.45, -.4, 1.2), mund="o", **MANN); mensch(.95, 0, 0, hemd="blau", li=(-.45, -.4, 1.2), mund="schief", **FRAU)
-    for x, t, f in ((-.75, "50?", R), (.75, "80!", "blau")): box(x, -.1, 2.45, .95, .12, .5, "weiss", .1); platte([(-.1, 0), (.12, 0), (0, -.2)], .1, "weiss", x, -.1, 2.22); text(t, .34, f, x, -.18, 2.45, d=.02)
-@w("退货", 14, 12, 1)
-def _(): karton(.0, 0, -.6, 1.3, 1.0, .9); shirt(0, -.1, .75, .5, "blau"); bogenpfeil(0, -.62, .05, 1.05, 330, 150, R, .08, .24)
+    mensch(-1.2, 0, 0, rz=62, hemd=R, li=(-.14, -.5, 1.25), mund="o", **MANN); tuete_(-1.55, -.45, .42, .5, "blau")
+    [stab((x, .45, 0), (x, .45, 2.35), .045, "holz") for x in (.2, 1.75)]; n = 6; [platte([(.0 + .325 * i, 0), (.325 * (i + 1), 0), (.325 * (i + 1), -.8), (.325 * i, -.8)], .06, "gruen" if i % 2 else "weiss", 0, .4, 2.62, rx=36, r=.01) for i in range(n)]
+    mensch(1.15, .2, .0, rz=-55, hemd="gruen", li=(-.3, -.2, .8), re=(.14, -.5, 1.25), mund="schief", brauen="wut", **FRAU)
+    box(.95, -.42, .32, 1.5, .55, .64, "holz", .04); [kugel(.42 + .2 * i + .1 * (j % 2), -.55 + .16 * j, .72 + .05 * j, .115, R) for i in range(6) for j in range(3) if i + j % 2 < 6]
+    for x, z_, t, f, k in ((-1.0, 2.72, "50?", R, -1), (.95, 3.35, "80!", "dgruen", 1)): box(x, -.3, z_, 1.15, .12, .62, "weiss", .12); platte([(-.13, 0), (.13, 0), (0, -.24)], .1, "weiss", x, -.3, z_ - .28); text(t, .46, f, x, -.38, z_, d=.025)
+def ellpfeil_(x, y, z):
+    """Rückgabezeichen: Pfeil läuft im Bogen zurück."""
+    from w_s3bank import ellpfeil
+    with T(x, y, z): ellpfeil(.27, .17, -120, 120, R, .035, .1)
+@w("退货", 8, 10, 1)
+def _():
+    from w_s3bank import gegenueber
+    gegenueber(lambda: None, pf=0, x=1.2)
+    with blass(): box(.2, .1, .42, 1.15, .62, .84, "grau", .04)
+    with T(-.0, .0, .84): k = box(0, 0, .3, .95, .62, .62, "#d2a06a", .02); shirt(.0, .0, .78, .36, "blau"); platte([(-.5, 0), (-.5, .3), (-.42, .3), (-.42, 0)], .5, "#d2a06a", r=.005) if False else None; ellpfeil_(0, -.36, .3)
 @w("特价", 14, 10, 1)
 def _(): box(0, 0, 0, 2.0, .12, 1.4, "gelb", .05); box(0, -.05, .45, 2.0, .06, .5, R, .03); text("ANGEBOT", .32, "weiss", 0, -.1, .45, d=.02); text("5 €", .55, R, .4, -.08, -.2, d=.03); text("9 €", .32, "dgrau", -.52, -.08, -.2, d=.02); stab((-.85, -.12, -.35), (-.2, -.12, -.05), .035, R)
 @w("收据", 16, 14)

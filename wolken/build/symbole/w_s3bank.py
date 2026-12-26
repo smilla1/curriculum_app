@@ -3,7 +3,7 @@ from w_s1stadt import tempelbau, stern
 from w_e5kochen import haken
 def schein(x=0, y=0, z=0, s=1, f="#7fc98a", w_="€", rx=90, ry=0, rz=0, d=.05):
     """Geldschein, steht aufrecht (rx=90) oder liegt (rx=0)."""
-    with T(x, y, z, rx - 90, ry, rz, s): box(0, 0, 0, 1.6, d, .8, f, .02); box(0, -d / 2, 0, 1.4, .02, .62, "#eef7e8", .01); platte(kreis(.24, 40), .03, f, 0, -d / 2 - .012, 0, r=.004); text(w_, .3, "weiss", 0, -d / 2 - .03, 0, d=.02); [box(k * .55, -d / 2 - .01, k * .18, .16, .02, .1, f, .005) for k in (-1, 1)]
+    with T(x, y, z, rx - 90, ry, rz, s): box(0, 0, 0, 1.6, d, .8, f, .02); box(0, -d / 2, 0, 1.4, .06, .62, "#eef7e8", .01); platte(kreis(.24, 40), .07, f, 0, -d / 2 - .012, 0, r=.004); text(w_, .3, "weiss", 0, -d / 2 - .045, 0, d=.02); [box(k * .55, -d / 2 - .01, k * .18, .16, .06, .1, f, .005) for k in (-1, 1)]
 def coin(x=0, y=0, z=0, r=.4, w_="€", f="gold", rx=0, rz=0, ry=0):
     with T(x, y, z, rx, ry, rz): zyl(0, 0, 0, r, r * .22, f, "y"); zyl(0, -r * .04, 0, r * .82, r * .2, "#ffd86a" if f == "gold" else "hgrau", "y"); text(w_, r * 1.15, "#c98a10" if f == "gold" else "dgrau", 0, -r * .14, 0, d=.02)
 def stapel_(x, y, z, n, r=.3, f="gold"): [zyl(x + .015 * (-1) ** i, y, z + r * .28 * (i + .5), r, r * .27, f if i % 2 else "#ffd86a") for i in range(n)]
@@ -78,13 +78,23 @@ def leih(rueck):
     buch(0, -.35, 1.25, s=.42, f="blau"); pfeil((.55, -.5, 1.85), (-.55, -.5, 1.85), "gelb", .06, .2) if not rueck else pfeil((-.55, -.5, 1.85), (.55, -.5, 1.85), "gelb", .06, .2)
 @w("借", 14, 10, 1)
 def _(): leih(False)
-@w("还", 14, 10, 1)
-def _(): leih(True)
-@w("换", 14, 10, 1)
-def _(): 
-    with T(-1.05, 0, -.15, s=.6): kugel(0, 0, 0, .75, R); stiel_()
-    with T(1.05, 0, -.15, s=.6): kugel(0, 0, 0, .75, "orange"); 
-    tausch(.65, .85)
+def ellpfeil(a, b, von, bis, f="gelb", r=.07, k=.22, y=0, z=0):
+    """Pfeil auf einer Ellipse, Winkel in Grad."""
+    P = lambda t: (a * math.cos(math.radians(t)), y, z + b * math.sin(math.radians(t))); n = 40; s = 1 if bis > von else -1
+    rohr([P(von + (bis - von) * i / n) for i in range(n + 1)], r, f); kugel(*P(von), r, f); p, q = Vector(P(bis)), Vector(P(bis + s * 9)); d = (q - p).normalized(); o = rot([(0, 0), (k * .85, 0), (k, .03), (.02, k * 1.6), (0, k * 1.62)], f); o.matrix_world = STAPEL[-1] @ Matrix.Translation(p - d * .04) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
+def gegenueber(ware, links=True, pf=1, x=.86, fp="gelb"):
+    """Zwei Figuren sehen sich an, ware in der Mitte; links/rechts farbig, Pfeil pf=1 nach rechts, -1 nach links."""
+    l = lambda: mensch(-x, 0, 0, rz=62, hemd=R, li=(-.12, -.58, 1.12), **MANN); r = lambda: mensch(x, 0, 0, rz=-62, hemd=R, re=(.12, -.58, 1.12), **FRAU)
+    with blass(): (r if links else l)()
+    (l if links else r)(); ware(); pf and pfeil((-.62 * pf, -.3, 2.3), (.62 * pf, -.3, 2.3), fp, .08, .24)
+@w("还", 8, 8, 1)
+def _():
+    gegenueber(lambda: buch(0, -.42, 1.2, s=.52, f="blau"))
+@w("换", 10, 6, 1)
+def _():
+    with T(-1.0, 0, 0, s=.72): kugel(0, 0, 0, .75, R); stiel_()
+    with T(1.0, 0, 0, s=.72): kugel(0, 0, 0, .75, "orange")
+    ellpfeil(1.25, 1.05, 140, 48); ellpfeil(1.25, 1.05, -40, -132)
 def stiel_(): rohr([(0, 0, .7), (.02, 0, .85), (.1, 0, 1.05)], .05, "dbraun", weich=True)
 @w("赚", 14, 12, 1)
 def _(): mensch(-.5, 0, 0, hemd=R, mund="froh", augen="froh", li=(-.55, -.2, 1.5), re=(.5, -.35, 1.1), **MANN); sack_geld(.65, -.3, 0, .75); pfeil((1.45, -.2, .3), (1.45, -.2, 1.6), "gruen", .08, .24)
@@ -103,15 +113,33 @@ def _():
 def _(): box(0, 0, 0, 1.7, .22, 1.05, "dbraun", .08); box(.62, -.12, 0, .5, .1, .32, "braun", .05); zyl(.52, -.18, 0, .07, .05, "gold", "y"); [schein(x, 0, z, .5, ry=r) for x, z, r in ((-.45, .85, -15), (.25, 1.15, 10), (.9, 1.55, 28))]; pfeil((-.95, -.05, .75), (-.95, -.05, 1.75), R, .08, .24)
 @w("发票", 14, 12)
 def _(): box(0, 0, 0, 1.35, .05, 1.85, "weiss", .02); box(0, -.03, .72, 1.35, .04, .4, "blau", .01); text("RECHNUNG", .19, "weiss", 0, -.06, .72, d=.01); [(stab((-.5, -.04, .3 - .22 * i), (.1, -.04, .3 - .22 * i), .025, "grau"), stab((.32, -.04, .3 - .22 * i), (.52, -.04, .3 - .22 * i), .025, "grau")) for i in range(4)]; ring(.3, -.05, -.62, .22, .035, R, "y"); platte([((.13 if i % 2 == 0 else .055) * math.sin(math.pi * i / 5), (.13 if i % 2 == 0 else .055) * math.cos(math.pi * i / 5)) for i in range(10)], .03, R, .3, -.05, -.62, r=.003)
-@w("退钱", 14, 12, 1)
+@w("退钱", 8, 8, 1)
 def _():
-    mensch(-1.0, 0, 0, hemd=R, re=(.5, -.4, 1.1), **MANN)
-    with blass(): box(.85, -.25, .45, .9, .6, .9, "grau", .04); mensch(.95, .25, .1, li=(-.5, -.4, 1.15), **FRAU)
-    schein(.0, -.5, 1.4, .4); pfeil((.6, -.6, 1.95), (-.55, -.6, 1.95), "gelb", .06, .2)
-@w("扫码", 14, 12, 1)
+    gegenueber(lambda: schein(0, -.42, 1.2, .46), pf=-1)
+    with blass(): box(.33, .12, .42, .42, .6, .84, "grau", .04)
+def qr_echt(x, y, z, b, d=.02):
+    """QR-Code mit 21 Feldern und drei sauberen Ecken."""
+    n = 21; c = b / n; q = random.Random(11); m = [[0] * n for _ in range(n)]
+    for j in range(n):
+        for i in range(n):
+            if (i < 8 and j < 8) or (i > 12 and j < 8) or (i < 8 and j > 12): continue
+            m[j][i] = q.random() < .5
+    for j in range(n):
+        i = 0
+        while i < n:
+            k = i
+            while k < n and m[j][k]: k += 1
+            if k > i: box(x - b / 2 + c * (i + k) / 2, y, z + b / 2 - c * (j + .5), c * (k - i), d, c * 1.02, "#1b1920", .0005); i = k
+            else: i += 1
+    for a, e in ((-1, 1), (1, 1), (-1, -1)): [box(x + a * 7 * c, y - .022 * i, z + e * 7 * c, w_ * c, d, w_ * c, f, .0005) for i, (w_, f) in enumerate(((7, "#1b1920"), (5, "weiss"), (3, "#1b1920")))]
+@w("扫码", 14, 8, 1)
 def _():
-    box(-.55, 0, 0, 1.3, .06, 1.3, "weiss", .03); qr(-.55, -.05, 0, 1.05)
-    with T(.72, -.55, -.1, rz=-12): box(0, 0, 0, .75, .1, 1.4, "schwarz", .09); box(0, -.05, 0, .65, .04, 1.22, "#a9dcfa", .04); qr(0, -.08, .08, .4); [rohr(p, .02, R) for p in ([(-.26, -.09, .2), (-.26, -.09, .34), (-.12, -.09, .34)], [(.26, -.09, .2), (.26, -.09, .34), (.12, -.09, .34)], [(-.26, -.09, -.04), (-.26, -.09, -.18), (-.12, -.09, -.18)], [(.26, -.09, -.04), (.26, -.09, -.18), (.12, -.09, -.18)])]
+    box(-.5, .25, .1, 1.9, .08, 1.9, "weiss", .05); qr_echt(-.5, .2, .1, 1.6)
+    with T(.75, -.6, -.35, rz=0):
+        box(0, 0, 0, .95, .12, 1.75, "schwarz", .11); box(0, -.08, 0, .83, .04, 1.56, "#dff1fb", .05)
+        with T(0, -.115, .12, s=.4): qr_echt(0, 0, 0, 1.6)
+        box(0, -.14, .12, .76, .03, .045, "leucht:rot", .01)
+        [stab((-.52, .02, -.3 - .2 * i), (-.4, -.12, -.3 - .2 * i), .095, "haut") for i in range(3)]; stab((.56, .05, -.75), (.42, -.14, -.28), .12, "haut"); stab((.1, .22, -.75), (.32, .3, -1.35), .26, "haut"); zyl(.36, .32, -1.45, .33, .3, "blau", ry=-14)
 def qr(x, y, z, b):
     n = 11; c = b / n; q = random.Random(7)
     def ecke(i, j): return (i < 3 or i > 7) and (j > 7) or i < 3 and j < 3
