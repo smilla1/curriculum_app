@@ -23,8 +23,14 @@ def mat(f):
     m = bpy.data.materials.new(f); m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"].inputs
     b["Roughness"].default_value = .38
-    if f == "klar":
+    if f.startswith("bild:"):
+        t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f[5:]); m.node_tree.links.new(t.outputs["Color"], b["Base Color"])
+    elif f == "klar":
         b["Base Color"].default_value = lin("#d8f0ff"); b["Alpha"].default_value = .1; b["Roughness"].default_value = .05
+    elif f == "eis":
+        b["Base Color"].default_value = lin("#a8dcf8"); b["Alpha"].default_value = .45; b["Roughness"].default_value = .12; b["Emission Color"].default_value = lin("#8fd0ff"); b["Emission Strength"].default_value = .35
+    elif f == "strahl":
+        b["Base Color"].default_value = lin("#ffd84a"); b["Alpha"].default_value = .4; b["Emission Color"].default_value = lin("#ffcf30"); b["Emission Strength"].default_value = .7
     elif f == "glas":
         b["Base Color"].default_value = lin("#bfe6ff"); b["Alpha"].default_value = .32; b["Roughness"].default_value = .08
     elif f == "wasser":
@@ -57,7 +63,7 @@ def blass(farbe=True):
 
 def fertig(o, f, lok=Matrix(), glatt=True, kante=0, seg=3):
     o.matrix_world = STAPEL[-1] @ lok
-    if GRAU[0] and f not in ("glas", "klar"):
+    if GRAU[0] and f not in ("glas", "klar", "eis"):
         h = F.get(f.split(":")[-1], f if f[0] == "#" else "#c9ced9"); l = sum(int(h[i:i + 2], 16) * k for i, k in ((1, .3), (3, .59), (5, .11))) / 255
         g = int(105 + 78 * l); f = "#%02x%02x%02x" % (g, g, min(255, g + 7))
     o.data.materials.append(mat(f))
@@ -72,6 +78,12 @@ def fertig(o, f, lok=Matrix(), glatt=True, kante=0, seg=3):
 def netz(v, fl):
     m = bpy.data.meshes.new("m"); m.from_pydata(v, [], fl); m.update(); m.validate()
     o = bpy.data.objects.new("o", m); bpy.context.collection.objects.link(o); return o
+
+
+def loch(o, schnitt):
+    """Schneidet den Körper schnitt aus o heraus; schnitt wird nicht gerendert."""
+    m = o.modifiers.new("loch", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = schnitt; schnitt.hide_render = True
+    return o
 
 
 def dreh(rx=0, ry=0, rz=0): return Euler([math.radians(a) for a in (rx, ry, rz)]).to_matrix().to_4x4()
@@ -176,6 +188,16 @@ def platte(p, d, f, x=0, y=0, z=0, rx=90, ry=0, rz=0, r=.03):
 
 def kreis(r, n=40, x=0, z=0, von=0, bis=360):
     return [(x + r * math.cos(math.radians(von + (bis - von) * i / n)), z + r * math.sin(math.radians(von + (bis - von) * i / n))) for i in range(n + (bis - von < 360))]
+
+
+def bildflaeche(pfad, x, y, z, b, h, welle=0, n=24):
+    """Aufrechte Bildfläche (Flagge), leicht gewellt."""
+    v = [(x + b * (i / n - .5), y + welle * math.sin(i / n * 7), z + h * (j / 6 - .5)) for j in range(7) for i in range(n + 1)]; k = n + 1
+    fl = [(j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i) for j in range(6) for i in range(n)]
+    o = netz(v, fl); uv = o.data.uv_layers.new().data
+    for p in o.data.polygons:
+        for li in p.loop_indices: q = o.data.loops[li].vertex_index; uv[li].uv = (q % k / n, q // k / 6)
+    return fertig(o, "bild:" + pfad)
 
 
 def text(s, g, f, x=0, y=0, z=0, rx=90, ry=0, rz=0, d=.03):
