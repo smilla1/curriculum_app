@@ -29,6 +29,8 @@ def mat(f):
         b["Base Color"].default_value = lin("#d8f0ff"); b["Alpha"].default_value = .1; b["Roughness"].default_value = .05
     elif f == "eis":
         b["Base Color"].default_value = lin("#a8dcf8"); b["Alpha"].default_value = .45; b["Roughness"].default_value = .12; b["Emission Color"].default_value = lin("#8fd0ff"); b["Emission Strength"].default_value = .35
+    elif f == "strahl":
+        b["Base Color"].default_value = lin("#ffd84a"); b["Alpha"].default_value = .4; b["Emission Color"].default_value = lin("#ffcf30"); b["Emission Strength"].default_value = .7
     elif f == "glas":
         b["Base Color"].default_value = lin("#bfe6ff"); b["Alpha"].default_value = .32; b["Roughness"].default_value = .08
     elif f == "wasser":
@@ -76,6 +78,12 @@ def fertig(o, f, lok=Matrix(), glatt=True, kante=0, seg=3):
 def netz(v, fl):
     m = bpy.data.meshes.new("m"); m.from_pydata(v, [], fl); m.update(); m.validate()
     o = bpy.data.objects.new("o", m); bpy.context.collection.objects.link(o); return o
+
+
+def loch(o, schnitt):
+    """Schneidet den Körper schnitt aus o heraus; schnitt wird nicht gerendert."""
+    m = o.modifiers.new("loch", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = schnitt; schnitt.hide_render = True
+    return o
 
 
 def dreh(rx=0, ry=0, rz=0): return Euler([math.radians(a) for a in (rx, ry, rz)]).to_matrix().to_4x4()
