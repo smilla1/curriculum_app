@@ -25,6 +25,9 @@ Lernstand im Browser: `ww-vok`, getrennt von Lehrbuch (`lb-`) und Zeichen-App (`
 Hörmodus („Wolke anhören“, „Ganzen Bereich anhören“): `web/app.js` setzt die Clips aus `a/` im Browser zu einer MP3 zusammen
 (Deutsch, Pause, zweimal Mandarin). Das setzt die Sprites als MP3 mit fester Bitrate voraus (48 kbit/s, 24 kHz, mono).
 
+HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
+`HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
+
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)
 
 `src/bilder.txt` ordnet jedem Wort ein Fluent Emoji zu: `Wort=Bild` zeigt nur das Bild, `Wort~Bild` setzt das deutsche Wort darunter.
