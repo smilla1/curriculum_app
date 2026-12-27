@@ -1,0 +1,296 @@
+## essen | Food and Drink | 食品与饮料
+
+# fleisch | Meat and Fish | 肉类与鱼类
+== 肉类
+beef /biːf/ A1 牛肉 = 牛肉
+lamb /læm/ B1 羊肉 = 羊肉
+meat /miːt/ A1 肉 = 肉
+pork /pɔːrk/ B1 猪肉 = 猪肉
+steak /steɪk/ A2 牛排 = 牛排
+sausage /ˈsɔːsɪdʒ/ A2 香肠 = 香肠
+ham /hæm/ A2 火腿 = 火腿
+bacon /ˈbeɪkən/ B1 培根 = 培根
+ground meat /ɡraʊnd miːt/ A2 肉末 = 肉末
+ribs /rɪbz/ B2 排骨 = 排骨
+> I don't eat pork, but beef is fine. = 我不吃猪肉，牛肉可以。
+== 禽肉
+chicken /ˈtʃɪkən/ A1 鸡肉 = 鸡肉
+chicken leg /ˈtʃɪkən leɡ/ A2 鸡腿 = 鸡腿
+chicken wing /ˈtʃɪkən wɪŋ/ B1 鸡翅 = 鸡翅
+chicken breast /ˈtʃɪkən brest/ B1 鸡胸肉 = 鸡胸肉
+duck meat /dʌk miːt/ A2 鸭肉 = 鸭肉
+roast duck /roʊst dʌk/ A2 烤鸭 = 烤鸭
+goose /ɡuːs/ B1 鹅 = 鹅
+> When you come to Beijing, you must try roast duck. = 来北京一定要吃烤鸭。
+== 鱼类
+fish /fɪʃ/ A1 鱼 = 鱼
+salmon /ˈsæmən/ B1 三文鱼 = 三文鱼
+tuna /ˈtuːnə/ B1 金枪鱼 = 金枪鱼
+cod /kɑːd/ B1 鳕鱼 = 鳕鱼
+trout /traʊt/ B2 鳟鱼 = 鳟鱼
+fish fillet /fɪʃ fɪˈleɪ/ B1 鱼片 = 鱼片
+fish bone /fɪʃ boʊn/ A2 鱼刺 = 鱼刺
+> Watch out for the fish bones! = 小心鱼刺！
+== 海鲜
+seafood /ˈsiːfuːd/ A2 海鲜 = 海鲜
+shrimp /ʃrɪmp/ B1 虾 = 虾
+crab /kræb/ B2 螃蟹 = 螃蟹
+lobster /ˈlɑːbstər/ B1 龙虾 = 龙虾
+seashell /ˈsiːʃel/ B1 贝壳 = 贝壳
+oyster /ˈɔɪstər/ B1 牡蛎 = 牡蛎
+squid /skwɪd/ B2 鱿鱼 = 鱿鱼
+> I'm allergic to seafood. = 我对海鲜过敏。
+
+# gemuese | Vegetables and Fruit | 蔬菜与水果
+== 蔬菜
+vegetable /ˈvedʒtəbəl/ A1 蔬菜 = 蔬菜
+tomato /təˈmeɪtoʊ/ A1 西红柿 = 西红柿
+potato /pəˈteɪtoʊ/ A1 土豆 = 土豆
+carrot /ˈkærət/ A2 胡萝卜 = 胡萝卜
+cucumber /ˈkjuːkəmbər/ B1 黄瓜 = 黄瓜
+Chinese cabbage /tʃaɪˈniːz ˈkæbɪdʒ/ B1 白菜 = 白菜
+spinach /ˈspɪnɪtʃ/ B1 菠菜 = 菠菜
+lettuce /ˈletɪs/ B1 生菜 = 生菜
+eggplant /ˈeɡplænt/ A2 茄子 = 茄子
+green pepper /ɡriːn ˈpepər/ A2 青椒 = 青椒
+onion /ˈʌnjən/ A2 洋葱 = 洋葱
+corn /kɔːrn/ A1 玉米 = 玉米
+pumpkin /ˈpʌmpkɪn/ B2 南瓜 = 南瓜
+mushroom /ˈmʌʃruːm/ A2 蘑菇 = 蘑菇
+bean /biːn/ A1 豆子 = 豆子
+broccoli /ˈbrɑːkəli/ B1 西兰花 = 西兰花
+> Mom asked me to buy potatoes and onions. = 妈妈让我去买土豆和洋葱。
+> Eating lots of fruit and vegetables is good for you. = 多吃水果和蔬菜对身体好。
+== 水果
+fruit /fruːt/ A1 水果 = 水果
+apple /ˈæpəl/ A1 苹果 = 苹果
+banana /bəˈnænə/ A1 香蕉 = 香蕉
+watermelon /ˈwɔːtərmelən/ A1 西瓜 = 西瓜
+pear /per/ A2 梨 = 梨
+orange /ˈɔːrɪndʒ/ A1 橙子 #2 = 橙子
+peach /piːtʃ/ B2 桃子 = 桃子
+grape /ɡreɪp/ A1 葡萄 = 葡萄
+strawberry /ˈstrɔːberi/ B1 草莓 = 草莓
+cherry /ˈtʃeri/ B2 樱桃 = 樱桃
+lemon /ˈlemən/ A2 柠檬 = 柠檬
+pineapple /ˈpaɪnæpəl/ A2 菠萝 = 菠萝
+mango /ˈmæŋɡoʊ/ B2 芒果 = 芒果
+kiwi /ˈkiːwi/ A2 猕猴桃 = 猕猴桃
+lychee /ˈliːtʃiː/ B1 荔枝 = 荔枝
+nut /nʌt/ B2 坚果 = 坚果
+> These strawberries are big and sweet. = 这些草莓又大又甜。
+
+# vorraete | Basic Foods | 基本食品
+== 奶制品与蛋类
+egg /eɡ/ A1 鸡蛋 = 鸡蛋
+milk /mɪlk/ A1 牛奶 = 牛奶
+yogurt /ˈjoʊɡərt/ A1 酸奶 = 酸奶
+cheese /tʃiːz/ A1 奶酪 = 奶酪
+butter /ˈbʌtər/ A1 黄油 = 黄油
+cream /kriːm/ A1 奶油 = 奶油
+milk powder /mɪlk ˈpaʊdər/ B1 奶粉 = 奶粉
+egg yolk /eɡ joʊk/ B1 蛋黄 = 蛋黄
+egg white /eɡ waɪt/ A2 蛋白 = 蛋白
+> There are many kinds of cheese in Germany. = 德国的奶酪种类很多。
+> I usually have bread and eggs in the morning. = 我早上一般吃面包和鸡蛋。
+== 谷物与面粉
+cooked rice /kʊkt raɪs/ A2 米饭 = 米饭
+noodles /ˈnuːdəlz/ A1 面条 = 面条
+bread /bred/ A1 面包 = 面包
+rice /raɪs/ A1 大米 = 大米；米饭
+flour /ˈflaʊər/ A2 面粉 = 面粉
+wheat /wiːt/ B2 小麦 = 小麦
+oats /oʊts/ B1 燕麦 = 燕麦
+pasta /ˈpɑːstə/ A2 意大利面 = 意大利面
+rice noodles /raɪs ˈnuːdəlz/ B1 米粉 = 米粉
+tofu /ˈtoʊfuː/ A2 豆腐 = 豆腐
+> You need flour and water to make bread. = 做面包需要面粉和水。
+== 香草与香料
+ginger /ˈdʒɪndʒər/ B1 姜 = 姜
+garlic /ˈɡɑːrlɪk/ A2 大蒜 = 大蒜
+scallion /ˈskæljən/ B1 葱 = 葱
+cilantro /sɪˈlæntroʊ/ B2 香菜 = 香菜
+chili pepper /ˈtʃɪli ˈpepər/ A2 辣椒 = 辣椒
+pepper /ˈpepər/ A2 胡椒 = 胡椒
+Sichuan pepper /sɪtʃˈwɑːn ˈpepər/ B1 花椒 = 花椒
+cinnamon /ˈsɪnəmən/ B2 桂皮 = 桂皮
+> No cilantro, please. = 请不要放香菜。
+== 调料与酱料
+salt /sɔːlt/ A2 盐 = 盐
+white sugar /waɪt ˈʃʊɡər/ A2 白糖 = 白糖
+soy sauce /sɔɪ sɔːs/ B1 酱油 = 酱油
+vinegar /ˈvɪnɪɡər/ B2 醋 = 醋
+oil /ɔɪl/ A2 油 = 油
+ketchup /ˈketʃəp/ A2 番茄酱 = 番茄酱
+mustard /ˈmʌstərd/ B1 芥末 = 芥末
+honey /ˈhʌni/ A2 蜂蜜 = 蜂蜜
+jam /dʒæm/ A2 果酱 = 果酱
+salad dressing /ˈsæləd ˈdresɪŋ/ A2 沙拉酱 = 沙拉酱
+> Add a little more salt to the soup. = 汤里再放一点儿盐吧。
+
+# getraenke | Drinks | 饮料
+== 冷饮
+water /ˈwɔːtər/ A1 水 = 水
+juice /dʒuːs/ A1 果汁 = 果汁
+beverage /ˈbevərɪdʒ/ B1 饮料 = 饮料
+mineral water /ˈmɪnərəl ˈwɔːtər/ A2 矿泉水 = 矿泉水
+cola /ˈkoʊlə/ A2 可乐 = 可乐
+orange juice /ˈɔːrɪndʒ dʒuːs/ A2 橙汁 = 橙汁
+lemonade /ˌleməˈneɪd/ A2 柠檬水 = 柠檬水
+soda /ˈsoʊdə/ A2 汽水 = 汽水
+soy milk /sɔɪ mɪlk/ A2 豆浆 = 豆浆
+ice cube /aɪs kjuːb/ B2 冰块 = 冰块
+> No ice cubes in the cola, please. = 可乐里不要放冰块。
+> It's too hot. I'd like a glass of juice. = 天气太热了，我想喝一杯果汁。
+== 热饮
+tea /tiː/ A1 茶 = 茶
+coffee /ˈkɔːfi/ A1 咖啡 = 咖啡
+green tea /ɡriːn tiː/ A2 绿茶 = 绿茶
+black tea /blæk tiː/ A2 红茶 = 红茶
+milk tea /mɪlk tiː/ A2 奶茶 = 奶茶
+herbal tea /ˈɜːrbəl tiː/ B1 花茶 = 花草茶
+hot chocolate /hɑːt ˈtʃɔːklət/ A2 热巧克力 = 热巧克力
+boiled water /bɔɪld ˈwɔːtər/ A2 开水 = 开水
+> Chinese people like to drink green tea. = 中国人喜欢喝绿茶。
+> Would you like tea or coffee? = 你想喝茶还是喝咖啡？
+== 酒类
+beer /bɪr/ A2 啤酒 = 啤酒
+alcohol /ˈælkəhɑːl/ B1 酒 = 酒
+red wine /red waɪn/ A2 红酒 = 红酒
+Chinese liquor /tʃaɪˈniːz ˈlɪkər/ B2 白酒 = 白酒
+champagne /ʃæmˈpeɪn/ A2 香槟 = 香槟
+whiskey /ˈwɪski/ B2 威士忌 = 威士忌
+cocktail /ˈkɑːkteɪl/ B2 鸡尾酒 = 鸡尾酒
+get drunk /ɡet drʌŋk/ B1 喝醉 = 喝醉
+> People who drive must not drink alcohol. = 开车的人不能喝酒。
+
+# kochen | Cooking and Nutrition | 烹饪与营养
+== 烹饪方法
+cook /kʊk/ A1 做饭 = 做饭；烹饪
+stir-fry /stɜːr fraɪ/ B1 炒 = 炒
+boil /bɔɪl/ A2 煮 = 煮
+steam /stiːm/ B1 蒸 = 蒸
+bake /beɪk/ A2 烤 = 烤
+deep-fry /diːp fraɪ/ A2 炸 = 炸
+cut /kʌt/ A1 切 = 切
+peel /piːl/ B2 削皮 = 削皮
+stir /stɜːr/ B1 搅拌 = 搅拌
+heat up /hiːt ʌp/ A2 加热 = 加热
+recipe /ˈresəpi/ B2 菜谱 = 菜谱
+> Cut the vegetables first, then stir-fry them. = 先把菜切好，然后再炒。
+== 味道
+sweet /swiːt/ A1 甜 = 甜
+spicy /ˈspaɪsi/ A2 辣 = 辣
+sour /ˈsaʊər/ B1 酸 = 酸
+bitter /ˈbɪtər/ B1 苦 = 苦
+salty /ˈsɔːlti/ A2 咸 = 咸
+fresh /freʃ/ A2 新鲜 = 新鲜
+taste /teɪst/ B1 味道 = 味道
+mild /maɪld/ B1 清淡 = 清淡
+greasy /ˈɡriːsi/ B1 油腻 = 油腻
+fragrant /ˈfreɪɡrənt/ B2 香 = 香
+delicious /dɪˈlɪʃəs/ A1 好吃 = 好吃
+taste bad /teɪst bæd/ B1 难吃 = 难吃
+> This dish is a little salty, but the taste is not bad. = 这个菜有点儿咸，不过味道不错。
+> Can you eat spicy food? = 你能吃辣的吗？
+> The air in the forest is very fresh. = 森林里的空气很新鲜。
+== 营养
+nutrition /nuːˈtrɪʃən/ B1 营养 = 营养
+protein /ˈproʊtiːn/ B1 蛋白质 = 蛋白质
+fat /fæt/ A1 脂肪 #2 = 脂肪
+sugar content /ˈʃʊɡər ˈkɑːntent/ B1 糖分 = 糖分
+vitamin /ˈvaɪtəmɪn/ B2 维生素 = 维生素
+calories /ˈkæləriz/ B1 热量 = 热量
+vegetarian food /ˌvedʒəˈteriən fuːd/ B1 素食 = 素食
+allergic /əˈlɜːrdʒɪk/ B1 过敏 = 过敏
+organic /ɔːrˈɡænɪk/ B1 有机 = 有机
+> There are lots of vitamins in fruit. = 水果里有很多维生素。
+> I eat vegetarian food. I don't eat meat. = 我吃素食，不吃肉。
+
+# mahlzeiten | Meals | 膳食与菜肴
+== 早餐
+breakfast /ˈbrekfəst/ A1 早饭 = 早饭
+steamed bun /stiːmd bʌn/ B2 包子 = 包子
+fried dough stick /fraɪd doʊ stɪk/ B1 油条 = 油条
+rice porridge /raɪs ˈpɔːrɪdʒ/ B1 粥 = 粥
+fried egg /fraɪd eɡ/ A2 煎蛋 = 煎蛋
+cereal /ˈsɪriəl/ A2 麦片 = 麦片
+red bean bun /red biːn bʌn/ B2 豆沙包 = 豆沙包
+> I like to have steamed buns and soy milk for breakfast. = 我早饭喜欢吃包子、喝豆浆。
+== 零食
+cake /keɪk/ A1 蛋糕 = 蛋糕
+snack /snæk/ A2 零食 = 零食
+cookie /ˈkʊki/ A1 饼干 = 饼干
+chocolate /ˈtʃɔːklət/ A1 巧克力 = 巧克力
+potato chips /pəˈteɪtoʊ tʃɪps/ B2 薯片 = 薯片
+popcorn /ˈpɑːpkɔːrn/ B1 爆米花 = 爆米花
+ice cream /aɪs kriːm/ A1 冰淇淋 = 冰淇淋
+sweets /swiːts/ A1 糖果 = 糖果
+sunflower seeds /ˈsʌnflaʊər siːdz/ A2 瓜子 = 瓜子
+peanut /ˈpiːnət/ B1 花生 = 花生
+> I like eating popcorn when I watch a movie. = 看电影的时候我喜欢吃爆米花。
+== 快餐
+fast food /fæst fuːd/ A2 快餐 = 快餐
+hamburger /ˈhæmbərɡər/ A1 汉堡包 = 汉堡包
+French fries /frentʃ fraɪz/ A2 薯条 = 薯条
+pizza /ˈpiːtsə/ A1 比萨饼 = 比萨饼
+sandwich /ˈsændwɪtʃ/ A1 三明治 = 三明治
+hot dog /hɑːt dɔːɡ/ A2 热狗 = 热狗
+fried chicken /fraɪd ˈtʃɪkən/ A2 炸鸡 = 炸鸡
+takeout /ˈteɪkaʊt/ A2 外卖 = 外卖
+> I don't feel like cooking today. Let's order takeout. = 今天不想做饭，我们叫外卖吧。
+== 正餐
+lunch /lʌntʃ/ A1 午饭 = 午饭
+dinner /ˈdɪnər/ A1 晚饭 = 晚饭
+main course /meɪn kɔːrs/ A2 主菜 = 主菜
+soup /suːp/ A1 汤 = 汤
+salad /ˈsæləd/ A1 沙拉 = 沙拉
+hot pot /hɑːt pɑːt/ B1 火锅 = 火锅
+fried rice /fraɪd raɪs/ A2 炒饭 = 炒饭
+fried noodles /fraɪd ˈnuːdəlz/ A2 炒面 = 炒面
+dessert /dɪˈzɜːrt/ A2 甜点 = 甜点
+cold dish /koʊld dɪʃ/ A2 凉菜 = 凉菜
+> Nothing is better than hot pot in winter. = 冬天吃火锅最舒服。
+> After dinner, let's take a walk in the park. = 吃完晚饭，我们去公园散步吧。
+
+# restaurant | Restaurant and Café | 餐馆与咖啡馆
+== 在餐馆
+restaurant /ˈrestərɑːnt/ A1 饭馆 = 饭馆
+menu /ˈmenjuː/ A2 菜单 = 菜单
+waiter /ˈweɪtər/ A1 服务员 = 服务员
+order food /ˈɔːrdər fuːd/ A2 点菜 = 点菜
+hungry /ˈhʌŋɡri/ A1 饿 = 饿
+full /fʊl/ A1 饱 = 饱；满
+pay the bill /peɪ ðə bɪl/ A2 买单 = 买单
+bill /bɪl/ A2 账单 = 账单
+tip /tɪp/ A2 小费 = 小费
+pack leftovers /pæk ˈleftoʊvərz/ B1 打包 = 打包
+book a table /bʊk ə ˈteɪbəl/ A2 预订 = 预订
+recommend /ˌrekəˈmend/ B1 推荐 = 推荐
+taste /teɪst/ B1 尝 #2 = 尝、品尝
+treat someone /triːt ˈsʌmwʌn/ B1 请客 = 请客
+> Excuse me, I'd like to pay the bill! = 服务员，买单！
+> Can you recommend a dish? = 你能推荐一个菜吗？
+> Excuse me, could I have the menu, please? = 服务员，请给我菜单。
+== 餐具
+chopsticks /ˈtʃɑːpstɪks/ A2 筷子 = 筷子
+bowl /boʊl/ A1 碗 = 碗
+plate /pleɪt/ A2 盘子 = 盘子
+cup /kʌp/ A1 杯子 = 杯子
+spoon /spuːn/ A2 勺子 = 勺子
+fork /fɔːrk/ A2 叉子 = 叉子
+knife /naɪf/ A1 刀 = 刀
+teapot /ˈtiːpɑːt/ A2 茶壶 = 茶壶
+wine glass /waɪn ɡlæs/ A2 酒杯 = 酒杯
+straw /strɔː/ B1 吸管 = 吸管
+toothpick /ˈtuːθpɪk/ B1 牙签 = 牙签
+> Please give me a pair of chopsticks and a spoon. = 请给我一双筷子和一个勺子。
+== 咖啡馆与酒吧
+café /kæˈfeɪ/ A1 咖啡馆 = 咖啡馆
+bar /bɑːr/ A1 酒吧 = 酒吧
+teahouse /ˈtiːhaʊs/ B1 茶馆 = 茶馆
+bakery /ˈbeɪkəri/ B1 面包店 = 面包店
+bar counter /bɑːr ˈkaʊntər/ B1 吧台 = 吧台
+latte /ˈlɑːteɪ/ B1 拿铁 = 拿铁
+espresso /eˈspresoʊ/ B1 浓缩咖啡 = 浓缩咖啡
+> Let's meet at the café. = 我们在咖啡馆见面吧。

@@ -4,20 +4,21 @@
     # familie | Family | 家庭              Wolke, Kennungen wie in src/themen/
     == 直系亲属                            Untergruppe
     dad /dæd/ A1 爸爸 = 爸爸               Wort /Lautschrift/ Niveau Bild = Übersetzung; „Bild“ ist das Wort aus src/themen/, dessen Bild gezeigt wird
+    orange /ˈɔːrɪndʒ/ A1 橙子 #2 = 橙子    gleiches Wort in anderer Bedeutung: Nummer hinter dem Bild, bekommt eigenen Lernstand
     > My dad … = 我爸爸 …                  Beispielsatz
 
-Das Paar Wort|Lautschrift möglichst nicht ändern, daran hängt der Lernstand (we-vok).
+Wort, Lautschrift und Nummer möglichst nicht ändern, daran hängt der Lernstand (we-vok).
 """
 import glob, os, re, sys
 
 STUFEN = ["A1", "A2", "B1", "B2", "C1", "C2"]
-WORT = re.compile(r"(.+?) /(.+?)/ (\S+) (\S+)")
+WORT = re.compile(r"(.+?) /(.+?)/ (\S+) (\S+)(?: #(\d))?")
 
 
 def lade(src, bereiche, bild, ordner):
-    """→ Bereiche wie im Deutschen, w = (Englisch, Lautschrift, Chinesisch); dazu {Englisch: Niveau} und {Englisch: (Bild, eindeutig)}."""
+    """→ Bereiche wie im Deutschen, w = (Englisch, Lautschrift, Chinesisch, Nummer); dazu {w: Niveau} und {w: (Bild, eindeutig)}."""
     bekannt = {x["id"] for b in bereiche for x in [b, *b["themen"]]}
-    o, stufe, bilder = [], {}, {}
+    o, stufe, bilder, da = [], {}, {}, set()
     for f in sorted(glob.glob(os.path.join(src, "en", "*.txt"))):
         for nr, z in enumerate(open(f, encoding="utf-8"), 1):
             z = z.strip()
@@ -38,12 +39,13 @@ def lade(src, bereiche, bild, ordner):
             if en.startswith("> "): gruppen[-1]["b"].append((en[2:], zh)); continue
             m = WORT.fullmatch(en)
             if not m or m[3] not in STUFEN or m[4] not in bild: sys.exit(f"{wo}: Lautschrift, Niveau oder Bild stimmt nicht: {z}")
-            if m[1] in stufe: sys.exit(f"{wo}: {m[1]} steht schon in einer Wolke")
-            stufe[m[1]] = m[3]
+            w = (m[1], m[2], zh, m[5] or "")
+            if (m[1], w[3]) in da: sys.exit(f"{wo}: {m[1]} steht schon in einer Wolke, andere Bedeutung mit #2 kennzeichnen")
+            da.add((m[1], w[3])); stufe[w] = m[3]
             name, eindeutig = bild[m[4]]
             if os.path.exists(os.path.join(ordner, "b", "en-" + name + ".webp")): name = "en-" + name   # Fassung ohne deutsche Beschriftung
-            bilder[m[1]] = (name, eindeutig)
-            gruppen[-1]["w"].append((m[1], m[2], zh))
+            bilder[w] = (name, eindeutig)
+            gruppen[-1]["w"].append(w)
     return o, stufe, bilder
 
 

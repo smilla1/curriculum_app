@@ -33,12 +33,13 @@ HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, 
 
 Eigene Lernrichtung mit eigenem Link: gelernt wird Englisch (mit Lautschrift und CEFR-Niveau), Übersetzung und Oberfläche sind chinesisch.
 Inhalte in `src/en/*.txt`, Format im Kopf von `englisch.py`. Es sind eigene Wortlisten, keine 1:1-Übersetzung: Was im Englischen ein Wort ist (uncle), steht nur einmal da.
-In `en.html` erscheinen nur Wolken, die in `src/en/` stehen. Niveau nach CEFR-J Wordlist 1.5 (Quelle muss genannt bleiben, steht in der Legende), Lautschrift amerikanisch.
+In `en.html` erscheinen nur Wolken, die in `src/en/` stehen. Niveau nach CEFR-J Wordlist 1.5, C1/C2 nach Octanove (beide Quellen müssen genannt bleiben, stehen in der Legende); Wortgruppen und Wörter ohne Listeneintrag sind geschätzt, Lautschrift amerikanisch.
 
 `app.js`, `app.css` und Bilder sind gemeinsam. Oberflächentexte: `[[Deutsch¦中文]]` in `web/index.tpl.html`, `L("Deutsch", "中文")` in `app.js`, `offline.js` und im Build.
 Lernstand `we-vok`, getrennt von `ww-vok`; Schlüssel ist das Paar Wort|Lautschrift.
 Ton: `a/t-…-en.mp3` (Englisch) und `a/t-…-zh.mp3` (Chinesisch, normales Tempo). Nach neuen Inhalten mit `--neues-audio` bauen, erzeugt nur fehlende Tondateien. Wurde ein Text geändert, die betroffene MP3 vorher löschen.
-Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`).
+Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`, alle anderen rendert `symbole/englisch_text.py` neu).
+Hat ein englisches Wort mehrere Bedeutungen (orange: Farbe, Frucht), bekommt die zweite `#2` hinter dem Bild und damit einen eigenen Lernstand.
 
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)
 

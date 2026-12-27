@@ -26,11 +26,13 @@ P, E, CLIPS = Z.P, Z.E, Z.CLIPS
 
 
 EN = False   # welche Fassung thema_html & Co. gerade schreiben
-NIVEAU = {}  # englisches Wort → CEFR-Stufe
+NIVEAU = {}  # englischer Eintrag → CEFR-Stufe
 
 def L(de, zh): return zh if EN else de
 
 def lernclip(ti, text): return CLIPS.ref(ti + "-en", Z.EN + text) if EN else CLIPS.ref(ti, text)
+
+def kenn(w): return w if EN else w[0]   # Schlüssel für Bild und Niveau; englische Wörter kommen mit mehreren Bedeutungen vor
 
 def mutterclip(ti, text): return CLIPS.ref(ti + "-zh", Z.ZH + englisch.sprech(text)) if EN else CLIPS.ref(ti + "-de", Z.DE + Z.de_sprech(text))
 
@@ -181,7 +183,7 @@ def titelpinyin(x): return "" if EN else f' <span class="pyi">{E(P.pinyin(x["zh"
 
 def thema_html(t, vor, nach, bereich, bsp, bild):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
-    heben = 4 - max(groesse(w[0]) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
+    heben = 4 - max(groesse(kenn(w)) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
          f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}"><span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span>{titelpinyin(t)}</h1>'
          f'<p>{E(t["de"])} · {n}{L(" Wörter", "个单词")}</p></div>',
@@ -195,14 +197,15 @@ def thema_html(t, vor, nach, bereich, bsp, bild):
         refs = [lernclip(ti, w[0]) for w in g["w"]]
         o.append(f'<div class="gruppe" data-g="{i}"><div class="gkopf"><h3 class="g{i}">{E(g["t"])}</h3>'
                  f'<button class="alle" data-liste="{" ".join(refs)}">{Z.PLAY}<span>{L("alle hören", "播放全部")}</span></button></div><ul class="vok">')
-        for (hz, py, de), ref in zip(g["w"], refs):
+        for w, ref in zip(g["w"], refs):
+            hz, py, de = w[:3]; k = kenn(w)
             zl = "" if EN else Z.zerlegung(hz, py, "")
             vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="Zeichen von {E(hz)} erklären">{E(hz)}</button>'
                   if zl else f'<span class="vz zh">{E(hz)}</span>')
-            o.append(f'<li data-a="{ref}" data-d="{mutterclip(ti, de)}" data-s="{groesse(hz) + heben}" data-i="{bild[hz][0]}"' + (" data-iu" if bild[hz][1] else "")
+            o.append(f'<li data-a="{ref}" data-d="{mutterclip(ti, de)}" data-s="{groesse(k) + heben}" data-i="{bild[k][0]}"' + (" data-iu" if bild[k][1] else "") + (f' data-k="{w[3]}"' if EN and w[3] else "")
                      + (f' data-b="{lernclip(*bsp[ti, hz])}"' if (ti, hz) in bsp else "") + f'>{vz}'
                      f'<span class="vm">{aussprache_html(py)}</span>'
-                     f'<span class="vd">{E(de)}</span>{stufe_html(hz)}'
+                     f'<span class="vd">{E(de)}</span>{stufe_html(k)}'
                      f'<button class="spiel" aria-label="{L("Abspielen", "播放")}: {E(hz)}">{Z.PLAY}</button>{zl}</li>')
         o.append('</ul><ul class="bsp">')
         for hz, de in g["b"]:
