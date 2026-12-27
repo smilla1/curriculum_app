@@ -1,58 +1,56 @@
-## menschen | People
+## menschen | People | 人物
 
-# familie | Family
-== Immediate family
-爸爸 = dad
-妈妈 = mom
-父亲 = father
-母亲 = mother
-哥哥 = older brother
-姐姐 = older sister
-弟弟 = younger brother
-妹妹 = younger sister
-儿子 = son
-女儿 = daughter
-孩子 = child
-父母 = parents
-兄弟 = brothers
-姐妹 = sisters
-双胞胎 = twins
-> 她和她姐姐是双胞胎。 = She and her older sister are twins.
-> 我有一个哥哥和两个妹妹。 = I have an older brother and two younger sisters.
-> 她每天照顾生病的母亲。 = She takes care of her sick mother every day.
-> 孩子发烧了，我们得去医院。 = The child has a fever. We have to go to the hospital.
-> 你妈妈看起来很年轻。 = Your mom looks very young.
-> 我弟弟很聪明，就是有点儿懒。 = My younger brother is smart, just a little lazy.
-> 她长得像她妈妈。 = She looks like her mom.
-== Relatives and family tree
-爷爷 = grandfather (father's side)
-奶奶 = grandmother (father's side)
-叔叔 = uncle (father's younger brother)
-阿姨 = aunt; polite address for older women
-孙子 = grandson
-亲戚 = relatives
-外公 = grandfather (mother's side)
-外婆 = grandmother (mother's side)
-舅舅 = uncle (mother's brother)
-姑姑 = aunt (father's sister)
-表弟 = younger cousin (male; through mother or father's sister)
-孙女 = granddaughter
-侄子 = nephew (brother's son)
-家谱 = family tree
-> 我舅舅是我妈妈的弟弟。 = My uncle is my mom's younger brother.
-> 爷爷奶奶住在农村。 = Grandma and Grandpa live in the countryside.
-> 过年的时候，亲戚们都来我家。 = At Chinese New Year, all our relatives come to our home.
-> 爷爷每天看报纸，我在网上看新闻。 = Grandpa reads the newspaper every day. I read the news online.
-== Couples
-丈夫 = husband
-妻子 = wife
-男朋友 = boyfriend
-女朋友 = girlfriend
-结婚 = to get married
-离婚 = to get divorced
-爱情 = love
-约会 = date
-夫妻 = married couple
-恋爱 = to be in love, to be in a relationship
-单身 = single
-> 她的丈夫是医生。 = Her husband is a doctor.
+# familie | Family | 家庭
+== 直系亲属
+dad /dæd/ A1 爸爸 = 爸爸
+mom /mɑːm/ A1 妈妈 = 妈妈
+father /ˈfɑːðər/ A1 父亲 = 父亲
+mother /ˈmʌðər/ A1 母亲 = 母亲
+brother /ˈbrʌðər/ A1 兄弟 = 兄弟（哥哥或弟弟）
+sister /ˈsɪstər/ A1 姐妹 = 姐妹（姐姐或妹妹）
+older brother /ˈoʊldər ˈbrʌðər/ A1 哥哥 = 哥哥
+younger brother /ˈjʌŋɡər ˈbrʌðər/ A1 弟弟 = 弟弟
+older sister /ˈoʊldər ˈsɪstər/ A1 姐姐 = 姐姐
+younger sister /ˈjʌŋɡər ˈsɪstər/ A1 妹妹 = 妹妹
+son /sʌn/ A1 儿子 = 儿子
+daughter /ˈdɔːtər/ A1 女儿 = 女儿
+child /tʃaɪld/ A1 孩子 = 孩子
+parents /ˈperənts/ A1 父母 = 父母
+twins /twɪnz/ B1 双胞胎 = 双胞胎
+> She and her older sister are twins. = 她和她姐姐是双胞胎。
+> I have an older brother and two younger sisters. = 我有一个哥哥和两个妹妹。
+> She takes care of her sick mother every day. = 她每天照顾生病的母亲。
+> The child has a fever. We have to go to the hospital. = 孩子发烧了，我们得去医院。
+> Your mom looks very young. = 你妈妈看起来很年轻。
+> My younger brother is smart, just a little lazy. = 我弟弟很聪明，就是有点儿懒。
+> She looks like her mom. = 她长得像她妈妈。
+== 亲戚与家谱
+grandfather /ˈɡrænfɑːðər/ A1 爷爷 = 祖父、外祖父
+grandmother /ˈɡrænmʌðər/ A1 奶奶 = 祖母、外祖母
+grandpa /ˈɡrænpɑː/ A1 外公 = 爷爷、外公（口语）
+grandma /ˈɡrænmɑː/ A1 外婆 = 奶奶、外婆（口语）
+uncle /ˈʌŋkəl/ A1 叔叔 = 叔叔、伯伯、舅舅
+aunt /ænt/ A1 姑姑 = 姑姑、阿姨、舅妈
+cousin /ˈkʌzən/ A1 表弟 = 堂亲、表亲（堂或表兄弟姐妹）
+grandson /ˈɡrænsʌn/ A2 孙子 = 孙子、外孙
+granddaughter /ˈɡrændɔːtər/ A2 孙女 = 孙女、外孙女
+nephew /ˈnefjuː/ B1 侄子 = 侄子、外甥
+relative /ˈrelətɪv/ B1 亲戚 = 亲戚
+family tree /ˈfæməli triː/ A1 家谱 = 家谱
+> My uncle is my mom's younger brother. = 我舅舅是我妈妈的弟弟。
+> Grandma and Grandpa live in the countryside. = 爷爷奶奶住在农村。
+> At Chinese New Year, all our relatives come to our home. = 过年的时候，亲戚们都来我家。
+> Grandpa reads the newspaper every day. I read the news online. = 爷爷每天看报纸，我在网上看新闻。
+== 伴侣
+husband /ˈhʌzbənd/ A1 丈夫 = 丈夫
+wife /waɪf/ A1 妻子 = 妻子
+boyfriend /ˈbɔɪfrend/ A1 男朋友 = 男朋友
+girlfriend /ˈɡɜːrlfrend/ A1 女朋友 = 女朋友
+get married /ɡet ˈmerid/ A2 结婚 = 结婚
+get divorced /ɡet dɪˈvɔːrst/ B1 离婚 = 离婚
+love /lʌv/ A1 爱情 = 爱；爱情
+date /deɪt/ A1 约会 = 约会
+married couple /ˈmerid ˈkʌpəl/ A2 夫妻 = 夫妻
+in love /ɪn ˈlʌv/ A1 恋爱 = 恋爱中
+single /ˈsɪŋɡəl/ A2 单身 = 单身
+> Her husband is a doctor. = 她的丈夫是医生。

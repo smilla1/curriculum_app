@@ -10,7 +10,7 @@ Aufruf: python3 build_wolken.py --schriften ORDNER [--cache ORDNER] [--ohne-audi
   --ohne-audio Audio und a/ unverändert lassen, vorhandene Offsets aus index.html und en.html übernehmen
   --neues-audio nur Tondateien erzeugen, die noch fehlen (z. B. nach einer neu übersetzten Wolke)
 
-Deutsch steht in index.html, Englisch in en.html (Übersetzungen: src/en/, siehe englisch.py). app.js, app.css und Bilder sind gemeinsam.
+index.html: Mandarin für Deutsche. en.html: Englisch für Chinesen (Inhalte: src/en/, siehe englisch.py). app.js, app.css und Bilder sind gemeinsam.
 """
 import argparse, asyncio, glob, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -26,12 +26,17 @@ P, E, CLIPS = Z.P, Z.E, Z.CLIPS
 
 
 EN = False   # welche Fassung thema_html & Co. gerade schreiben
+NIVEAU = {}  # englisches Wort → CEFR-Stufe
 
-def L(de, en): return en if EN else de
+def L(de, zh): return zh if EN else de
+
+def lernclip(ti, text): return CLIPS.ref(ti + "-en", Z.EN + text) if EN else CLIPS.ref(ti, text)
+
+def mutterclip(ti, text): return CLIPS.ref(ti + "-zh", Z.ZH + englisch.sprech(text)) if EN else CLIPS.ref(ti + "-de", Z.DE + Z.de_sprech(text))
 
 
 def vorlage(text):
-    """[[Deutsch¦Englisch]] in index.tpl.html auflösen."""
+    """[[Deutsch¦Chinesisch]] in index.tpl.html auflösen."""
     return re.sub(r"\[\[(.*?)¦(.*?)\]\]", lambda m: m[2 if EN else 1], text, flags=re.S)
 
 
@@ -107,6 +112,7 @@ def alte_offsets():
 
 def groesse(wort):
     """Schriftgrad 1 (klein) bis 4 (groß): je grundlegender das Wort, desto größer."""
+    if EN: return max(1, 4 - englisch.STUFEN.index(NIVEAU[wort]))
     alt, neu = Z.HSK.get(wort, ("", ""))
     if alt: return {"1": 4, "2": 4, "3": 3, "4": 2}.get(alt, 1)
     return {"1": 3, "2": 3, "3": 2}.get(neu, 1)
@@ -162,42 +168,46 @@ def hoeren(x, text):
     return f'<div class="hf" data-hf="{x["id"]}"></div><a class="hoer" href="#hoeren" data-hoeren="{x["id"]}">{Z.PLAY}<b>{text}</b><span></span></a>'
 
 
-def hsk_badge(wort):
-    o = Z.hsk_badge(wort)
-    if EN:
-        for de, en in (("Stufe", "level"), ("nur in HSK", "only in HSK"), ("in keiner HSK-Liste", "not on any HSK list")): o = o.replace(de, en)
-    return o
+def stufe_html(wort): return englisch.niveau(NIVEAU[wort]) if EN else Z.hsk_badge(wort)
+
+
+def aussprache_html(py):
+    if EN: return f'<span class="py ipa">{E(py)}</span>'
+    return f'<span class="py">{Z.py_bunt(py)}</span><span class="aus">{E(P.aussprache(py))}</span>'
+
+
+def titelpinyin(x): return "" if EN else f' <span class="pyi">{E(P.pinyin(x["zh"]))}</span>'
 
 
 def thema_html(t, vor, nach, bereich, bsp, bild):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
     heben = 4 - max(groesse(w[0]) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
-         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}"><span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
-         f'<p>{E(t["de"])} · {n} {L("Wörter", "words")}</p></div>',
-         hoeren(t, L("Wolke anhören", "Listen to this cloud")),
-         f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>{L("Vokabeln trainieren", "Practice vocabulary")}</b><span>{n} {L("Wörter", "words")}</span></a>',
-         f'<div class="sicht" role="group" aria-label="{L("Ansicht", "View")}"><button data-sicht="wolke">{L("Wolke", "Cloud")}</button><button data-sicht="liste">{L("Liste", "List")}</button><button data-sicht="mosaik">{L("Mosaik", "Mosaic")}</button></div>',
-         f'<div class="chips" role="group" aria-label="{L("Gruppe hervorheben", "Highlight group")}">']
+         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}"><span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span>{titelpinyin(t)}</h1>'
+         f'<p>{E(t["de"])} · {n}{L(" Wörter", "个单词")}</p></div>',
+         hoeren(t, L("Wolke anhören", "听这个词云")),
+         f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>{L("Vokabeln trainieren", "练习单词")}</b><span>{n}{L(" Wörter", "个单词")}</span></a>',
+         f'<div class="sicht" role="group" aria-label="{L("Ansicht", "显示方式")}"><button data-sicht="wolke">{L("Wolke", "词云")}</button><button data-sicht="liste">{L("Liste", "列表")}</button><button data-sicht="mosaik">{L("Mosaik", "图片墙")}</button></div>',
+         f'<div class="chips" role="group" aria-label="{L("Gruppe hervorheben", "突出显示小组")}">']
     o += [f'<button class="chip g{i}" data-chip="{i}" aria-pressed="false">{E(g["t"])}</button>' for i, g in enumerate(t["gruppen"], 1)]
     o.append('</div><div class="wolke"></div><div class="mosaik"></div><div class="liste">')
     for i, g in enumerate(t["gruppen"], 1):
-        refs = [CLIPS.ref(ti, w[0]) for w in g["w"]]
+        refs = [lernclip(ti, w[0]) for w in g["w"]]
         o.append(f'<div class="gruppe" data-g="{i}"><div class="gkopf"><h3 class="g{i}">{E(g["t"])}</h3>'
-                 f'<button class="alle" data-liste="{" ".join(refs)}">{Z.PLAY}<span>{L("alle hören", "play all")}</span></button></div><ul class="vok">')
+                 f'<button class="alle" data-liste="{" ".join(refs)}">{Z.PLAY}<span>{L("alle hören", "播放全部")}</span></button></div><ul class="vok">')
         for (hz, py, de), ref in zip(g["w"], refs):
-            zl = Z.zerlegung(hz, py, "")
-            vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="{L(f"Zeichen von {E(hz)} erklären", f"Explain the characters of {E(hz)}")}">{E(hz)}</button>'
+            zl = "" if EN else Z.zerlegung(hz, py, "")
+            vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="Zeichen von {E(hz)} erklären">{E(hz)}</button>'
                   if zl else f'<span class="vz zh">{E(hz)}</span>')
-            o.append(f'<li data-a="{ref}" data-d="{CLIPS.ref(ti + L("-de", "-en"), L(Z.DE, Z.EN) + Z.de_sprech(de))}" data-s="{groesse(hz) + heben}" data-i="{bild[hz][0]}"' + (" data-iu" if bild[hz][1] else "")
-                     + (f' data-b="{CLIPS.ref(*bsp[ti, hz])}"' if (ti, hz) in bsp else "") + f'>{vz}'
-                     f'<span class="vm"><span class="py">{Z.py_bunt(py)}</span><span class="aus">{E(englisch.aussprache(py, P) if EN else P.aussprache(py))}</span></span>'
-                     f'<span class="vd">{E(de)}</span>{hsk_badge(hz)}'
-                     f'<button class="spiel" aria-label="{L("Abspielen", "Play")}: {E(hz)}">{Z.PLAY}</button>{zl}</li>')
+            o.append(f'<li data-a="{ref}" data-d="{mutterclip(ti, de)}" data-s="{groesse(hz) + heben}" data-i="{bild[hz][0]}"' + (" data-iu" if bild[hz][1] else "")
+                     + (f' data-b="{lernclip(*bsp[ti, hz])}"' if (ti, hz) in bsp else "") + f'>{vz}'
+                     f'<span class="vm">{aussprache_html(py)}</span>'
+                     f'<span class="vd">{E(de)}</span>{stufe_html(hz)}'
+                     f'<button class="spiel" aria-label="{L("Abspielen", "播放")}: {E(hz)}">{Z.PLAY}</button>{zl}</li>')
         o.append('</ul><ul class="bsp">')
         for hz, de in g["b"]:
-            o.append(f'<li class="dz" data-a="{CLIPS.ref(ti, hz)}"><div class="satz"><span class="zh">{E(hz)}</span>'
-                     f'<span class="py dpy">{Z.py_bunt(P.pinyin(hz))}</span><span class="de">{E(de)}</span></div></li>')
+            o.append(f'<li class="dz" data-a="{lernclip(ti, hz)}"><div class="satz"><span class="zh">{E(hz)}</span>'
+                     f'<span class="py dpy">{"" if EN else Z.py_bunt(P.pinyin(hz))}</span><span class="de">{E(de)}</span></div></li>')
         o.append("</ul></div>")
     o.append("</div>")
     nb = lambda x, text: f'<a class="nb" href="#{x["id"]}">{text}</a>' if x else "<span></span>"
@@ -211,20 +221,20 @@ def seite(bereiche, bild, umfang=""):
     """index.html oder (EN) en.html ohne die Tondaten."""
     themen = [t for b in bereiche for t in b["themen"]]
     zu = {t["id"]: b for b in bereiche for t in b["themen"]}
-    bsp = beispiele(themen)
+    bsp = englisch.beispiele(themen) if EN else beispiele(themen)
     inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp, bild)
                      for i, t in enumerate(themen))
     kachel = lambda x, unter="": (f'<a class="tk" href="#{x["id"]}"><span class="mini" aria-hidden="true"></span><span class="tkt"><b class="zh">{E(x["zh"])}</b>'
                                   f'<span>{E(x["de"])}</span>{unter}</span><span class="tkb"><i></i></span><small></small></a>')
-    wolken = lambda n: f"{n} " + L("Wolken", "cloud" if n == 1 else "clouds")
+    wolken = lambda n: f"{n}" + L(" " + "Wolken", "个词云")
     kacheln = "".join(kachel(b, f'<em>{wolken(len(b["themen"]))}</em>') for b in bereiche)
     bereich_html = "".join(
         f'<section class="view bk" id="v-{b["id"]}" data-titel="{E(b["de"])}" data-z="{E(b["zh"])}" data-de="{E(b["de"])}" hidden>'
-        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span> <span class="pyi">{E(P.pinyin(b["zh"]))}</span></h1><p>{E(b["de"])}</p></div>{hoeren(b, L("Ganzen Bereich anhören", "Listen to the whole topic"))}'
-        f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>{L("Ganzen Bereich üben", "Practice the whole topic")}</b><span></span></a>'
+        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span>{titelpinyin(b)}</h1><p>{E(b["de"])}</p></div>{hoeren(b, L("Ganzen Bereich anhören", "听整个主题"))}'
+        f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>{L("Ganzen Bereich üben", "练习整个主题")}</b><span></span></a>'
         f'<nav class="tks">{"".join(kachel(t) for t in b["themen"])}</nav></section>' for b in bereiche)
     woerter = {w[0] for t in themen for g in t["gruppen"] for w in g["w"]}
-    print(f"{L('Deutsch', 'Englisch')}: {len(bereiche)} Bereiche, {len(themen)} Wolken, {len(woerter)} Wörter, davon {len(bsp)} mit Beispielsatz")
+    print(f"{L('Mandarin für Deutsche', 'Englisch für Chinesen')}: {len(bereiche)} Bereiche, {len(themen)} Wolken, {len(woerter)} Wörter, davon {len(bsp)} mit Beispielsatz")
     h = vorlage(open(os.path.join(WEB, "index.tpl.html"), encoding="utf-8").read())
     for k, v in {"KACHELN": kacheln, "INHALT": bereich_html + inhalt, "UMFANG": umfang, "BEREICHE": str(len(bereiche)), "THEMEN": str(len(themen)), "WOERTER": str(len(woerter)),
                  "HELL": json.dumps(open(os.path.join(SRC, "bilder_hell.txt"), encoding="utf-8").read().split())}.items():
@@ -234,15 +244,20 @@ def seite(bereiche, bild, umfang=""):
 
 def seite_en(bereiche, bild):
     global EN
-    EN, Z.GLOSSE, Z.HERLEITUNG = True, englisch.glossen(SRC), {}
-    en = englisch.uebersetze(bereiche, SRC)
+    en, stufe, bilder_en = englisch.lade(SRC, bereiche, bild, ZIEL)
+    EN = True; NIVEAU.update(stufe)
     themen = [t for b in en for t in b["themen"]]
-    fehlt = {c for t in themen for g in t["gruppen"] for w in g["w"] if len(w[0]) > 1 for c in w[0] if Z.HZ.match(c)} - set(Z.GLOSSE)
-    if fehlt: sys.exit("src/en/zeichen.tsv, ohne Kurzbedeutung: " + "".join(sorted(fehlt)))
-    n = sum(len(g["w"]) for t in themen for g in t["gruppen"])
-    ganz = len(themen) == sum(len(b["themen"]) for b in bereiche)
-    return themen, seite(en, bild, f"{n} words in {len(en)} topics and {len(themen)} clouds." if ganz else
-                         f"Preview: {n} words, {len(themen)} of {sum(len(b['themen']) for b in bereiche)} clouds translated so far.")
+    fertig, alle = len(themen), sum(len(b["themen"]) for b in bereiche)
+    return themen, seite(en, bilder_en, f"{len(en)}个主题，{fertig}个词云，{len(stufe)}个单词。" if fertig == alle else f"试用版：目前有{fertig}个词云，{len(stufe)}个单词，更多内容即将推出。")
+
+
+def ipa_schrift(text):
+    """Lautschriftzeichen fehlen in Source Han Sans: eigene kleine Teilmenge aus Noto Sans."""
+    from fontTools import subset
+    opt = subset.Options(); opt.flavor = "woff2"; opt.layout_features = ["*"]
+    f = subset.load_font(os.path.join(Z.FONTS, "NotoSans.ttf"), opt)
+    s = subset.Subsetter(opt); s.populate(text=text); s.subset(f)
+    subset.save_font(f, os.path.join(ZIEL, "fonts", "ipa.woff2"), opt)
 
 
 def main():
@@ -265,7 +280,7 @@ def main():
         offs = sprites(da if a.neues_audio else {})
     falsch = [z for z, n in clips.items() if len(offs.get(z, [])) != n]
     if falsch: print("TON FEHLT ODER PASST NICHT, mit --neues-audio bauen:", " ".join(falsch))
-    ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")], "en.html": [t["id"] + x for t in themen_en for x in ("", "-en")]}
+    ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")], "en.html": [t["id"] + x for t in themen_en for x in ("-en", "-zh")]}
     for name, h in seiten.items():
         h = seiten[name] = h.replace("{{AUDIO}}", json.dumps({z: offs[z] for z in ton[name] if z in offs}, separators=(",", ":")))
         open(os.path.join(ZIEL, name), "w", encoding="utf-8").write(h)
@@ -273,7 +288,8 @@ def main():
     open(os.path.join(ZIEL, "app.css"), "w", encoding="utf-8").write(css)
     js = open(os.path.join(WEB, "app.js"), encoding="utf-8").read()
     open(os.path.join(ZIEL, "app.js"), "w", encoding="utf-8").write(js)
-    Z.fonts("".join(seiten.values()) + js)
+    Z.fonts("".join(seiten.values()) + js + open(os.path.join(ZEI, "web", "offline.js"), encoding="utf-8").read())
+    ipa_schrift(" abcdefghijklmnopqrstuvwxyzæɑɒɔəɜɡɪŋʃʊʌʒθðˈˌː")
     offline(ZIEL)
     print(f"fertig: {sum(clips.values())} Clips -> {ZIEL}")
 

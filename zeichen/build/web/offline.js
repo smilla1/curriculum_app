@@ -3,11 +3,11 @@
    lädt ein Update nur geänderte Tondateien neu. */
 {
 const { app, ton } = window.OFFLINE, namen = Object.keys(ton).filter(window.BRAUCHT || (() => true)); // BRAUCHT: nur Dateien dieser Sprachfassung
-const EN = document.documentElement.lang === "en", L = (de, en) => EN ? en : de;
+const L = (de, zh) => document.documentElement.lang === "zh-CN" ? zh : de; // en.html der Wortwolken ist chinesisch
 const block = document.getElementById("offline"), teil = k => block.querySelector(".off-" + k);
 const mb = n => Math.round(n / 1e6) + " MB", GESAMT = namen.reduce((s, z) => s + ton[z][1], 0);
 const adresse = z => (z.startsWith("b/") ? z + ".webp" : "a/" + z + ".mp3") + (ton[z] ? "?v=" + ton[z][0] : "");
-const WAS = namen.some(z => z.startsWith("b/")) ? L("Ton und Bilder", "audio and images") : L("Ton", "audio"), NUR_TON = !namen.some(z => z.startsWith("b/"));
+const WAS = namen.some(z => z.startsWith("b/")) ? L("Ton und Bilder", "发音和图片") : L("Ton", "发音"), NUR_TON = !namen.some(z => z.startsWith("b/"));
 window.bildAdresse = name => adresse("b/" + name); // der Service Worker legt geladene Bilder im selben Speicher ab
 const oeffne = () => self.caches ? caches.open("ton-" + app).catch(() => null) : Promise.resolve(null);
 const merk = {
@@ -41,10 +41,10 @@ function zeige(text, knopf, fertig = null) {
 async function stand() {
   const rest = await fehlende();
   block.classList.toggle("da", !rest.length);
-  if (!rest.length) zeige(L("Bereit. Alles liegt auf diesem Gerät, auch " + (NUR_TON ? "der Ton" : WAS), "Ready. Everything is on this device, including " + WAS) + " (" + mb(GESAMT) + ").");
+  if (!rest.length) zeige(L("Bereit. Alles liegt auf diesem Gerät, auch " + (NUR_TON ? "der Ton" : WAS), "准备好了。全部内容已保存在这台设备上，包括" + WAS) + " (" + mb(GESAMT) + ").");
   else zeige(L("Lesen geht schon ohne Netz. Für " + (app === "wolken" ? "Vorlesen, Trainer, Bilder und Hörmodus" : "Vorlesen und Trainer") + " einmal " + (NUR_TON ? "den Ton" : WAS) + " laden, am besten im WLAN.",
-      "Reading already works offline. For playback, trainer, pictures and listening mode, download the " + WAS + " once, ideally over Wi-Fi."),
-    L(WAS + " laden", "Download " + WAS) + " · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
+      "没有网络也可以阅读。想离线听发音、练习和看图片，请先下载一次" + WAS + "，建议使用 Wi-Fi。"),
+    L(WAS + " laden", "下载" + WAS) + " · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
   return rest;
 }
 async function lade() {
@@ -56,7 +56,7 @@ async function lade() {
   try {
     const c = await oeffne(), rest = await fehlende();
     let n = namen.length - rest.length;
-    const melde = () => zeige(L(`Lädt … ${n} von ${namen.length} Dateien. App bitte offen lassen.`, `Downloading … ${n} of ${namen.length} files. Please keep the app open.`), L("Anhalten", "Stop"), n / namen.length);
+    const melde = () => zeige(L(`Lädt … ${n} von ${namen.length} Dateien. App bitte offen lassen.`, `正在下载…… ${n}/${namen.length} 个文件，请不要关闭应用。`), L("Anhalten", "暂停"), n / namen.length);
     melde();
     const reihe = async () => {
       for (let z; !signal.aborted && (z = rest.shift());) {
@@ -72,8 +72,8 @@ async function lade() {
   laeuft = false;
   const rest = await stand().catch(() => namen);
   if (!rest.length || !merk.an) return;
-  if (fehler && fehler.name === "QuotaExceededError") { merk.an = false; zeige(L("Auf dem Gerät ist zu wenig Speicher frei.", "Not enough free space on this device."), L("Nochmal versuchen", "Try again")); return; }
-  zeige(L("Unterbrochen. Lädt weiter, sobald wieder Netz da ist.", "Interrupted. The download continues once you are back online."), L("Weiter laden", "Continue"), 1 - rest.length / namen.length);
+  if (fehler && fehler.name === "QuotaExceededError") { merk.an = false; zeige(L("Auf dem Gerät ist zu wenig Speicher frei.", "设备存储空间不足。"), L("Nochmal versuchen", "重试")); return; }
+  zeige(L("Unterbrochen. Lädt weiter, sobald wieder Netz da ist.", "下载中断，恢复网络后会继续。"), L("Weiter laden", "继续下载"), 1 - rest.length / namen.length);
   if (navigator.onLine && versuche++ < 4) setTimeout(weiter, 3000);
 }
 function weiter() { if (merk.an && !laeuft && !document.hidden && navigator.onLine) fehlende().then(r => r.length && lade()).catch(() => {}); }

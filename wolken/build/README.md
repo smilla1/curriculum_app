@@ -29,12 +29,16 @@ Ist in der Wolke eine Untergruppe gewählt, nutzen Hörmodus und Trainer nur sie
 HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
-## Englisch
+## en.html: Englisch für Chinesen
 
-`index.html` ist Deutsch, `en.html` Englisch. Beide nutzen dieselben `app.js`, `app.css`, Bilder und Mandarin-Clips, auch Lernstand und Einstellungen sind gemeinsam.
-Übersetzungen: `src/en/*.txt` (Format wie `themen/`, nur `Kennung | englischer Titel`; übersetzt wird je Wolke vollständig, sonst bricht der Build ab)
-und `src/en/zeichen.tsv`. Nur übersetzte Wolken erscheinen in `en.html`. Texte der Oberfläche: `[[Deutsch¦English]]` in `web/index.tpl.html`, `L("Deutsch", "English")` in `app.js` und im Build.
-Nach neuen Übersetzungen mit `--neues-audio` bauen: erzeugt nur fehlende Tondateien (`a/t-…-en.mp3`). Wurde ein Text geändert, die betroffene MP3 vorher löschen.
+Eigene Lernrichtung mit eigenem Link: gelernt wird Englisch (mit Lautschrift und CEFR-Niveau), Übersetzung und Oberfläche sind chinesisch.
+Inhalte in `src/en/*.txt`, Format im Kopf von `englisch.py`. Es sind eigene Wortlisten, keine 1:1-Übersetzung: Was im Englischen ein Wort ist (uncle), steht nur einmal da.
+In `en.html` erscheinen nur Wolken, die in `src/en/` stehen. Niveau nach CEFR-J Wordlist 1.5 (Quelle muss genannt bleiben, steht in der Legende), Lautschrift amerikanisch.
+
+`app.js`, `app.css` und Bilder sind gemeinsam. Oberflächentexte: `[[Deutsch¦中文]]` in `web/index.tpl.html`, `L("Deutsch", "中文")` in `app.js`, `offline.js` und im Build.
+Lernstand `we-vok`, getrennt von `ww-vok`; Schlüssel ist das Paar Wort|Lautschrift.
+Ton: `a/t-…-en.mp3` (Englisch) und `a/t-…-zh.mp3` (Chinesisch, normales Tempo). Nach neuen Inhalten mit `--neues-audio` bauen, erzeugt nur fehlende Tondateien. Wurde ein Text geändert, die betroffene MP3 vorher löschen.
+Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`).
 
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)
 
