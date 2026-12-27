@@ -2,6 +2,7 @@ from sport import *
 from w_s5sehenswertes import kamera, ticket_e
 from w_k3medien import filmkamera
 from w_b4bewerbung import BLASS
+from mehr import *
 def klappe(x=0, y=0, z=0, s=1, ry=0):
     with T(x, y, z, ry=ry, s=s): 
         box(0, 0, -.15, 2.0, .12, 1.3, "schwarz", .04); streif(0, .62, 0); [stab((-.85, -.07, z_), (.85, -.07, z_), .015, "weiss") for z_ in (.05, -.35)]; stab((0, -.07, .05), (0, -.07, -.35), .015, "weiss")
@@ -27,12 +28,11 @@ def ticket_k(x, y, z, f, ry, t):
     o = [(-1.05, -.45), (1.05, -.45)] + [(1.05 - .14 * math.cos(math.radians(a)), .14 * math.sin(math.radians(a))) for a in range(-90, 91, 30)] + [(1.05, .45), (-1.05, .45)] + [(-1.05 + .14 * math.cos(math.radians(a)), .14 * math.sin(math.radians(a))) for a in range(90, -91, -30)]
     with T(x, y, z, ry=ry): platte(o, .07, f, r=.01); text(t, .42, "weiss" if f == R else "schwarz", -.2, -.05, 0, d=.02); [stab((.5, -.045, -.36 + .15 * i), (.5, -.045, -.29 + .15 * i), .014, "weiss") for i in range(5)]; box(.75, -.045, 0, .26, .03, .4, "schwarz", .02); [box(.75 + k * .1, -.065, -.13 + .13 * i, .04, .02, .06, "weiss", .003) for k in (-1, 1) for i in range(3)]
 @w("喜剧", 14, 8, 1)
-def _(): plakat("gelb", lambda: kopf(0, -.35, .05, .62, mund="froh", augen="froh", wangen=True, **MANN))
+def _():
+    klappe(0, .5, .35, 1.35); kopf(.15, -.55, -.55, .78, mund="froh", augen="froh", traenen=2, **MANN)
 @w("动作片", 14, 8, 1)
-def _(): 
-    def f():
-        p = [((.78 if i % 2 == 0 else .48) * math.sin(math.pi * i / 10), (.85 if i % 2 == 0 else .55) * math.cos(math.pi * i / 10)) for i in range(20)]; platte(p, .05, "gelb", 0, -.03, .3, r=.004); platte([(a * .65, b * .65) for a, b in p], .05, "orange", 0, -.06, .3, r=.004); auto(0, -.45, -.95, .42, f=R)
-    plakat("dblau", f)
+def _():
+    plakat("#1d2740", lambda: (feuerball(0, -.12, .32, .62), auto(.02, -.75, -.95, .42, f="blau")))
 @w("恐怖片", 14, 8, 1)
 def _(): plakat("#3a2f5c", lambda: (geist(0, -.25, -.1, .8), zyl(.45, -.01, .72, .22, .04, "gelb", "y")))
 def geist(x, y, z, s=1): 
@@ -64,11 +64,15 @@ def _(): box(0, 0, .35, 1.1, .6, .75, "schwarz", .08); box(0, -.3, .4, .95, .08,
 def _(): 
     [(stab((.08 * math.cos(a), .08 * math.sin(a), 1.35), (.4 * math.cos(a), .4 * math.sin(a), .65), .07, R), stab((.4 * math.cos(a), .4 * math.sin(a), .65), (.72 * math.cos(a), .72 * math.sin(a), 0), .045, R), kugel(.72 * math.cos(a), .72 * math.sin(a), .02, .07, "schwarz")) for a in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)]; stab((0, 0, 1.3), (0, 0, 1.65), .06, R); box(0, 0, 1.4, .3, .3, .2, "schwarz", .04); stab((0, 0, 1.6), (.35, .3, 1.4), .03, "schwarz")
     with blass(): kamera(0, 0, 2.0, .38)
-@w("自拍", 14, 10)
-def _(): mensch(-.4, 0, 0, hemd=R, re=(.75, -.5, 1.65), mund="froh", **FRAU); handy(.42, -.6, 1.95, .28, rz=-40)
-@w("相册", 14, 24)
-def _(): 
-    box(0, .1, 0, 2.9, .1, 1.9, R, .06); [box(k * .7, .0, 0, 1.32, .12, 1.72, "#4a4754", .02) for k in (-1, 1)]; [(box(k * .7, -.08, z, .95, .03, .68, "weiss", .01), bild_berg(k * .7, -.1, z, .85, .56) if (k + (z > 0)) % 2 == 0 else (box(k * .7, -.1, z, .85, .03, .56, "#ffd98a", .005), kopf(k * .7, -.22, z - .02, .2, mund="froh", **(MANN if k > 0 else FRAU)))) for k in (-1, 1) for z in (-.41, .41)]
+@w("自拍", 6, 8)
+def _():
+    mensch(-.4, 0, 0, rz=48, hemd=R, re=(.12, -.72, 1.6), mund="froh", **FRAU)
+    with T(.38, -.52, 1.72, rz=-128, s=.33): box(0, 0, 0, 1.15, .16, 2.15, "schwarz", .13); box(0, -.06, 0, 1.0, .08, 1.95, "#a9dcfa", .08); [zyl(-.32, .09, .72 - .3 * i, .12, .08, "hblau" if i else "weiss", "y") for i in range(2)]
+@w("相册", 12, 30)
+def _():
+    box(0, .1, 0, 3.1, .12, 2.1, R, .06); [box(k * .76, .0, 0, 1.46, .1, 1.94, "#f0e6d0", .02) for k in (-1, 1)]; [ring(0, -.04, z, .1, .025, "metall", "z") for z in (-.7, -.35, 0, .35, .7)]
+    box(-.76, -.08, .1, 1.2, .04, 1.3, "weiss", .01); bild_berg(-.76, -.12, .18, 1.06, .98)
+    box(.76, -.08, .1, 1.2, .04, 1.3, "weiss", .01); box(.76, -.12, .18, 1.06, .03, .98, "#8fcdf2", .005); kopf(.52, -.24, .1, .24, mund="froh", **FRAU); kopf(1.0, -.24, .1, .24, mund="froh", **MANN)
 @w("合影", 14, 10)
 def _(): box(0, .5, .6, 3.0, .08, 2.3, "weiss", .03); box(0, .45, .65, 2.75, .04, 2.0, "hblau", .01); [mensch(-.9 + .6 * i, .1, -.35, hemd=f, s=.72 if i % 2 else .78, mund="froh", **t) for i, (f, t) in enumerate(((R, MANN), ("gelb", FRAU), ("blau", OPA), ("gruen", FRAU)))]
 @w("清楚", 14, 10, 1)

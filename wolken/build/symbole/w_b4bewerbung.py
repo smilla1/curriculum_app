@@ -14,10 +14,15 @@ def _(): werkbank(0, -.1, 1.0); mensch(-1.05, 0, 0, 60, sitzt=True, hemd=R, li=(
 def hocker(x, y): box(x, y, .4, .55, .5, .1, "grau", .04); stab((x, y, 0), (x, y, .4), .06, "dgrau"); zyl(x, y, .03, .25, .05, "dgrau")
 @w("经验", 14, 12, 1)
 def _(): brett_(-.35, .1, 0, 1, 4, True); [stern(.75, -.3, .6 - .55 * i, .25) for i in range(3)]
-@w("能力", 14, 10, 1)
-def _(): mensch(0, 0, 0, hemd=R, li=(-.62, -.05, 1.45), re=(.62, -.05, 1.45), mund="froh", **MANN); stab((-.95, -.05, 1.5), (.95, -.05, 1.5), .045, "stahl"); [(zyl(k * .85, -.05, 1.5, .34, .14, "dgrau", "x"), zyl(k * .98, -.05, 1.5, .24, .1, "dgrau", "x")) for k in (-1, 1)]
-@w("机会", 14, 10, 1)
-def _(): box(0, .3, .95, 1.5, .12, 1.95, "grau", .02); box(0, .25, .92, 1.05, .1, 1.75, "leucht:#fff0a8", .01); haut(lambda u, v: (-.55 - .3 * u, .2 - .9 * u, .06 + 1.72 * v), R, 6, 6, .08); kugel(-.82, -.68, .9, .07, "gold"); mensch(.35, -.75, 0, 180, hemd="blau", li=(-.55, -.1, 1.6), re=(.55, -.1, 1.6), s=.72, **MANN)
+@w("能力", 10, 8, 1)
+def _():
+    mensch(0, 0, 0, hemd=R, li=(-.62, -.35, 1.05), re=(.62, -.35, 1.05), mund="froh", augen="auf", **MANN)
+    [kugel(1.05 * math.cos(math.radians(a)), -.35, 1.35 + 1.2 * math.sin(math.radians(a)), .17, f) for a, f in ((172, "blau"), (132, "gelb"), (90, R), (48, "gruen"), (8, "blau"))]
+@w("机会", 14, 8, 1)
+def _():
+    from w_s1stadt import stern
+    stern(.55, -.1, 2.55, .62, "leucht:#ffc51f"); box(-.35, 0, -.12, 1.3, .9, .22, "grau", .04)
+    mensch(-.35, 0, .35, rz=20, hemd=R, re=(.62, -.15, 1.8), li=(-.5, .05, .9), bein=((-.12, .2), (.05, -.25)), mund="froh", neig=-4, **MANN)
 @w("简历", 14, 10)
 def _(): lebenslauf()
 @w("招聘", 14, 10, 1)

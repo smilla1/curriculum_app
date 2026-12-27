@@ -2,6 +2,7 @@ from sport import *
 from essen import weichform
 from w_m5gefuehle import note
 from w_b3berufe import mik, schlips
+from mehr import *
 def dnote(x, y, z, s=1, f=R):
     """Zwei verbundene Achtel."""
     with T(x, y, z, s=s): [kugel(a, 0, b, .26, f, (1.2, .6, .85), ry=-20) for a, b in ((-.55, -.75), (.5, -.55))]; stab((-.28, 0, -.7), (-.28, 0, .7), .065, f); stab((.77, 0, -.5), (.77, 0, .9), .065, f); platte([(-.34, .5), (.83, .7), (.83, .98), (-.34, .78)], .14, f, r=.02)
@@ -29,9 +30,16 @@ def trompete(x=0, y=0, z=0, s=1, ry=0, f="gold"):
 @w("音乐", 14, 10, 1)
 def _(): dnote(0, 0, 0, 1.2)
 @w("歌", 14, 10, 1)
-def _(): mik((-.75, 0, -.75), (.05, 0, .25), "dgrau", R); note(.75, -.1, .25, .6, "gelb"); note(.35, .1, -.85, .45, "gelb")
+def _():
+    box(0, 0, 0, 1.9, .06, 2.35, "#f3efe4", .03); box(0, -.04, .95, 1.0, .03, .1, "dgrau", .01)
+    for z in (.5, -.42):
+        [box(0, -.04, z + .11 * (i - 2), 1.6, .02, .016, "grau", .002) for i in range(5)]
+        for i, (x, h) in enumerate(((-.55, -.16), (-.1, .0), (.35, .1))): kugel(x, -.09, z + h, .1, R, (1.25, .5, .9), ry=-20); stab((x + .1, -.09, z + h), (x + .1, -.09, z + h + .42), .025, R); i == 2 and rohr([(x + .1, -.09, z + h + .42), (x + .26, -.09, z + h + .28), (x + .24, -.09, z + h + .1)], .025, R, weich=True)
+        [box(-.55 + .45 * i, -.04, z - .4, .32, .02, .07, "dgrau", .01) for i in range(4)]
+    mik((1.25, -.5, -1.25), (.8, -.55, -.55), "dgrau", "schwarz")
 @w("唱歌", 14, 10)
-def _(): kopf(-.25, 0, 0, 1, mund="froh", augen="zu"); mik((.55, -1.1, -1.05), (.12, -1.25, -.62), "dgrau", "schwarz"); note(1.05, -.2, .35, .5, R); note(1.4, -.2, -.35, .38, R)
+def _():
+    kopf(-.35, 0, 0, 1, mund="froh", augen="zu", **FRAU); mik((.45, -1.1, -1.05), (.02, -1.25, -.62), "dgrau", "schwarz"); note(1.0, -.2, .75, .85, R); note(1.65, -.2, .05, .85, R); note(1.05, -.2, -.75, .85, R)
 @w("跳舞", 14, 10)
 def _(): mensch(-.5, 0, 0, 25, hemd="blau", hose="dblau", li=(-.35, -.3, 1.7), re=(.45, -.25, 1.3), bein=((0, 0), (.12, -.15)), **MANN); mensch(.45, -.1, 0, -25, hemd=R, rock=R, li=(-.4, -.2, 1.35), re=(.55, -.1, 1.55), bein=((0, 0), (.25, .1)), mund="froh", **FRAU); note(1.25, 0, 1.9, .38, "gelb")
 @w("声音", 14, 10, 1)
@@ -41,8 +49,10 @@ def strahler(x, f): zyl(x, .55, 2.6, .14, .3, "schwarz", rx=25); rot([(.12, 0), 
 def publikum(z=-.35): [(kugel(x, -1.05 - .12 * (i % 2), z, .2, "dgrau")) for i, x in enumerate((-1.2, -.75, -.3, .15, .6, 1.05))]
 @w("音乐会", 14, 12)
 def _(): buehne(); stab((-1.5, .6, 0), (-1.5, .6, 2.6), .05, "stahl"); stab((1.5, .6, 0), (1.5, .6, 2.6), .05, "stahl"); stab((-1.5, .6, 2.6), (1.5, .6, 2.6), .06, "stahl"); [(zyl(x, .5, 2.42, .14, .25, "schwarz"), zyl(x, .48, 2.29, .11, .03, "leucht:" + f)) for x, f in ((-.9, "gelb"), (-.3, "rosa"), (.3, "hblau"), (.9, "gelb"))]; mensch(0, .1, 0, hemd=R, re=(.2, -.4, 1.3), li=(-.55, -.1, 1.7), mund="froh", **FRAU); mik((.18, -.42, 1.2), (.08, -.46, 1.42), "dgrau", "schwarz"); [box(k * 1.05, .2, .45, .5, .4, .9, "schwarz", .04) for k in (-1, 1)]; [zyl(k * 1.05, -.02, z, r, .05, "grau", "y") for k in (-1, 1) for z, r in ((.3, .18), (.68, .1))]; publikum()
-@w("流行音乐", 14, 10, 1)
-def _(): rohr([(.95 * math.cos(math.radians(a)), 0, .95 * math.sin(math.radians(a))) for a in range(0, 181, 12)], .1, "schwarz", weich=True); [zyl(k * .93, 0, -.2, .36, .28, "schwarz", "x") for k in (-1, 1)]; dnote(-.05, -.1, -.1, .55, R)
+@w("流行音乐", 14, 8, 1)
+def _():
+    from w_s1stadt import stern
+    stern(0, .5, 1.25, 1.35, "gelb"); zyl(0, 0, -.12, 1.25, .22, "dgrau"); mensch(0, 0, 0, hemd="#e0359a", hose="schwarz", mund="froh", brille="schwarz", re=(.12, -.5, 1.38), li=(-.72, -.1, 1.85), **FRAU); mik((.16, -.52, 1.18), (.06, -.55, 1.5), "dgrau", "schwarz")
 @w("古典音乐", 14, 10, 1)
 def _(): geige(-.35, 0, -.15, .95, -14); bogen_v((.75, -.3, -1.0), (.35, -.3, 1.2)); note(1.1, -.1, .35, .5, "gelb")
 @w("摇滚乐", 14, 10, 1)
@@ -55,8 +65,10 @@ def _(): box(-.1, 0, 0, 1.6, .06, 2.0, "weiss", .02); [(stab((-.7, -.05, .7 - .3
 @w("乐队", 14, 12)
 def _():
     trommel(0, .75, .45, .7); mensch(0, 1.15, .15, hemd="blau", li=(-.4, -.4, 1.05), re=(.4, -.4, 1.05), **{**MANN, "stil": "igel"}); mensch(-1.05, 0, 0, hemd=R, li=(-.25, -.42, .95), re=(.4, -.38, 1.2), **MANN); gitarre(-1.0, -.42, .85, .42, 62, "gelb", True); mensch(.0, -.35, 0, hemd="lila", rock="lila", re=(.2, -.42, 1.3), mund="froh", **FRAU); mik((.18, -.78, 1.2), (.06, -.82, 1.42), "dgrau", "schwarz"); mensch(1.05, 0, 0, hemd="gruen", li=(-.3, -.42, .95), re=(.4, -.38, 1.2), **OPA); gitarre(1.1, -.42, .85, .42, 62, "orange")
-@w("卡拉OK", 14, 10)
-def _(): box(.45, .5, 1.45, 1.9, .12, 1.25, "schwarz", .05); box(.45, .43, 1.45, 1.75, .04, 1.1, "#ffc9da", .02); herz(.75, .36, 1.75, .18); text("LA LA", .3, R, .55, .38, 1.15, d=.01); mensch(-.7, -.1, 0, hemd=R, re=(.2, -.42, 1.3), li=(-.55, -.15, 1.6), mund="froh", augen="zu", **MANN); mik((-.5, -.55, 1.2), (-.63, -.58, 1.42), "dgrau", "schwarz")
+@w("卡拉OK", 14, 8)
+def _():
+    box(0, .6, 1.95, 2.7, .12, 1.55, "schwarz", .05); box(0, .53, 1.95, 2.52, .04, 1.38, "#3b2a78", .02); text("LA LA LA", .46, "weiss", 0, .48, 2.28, d=.02); [stab((k * .9, .65, 1.2), (k * .9, .65, 0), .06, "dgrau") for k in (-1, 1)]
+    for x, r_, h, t in ((-.72, 22, R, FRAU), (.72, -22, "blau", MANN)): mensch(x, -.35, 0, rz=r_, s=.88, hemd=h, mund="froh", augen="zu", re=(.12, -.5, 1.36), **t); a = math.radians(r_); X = lambda p, q: (x + .88 * (p * math.cos(a) - q * math.sin(a)), -.35 + .88 * (p * math.sin(a) + q * math.cos(a))); mik((*X(.16, -.52), 1.03), (*X(.06, -.57), 1.32), "dgrau", "schwarz")
 def musiker(x, y, z, art, f="schwarz"):
     with T(x, y, z, s=.72):
         mensch(0, 0, 0, sitzt=False, hemd=f, hose="schwarz", li=(-.32, -.42, 1.1), re=(.35, -.42, 1.05), **(FRAU if art in "gc" else MANN))
@@ -121,9 +133,9 @@ def daumen(*a): from w_m5gefuehle import daumen as d; d(*a)
 def _(): platte([((1.1 if i % 2 == 0 else .5) * math.sin(math.pi * i / 5), (1.1 if i % 2 == 0 else .5) * math.cos(math.pi * i / 5)) for i in range(10)], .25, "gold", 0, .2, .1, r=.04); kopf(0, -.15, .05, .42, mund="froh", **FRAU); sonnenb(0, -.15, .05, .42)
 def sonnenb(x, y, z, s):
     with T(x, y, z, s=s): [platte(weichform([(-.3, .15), (.3, .15), (.22, -.22), (-.22, -.22)]), .1, "schwarz", k * .36, -1.02, .14, rz=k * 18, r=.03) for k in (-1, 1)]; stab((-.12, -1.1, .2), (.12, -1.1, .2), .05, "schwarz")
-@w("剧院", 16, 12)
+@w("剧院", 14, 8)
 def _():
-    tempelbau(lambda x, y, z: None, dach="weiss"); maske_(-.22, -.35, 1.95, .27, True); maske_(.28, -.4, 1.92, .27, False, "hblau"); [box(k * .8, -.42, .95, .32, .05, .85, R, .01) for k in (-1, 1)]
+    theater(lambda: (maske_(-.42, -.25, 1.5, .52, True), maske_(.45, -.35, .95, .52, False, "hblau")))
 def maske_(x, y, z, s=1, froh=True, f="gelb"):
     with T(x, y, z, s=s):
         haut(lambda u, v: ((u - .5) * 1.7 * (1 - .32 * v ** 2.2), .35 * (2 * u - 1) ** 2 - .1, .85 - 1.9 * v), f, 20, 16, .12)

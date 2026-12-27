@@ -3,6 +3,7 @@ from w_b3berufe import muetze
 from w_g4krank import unterarm, pflaster
 from w_g5arzt import pille
 from verkehr import SCH
+from mehr import *
 GRAU = dict(haut_="hgrau", hemd="grau", hose="dgrau", haar="dgrau", schuh="dgrau")
 def koffer_e(x=0, y=0, z=0, s=1, f=R): 
     with T(x, y, z, s=s): box(0, 0, 0, 2.0, .7, 1.4, f, .14); rohr([(-.35, 0, .68), (-.32, 0, .95), (.32, 0, .95), (.35, 0, .68)], .08, "dgrau"); zyl(0, -.34, 0, .48, .06, "weiss", "y"); plus(0, -.38, 0, .62, f); [box(k * .7, -.35, .45, .22, .06, .16, "metall", .02) for k in (-1, 1)]
@@ -26,8 +27,13 @@ def _(): zyl(-.35, 0, .1, .75, .7, "weiss", "y"); [ring(-.35, -.35, .1, r, .02, 
 @w("急救箱", 14, 14)
 def _(): box(0, 0, -.35, 2.2, .9, .9, R, .12); box(0, .5, .55, 2.2, .16, .95, R, .1, rx=-12); plus(0, -.45, -.35, .55, "weiss"); zyl(-.6, -.05, .2, .24, .5, "weiss"); pflaster(.05, -.1, .3, .3, 20); medf(.65, -.05, .15)
 def medf(x, y, z): zyl(x, y, z + .1, .2, .45, "orange"); zyl(x, y, z + .4, .21, .16, "weiss")
-@w("人工呼吸", 14, 14)
-def _(): beatmen()
+@w("人工呼吸", 8, 10)
+def _():
+    box(.3, 0, -1.02, 3.6, 1.4, .08, "hgrau", .03)
+    with T(-.2, 0, -.5, rx=-90, rz=90): kopf(0, 0, 0, .46, augen="zu", mund="", haut_="#b9c6e6", haar="dbraun")
+    stab((.45, 0, -.62), (1.25, 0, -.66), .34, "blau", .3); stab((1.2, -.16, -.75), (2.1, -.16, -.8), .16, "dgrau"); stab((1.2, .16, -.75), (2.1, .16, -.8), .16, "dgrau"); stab((.5, -.34, -.72), (1.2, -.42, -.85), .1, "blau")
+    with T(-.2, 0, .43, rx=90, rz=90): kopf(0, 0, 0, .46, augen="zu", mund="kuss", haar="dbraun")
+    stab((-.78, 0, .42), (-1.45, 0, -.1), .32, R, .3); stab((-1.4, -.15, -.25), (-.95, -.2, -.82), .17, "dblau"); stab((-.95, -.2, -.85), (-1.75, -.2, -.85), .14, "dblau"); stab((-.85, -.28, .3), (-.75, -.5, -.3), .1, R); stab((-.75, -.5, -.3), (-.42, -.42, -.55), .09, R); kugel(-.38, -.42, -.52, .13, "haut")
 def beatmen(): 
     box(0, 0, -.98, 3.0, 1.2, .08, "hgrau", .03); kopf(-.75, 0, -.5, .45, rx=0, ry=-80, rz=0, augen="zu", mund="o", haut_="#b8c8e8"); kugel(.15, 0, -.62, .42, "blau", (1.35, 1, .7)); kopf(-.55, -.0, .48, .45, ry=95, augen="zu", mund="kuss", haar="dbraun") ; rohr([(-.15, 0, .5), (.5, .1, .55), (.75, .15, -.1), (.8, .15, -.75)], .27, R, weich=True)
 @w("昏倒", 14, 14)
@@ -37,14 +43,17 @@ def _(): giftflasche(.75, -.1, -.2); kopf(-.65, 0, 0, .8, haut_="#a8cf5a", augen
 def giftflasche(x, y, z): zyl(x, y, z - .15, .42, .95, "#4fae4a"); zyl(x, y, z + .5, .16, .35, "#4fae4a"); zyl(x, y, z + .75, .19, .18, "holz"); box(x, y - .2, z - .15, .66, .46, .62, "weiss", .04); schaedel(x, y - .48, z - .12, .22)
 @w("消毒", 14, 10)
 def _(): box(-.45, 0, -.35, .85, .5, 1.2, "#cfe8f7", .14); box(-.45, -.22, -.4, .62, .08, .7, "weiss", .03); plus(-.45, -.3, -.4, .42, R); zyl(-.45, 0, .36, .16, .25, "blau"); box(-.55, 0, .6, .62, .26, .26, "blau", .06); stab((-.75, 0, .45), (-.8, 0, .15), .05, "blau"); [kugel(-1.05 - .22 * i, -.05, .6 + q * i, .045 + .012 * i, "hblau") for i in range(1, 4) for q in (-.13, 0, .13)]; hand(.75, 0, -.35, s=.95, ry=8); funkel(.95, -.4, .55, .2)
-@w("触电", 14, 8)
-def _(): mensch(0, 0, 0, hemd="gelb", mund="zaehne", augen="weit", li=(-.7, -.1, 1.55), re=(.7, -.1, 1.55), **{**MANN, "stil": "igel"}); [blitz(k * 1.05, -.1, 1.15, .6, R) for k in (-1, 1)]
+@w("触电", 12, 8)
+def _():
+    box(1.0, .12, 1.4, .8, .14, .8, "#e6e8ef", .06); zyl(1.0, .04, 1.4, .29, .04, "grau", "y"); [zyl(1.0 + k * .13, .0, 1.4, .05, .04, "schwarz", "y") for k in (-1, 1)]; mensch(-.2, 0, 0, hemd="grau", hose="dgrau", mund="zaehne", augen="weit", li=(-.7, -.1, 1.6), re=(.92, -.14, 1.35), **{**MANN, "stil": "igel"}); blitz(.85, -.4, 2.1, .55, R)
 @w("心脏病", 14, 8, 1)
 def _(): herz_o(-.15, 0, 0, 1.15); blitz(1.05, -.2, .35, .75, "leucht:gelb")
-@w("警察", 14, 10)
-def _(): polizist()
-@w("报警", 14, 10)
-def _(): mensch(-.75, 0, 0, hemd="gelb", mund="o", re=(.42, -.12, 1.6), **FRAU); handy(-.35, -.1, 1.65, .17); polizist(.95, .1, 0, .95); text("110", .4, R, .1, -.1, 2.25, d=.05)
+@w("警察", 12, 8)
+def _():
+    polizei(li=(-.42, -.02, .65), re=(.5, -.35, 1.6), mund="lach")
+@w("报警", 12, 10)
+def _():
+    handy(-.55, 0, .1, 1.05, bild="#1d2740", fn=lambda: (text("110", .48, "weiss", 0, -.13, .35, d=.02), zyl(0, -.12, -.5, .22, .08, "gruen", "y"))); polizei(.75, .1, -1.05, 1.0, rz=-25, mund="lach")
 @w("小偷", 14, 10)
 def _(): dieb()
 @w("偷", 14, 10)

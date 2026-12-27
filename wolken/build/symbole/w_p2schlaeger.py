@@ -1,5 +1,6 @@
 from sport import *
 from w_b3berufe import muetze as muetze_
+from mehr import *
 def bschl(x=0, y=0, z=0, s=1, **k): schlaeger(x, y, z, s, a=.4, b=.5, griff=.55, hals=.65, **k)
 @w("羽毛球", 14, 10)
 def _(): bschl(-.35, .1, .55, 1, ry=-22, f="blau"); federball(.65, -.4, -.55, .62, ry=22)
@@ -28,10 +29,12 @@ def hand_sp(vor):
     tennisball(1.1, -.4, 1.1, .17)
     if vor: figur(-.3, 0, 0, K=(.02, 1.66), S=(0, 1.12), H=(-.02, .64), A=(((.3, 1.0), (.55, 1.05)), ((-.3, 1.0), (-.5, 1.15))), B=(((.2, .38), (.35, .08)), ((-.2, .36), (-.4, .08))), hose="weiss", blick=60); schlaeger(.68, -.28, 1.38, .5, ry=38, f="gelb")
     else: figur(-.3, 0, 0, K=(.02, 1.66), S=(0, 1.12), H=(-.02, .64), A=(((.15, .92), (-.32, 1.0)), ((.32, .95), (.0, .95))), B=(((.2, .38), (.35, .08)), ((-.2, .36), (-.4, .08))), hose="weiss", blick=60); schlaeger(-1.0, -.3, 1.32, .5, ry=-50, f="gelb")
-@w("正手", 14, 10, 1)
-def _(): hand_sp(True); pfeil((.95, -.35, 1.75), (1.55, -.35, 1.75), R, .06, .19)
-@w("反手", 14, 10, 1)
-def _(): hand_sp(False); pfeil((.45, -.35, 2.0), (1.1, -.35, 1.75), R, .06, .19)
+@w("正手", 12, 8, 1)
+def _():
+    mensch(.35, 0, 0, hemd="blau", hose="weiss", li=(-.72, -.25, 1.15), re=(.6, -.1, 1.2), mund="froh", **MANN); schlaeger(-.87, -.3, 1.86, .62, ry=-35, f=R); tennisball(-1.62, -.4, 1.95, .17)
+@w("反手", 12, 8, 1)
+def _():
+    mensch(-.35, 0, 0, hemd="blau", hose="weiss", li=(.42, -.5, 1.05), re=(.55, -.42, 1.12), mund="froh", **MANN); schlaeger(.66, -.48, 1.79, .62, ry=35, f=R); tennisball(1.42, -.5, 1.9, .17)
 @w("比分", 14, 10, 1)
 def _(): box(0, 0, 0, 2.5, .2, 1.4, "schwarz", .08); [(box(k * .62, -.09, .02, .85, .06, .95, f, .05), text(t, .75, "weiss", k * .62, -.14, .02, d=.02)) for k, t, f in ((-1, "3", R), (1, "1", "blau"))]; [kugel(0, -.12, z, .08, "gelb") for z in (-.18, .22)]
 def ttschl(x=0, y=0, z=0, s=1, ry=0, f=R):
@@ -54,7 +57,7 @@ def tee(x, y, z, s=1): rot([(0, -.9), (.05, -.7), (.07, -.1), (.22, .06), (.18, 
 def _(): golfball(0, 0, .5, .62); tee(0, 0, -.08); [halm(-.6 + .12 * i, .1 * (-1) ** i, -1.0, .32 + .08 * (i % 3), bx=.05 * (-1) ** i) for i in range(11)]; box(0, 0, -1.05, 1.7, .7, .12, "#6cc04a", .05)
 def gschl(p, q, s=1, holz=False):
     P, Q = Vector(p), Vector(q); d = Q - P; n = lambda t: tuple(P + d * t); stab(n(0), n(.28), .055 * s, "schwarz"); stab(n(.26), n(1), .028 * s, "metall")
-    if holz: kugel(q[0] + .14 * s, q[1], q[2], .2 * s, R, (1.25, .9, .75))
+    if holz: kugel(q[0] + .14 * s, q[1], q[2], .2 * s, "metall", (1.25, .9, .75))
     else: platte([(-.05, -.1), (.42, -.12), (.46, .2), (.02, .06)], .09 * s, "metall", q[0], q[1], q[2], r=.02)
 @w("球杆", 14, 8)
 def _(): gschl((.55, .1, 1.2), (-.5, .1, -1.0), 1.4, False); gschl((-.45, -.15, 1.2), (.3, -.15, -1.0), 1.4, True)

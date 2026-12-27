@@ -1,4 +1,4 @@
-"""Abnahmeseite bauen: python3 bauen.py 01_menschen PNG-ORDNER ZIEL [WORT,WORT RUNDE]
+"""Abnahmeseite bauen: python3 bauen.py 01_menschen PNG-ORDNER ZIEL [WORT,WORT RUNDE [FRÜHERE,WÖRTER RUNDE]]
 Bilder liegen je Wolke gebündelt in bilderN.js, damit die Seite mit wenigen Dateien auskommt."""
 import sys, os, re, json, glob, io, base64, html
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +20,9 @@ for l in open(f"{hier}/../../src/themen/{datei}.txt"):
     elif " = " in l and l[0] not in ">#":
         a, d = l.split(" = ", 1); a = a.split("|")[0].strip(); zh = re.split(r"\s*\[", a)[0].strip(); f = re.search(r"\[(.+?)\]", a); n += 1
         W[-1]["g"][-1]["w"].append([f"{n:03d}", zh, py.get(zh) or (f[1] if f else "".join(x[0] for x in pinyin(zh, style=Style.TONE))), d.split("|")[0].strip(), int(zh in ab)])
+if len(sys.argv) > 7:  # FRÜHERE-LISTE RUNDE: schon angenommene Überarbeitungen bleiben in ihrer Wolke, behalten aber ihre Kennung
+    for c in W:
+        for g in c["g"]: g["w"] = [[w[0] + "r" + sys.argv[7]] + w[1:] if w[1] in sys.argv[6].split(",") and w[1] not in sys.argv[4].split(",") else w for w in g["w"]]
 if len(sys.argv) > 5:  # NEU-LISTE RUNDE: überarbeitete Wörter als eigene Gruppe nach oben, mit eigener Kennung
     neu, runde = set(sys.argv[4].split(",")), sys.argv[5]; oben = dict(id="neu" + runde, de="Überarbeitet", g=[])
     for c in W:

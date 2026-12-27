@@ -1,5 +1,6 @@
 from dinge import *
 from w_m5gefuehle import daumen
+from mehr import *
 @w("大学", 16, 12)
 def _(): tempelbau(); doktorhut(0, -.1, 2.35, .75)
 @w("教授", 14, 10)
@@ -91,8 +92,9 @@ def gehirn(x, y, z, s=1, f="rosa", f2="#f7a0c4"):
         for i in range(7):
             c = -.84 + .28 * i; w_ = math.sqrt(1 - c * c) * .97; n = max(6, int(w_ * 26)); rohr([P(-w_ + 2 * w_ * t / n, max(-.98, min(.98, c + .075 * math.sin(t * 1.15 + i * 2.1)))) for t in range(n + 1)], .088, f if i % 2 else f2, weich=True)
         kugel(.42, .02, -.5, .26, f, (1.25, .9, .75)); [rohr([(.42 + .3 * t, -.24, -.42 - .09 * j + .04 * t * t) for t in (-.8, -.3, .3, .8)], .03, "#d9608f", weich=True) for j in range(3)]; stab((.12, 0, -.45), (.2, 0, -.88), .11, f2)
-@w("记住", 14, 10, 1)
-def _(): gehirn(0, 0, 0, 1.4); haken(.75, -.95, -.55, 1.1)
+@w("记住", 12, 8, 1)
+def _():
+    gehirn2(0, 0, .1, 1.1); haken(.78, -1.0, -.6, 1.05)
 def birne(x, y, z, s=1): 
     with T(x, y, z, s=s): kugel(0, 0, .15, .55, "leucht:gelb"); rot(rund([(0, -.65), (.22, -.65), (.24, -.4), (.42, -.1), (0, -.1)]), "leucht:gelb"); zyl(0, 0, -.7, .22, .3, "metall"); kugel(0, 0, -.88, .1, "dgrau"); [stab((.78 * math.cos(a), 0, .15 + .78 * math.sin(a)), (1.0 * math.cos(a), 0, .15 + 1.0 * math.sin(a)), .05, "gelb") for a in [math.radians(q) for q in (0, 45, 90, 135, 180)]]
 @w("忘记", 14, 10, 1)

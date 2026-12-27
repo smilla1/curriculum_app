@@ -2,6 +2,7 @@ from koerper import *
 from w_p4winter import tanne
 from w_y3wetter import blatt_gross
 from w_y4land import kaktus, GR
+from mehr import *
 B = "braun"
 def vollbaum(x=0, y=0, z=0, s=1, stamm=B, krone="gruen", wurzel=None, aeste=None):
     """Baum mit Wurzeln und Ästen zum Einfärben einzelner Teile."""
@@ -22,8 +23,14 @@ def _():
 def _(): vollbaum(stamm=G, krone=G, wurzel=R); box(0, .35, -.82, 2.6, .5, .05, "grau", .01)
 @w("树枝", 14, 8)
 def _(): vollbaum(stamm=G, krone=None, aeste=R)
-@w("树皮", 14, 8)
-def _(): rot(rund([(0, 1.1), (.5, 1.1), (.52, .2), (.56, -.7), (.8, -1.1), (0, -1.1)]), R); zyl(0, 0, 1.1, .48, .06, "hholz"); [ring(0, 0, 1.14, r, .015, "holz") for r in (.15, .28, .4)]; q = random.Random(4); [rohr([(.555 * math.sin(a), -.555 * math.cos(a), z), (.56 * math.sin(a + .05), -.56 * math.cos(a + .05), z - .17), (.57 * math.sin(a), -.57 * math.cos(a), z - .33)], .03, "#a51c26", weich=True) for a, z in [(q.uniform(-1.3, 1.3), q.uniform(-.3, .95)) for _ in range(18)]]
+@w("树皮", 12, 24)
+def _():
+    q = random.Random(4); w_ = [2 * math.pi * i / 6 + .35 for i in range(6)]
+    def P(u, v):
+        a = 6.2832 * u; h = 1.0 - 1.75 * v; wu = max(0, v - .45) / .55; r = .92 + .06 * math.sin(26 * a + 2.2 * math.sin(5 * v + 3 * math.sin(2 * a))) + .1 * wu + .55 * wu ** 2.4 * max(0, math.cos(3 * a + .5)) ** 1.5
+        return (r * math.cos(a), r * math.sin(a), h)
+    haut(P, R, 260, 40, .03)
+    zyl(0, 0, .96, .87, .12, "#e8c48c", b=.02); [ring(0, 0, 1.025, r, .018, "#b98a4e") for r in (.14, .3, .46, .62, .76)]; ring(0, 0, 1.0, .9, .05, "#b81f2b")
 @w("果实", 14, 8)
 def _(): vollbaum(krone=G, stamm=G); [kugel(x, -.45, z, .13, R) for x, z in ((-.55, .5), (-.2, .85), (.25, 1.05), (.55, .6), (.1, .5))]
 @w("开花", 14, 10)
@@ -33,8 +40,13 @@ def _(): topf(0, 0, -1.0, 1.0); kaktus(0, 0, -.35, .95); bluete(0, -.1, 1.15, .6
 @w("苔藓", 14, 18)
 def _(): from_fels(); q = random.Random(3); [kugel(.75 * r_ * math.cos(a), .75 * r_ * math.sin(a) - .05, .42 - .35 * r_ ** 2 + .03, .13, q.choice(("gruen", "#7fbf3f", "dgruen"))) for a, r_ in [(q.uniform(0, 6.28), math.sqrt(q.random())) for _ in range(110)]]
 def from_fels(): kugel(0, 0, -.2, 1, "grau", (1.05, .95, .65)); kugel(.8, -.4, -.55, .4, "hgrau", (1.1, 1, .7))
-@w("松树", 14, 8)
-def _(): stab((0, 0, -1.1), (.08, 0, .8), .12, "#9a5a34", .07); [kugel(x, y, z, r, "dgruen", (1.6, 1, .5)) for x, y, z, r in ((-.55, 0, .0, .36), (.6, 0, .25, .38), (-.45, 0, .6, .36), (.4, .05, .85, .33), (.05, 0, 1.12, .36))]; [stab((.03, 0, z - .25), (x, 0, z - .05), .05, "#9a5a34") for x, z in ((-.5, .0), (.55, .25), (-.4, .6), (.35, .85))]; [zapfen(x, -.1, z) for x, z in ((-.75, -1.0), (.7, -1.0))]
+@w("松树", 12, 8)
+def _():
+    B_ = "#8a5233"; rohr([(0, 0, -1.2), (.06, 0, -.4), (-.02, 0, .4), (.06, 0, 1.15)], .12, B_, weich=True); q = random.Random(3)
+    for x, z, r in ((-.72, .02, .42), (.75, .3, .42), (-.5, .72, .38), (.5, 1.02, .36), (.05, 1.38, .4)):
+        stab((.02, 0, z - .22), (x * .95, 0, z - .04), .05, B_)
+        for i in range(120): a, b = q.uniform(0, 6.283), q.uniform(-.1, 1.35); o = (x + q.uniform(-.28, .28), q.uniform(-.18, .18), z); l = r * q.uniform(.85, 1.2); stab(o, (o[0] + l * math.cos(a) * math.cos(b), o[1] + l * math.sin(a) * math.cos(b), z + l * .85 * math.sin(b)), .022, q.choice(("dgruen", "#2f7d3c", "#3f9a48")), .006)
+    [zapfen(x, -.1, z) for x, z in ((-.72, -1.05), (.68, -1.05))]
 def zapfen(x, y, z): [[kugel(x + .13 * (1 - abs(i - 1.3) / 3.2) * math.cos(a + i), y + .13 * (1 - abs(i - 1.3) / 3.2) * math.sin(a + i), z - .15 + .1 * i, .07, "#8a5a36") for a in [2 * math.pi * k / 6 for k in range(6)]] for i in range(4)]
 def eichblatt(x, y, z, s=1, f="gruen"): 
     p = [(0, -1)]; l = [(.18, -.8), (.42, -.6), (.2, -.42), (.6, -.12), (.26, .06), (.58, .4), (.22, .5), (.3, .85), (0, 1)]; platte([(x + a * s, z + b * s) for a, b in weichform(p + l + [(-a, b) for a, b in l[:-1][::-1]], 6)], .12 * s, f, 0, y, 0, r=.04 * s); stab((x, y - .08 * s, z + .8 * s), (x, y - .08 * s, z - 1.3 * s), .035 * s, "dgruen")

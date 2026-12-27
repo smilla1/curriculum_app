@@ -3,15 +3,21 @@ from essen import weichform
 from w_b1schule import pinsel, zeichen_
 from w_b3berufe import naehmaschine
 from w_t2kino import bild_berg
+from mehr import *
 def rahmen(x=0, y=0, z=0, b=1.8, h=1.4, f="gold", fn=None): box(x, y, z, b + .28, .14, h + .28, f, .05); box(x, y - .05, z, b, .08, h, "creme", .01); fn and fn()
 def staffelei(x=0, y=0, z=0, s=1, fn=None):
     with T(x, y, z, s=s): [stab((k * .6, -.1, 0), (k * .15, .1, 2.1), .05, "holz") for k in (-1, 1)]; stab((0, .7, 0), (0, .1, 1.9), .05, "holz"); box(0, -.12, .72, 1.4, .16, .07, "holz", .02); box(0, -.05, 1.3, 1.35, .07, 1.05, "weiss", .01); fn and fn()
 def sonnenbild(x, y, z, b, h): bild_berg(x, y, z, b, h)
 @w("艺术", 14, 10, 1)
-def _(): rahmen(-.45, .2, .35, 1.3, 1.0, "gold", lambda: sonnenbild(-.45, .11, .35, 1.25, .95)); vase_a(.85, -.2, -.85, .95)
+def _():
+    rahmen(-.55, .45, .55, 1.6, 1.25, "gold", lambda: sonnenbild(-.55, .36, .55, 1.55, 1.2))
+    S_ = "#e3e1da"; box(.75, -.25, -.85, .8, .7, .75, "dgrau", .03); rot(rund([(0, -.02), (.3, -.02), (.2, .12), (.16, .3), (0, .3)]), S_, .75, -.25, -.45); kugel(.75, -.25, -.12, .42, S_, (1.15, .7, .62)); zyl(.75, -.25, .2, .13, .3, S_); kopf(.75, -.25, .58, .36, rz=-18, haar="#cfccc2", haut_=S_, stil="locken", mund="gerade")
 def vase_a(x, y, z, s): rot(rund([(0, 0), (.25, 0), (.42, .4), (.35, .8), (.16, 1.0), (.17, 1.15), (.24, 1.22), (.18, 1.22)]), R, x, y, z); [ring(x, y, z + h, r, .03, "gold") for h, r in ((.3, .41), (.72, .39))]
 @w("画", 14, 10)
-def _(): rahmen(0, 0, 0, 2.0, 1.5, "gold", lambda: sonnenbild(0, -.09, 0, 1.95, 1.45))
+def _():
+    from w_b1schule import pinsel
+    rahmen(-.15, .15, .2, 2.0, 1.5, "gold", lambda: sonnenbild(-.15, .06, .2, 1.95, 1.45)); palette(.55, -.4, -.75, .62)
+    with T(1.05, -.55, -.35, s=1.7): pinsel((.28, 0, .62), (-.12, 0, -.2), R)
 @w("画画", 14, 10)
 def _(): staffelei(.55, .2, 0, .95, lambda: (blume(0, -.12, .95, .5, R, .8))); mensch(-.75, -.1, 0, hemd="blau", re=(.55, -.2, 1.35), **FRAU); pinsel((-.3, -.32, 1.25), (.12, -.05, 1.55))
 @w("作品", 14, 10, 1)
@@ -27,9 +33,10 @@ def palette(x, y, z, s):
 def _(): rahmen(-.1, .1, .1, 1.5, 1.5, "gold", lambda: (box(-.1, .01, .1, 1.48, .03, 1.48, "#2f6b8f", .005), [bluete(x, -.08, z, 1.0, "gelb", "dbraun", 8, rx=85) for x, z in ((-.4, .4), (.25, .3), (-.1, -.05))], rot(rund([(0, 0), (.22, 0), (.3, .25), (.2, .42), (0, .42)]), "weiss", -.1, 0, -.6))); tube(.95, -.45, -.65, .9, 65)
 def tube(x, y, z, s, ry, f=R):
     with T(x, y, z, ry=ry, s=s): haut(lambda u, v: ((.17) * math.cos(2 * math.pi * u), (.17 * (1 - v) + .02) * math.sin(2 * math.pi * u), -.1 - .8 * v), "stahl", 24, 6, .02); zyl(0, 0, -.45, .175, .3, f, r2=.175); zyl(0, 0, .0, .1, .16, "weiss")
-@w("水彩", 16, 34)
-def _(): 
-    box(0, 0, 0, 2.4, 1.1, .16, "schwarz", .06); [zyl(-.92 + .37 * i, .22 - .44 * j, .09, .15, .05, f) for i in range(6) for j, f in enumerate(((R, "orange", "gelb", "gruen", "blau", "lila")[i], ("rosa", "braun", "#ffe9a0", "dgruen", "hblau", "schwarz")[i]))]; pinsel((1.4, -.75, .75), (.1, -.85, .05), "blau")
+@w("水彩", 16, 32)
+def _():
+    box(-.25, 0, 0, 2.3, 1.1, .16, "schwarz", .06); [zyl(-1.15 + .36 * i, .22 - .44 * j, .09, .15, .05, f) for i in range(6) for j, f in enumerate(((R, "orange", "gelb", "gruen", "blau", "lila")[i], ("rosa", "braun", "#ffe9a0", "dgruen", "hblau", "schwarz")[i]))]; pinsel((1.0, -1.0, .75), (-.4, -.95, .05), "blau")
+    rot(rund([(0, 0), (.3, 0), (.32, .08), (.32, .75), (.26, .95), (.13, 1.1), (.13, 1.22), (0, 1.22)]), "#4fb4ee", 1.35, .25, -.08); zyl(1.35, .25, 1.24, .16, .16, "weiss"); haut(lambda u, v: (1.35 + .335 * math.sin((u - .5) * 3), .25 - .335 * math.cos((u - .5) * 3), .28 + .3 * v), "weiss", 20, 3, .02); tropfen(1.35, -.12, .33, .2, "blau")
 @w("雕塑", 16, 8)
 def _(): 
     f = "#e2dfd8"; box(0, 0, -1.05, .95, .85, .35, "grau", .03); rot(rund([(0, -.9), (.55, -.88), (.62, -.55), (.35, -.25), (.2, -.15), (.2, .1), (0, .1)]), f); kugel(0, 0, .42, .46, f, (.88, .95, 1.1)); kugel(0, -.47, .4, .07, f, (.8, 1, 1.6)); [(kugel(k * .16, -.39, .5, .06, "#c8c4ba", (1.2, .5, .7)), rohr([(k * .08, -.42, .58), (k * .18, -.43, .62), (k * .28, -.38, .58)], .03, f, weich=True)) for k in (-1, 1)]; rohr([(-.1, -.43, .2), (0, -.46, .18), (.1, -.43, .2)], .035, "#c8c4ba", weich=True); q = random.Random(3); [kugel(.45 * math.sin(a) * math.sin(b), .47 * math.cos(b) * .9 if math.cos(b) > -.4 else -.2, .5 + .48 * math.cos(a) * 1.0, .14, f) for a, b in [(q.uniform(-1.3, 1.3), q.uniform(-1.7, 1.7)) for _ in range(46)]]
@@ -54,10 +61,12 @@ def flaschekleber(x, y, z): box(x, y, z, .5, .3, .95, "weiss", .12); rot([(0, .7
 def _(): box(0, -.4, .75, 2.2, .9, .1, "holz", .03); [stab((x, y, 0), (x, y, .72), .05, "holz") for x in (-.95, .95) for y in (-.75, -.05)]; mensch(0, .3, 0, hemd=R, li=(-.35, -.45, 1.0), re=(.35, -.45, 1.0), **{**MAED, "kind": False}); schere_(.42, -.25, 1.12, .3, 30); herz(-.35, -.3, 1.08, .2, "gelb", .04); [box(x, -.5, .82, .4, .3, .02, f, .005, rz=r) for x, f, r in ((-.7, "blau", 12), (.75, "gruen", -10))]
 def tuschpinsel(p, q, r=.075, f="holz"):
     P, Q = Vector(p), Vector(q); n = lambda t: tuple(P + (Q - P) * t); stab(n(0), n(.7), r, f); stab(n(.68), n(.74), r * 1.25, "dbraun"); stab(n(.73), n(.84), r * 1.3, "weiss", r * 1.35); stab(n(.83), n(1), r * 1.35, "schwarz", .005); ring(*n(-.03), .06, .015, R, "y")
-@w("书法", 14, 16)
-def _(): box(-.15, .1, 0, 1.7, .04, 2.0, "creme", .01); zeichen_("中", 1.35, "schwarz", -.15, .06, .05); tuschpinsel((1.35, -.6, 1.0), (.35, -.25, -.45), .09)
-@w("毛笔", 14, 10)
-def _(): tuschpinsel((.85, 0, 1.1), (-.75, 0, -1.0), .14, R)
+@w("书法", 12, 12)
+def _():
+    box(-.2, .1, 0, 1.75, .04, 2.1, "#f4ecd8", .01); [zyl(-.2, .1, k * 1.08, .075, 2.0, "dbraun", "x") for k in (-1, 1)]; pinselschrift("永", 1.65, "schwarz", -.2, .06, .02); tuschpinsel((1.35, -.6, 1.15), (.42, -.3, -.62), .1)
+@w("毛笔", 14, 14)
+def _():
+    box(-.1, .25, -1.0, 2.4, 1.1, .05, "#f4ecd8", .01); tuschpinsel((.75, 0, 1.45), (-.35, 0, -.93), .16, "#b9834a"); haut(lambda u, v: (-.38 + 1.2 * u, -.02 + (v - .5) * (.3 - .16 * u) + .05 * math.sin(4 * u), -.96), "schwarz", 24, 6, .015)
 @w("墨水", 14, 12)
 def _(): box(0, 0, -.25, 1.2, .9, 1.0, "#1d2433", .14); zyl(0, 0, .35, .3, .2, "#1d2433"); zyl(0, 0, .52, .36, .24, "gold"); platte(weichform([(-.4, -.3), (.4, -.3), (.4, .3), (-.4, .3)], 4), .05, "weiss", 0, -.45, -.25, r=.01); tropfen(0, -.5, -.42, .5, "schwarz"); 
 @w("宣纸", 16, 16)
@@ -107,11 +116,12 @@ def feder(p, q, s=1): P, Q = Vector(p), Vector(q); o = P + (P - Q) * 1.3; stab(q
 def _(): cover("grau", lambda: (stab((-.4, -.18, .55), (.4, -.18, .55), .05, "hgrau"), box(0, -.2, -.6, 1.1, .05, .3, R, .03), text("AUTOR", .22, "weiss", 0, -.25, -.6, d=.01), kopf(0, -.35, .05, .32, brille="dgrau", **MANN)))
 @w("诗", 14, 10)
 def _(): box(-.1, 0, 0, 1.6, .06, 2.0, "creme", .02); [stab((-.1 - l, -.05, .65 - .2 * i - .12 * (i // 4)), (-.1 + l, -.05, .65 - .2 * i - .12 * (i // 4)), .025, "dgrau") for i, l in enumerate((.35, .5, .3, .45, .4, .5, .28))]; feder((.65, -.3, .15), (.3, -.2, -.5)); herz(-.6, -.1, -.75, .16)
-def lesen(**k): mensch(0, .2, .05, sitzt=True, hemd=R, li=(-.32, -.5, 1.0), re=(.32, -.5, 1.0), neig=8, **{**MANN, **k}); offenbuch(0, -.42, 1.05, .42, "blau", 55); box(0, .35, .3, 1.15, .75, .4, "gelb", .14); box(0, .72, .75, 1.15, .25, 1.2, "gelb", .14); [box(k * .55, .3, .5, .22, .75, .6, "gelb", .1) for k in (-1, 1)]
+def lesen(**k): mensch(0, .2, .05, sitzt=True, hemd=R, li=(-.42, -.52, 1.0), re=(.42, -.52, 1.0), neig=8, **{**dict(augen="unten"), **MANN, **k}); buch_v(0, -.62, 1.08, .5, "blau"); box(0, .35, .3, 1.15, .75, .4, "gelb", .14); box(0, .72, .75, 1.15, .25, 1.2, "gelb", .14); [box(k * .55, .3, .5, .22, .75, .6, "gelb", .1) for k in (-1, 1)]
 @w("阅读", 14, 10)
 def _(): lesen()
-@w("看书", 14, 10)
-def _(): kopf(0, .1, .35, .9, brille=None, augen="auf", **FRAU); offenbuch(0, -1.0, -.72, .75, R, 60); [kugel(k * .75, -1.05, -.72, .2, "haut") for k in (-1, 1)]
+@w("看书", 12, 10)
+def _():
+    kopf(0, .1, .5, .95, augen="unten", **FRAU); buch_v(0, -1.15, -.85, .95, R); [kugel(k * .98, -1.05, -.95, .19, "haut", (.8, 1, 1.2)) for k in (-1, 1)]
 @w("内容", 14, 24, 1)
 def _(): offenbuch(0, 0, -.2, 1.15, "grau", 50); [[stab((k * .55 - .32, -.16 - .0 + .0 - .12 * i, .42 - .15 * i - .1), (k * .55 + .32, -.16 - .12 * i, .42 - .15 * i - .1), .035, R) for i in range(5)] for k in (-1, 1)]
 @w("故事", 14, 16, 1)

@@ -2,10 +2,14 @@ from koerper import *
 from w_y1weltraum import sonne3, wolke_w, vulkan
 from w_n2gefahr import flocke, fl
 from w_p4winter import muetze2, tanne, schneeberg
+from mehr import *
 def regen(xs, z0=-.55, l=.32, f="blau", s=1): [stab((x, -.05, z), (x - .1, -.05, z - l), .045 * s, f) for x, z in xs]
 REG = [(-.55, -.5), (-.1, -.5), (.35, -.5), (-.35, -.95), (.1, -.95), (.55, -.95)]
-@w("天气", 14, 8)
-def _(): sonne3(-.45, .35, .4, .72); wolke_w(.25, 0, 0, 1.1); regen([(x + .2, z - .05) for x, z in REG[:3]])
+@w("天气", 10, 6)
+def _():
+    sonne3(-.85, 0, .75, .62); wolke_w(.85, 0, .75, .8, "#d5dae6")
+    wolke_w(-.85, 0, -.6, .8, "#a9b2c6"); regen([(-1.15 + .32 * i, -.95) for i in range(3)], l=.3, f="blau")
+    wolke_w(.85, 0, -.6, .8, "#7d859b"); blitz(.85, -.2, -1.15, .45)
 @w("云", 14, 8)
 def _(): wolke_w(0, 0, 0, 1.3)
 @w("下雨", 14, 8)

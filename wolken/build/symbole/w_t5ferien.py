@@ -4,6 +4,7 @@ from w_b1schule import globus, flagge
 from w_b5buero import palme
 from w_t2kino import foto, bild_berg
 from w_t4spiele import koffer_, kalender_, sonne_
+from mehr import *
 def sandboden(z=-.9, wasser=True, b=3.0): box(0, 0, z, b, 1.7, .14, "#f5d690", .06); wasser and box(0, .75, z + .03, b, .6, .14, "#3fb4e8", .05)
 def strandschirm(x, y, z, s=1, f=R, g="weiss", ry=-14):
     with T(x, y, z, s=s, ry=ry): stab((0, 0, 0), (0, 0, 1.95), .045, "weiss"); haut_kegel(f, g); kugel(0, 0, 2.02, .07, f)
@@ -13,8 +14,9 @@ def haut_kegel(f, g):
         haut(lambda u, v, a0=a0, a1=a1: (1.05 * math.sin(u * 1.35) / .976 * math.cos(a0 + (a1 - a0) * v), 1.05 * math.sin(u * 1.35) / .976 * math.sin(a0 + (a1 - a0) * v), 1.35 + .62 * math.cos(u * 1.35) + .02), f if i % 2 else g, 10, 6, .03)
 def liege(x, y, z, s=1, f=R, rz=0):
     with T(x, y, z, s=s, rz=rz): box(.35, 0, .42, 1.5, .75, .1, f, .04); box(-.72, 0, .74, .85, .75, .1, f, .04, ry=48); [stab((a, b, .4), (a, b, 0), .045, "holz") for a in (-.35, 1.0) for b in (-.32, .32)]; [stab((-.42, b, .36), (1.12, b, .36), .035, "holz") for b in (-.36, .36)]
-@w("旅游", 14, 12)
-def _(): koffer_(-.55, -.3, -.75, .8); from_flug(.5, .2, .8); palme(.95, .2, -.95, .95)
+@w("旅游", 14, 10)
+def _():
+    koffer_(-.55, -.3, -.75, .9); from_flug(-.55, .2, 1.05); palme(1.05, .2, -.95, 1.05)
 def from_flug(x, y, z): from verkehr import flugzeug; flugzeug(x, y, z, .42)
 @w("导游", 14, 10)
 def _(): mensch(.0, 0, 0, hemd=R, re=(.6, -.2, 1.85), li=(-.5, -.4, 1.1), mund="froh", **FRAU); flagge_k(.6, -.22, 1.8); [mensch(x, .75, 0, 0, s=.72, haut_="hgrau", hemd="grau", hose="grau", haar="dgrau", schuh="dgrau", stil="kurz") for x in (-1.1, -.55, 1.15)]
@@ -47,8 +49,11 @@ def _(): sandboden(); palme(1.0, .25, -.85, 1.0); liege(-.35, -.25, -.83, .85, R
 def _(): globus_r(); from_flug(.7, -.75, .75)
 def globus_r(): kont()
 def kont(): from w_b1schule import globus as g; g(0, .2, -1.0, 1.35)
-@w("自助游", 14, 10, 1)
-def _(): mensch(-.1, 0, 0, hemd=R, li=(-.35, -.55, 1.15), re=(.35, -.55, 1.15), **MANN); rucks(-.1, .42, 1.0); karte_f(-.1, -.62, 1.2)
+@w("自助游", 14, 8, 1)
+def _():
+    from w_b3berufe import muetze
+    with T(-.6, 0, 0, rz=50): mensch(0, 0, 0, hemd="gelb", hose="braun", bein=((0, -.22), (0, .22)), li=(-.35, -.3, 1.0), mund="lach", **MANN); box(0, .46, 1.05, .62, .42, .95, R, .15); zyl(0, .46, 1.64, .14, .7, "blau", "x"); [rohr([(k * .17, .25, 1.35), (k * .18, -.05, 1.42), (k * .22, -.26, 1.15), (k * .24, .1, .75)], .045, "#b81f2b", weich=True) for k in (-1, 1)]; muetze(0, 0, 1.76, "gruen", .4)
+    stab((.95, .1, 0), (.95, .1, 2.15), .07, "holz"); [platte([(-.5 * k, -.16), (.38 * k, -.16), (.58 * k, 0), (.38 * k, .16), (-.5 * k, .16)], .1, f, .95, 0, z, r=.02) for k, z, f in ((1, 1.85, "holz"), (-1, 1.4, "holz"))]
 def rucks(x, y, z): box(x, y, z + .1, .95, .4, 1.1, "gruen", .16); zyl(x, y, z + .82, .16, 1.0, "blau", "x"); [rohr([(x + k * .25, y - .2, z + .5), (x + k * .27, y - .55, z + .4), (x + k * .3, y - .72, z + .05)], .05, "gruen", weich=True) for k in (-1, 1)]
 def karte_f(x, y, z): [box(x + (i - 1) * .3, y + .04 * (i % 2), z, .32, .02, .45, f, .003, rz=12 * (-1) ** i) for i, f in enumerate(("#bfe3a0", "#a5d6f5", "#bfe3a0"))]; rohr([(x - .35, y - .05, z - .1), (x, y - .05, z + .08), (x + .3, y - .05, z - .05)], .018, R)
 @w("海滩", 14, 18)
