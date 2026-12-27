@@ -1,12 +1,12 @@
 {
-  "name": "词云 – Word Clouds",
-  "short_name": "词云",
+  "name": "英语词云 – Word Clouds",
+  "short_name": "英语词云",
   "start_url": "en.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#15120f",
   "theme_color": "#15120f",
-  "lang": "en",
+  "lang": "zh-CN",
   "icons": [
     {
       "src": "icon-192.png",
