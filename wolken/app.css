@@ -202,6 +202,10 @@ body.trainer{padding-bottom:env(safe-area-inset-bottom)}body.trainer .unten{disp
 .leiste a .zh{font-size:17px;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 body.auf-start .unten,body.auf-bereich .unten{display:none}
 .nb .zh{font-size:18px}
+.unten .schalter{grid-template-columns:60px repeat(3,minmax(0,1fr))}
+@media (max-width:350px){.unten .schalter{grid-template-columns:48px repeat(3,minmax(0,1fr))}.schalter button{font-size:13px;padding:0}}
+.hoch{display:grid;place-items:center;height:44px;border-radius:10px;background:var(--orange);color:#1a0d09}
+.hoch svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Startseite */
 .tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin:18px 0}
