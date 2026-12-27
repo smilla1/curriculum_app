@@ -1,6 +1,7 @@
 from sport import *
 from w_p4winter import ringe
 from w_s3bank import coin
+from mehr import *
 def hantel(x=0, y=0, z=0, s=1, ry=0, rz=0, f=R):
     with T(x, y, z, ry=ry, rz=rz, s=s): stab((-.6, 0, 0), (.6, 0, 0), .09, "metall"); [(zyl(k * .62, 0, 0, .48, .22, f, "x", b=.06), zyl(k * .84, 0, 0, .36, .2, f, "x", b=.06)) for k in (-1, 1)]
 def matte(x=0, l=2.4, f="lila"): box(x, 0, -.04, l, .9, .07, f, .03)
@@ -8,8 +9,12 @@ def matte(x=0, l=2.4, f="lila"): box(x, 0, -.04, l, .9, .07, f, .03)
 def _(): mensch(0, 0, 0, hemd=R, li=(-.55, -.2, 1.45), re=(.55, -.2, 1.45), mund="froh", bein=((-.12, 0), (.12, 0)), **MANN); [hantel(k * .58, -.2, 1.52, .32) for k in (-1, 1)]
 @w("减肥", 14, 14, 1)
 def _(): box(0, 0, 0, 1.9, 1.6, .22, "weiss", .1); box(0, -.45, .12, .7, .35, .04, "schwarz", .03); text("60", .26, "leucht:gruen", 0, -.45, .15, rx=0, d=.01); mensch(0, .15, .1, hemd=R, s=.95, mund="froh", **MANN); pfeil((1.05, -.2, 1.9), (1.05, -.2, .8), "gruen", .08, .24)
-@w("健身房", 22, 18)
-def _(): box(0, .95, 1.0, 3.3, .1, 2.0, "creme", .02); box(0, 0, -.05, 3.3, 2.0, .1, "dgrau", .02); laufband(-.85, .25, 0, .6); [stab((.55, y, 0), (.55, y, .85), .05, "schwarz") for y in (.05, .75)]; langh(.55, .4, .92, .6); box(1.0, .4, .35, .9, .35, .1, R, .04); hantel(.4, -.6, .15, .3); hantel(1.0, -.65, .15, .3, f="blau")
+@w("健身房", 18, 14)
+def _():
+    box(0, .95, 1.25, 3.7, .1, 2.6, "#cfd3dd", .02); box(0, 0, -.05, 3.7, 2.0, .1, "dgrau", .02); text("FITNESS", .42, R, .0, .86, 2.3, d=.03)
+    laufband(-1.05, .2, 0, .68, "grau")
+    mensch(.75, -.15, 0, hemd=R, hose="schwarz", li=(-.5, -.1, 1.75), re=(.5, -.1, 1.75), mund="lach", s=.95, **MANN); stab((-.3, -.24, 1.72), (1.8, -.24, 1.72), .045, "metall"); [(zyl(.75 + k * .86, -.24, 1.72, .33, .1, "schwarz", "x"), zyl(.75 + k * .97, -.24, 1.72, .24, .1, "schwarz", "x")) for k in (-1, 1)]
+    hantel(-.75, -.75, .15, .3, rz=15, f="blau")
 def langh(x, y, z, s=1):
     with T(x, y, z, rz=90, s=s): stab((-1.3, 0, 0), (1.3, 0, 0), .04, "metall"); [(zyl(k * 1.0, 0, 0, .42, .12, R, "x"), zyl(k * 1.14, 0, 0, .3, .1, "schwarz", "x")) for k in (-1, 1)]
 @w("哑铃", 18, 18)

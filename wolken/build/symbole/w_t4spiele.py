@@ -4,6 +4,7 @@ from w_b1schule import zeichen_
 from w_b5buero import puzzle
 from w_t1musik import gitarre
 from w_t3kunst import schere_, lesen
+from mehr import *
 def wuerfel(x, y, z, s=.5, rz=0, f=R, p="weiss", ry=0):
     with T(x, y, z, rz=rz, ry=ry, s=s):
         box(0, 0, 0, 1.5, 1.5, 1.5, f, .2); a = .4
@@ -63,8 +64,9 @@ def _(): mensch(-.45, 0, 0, hemd="blau", augen="auf", mund="froh", re=(.55, -.55
 @w("收集", 14, 12)
 def _(): box(0, 0, 0, 2.6, .12, 1.8, "dbraun", .05); box(0, -.05, 0, 2.4, .06, 1.6, "creme", .02); [marke(-.8 + .8 * i, -.1, .38 - .76 * j, f) for (i, j), f in zip([(a, b) for b in (0, 1) for a in (0, 1, 2)], (R, "blau", "gelb", "gruen", "orange", "lila"))]
 def marke(x, y, z, f): box(x, y, z, .56, .03, .62, "weiss", .005); [kugel(x + a, y, z + b, .035, "creme", (1, 1, 1)) for a, b in [(k * .28, -.24 + .12 * i) for k in (-1, 1) for i in range(5)] + [(-.18 + .12 * i, k * .31) for k in (-1, 1) for i in range(4)]]; box(x, y - .02, z, .44, .03, .5, f, .005); stern(x, y - .05, z, .15, "weiss")
-@w("园艺", 14, 12)
-def _(): box(.55, 0, .12, 1.3, .8, .24, "braun", .08); [blume(.2 + .36 * i, -.05, .22, .55, f, .7) for i, f in enumerate((R, "gelb", R))]; mensch(-.75, .1, 0, hemd="gruen", re=(-.0, -.5, 1.05), **OMA); kanne(-.0, -.45, .95, .5)
+@w("园艺", 10, 10)
+def _():
+    box(.75, 0, .12, 1.4, .8, .24, "braun", .08); [blume(.35 + .4 * i, -.05, .22, .6, f, .7) for i, f in enumerate((R, "gelb", R))]; mensch(-.75, .05, 0, rz=62, hemd="gruen", li=(-.1, -.55, 1.15), neig=8, **OMA); kanne(-.0, -.3, 1.2, .5)
 def kanne(x, y, z, s, f="blau"):
     with T(x, y, z, s=s, ry=15): zyl(0, 0, 0, .4, .7, f, r2=.36); stab((.3, 0, -.2), (.95, 0, .35), .07, f); kugel(.98, 0, .37, .14, f); ring(-.42, 0, .05, .26, .05, f, "y"); 
 @w("旅行", 14, 10)
@@ -99,13 +101,18 @@ def _(): mensch(0, .1, -.1, sitzt=True, hemd="blau", li=(-.55, -.1, 1.75), re=(.
 def _(): kalender_([], "grau"); [f_() for f_ in (lambda: fussball(-.62, -.3, .12, .24), lambda: herz(.35, -.2, .1, .26, "rosa"), lambda: pokal(.0, -.3, -.75, .32), lambda: ball_w(.8, -.3, -.5, .22))]
 @w("邀请", 14, 10)
 def _(): umschlag(0, .1, -.3, 1.0) ; box(0, .0, .35, 1.5, .05, 1.2, "creme", .02); text("Komm", .28, R, 0, -.04, .7, d=.02); text("zur Party!", .24, R, 0, -.04, .4, d=.02); platte([(-1.05, -1.0), (1.05, -1.0), (1.05, .35), (0, -.35), (-1.05, .35)], .06, "gelb", 0, -.12, 0, r=.01)
-@w("有空", 14, 10, 1)
-def _(): uhr(-.35, .1, .15, .95, 3, 0, "grau"); haken(.75, -.3, -.55, 1.05)
-@w("游乐园", 14, 8)
-def _(): 
-    ring(0, .1, .35, 1.1, .05, R, "y"); ring(0, -.15, .35, 1.1, .05, R, "y"); zyl(0, 0, .35, .14, .4, "gold", "y")
-    for i in range(8):
-        a = 2 * math.pi * i / 8 + .2; x, z = 1.1 * math.sin(a), .35 + 1.1 * math.cos(a); stab((0, 0, .35), (x, 0, z), .025, "weiss"); f = (R, "gelb", "blau", "gruen")[i % 4]; rot(rund([(0, 0), (.13, .02), (.17, .16), (0, .16)]), f, x, 0, z - .3); rot([(0, .1), (.18, 0), (0, 0)], f, x, 0, z - .02); [stab((x + k * .12, 0, z - .16), (x + k * .12, 0, z), .012, "weiss") for k in (-1, 1)]
-    [stab((k * .7, y, -1.15), (0, y, .35), .055, "blau") for k in (-1, 1) for y in (-.25, .25)]; box(0, 0, -1.18, 1.9, .8, .1, "hgrau", .03)
+@w("有空", 14, 8, 1)
+def _():
+    uhr(-.85, .55, 1.85, .5, 3, 0, R)
+    with T(.25, 0, 0, rz=-22): box(0, .35, .32, 1.25, .85, .45, "#7f8aa8", .15); box(0, .78, .85, 1.25, .28, 1.35, "#7f8aa8", .15); [box(k * .62, .3, .55, .22, .85, .62, "#7f8aa8", .1) for k in (-1, 1)]; mensch(0, .22, .1, sitzt=True, hemd="gelb", augen="zu", mund="lach", li=(-.52, .15, 1.95), re=(.52, .15, 1.95), **MANN)
+@w("游乐园", 16, 8)
+def _():
+    def rad_():
+        [ring(0, y, .35, 1.25, .055, "grau", "y") for y in (-.15, .1)]; zyl(0, 0, .35, .16, .45, "dgrau", "y")
+        for i in range(8):
+            a = 2 * math.pi * i / 8 + .2; x, z = 1.25 * math.sin(a), .35 + 1.25 * math.cos(a); stab((0, 0, .35), (x, 0, z), .03, "grau"); f = (R, "gelb", "blau", "gruen")[i % 4]; box(x, -.03, z - .28, .36, .34, .22, f, .07); rot([(0, .14), (.24, 0), (0, 0)], f, x, -.03, z - .03); [stab((x + k * .14, -.03, z - .2), (x + k * .14, -.03, z), .015, "weiss") for k in (-1, 1)]
+        [stab((k * .75, y, -1.4), (0, y, .35), .065, "dgrau") for k in (-1, 1) for y in (-.3, .25)]
+    rad_(); box(.3, -.2, -1.45, 3.2, 1.8, .1, "gruen", .03)
+    zyl(1.25, -.55, -1.05, .5, .7, "weiss"); haut(lambda u, v: ((.62 * (1 - v) + .001) * math.cos(6.283 * u) + 1.25, (.62 * (1 - v) + .001) * math.sin(6.283 * u) - .55, -.72 + .62 * v), R, 32, 6, .03); stab((1.25, -.55, -.1), (1.25, -.55, .2), .025, "dgrau"); platte([(0, 0), (.28, .09), (0, .18)], .03, "gelb", 1.25, -.55, .02, r=.005); box(1.2, -1.05, -1.12, .3, .06, .55, "dbraun", .02)
 @w("逛公园", 14, 12)
 def _(): box(0, .1, -.95, 3.1, 1.5, .1, "gruen", .05); box(0, -.25, -.9, 3.1, .5, .04, "#f5d690", .01); [baum(x, .5, -.9, .9) for x in (-1.1, 1.15)]; mensch(-.28, -.25, -.88, 35, s=.8, hemd=R, bein=((0, -.2), (0, .2)), **MANN); mensch(.38, -.25, -.88, 35, s=.77, hemd="gelb", bein=((0, .2), (0, -.2)), **FRAU)

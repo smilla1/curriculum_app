@@ -2,6 +2,7 @@ from dinge import *
 from w_b4bewerbung import BLASS
 from w_m5gefuehle import daumen
 from w_b2uni import birne, gehirn
+from mehr import *
 def paar(l, r): kopf(-.85, 0, 0, .62, rz=22, **l); kopf(.85, 0, 0, .62, rz=-22, **r)
 GR = dict(haut_="hgrau", haar="dgrau")
 def blase_t(x, z, t, f=R, b=1.0, h=.65, seite=-1, tf="weiss", g=.42, y=-.2): sprech(x, y, z, b, h, f, seite); t and text(t, g, tf, x, y - .09, z, d=.02)
@@ -16,8 +17,10 @@ def _(): paar(dict(mund="o", brauen="hoch", **MANN), dict(**FRAU, **GR)); blase_
 def _(): mensch(-.85, 0, -1, hemd=R, re=(.6, -.2, 1.4), mund="o", **FRAU); tafel(.6, .4, .35, 1.6, 1.15); [zyl(.2 + .8 * i, .28, .6, .16, .05, f, "y") for i, f in enumerate(("gelb", R))]; pfeil((.42, .26, .6), (.78, .26, .6), "weiss", .03, .1); [stab((.1, .28, .2 - .17 * i), (1.1 - .3 * i, .28, .2 - .17 * i), .025, "weiss") for i in range(2)]
 @w("讨论", 14, 12, 1)
 def _(): [kopf(x, y, -.35, .48, rz=r, mund="o", **t) for x, y, r, t in ((-1.0, 0, 25, MANN), (0, .35, 0, FRAU), (1.0, 0, -25, OPA))]; [(sprech(x, .1, z, .75, .5, f, s), punkte(x, z, 0, "weiss", .18, .055)) for x, z, f, s in ((-.95, .65, R, -1), (.0, .95, "blau", 1), (.95, .65, "gruen", 1))]
-@w("介绍", 14, 10, 1)
-def _(): mensch(-1.05, .1, 0, hemd="grau", **MANN); mensch(0, 0, 0, hemd=R, li=(-.55, -.3, 1.15), re=(.55, -.3, 1.15), mund="o", **FRAU); mensch(1.05, .1, 0, hemd="grau", **{**MANN, "stil": "igel"})
+@w("介绍", 8, 8, 1)
+def _():
+    mensch(-1.25, -.1, 0, rz=62, hemd="gelb", li=(-.12, -.5, 1.1), **MANN); mensch(1.25, -.1, 0, rz=-62, hemd="blau", re=(.12, -.5, 1.1), **{**MANN, "stil": "igel"})
+    mensch(0, .55, 0, hemd=R, li=(-.7, -.25, 1.2), re=(.7, -.25, 1.2), mund="froh", **FRAU)
 @w("翻译", 14, 10, 1)
 def _(): 
     from w_b1schule import zeichen_
@@ -44,15 +47,18 @@ def _(): kopf(-.15, 0, -.2, 1, mund="froh", brauen="hoch"); birne(-.15, 0, 1.55,
 @w("相信", 14, 10, 1)
 def _(): kopf(0, 0, .35, .95, augen="zu", mund="lach"); herz(0, -.55, -.95, .5); [hand(k * .5, -.75, -1.25, ry=-k * 32, s=.55, aermel="blau") for k in (-1, 1)]
 @w("记得", 14, 10, 1)
-def _(): denker(lambda: (box(.55, -.15, 1.1, .8, .05, .62, "weiss", .02), box(.55, -.18, 1.1, .7, .04, .5, "hblau", .01), haus(.55, -.25, .9, .2)), augen="auf", mund="lach")
+def _():
+    denker(lambda: (zyl(.55, -.2, 1.1, .46, .1, R, "y"), zyl(.55, -.25, 1.1, .38, .1, "weiss", "y"), stab((.55, -.34, 1.1), (.55, -.34, 1.38), .035, "schwarz"), stab((.55, -.34, 1.1), (.36, -.34, 1.0), .035, "schwarz")), augen="auf", mund="lach")
 @w("怀疑", 14, 10, 1)
 def _(): kopf(0, 0, 0, 1, augen="seite", mund="schief", brauen="wut"); text("?", .85, R, 1.15, -.2, .85, d=.06); text("?", .6, R, 1.55, -.2, .35, d=.05)
 @w("意见", 14, 10, 1)
 def _(): [mensch(-.95 + .95 * i, 0, -1, **({**MANN, "hemd": R} if i == 1 else {**MANN, **BLASS})) for i in range(3)]; sprech(.1, -.1, 1.45, 1.0, .6, R, -1); stab((.1, -.2, 1.6), (.1, -.2, 1.42), .055, "weiss"); kugel(.1, -.2, 1.28, .06, "weiss")
-@w("同意", 14, 10, 1)
-def _(): daumen(0, 0, 0, 1.2)
-@w("反对", 14, 10, 1)
-def _(): daumen(0, 0, 0, 1.2, runter=True)
+@w("同意", 16, 10, 1)
+def _():
+    daumen2()
+@w("反对", 16, 10, 1)
+def _():
+    daumen2(runter=True)
 @w("建议", 14, 10, 1)
 def _(): sprech(0, 0, 0, 1.9, 1.5, R, -1); birne(0, -.35, .15, .6)
 @w("支持", 14, 10, 1)
@@ -71,10 +77,14 @@ def _(): mensch(0, 0, -1, hemd=R, li=(-.06, -.42, 1.12), re=(.06, -.42, 1.12), a
 def _(): mensch(0, 0, -1, 35, hemd=R, neig=32, li=(-.3, -.2, .7), re=(.3, -.2, .7), augen="zu", mund="traurig", brauen="sorge", **MANN); tropfen(.9, -.5, .75, .3)
 @w("没关系", 14, 10, 1)
 def _(): kopf(-.2, 0, .15, .95, augen="froh", mund="lach"); hand(1.0, -.45, -.55, s=.75, ry=12, aermel=R)
-@w("道歉", 14, 10, 1)
-def _(): mensch(-.75, 0, -1, hemd=R, re=(.55, -.35, 1.1), mund="traurig", brauen="sorge", **MANN); blume(-.12, -.4, -.05, .55, "rosa", .7); mensch(.8, 0, -1, li=(-.35, -.32, 1.0), re=(.35, -.32, .95), mund="gerade", **{**FRAU, **BLASS})
-@w("打扰", 14, 10, 1)
-def _(): mensch(.7, .1, -1, hemd="grau", li=(-.3, -.45, 1.05), re=(.3, -.45, 1.05), brauen="wut", mund="gerade", **FRAU); buch(.7, -.42, .12, rx=-30, s=.4, f="blau"); mensch(-.75, -.1, -1, hemd=R, re=(.65, -.2, 1.25), mund="froh", **MANN); sprech(-.55, -.1, 1.45, .75, .42, R, -1); punkte(-.55, 1.45, -.2, "weiss", .18, .05)
+@w("道歉", 8, 8, 1)
+def _():
+    mensch(-.95, 0, -1, rz=62, hemd=R, li=(-.12, -.58, 1.1), neig=10, mund="traurig", brauen="sorge", **MANN); blume(-.33, -.32, -.32, .5, "rosa", .8); mensch(.85, 0, -1, rz=-62, mund="gerade", **{**FRAU, **BLASS})
+@w("打扰", 12, 10, 1)
+def _():
+    from w_b4bewerbung import megafon
+    mensch(-1.3, 0, -1, rz=70, hemd=R, li=(-.12, -.42, 1.35), mund="froh", **MANN); megafon(-.47, -.25, .52, .62, R, 8)
+    pult(1.15, -.1, -1, 1.0); mensch(1.2, .45, -.9, rz=-25, hemd="grau", li=(-.42, -.05, 1.62), re=(.42, -.05, 1.62), brauen="wut", augen="strich", mund="traurig", **FRAU); offenbuch(1.15, -.15, -.18, .32, "blau")
 @w("麻烦", 14, 10, 1)
 def _(): kopf(0, 0, -.25, .95, mund="welle", brauen="sorge", augen="zu"); q = random.Random(4); rohr([(.55 * q.uniform(-1, 1), .3 * q.uniform(-1, 1), 1.25 + .42 * q.uniform(-1, 1)) for _ in range(26)], .045, R, weich=True)
 @w("客气", 14, 10, 1)

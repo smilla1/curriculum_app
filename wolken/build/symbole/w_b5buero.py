@@ -72,10 +72,13 @@ def _(): box(0, 1.25, 1.0, 3.6, .1, 2.0, "creme", .02); box(0, 0, -.05, 3.6, 2.6
 def _(): box(0, 0, 0, 1.6, 1.1, .5, "weiss", .1); zyl(-.35, -.58, 0, .28, .2, "dgrau", "y"); zyl(-.35, -.68, 0, .2, .08, "leucht:#fff6c0", "y"); [box(.3 + .12 * i, -.55, 0, .05, .04, .28, "dgrau", .01) for i in range(4)]; [kugel(.2 + .2 * i, .1, .25, .06, "dgrau", (1, 1, .5)) for i in range(3)]; [zyl(k * .6, -.35, -.3, .07, .12, "schwarz") for k in (-1, 1)]
 @w("白板", 16, 10)
 def _(): box(0, 0, 0, 2.5, .08, 1.6, "stahl", .04); box(0, -.03, 0, 2.35, .06, 1.45, "weiss", .02); rohr([(-.8, -.08, -.3), (-.3, -.08, .15), (.1, -.08, -.05), (.75, -.08, .45)], .035, R); [box(-.7 + .3 * i, -.12, -.84, .24, .08, .08, f, .03) for i, f in enumerate((R, "blau", "gruen"))]; box(0, -.1, -.89, 1.8, .16, .04, "stahl", .01)
-@w("开会", 14, 14, 1)
-def _(): 
-    box(.3, 1.0, 1.55, 1.7, .06, 1.1, "weiss", .02); [box(-.1 + .35 * i, .95, 1.2 + h / 2, .22, .04, h, f, .01) for i, (h, f) in enumerate(((.3, "grau"), (.5, "grau"), (.75, "grau")))]; mensch(-.95, .7, 0, hemd=R, re=(.6, .0, 1.4), mund="o", **FRAU)
-    box(.25, .0, .55, 1.8, .6, .08, "holz", .03); [stab((.25 + k * .7, 0, 0), (.25 + k * .7, 0, .55), .06, "dgrau") for k in (-1, 1)]; [mensch(-.35 + .6 * i, -.65, -.1, 180, s=.72, hemd=f, **t) for i, (t, f) in enumerate(((MANN, "blau"), (FRAU, "gelb"), (MANN, "gruen")))]
+@w("开会", 10, 34, 1)
+def _():
+    zyl(0, 0, .72, 1.15, .1, "holz"); zyl(0, 0, .36, .16, .68, "dgrau"); zyl(0, 0, .03, .5, .06, "dgrau")
+    for a, t, f, m in ((90, FRAU, R, "o"), (30, MANN, "blau", "lach"), (150, MANN, "gruen", "lach"), (215, FRAU, "gelb", "lach"), (325, MANN, "lila", "lach")):
+        w_ = math.radians(a); x, y = 1.5 * math.cos(w_), 1.5 * math.sin(w_); mensch(x, y, 0, math.degrees(math.atan2(-math.cos(w_), math.sin(w_))), s=.95, hemd=f, mund=m, li=(-.3, -.5, .85), re=(.3, -.5, .85), **t)
+        box(x * .5, y * .5, .785, .34, .26, .02, "weiss", .004, rz=a + 90)
+    sprech(.75, 1.4, 2.55, 1.0, .5, "weiss", -1); [kugel(.52 + .23 * i, 1.28, 2.55, .06, R) for i in range(3)]
 @w("报告", 14, 12, 1)
 def _(): box(0, 0, 0, 1.45, .06, 1.95, "weiss", .02); box(0, -.05, .72, 1.1, .04, .2, R, .02); [box(-.45 + .26 * i, -.05, .1 + h / 2 - .05, .18, .05, h, "blau", .01) for i, h in enumerate((.2, .32, .28, .48))]; [stab((-.5, -.04, -.2 - .18 * i), (.5 - .3 * (i == 3), -.04, -.2 - .18 * i), .025, "grau") for i in range(4)]
 @w("日程", 14, 10, 1)

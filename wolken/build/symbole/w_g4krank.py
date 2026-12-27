@@ -2,6 +2,7 @@ from koerper import *
 from w_g3geburt import liegebett, liegende, sofa_s, stetho, doktor
 from w_k1computer import virus
 from w_m5gefuehle import wolke
+from mehr import *
 def thermo(p, q, r=.07, f=R): P, Q = Vector(p), Vector(q); stab(p, q, r, "weiss"); stab(p, tuple(P + (Q - P) * .12), r * 1.05, f); d = Vector((0, -r * .8, 0)); stab(tuple(P + d), tuple(P + (Q - P) * .75 + d), r * .4, f)
 def rotnase(): kugel(0, -1.05, -.08, .17, "#ff5a4a")
 def schal(f="blau"): ring(0, 0, -.98, .62, .22, f); box(.3, -.62, -1.45, .32, .16, .8, f, .07, ry=-8)
@@ -24,12 +25,15 @@ def tisch_k(): box(0, -.1, -.75, 2.4, 1.2, .14, "holz", .04); stab((-.8, -.35, -
 def _(): kopf(mund="o", augen="zu"); [text("z", g, "hblau", x, -.2, z, d=.05) for g, x, z in ((.4, 1.0, .55), (.55, 1.25, .95), (.7, 1.6, 1.4))]
 @w("头疼", 14, 8)
 def _(): kopf(mund="traurig", augen="strich", brauen="sorge"); [hand(k * 1.02, -.42, .35, rx=0, ry=-k * 28, s=.6) for k in (-1, 1)]; blitz(0, -.75, 1.25, .62, R); [blitz(k * .55, -.6, 1.3, .42, R) for k in (-1, 1)]
-@w("肚子疼", 14, 8)
-def _(): mensch(0, 0, 0, hemd="weiss", li=(-.2, -.42, .85), re=(.2, -.42, .85), mund="traurig", augen="strich", brauen="sorge", neig=10, **MANN); kugel(0, -.2, .92, .22, R, (1.05, .8, 1)); blitz(.75, -.3, 1.0, .5, R)
+@w("肚子疼", 10, 8)
+def _():
+    mensch(0, 0, 0, hemd="hgrau", hose="grau", li=(-.36, -.42, .86), re=(.36, -.42, .86), mund="traurig", augen="strich", brauen="sorge", neig=8, traenen=1, **MANN); kugel(0, -.31, .88, .2, R, (1.05, .45, 1.05)); [blitz(k * .72, -.35, .95, .42, R) for k in (1,)]
 @w("流鼻涕", 14, 6, 1)
 def _(): kopf(mund="traurig", brauen="sorge"); kugel(0, -1.03, -.06, .16, "#ff5a4a"); stab((.07, -1.12, -.18), (.08, -1.12, -.42), .055, "#8fd46a", .085)
-@w("打喷嚏", 14, 8, 1)
-def _(): kopf(-.4, 0, 0, .95, mund="schrei", augen="strich", brauen="wut", rz=30); [kugel(.55 + .24 * i, -.9, -.3 + q * i, .06 + .012 * i, "hblau") for i in range(1, 5) for q in (-.13, 0, .13)]
+@w("打喷嚏", 8, 6, 1)
+def _():
+    kopf(-.75, 0, 0, .95, rz=58, mund="schrei", augen="strich", brauen="wut", **MANN); q = random.Random(4)
+    [kugel(.35 + 1.35 * t, -.5, -.42 + (t * 1.15 + .08) * h, .06 + .07 * t, "#4fb4ee", (1.3, .8, .9), ry=-40 * h) for t, h in [(t + q.uniform(-.05, .05), h + q.uniform(-.08, .08)) for t, H in ((.05, (0,)), (.3, (-.35, .35)), (.6, (-.5, 0, .5)), (.95, (-.6, -.2, .2, .6))) for h in H]]
 @w("恶心", 14, 8, 1)
 def _(): kopf(haut_="#a8cf5a", mund="welle", augen="auf", brauen="sorge", nase=True)
 @w("呕吐", 14, 10, 1)
@@ -48,10 +52,15 @@ def manschette(x, y, z, s=1):
     with T(x, y, z, s=s): stab((-.6, 0, .0), (1.1, 0, .0), .2, "haut"); faust_h(1.3, 0, 0); zyl(-.1, 0, 0, .33, .8, "blau", "x"); rohr([(-.1, -.3, -.2), (.0, -.5, -.7), (.35, -.5, -.85)], .04, "schwarz", weich=True)
 def faust_h(x, y, z): box(x, y, z, .42, .36, .4, "haut", .13)
 def skala(x, y, z, r, rotab=True): zyl(x, y, z, r, .2, "schwarz", "y"); zyl(x, y - .08, z, r * .88, .1, "weiss", "y"); [ring(x, y - .14, z, r * .7, r * .08, f, "y", von=a, bis=b) for f, a, b in (("gruen", 110, 200), ("gelb", 60, 105), (R, -20, 55))]; stab((x, y - .17, z), (x + r * .62 * math.cos(.35), y - .17, z + r * .62 * math.sin(.35)), r * .05, "schwarz"); zyl(x, y - .17, z, r * .1, .05, "schwarz", "y")
-@w("高血压", 14, 8, 1)
-def _(): skala(-.25, 0, .2, .95); pfeil((1.15, 0, -.6), (1.15, 0, 1.0), R, .11, .3)
-@w("受伤", 14, 8, 1)
-def _(): kopf(0, 0, .15, .9, mund="traurig", brauen=None); ring(0, .02, .52, .87, .13, "weiss", "z", rx=8); pflaster(.42, -.86, -.25, .3, -35)
+@w("高血压", 14, 14, 1)
+def _():
+    box(.35, 0, 0, 1.9, .7, 1.45, "#dfe3ee", .14); box(.35, -.33, .12, 1.55, .08, .95, "#22303a", .05); text("180", .62, "leucht:#ff4a4a", .35, -.4, .32, d=.02); text("110", .42, "leucht:#ff4a4a", .35, -.4, -.15, d=.02); zyl(.35, -.36, -.54, .1, .06, R, "y")
+    stab((-1.15, .2, -.75), (-1.15, .2, 1.2), .3, "haut", .34); zyl(-1.15, .2, .45, .43, .85, "blau"); rohr([(-1.0, -.25, .2), (-.85, -.45, -.4), (-.6, -.3, -.55), (-.5, 0, -.45)], .045, "schwarz", weich=True)
+@w("受伤", 12, 8, 1)
+def _():
+    mensch(0, 0, 0, hemd="blau", hose="grau", li=(.12, -.42, .98), mund="traurig", brauen="sorge", **MANN); ring(0, 0, 1.82, .37, .085, "#f1efe8", "z", rx=6); kugel(.17, -.42, 1.84, .075, R, (1, .5, 1))
+    stab((-.42, -.12, .92), (.06, -.43, .98), .145, "#f1efe8", .13); rohr([(-.36, -.2, .95), (-.2, -.25, 1.25), (.02, .0, 1.42), (.18, -.1, 1.36), (.2, -.32, 1.1), (.08, -.42, .98)], .045, R, weich=True)
+    stab((.62, -.3, 0), (.55, -.15, 1.0), .04, "holz"); stab((.4, -.15, 1.02), (.7, -.15, 1.02), .06, "dgrau")
 def pflaster(x, y, z, s, ry, f="#f0b98a"): 
     with T(x, y, z, ry=ry, s=s): box(0, 0, 0, 2.0, .14, .68, f, .06); box(0, -.06, 0, .62, .12, .6, "#fbe0c6", .03); [kugel(k * .7 + a, -.08, b, .035, "#d99a6a") for k in (-1, 1) for a in (-.12, .12) for b in (-.14, .14)]
 def unterarm(): stab((-1.4, 0, -.15), (.75, 0, .05), .36, "haut", .27); hand(1.25, 0, .1, ry=83, s=.95, aermel="haut")

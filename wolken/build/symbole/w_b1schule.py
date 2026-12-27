@@ -1,11 +1,13 @@
 from dinge import *
 from w_m7kleidung import oberteil, hose, kragen
+from mehr import *
 @w("教室", 20, 20)
 def _(): box(0, 1.2, 1.1, 3.4, .1, 2.2, "creme", .02); box(0, 0, -.05, 3.4, 2.5, .1, "#e6cfa8", .02); tafel(0, 1.1, 1.3, 1.9, 1.0); [(pult(x, y, 0, .62), stuhl(x, y - .42, 0, 180, .42, R)) for x in (-1.0, 0, 1.0) for y in (.3, -.6)]
 @w("黑板", 16, 10)
 def _(): tafel(0, 0, 0, 2.6, 1.6); text("ABC", .5, "weiss", 0, -.09, .15, d=.01); box(-.6, -.15, -.78, .3, .1, .1, "gelb", .02); [stab((.2 + .3 * i, -.16, -.8), (.4 + .3 * i, -.16, -.8), .03, f) for i, f in enumerate(("weiss", R))]
-@w("学生", 16, 10)
-def _(): mensch(0, 0, 0, hemd=R, li=(-.4, -.35, .95), re=(.4, -.15, .7), **JUNGE); buch(-.28, -.42, .72, s=.32, f="blau"); box(0, .3, .7, .55, .3, .65, "gelb", .12)
+@w("学生", 18, 8)
+def _():
+    schulkind(ranzen=True, li=(-.4, -.2, .72), re=(.55, -.2, 1.35), mund="froh")
 @w("校长", 16, 10, 1)
 def _(): 
     with blass(): haus_schule(.0, .9, 0, .95)
@@ -13,11 +15,18 @@ def _():
 @w("班", 14, 16, 1)
 def _(): tafel(0, 1.1, 1.45, 1.6, .9); text("1A", .5, "weiss", 0, 1.0, 1.48, d=.01); [mensch(-.9 + .6 * i + .3 * (j % 2), .5 - .55 * j, 0, hemd=R, s=.85, **(JUNGE if (i + j) % 2 else MAED)) for j in range(2) for i in range(4 - (j % 2))]
 @w("年级", 16, 12, 1)
-def _(): [(box(-1.05 + .7 * i, 0, .2 + .2 * i, .7, .8, .4 + .4 * i, R if i == 2 else "grau", .03), text(str(i + 1), .34, "weiss", -1.05 + .7 * i, -.42, .2 + .2 * i, d=.02)) for i in range(4)]; mensch(.35, 0, 1.2, s=.8, hemd=R, **JUNGE)
-@w("粉笔", 16, 14)
-def _(): [stab((-.8, -.1 * i, .35 - .4 * i), (.75, -.1 * i, .55 - .4 * i), .15, f) for i, f in enumerate(("weiss", R, "gelb"))]
-@w("课桌", 24, 16)
-def _(): pult(0, 0, 0, 1.4); stuhl(0, .85, 0, 0, .8, "grau") 
+def _():
+    [(box(-1.05 + .7 * i, 0, .2 + .2 * i, .7, .8, .4 + .4 * i, R if i == 2 else "grau", .03), text(str(i + 1), .42, "weiss", -1.05 + .7 * i, -.42, .2 + .2 * i, d=.02)) for i in range(4)]; schulkind(.35, 0, 1.2, s=.85)
+@w("粉笔", 16, 12)
+def _():
+    box(0, .3, .35, 2.7, .12, 1.7, "holz", .04); box(0, .24, .35, 2.45, .1, 1.45, "#2f6b4f", .02); box(0, .1, -.55, 2.7, .4, .1, "holz", .03)
+    rohr([(-1.0 + .1 * i, .175, .45 + .28 * math.sin(i * .95)) for i in range(17)], .045, "weiss", weich=True)
+    with T(.72, -.02, .33, ry=38, rx=-20): zyl(0, 0, .42, .11, .85, "weiss", b=.02)
+    [zyl(x, .02, -.42, .085, .5, f, "x", b=.015) for x, f in ((-.85, R), (-.2, "gelb"))]
+@w("课桌", 28, 16)
+def _():
+    pult(0, 0, 0, 1.35); stuhl(0, 1.0, 0, 0, 1.3, "grau", "dgrau")
+    with T(1.02, 0, .55): box(0, 0, 0, .28, .72, .74, R, .1); box(.12, 0, .16, .12, .74, .42, "#c4232d", .06); [box(.19, k * .2, -.04, .04, .1, .12, "gold", .02) for k in (-1, 1)]; ring(0, 0, .4, .12, .03, "#c4232d", "x")
 @w("上课", 14, 10, 1)
 def _(): tafel(0, .8, 1.5, 2.2, 1.2); text("1+1", .5, "weiss", .25, .7, 1.55, d=.01); mensch(-.9, .25, 0, hemd=R, re=(.55, .0, 1.5), **FRAU); [mensch(x, -.75, 0, 180, hemd="grau", haut_="haut", s=.8, **JUNGE) for x in (.35, 1.1)]
 @w("下课", 14, 10, 1)
@@ -25,7 +34,9 @@ def _(): glocke(-.95, 0, 1.55, .8); [mensch(x, y, 0, 40, hemd=f, bein=((-.05, -.
 @w("小学", 16, 12)
 def _(): haus_schule(); [mensch(x, -.9, 0, hemd=f, s=.62, **t) for x, f, t in ((-1.0, R, JUNGE), (-.4, "gelb", MAED))]
 @w("中学", 16, 12)
-def _(): box(0, .4, .95, 3.0, 1.0, 1.9, "#d9b98a", .03); fenster(-1.4, 1.4, .75, 1.8, 6, 2, -.12, "#a9dcfa"); box(0, .4, 1.95, 3.15, 1.15, .14, R, .03); box(0, -.12, .32, .7, .05, .62, "dbraun", .02); [mensch(x, -.8, 0, hemd=R, s=.55, **t) for x, t in ((-1.1, MANN), (-.7, FRAU), (.95, MANN))]
+def _():
+    box(0, .4, .95, 3.0, 1.0, 1.9, "#d9b98a", .03); fenster(-1.4, 1.4, .75, 1.8, 6, 2, -.12, "#a9dcfa"); box(0, .4, 1.95, 3.15, 1.15, .14, R, .03); box(0, -.12, .32, .7, .05, .62, "dbraun", .02)
+    [stab((k * .45, .3, 2.0), (k * .45, .3, 2.3), .05, "stahl") for k in (-1, 1)]; box(0, .28, 2.85, 1.35, .16, 1.2, R, .08); zeichen_("中", .85, "weiss", 0, .17, 2.85); [mensch(x, -.8, 0, hemd="weiss", s=.55, **t) for x, t in ((-1.1, MANN), (-.7, FRAU), (.95, MANN))]
 @w("课程表", 14, 8)
 def _():
     box(0, 0, 0, 2.0, .08, 1.7, "weiss", .04); box(0, -.03, .68, 2.0, .06, .34, R, .02); [text(t, .19, "weiss", -.72 + .36 * i, -.08, .68, d=.01) for i, t in enumerate(("Mo", "Di", "Mi", "Do", "Fr"))]
@@ -35,11 +46,13 @@ def fach(fn, f=R): buch(0, .25, 0, s=1.25, f=f); fn()
 def _(): [(box(x, 0, z, .85, .2, .85, f, .1), text(t, .7, "weiss", x, -.12, z, d=.03)) for x, z, t, f in ((-.48, .48, "+", R), (.48, .48, "-", "blau"), (-.48, -.48, "x", "gruen"), (.48, -.48, "=", "orange"))]
 @w("历史", 14, 12, 1)
 def _():
-    from w_s5sehenswertes import saeule
-    box(0, .1, 0, 1.3, .06, 1.7, "#e8cf9a", .02); [zyl(0, .02, k * .88, .13, 1.6, "#d9b872", "x") for k in (-1, 1)]; [zyl(j * .82, .02, k * .88, .07, .16, "dbraun", "x") for k in (-1, 1) for j in (-1, 1)]
-    with T(0, -.15, -.62, s=.6): saeule(0, 0, 0, 2.0, f=R)
-@w("体育", 14, 12, 1)
-def _(): mensch(-.35, 0, 0, 35, hemd=R, hose="weiss", bein=((-.1, -.35), (.1, .4)), li=(-.45, .25, 1.2), re=(.4, -.5, 1.3), **JUNGE); ball(1.0, -.5, .35, .35)
+    from w_s5sehenswertes import saeule, krieger
+    platte([(-1.15, 0), (.55, 0), (-.3, 1.35)], .9, "#e0b868", -.95, .5, 0, r=.02); [box(-1.25, .03 + .02 * i, .28 + .28 * i, 1.35 - .36 * i, .02, .02, "#b98d42", .002) for i in range(4)]
+    saeule(.2, 0, 0, 1.75, .24, "weiss"); krieger(1.15, -.1, 0, .9)
+    pfeil((-1.9, -.75, .05), (1.85, -.75, .05), R, .07, .22); [kugel(x, -.75, .05, .13, "weiss") for x in (-1.2, .2, 1.05)]
+@w("体育", 14, 10, 1)
+def _():
+    schulkind(-.35, 0, 0, 35, hemd="weiss", hose=R, bein=((-.1, -.35), (.1, .4)), li=(-.45, .25, 1.2), re=(.4, -.5, 1.3), mund="froh"); ball(.85, -.5, .35, .35)
 def ball(x, y, z, r):
     kugel(x, y, z, r, "weiss"); g = [(0, 0)] + [(1.15 * math.cos(a), 1.15 * math.sin(a)) for a in [2 * math.pi * i / 5 + .3 for i in range(5)]]
     for a, b in g:
@@ -56,8 +69,14 @@ def zeichen_(t, g, f, x, y, z):
     if t == "中": s = g / .85; [box(x, y, z + k * s, .66 * s, .08, .09 * s, f, .01) for k in (.25, -.1)]; [box(x + k * .29 * s, y, z + .075 * s, .09 * s, .08, .43 * s, f, .01) for k in (-1, 1)]; box(x, y - .03, z, .1 * s, .08, 1.0 * s, f, .01); 
 @w("外语", 14, 10, 1)
 def _(): [(sprech(x, y, z, 1.15, .75, f, s), text(t, .36, "weiss", x, y - .09, z, d=.02)) for x, y, z, f, t, s in ((-.55, .1, .55, R, "Hello", -1), (.5, -.1, -.1, "blau", "Hola", 1), (-.5, -.3, -.75, "gruen", "Ciao", -1))]
-@w("语文", 14, 16, 1)
-def _(): offenbuch(0, 0, -.3, 1.0, R, 55); stift((.95, -.6, 1.05), (.25, -.75, -.2), .08)
+@w("语文", 10, 16, 1)
+def _():
+    from w_s1stadt import buch_auf
+    buch_auf(0, 0, .3, 1.15, 62)
+    with T(0, 0, .3, 62, s=1.15):
+        box(-.56, .02, .3, .84, 1.2, .02, "weiss", .005)
+        with T(-.56, .05, .33, rx=-90): zeichen_("中", .78, R, 0, 0, 0)
+    stift((1.2, -.8, 1.35), (.55, -.85, .15), .09)
 def flagge(x, y, z, art, s=1):
     with T(x, y, z, s=s):
         if art == "de": [box(0, 0, .3 - .3 * i, 1.5, .08, .3, f, .005) for i, f in enumerate(("schwarz", R, "gelb"))]

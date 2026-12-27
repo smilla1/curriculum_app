@@ -5,6 +5,7 @@ from sport import pferd
 from w_n2gefahr import fl
 from w_y1weltraum import wolke_w
 from w_y4land import schmett, kaktus, GR
+from mehr import *
 def tier(f, l=.75, h=.42, b=.36, bein=.6, br=.12, hals=(.75, .55), hr=.2, k=.34, kf=None, schn=(.26, .17), sf=None, ohr="spitz", of=None, schwanz="lang", bauch=None, huf=None, fn=None, x=0, y=0, z=-.9, s=1, rz=-38, nase="schwarz", auge_=.05, kx=0):
     """l h b: halbe Rumpfmaße; hals: Kopfmitte über der Schulter; schn: Länge und Radius der Schnauze."""
     with T(x, y, z, s=s, rz=rz):
@@ -77,8 +78,10 @@ def kopf_t(x, y, z, r, f, ohr=(), sf="weiss", nase="rosa"):
     if "rund" in ohr: [(kugel(x + k * r * .75, y + r * .1, z + r * .72, r * .34, ohr[1] if len(ohr) > 1 else f, (1, .6, 1)), kugel(x + k * r * .75, y - r * .08, z + r * .72, r * .2, ohr[2] if len(ohr) > 2 else "rosa", (1, .5, 1))) for k in (-1, 1)]
 @w("兔子", 14, 8)
 def _(): hase()
-@w("宠物", 14, 12, 1)
-def _(): katze(x=-.65, y=.2, s=.85); hase(.55, -.1, -.2, .72); herz(-.0, 0, 1.0, .25)
+@w("宠物", 14, 10, 1)
+def _():
+    from teile import haus
+    haus(0, 1.6, -.95, 1.5, "hgrau", "grau", "grau", "hgrau", "grau"); katze(x=-.6, y=-.3, s=.85); hase(.6, -.6, -.2, .72)
 @w("鸭子", 14, 12)
 def _(): ente()
 def ente(x=0, y=0, z=0, s=1, f="gelb", wasser=True):

@@ -18,24 +18,32 @@ def _(): sprech(0, 0, 0, 1.7, 1.1, R, -1); stab((0, -.1, .32), (0, -.1, -.05), .
 @w("信息", 14, 10, 1)
 def _(): zyl(0, 0, 0, 1.0, .22, "blau", "y"); stab((0, -.15, -.5), (0, -.15, .12), .12, "weiss"); stab((-.18, -.15, .12), (0, -.15, .12), .1, "weiss"); stab((-.22, -.15, -.52), (.22, -.15, -.52), .1, "weiss"); kugel(0, -.15, .5, .15, "weiss")
 @w("广告", 16, 10, 1)
-def _(): box(0, 0, .7, 2.4, .14, 1.3, "dgrau", .03); box(0, -.06, .7, 2.25, .06, 1.15, "gelb", .02); [stab((k * .7, .05, .05), (k * .7, .05, -1.0), .08, "stahl") for k in (-1, 1)]; text("-50%", .55, R, .1, -.12, .72, d=.02); [(stab((k * .6, 0, 1.35), (k * .6, -.4, 1.6), .025, "dgrau"), rot([(0, .1), (.12, 0), (0, 0)], "dgrau", k * .6, -.42, 1.55)) for k in (-1, 1)]
+def _():
+    from w_e4getraenke import dose
+    box(0, 0, .7, 2.6, .14, 1.5, "dgrau", .03); box(0, -.06, .7, 2.42, .06, 1.32, "gelb", .02); [stab((k * .8, .05, .0), (k * .8, .05, -1.0), .08, "stahl") for k in (-1, 1)]
+    with T(-.72, -.3, .7, ry=-10, s=.62): dose(f=R); zyl(0, -.5, 0, .22, .06, "weiss", "y")
+    text("NEU!", .56, R, .42, -.12, .72, d=.03)
 @w("媒体", 14, 10, 1)
 def _(): tv(-.2, .4, .45, .62, fn=lambda: play_(0, 0, .3)); zeitung(-.85, -.2, -.5, .5); handy(.95, -.15, .0, .5); radio_(.15, -.35, -.72, .42)
 def play_(x, z, r): zyl(x, -.12, z, r, .08, R, "y"); platte([(-r * .35, -r * .5), (r * .55, 0), (-r * .35, r * .5)], .06, "weiss", x, -.18, z, r=.015)
 def radio_(x=0, y=0, z=0, s=1, f=R, ant=True):
     with T(x, y, z, s=s): 
         box(0, 0, 0, 2.2, .65, 1.25, f, .16); zyl(-.55, -.32, -.05, .43, .08, "dgrau", "y"); [ring(-.55, -.37, -.05, r, .02, "hgrau", "y") for r in (.12, .24, .36)]; box(.5, -.32, .25, .8, .06, .3, "creme", .03); stab((.6, -.37, .13), (.6, -.37, .37), .02, R); [zyl(.25 + .5 * i, -.36, -.25, .14, .12, "weiss", "y") for i in range(2)]; ant and (stab((.85, .1, .6), (1.35, .1, 1.6), .03, "metall"), kugel(1.35, .1, 1.6, .06, "metall")); rohr([(-.8, 0, .6), (-.8, 0, .85), (.5, 0, .85), (.5, 0, .6)], .05, "dgrau")
-@w("采访", 14, 10, 1)
-def _(): mensch(-.75, 0, 0, hemd=R, re=(.65, -.3, 1.3), **FRAU); mik((-.1, -.3, 1.3), (.2, -.3, 1.55)); mensch(.85, 0, 0, hemd="blau", mund="o", **MANN); sprech(.95, 0, 2.45, .8, .42, "weiss", -1); [kugel(.72 + .23 * i, -.1, 2.45, .055, "dgrau") for i in range(3)]
+@w("采访", 10, 8, 1)
+def _():
+    mensch(-.95, 0, 0, rz=62, hemd=R, li=(-.12, -.62, 1.3), **FRAU); mik((-.42, -.32, 1.22), (-.02, -.32, 1.5)); mensch(.85, 0, 0, rz=-62, hemd="blau", mund="o", **MANN)
+    sprech(.75, 0, 2.5, 1.0, .5, "weiss", 1); [kugel(.5 + .25 * i, -.1, 2.5, .065, "dgrau") for i in range(3)]
 @w("报道", 14, 10, 1)
-def _(): mensch(-.75, .2, 0, hemd=R, re=(.25, -.45, 1.15), mund="o", **FRAU); mik((-.52, -.25, 1.15), (-.55, -.33, 1.38)); filmkamera(.85, -.4, 1.25, .75)
+def _():
+    mensch(-.95, 0, 0, rz=62, hemd=R, li=(-.08, -.42, 1.2), mund="o", **FRAU); mik((-.62, -.26, 1.18), (-.48, -.2, 1.42)); filmkamera(1.0, -.1, 1.55, .85)
 def filmkamera(x, y, z, s=1):
     with T(x, y, z, s=s): box(0, 0, 0, 1.0, .45, .6, "schwarz", .06); zyl(-.65, 0, 0, .22, .35, "dgrau", "x"); zyl(-.83, 0, 0, .18, .05, "#5fa8e0", "x"); box(.1, 0, .42, .7, .12, .1, "dgrau", .03); kugel(.35, -.24, .2, .05, "leucht:rot"); [stab((0, 0, -.3), (a, b, -1.65), .04, "dgrau") for a, b in ((-.5, -.3), (.5, -.3), (0, .5))]
 @w("头条", 14, 10)
 def _(): 
     [box(.03 * i, .05 * i, -.02 * i, 1.7, .05, 2.1, "weiss" if i == 0 else "hgrau", .01) for i in range(2)]; box(0, -.05, .55, 1.5, .06, .55, R, .02); text("WOW!", .42, "weiss", 0, -.1, .55, d=.01); box(-.38, -.03, -.05, .7, .03, .5, "hgrau", .01); [stab((.1, -.03, .13 - .13 * i), (.72, -.03, .13 - .13 * i), .02, "grau") for i in range(4)]; [stab((-.72, -.03, -.5 - .13 * i), (.72, -.03, -.5 - .13 * i), .02, "grau") for i in range(4)]
 @w("电视", 18, 10)
-def _(): tv(rahmen=R)
+def _():
+    tv(rahmen=R); zyl(0, .1, .79, .22, .12, "dgrau"); [(stab((0, .1, .82), (k * .75, .1, 1.7), .035, "stahl"), kugel(k * .75, .1, 1.7, .07, R)) for k in (-1, 1)]
 @w("节目", 14, 10, 1)
 def _(): tv(0, .2, .2, .85, fn=lambda: play_(0, 0, .35)); brett_(1.0, -.45, -.45, .6, 4, False)
 @w("频道", 14, 10, 1)
@@ -79,8 +87,9 @@ def studiomik(x, y, z, s=1, f="dgrau"):
     with T(x, y, z, s=s): stab((0, 0, -.35), (0, 0, .35), .27, "metall"); [ring(0, 0, h, .28, .025, f) for h in (-.25, 0, .25)]; zyl(0, 0, -.38, .3, .14, f); stab((0, 0, -.4), (0, 0, -.9), .05, f); zyl(0, 0, -.92, .35, .07, f)
 @w("播客", 14, 10, 1)
 def _(): studiomik(-.35, 0, .1, 1.15, R); rohr([(.75 + .42 * math.cos(math.radians(a)), -.1, -.1 + .42 * math.sin(math.radians(a))) for a in range(0, 181, 15)], .06, "schwarz", weich=True); [zyl(.75 + k * .42, -.1, -.2, .18, .16, "schwarz", "x") for k in (-1, 1)]
-@w("听众", 14, 10, 1)
-def _(): [(kopf(x, y, z, .5, augen="zu", mund="lach", **t), rohr([(x + .56 * math.cos(math.radians(a)), y, z + .56 * math.sin(math.radians(a))) for a in range(0, 181, 15)], .06, R, weich=True), [zyl(x + k * .55, y, z - .02, .17, .14, R, "x") for k in (-1, 1)]) for x, y, z, t in ((-.75, 0, 0, MANN), (.75, 0, 0, FRAU))]
+@w("听众", 12, 10, 1)
+def _():
+    [(kopf(x, y, z, .5, augen="zu", mund="lach", **t), rohr([(x + .56 * math.cos(math.radians(a)), y, z + .56 * math.sin(math.radians(a))) for a in range(0, 181, 15)], .06, R, weich=True), [zyl(x + k * .55, y, z - .02, .17, .14, R, "x") for k in (-1, 1)]) for x, y, z, t in ((-.78, 0, 0, MANN), (.78, 0, 0, FRAU), (0, .5, 1.05, dict(stil="kurz", haar="#c98a2e")))]
 @w("天线", 18, 6)
 def _(): [stab((.38 * math.cos(a), .38 * math.sin(a), -1.3), (0, 0, .9), .035, R) for a in [math.radians(45 + 90 * i) for i in range(4)]]; [rohr([(q * math.cos(a), q * math.sin(a), z) for a in [math.radians(45 + 90 * i) for i in range(4)]], .025, R, zu=True) for z, q in ((-.85, .3), (-.4, .225), (.05, .147), (.45, .078))]; kugel(0, 0, 1.0, .1, "leucht:rot"); [rohr([(k * r * math.cos(a), 0, 1.0 + r * math.sin(a)) for a in (-.6, -.3, 0, .3, .6)], .045, "gelb", weich=True) for k in (-1, 1) for r in (.35, .6)]
 @w("报纸", 16, 12)
