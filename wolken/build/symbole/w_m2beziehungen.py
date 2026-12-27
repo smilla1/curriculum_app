@@ -93,8 +93,10 @@ def _():
 @w("晚安", 14, 14)
 def _():
     bett(0, 0, 0, 0, 1, decke="dblau"); kopf(0, .62, 1.02, .34, rx=-55, augen="zu", stil="kurz"); platte([(.55 * math.cos(math.radians(a)), .55 * math.sin(math.radians(a))) for a in range(60, 301, 12)] + [(.22 + .43 * math.cos(math.radians(a)), .43 * math.sin(math.radians(a))) for a in range(285, 74, -12)], .14, "leucht:gelb", 1.05, .6, 2.3); [text("z", g, "weiss", x, .3, z) for g, x, z in ((.3, .1, 1.7), (.42, .3, 2.05))]
-@w("再见", 12, 8, 1)
-def _(): mensch(-.5, -.3, 0, hemd=R, rz=20, re=(.5, -.15, 1.65), **FRAU); grau(1.1, .9, 0, s=.7, rz=160, li=(-.55, .1, 1.6), **MANN)
+@w("再见", 8, 8, 1)
+def _():
+    from w_b4bewerbung import BLASS
+    mensch(-.95, -.2, 0, hemd=R, rz=52, re=(.55, -.3, 1.72), **FRAU); mensch(1.0, .3, 0, s=.88, rz=-52, li=(-.55, -.3, 1.72), **{**MANN, **BLASS})
 @w("欢迎", 12, 8)
 def _(): mensch(0, .1, 0, hemd=R, li=(-.75, -.3, 1.2), re=(.75, -.3, 1.2), mund="froh", augen="froh", **FRAU); box(0, -.55, .03, 1.4, .6, .06, "braun"); box(0, -.55, .06, 1.2, .42, .03, "orange")
 @w("握手", 10, 10)
