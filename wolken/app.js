@@ -222,6 +222,10 @@ function zeigeKarte(w, ton = true) {
 $("karte-zu").addEventListener("click", karteZu);
 addEventListener("keydown", e => { if (e.key === "Escape") karteZu(); });
 
+/* Umschalter Mandarin / Englisch: en.html zeigt ihn nur auf Geräten, die aus der deutschen App kommen, sonst bleibt sie eigenständig */
+if (EN) $("fassung").hidden = !localStorage.getItem("ww-en");
+else $("fassung").addEventListener("click", e => { if (e.target.closest('[href="en.html"]')) localStorage.setItem("ww-en", "1"); });
+
 /* Lernstand in Wolke und Übersicht: Stufe 3 und höher gilt als „sitzt“ */
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim() + (li.dataset.k ? "|" + li.dataset.k : ""); // data-k: gleiches englisches Wort, andere Bedeutung
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
