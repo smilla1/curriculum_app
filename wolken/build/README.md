@@ -37,6 +37,8 @@ In `en.html` erscheinen nur Wolken, die in `src/en/` stehen. Niveau nach CEFR-J 
 
 `app.js`, `app.css` und Bilder sind gemeinsam. Oberflächentexte: `[[Deutsch¦中文]]` in `web/index.tpl.html`, `L("Deutsch", "中文")` in `app.js`, `offline.js` und im Build.
 Lernstand `we-vok`, getrennt von `ww-vok`; Schlüssel ist das Paar Wort|Lautschrift.
+Umschalter „Mandarin lernen / 学英语“ auf der Startseite: in `index.html` immer, in `en.html` erst, wenn man einmal aus der deutschen App gewechselt ist (`ww-en`). Wer nur den Link zu `en.html` hat, sieht nichts Deutsches.
+
 Ton: `a/t-…-en.mp3` (Englisch) und `a/t-…-zh.mp3` (Chinesisch, normales Tempo). Nach neuen Inhalten mit `--neues-audio` bauen, erzeugt nur fehlende Tondateien. Wurde ein Text geändert, die betroffene MP3 vorher löschen.
 Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`, alle anderen rendert `symbole/englisch_text.py` neu).
 Hat ein englisches Wort mehrere Bedeutungen (orange: Farbe, Frucht), bekommt die zweite `#2` hinter dem Bild und damit einen eigenen Lernstand.
