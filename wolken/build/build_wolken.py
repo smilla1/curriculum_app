@@ -142,7 +142,7 @@ def thema_html(t, vor, nach, bereich, bsp, bild):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
     heben = 4 - max(groesse(w[0]) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
-         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}">← <span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
+         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}"><span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span> <span class="pyi">{E(P.pinyin(t["zh"]))}</span></h1>'
          f'<p>{E(t["de"])} · {n} Wörter</p></div>',
          hoeren(t, "Wolke anhören"),
          f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>Vokabeln trainieren</b><span>{n} Wörter</span></a>',

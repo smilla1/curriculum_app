@@ -273,6 +273,7 @@ function zeige() {
   $("bartitel").textContent = v.dataset.titel;
   lauf++; stopp(); alleAus(); markiere(null); karteZu();
   if (an) {
+    $("hoch").href = "#" + v.dataset.b; $("hoch").setAttribute("aria-label", "Zurück zum Bereich " + v.dataset.bn);
     fuelle("l-vor", zk[i - 1]); fuelle("l-akt", v); fuelle("l-nach", zk[i + 1]);
     wolkeNeu();
     lade(v.id.slice(2)).catch(() => {});
