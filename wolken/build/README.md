@@ -29,6 +29,13 @@ Ist in der Wolke eine Untergruppe gewählt, nutzen Hörmodus und Trainer nur sie
 HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
+## Englisch
+
+`index.html` ist Deutsch, `en.html` Englisch. Beide nutzen dieselben `app.js`, `app.css`, Bilder und Mandarin-Clips, auch Lernstand und Einstellungen sind gemeinsam.
+Übersetzungen: `src/en/*.txt` (Format wie `themen/`, nur `Kennung | englischer Titel`; übersetzt wird je Wolke vollständig, sonst bricht der Build ab)
+und `src/en/zeichen.tsv`. Nur übersetzte Wolken erscheinen in `en.html`. Texte der Oberfläche: `[[Deutsch¦English]]` in `web/index.tpl.html`, `L("Deutsch", "English")` in `app.js` und im Build.
+Nach neuen Übersetzungen mit `--neues-audio` bauen: erzeugt nur fehlende Tondateien (`a/t-…-en.mp3`). Wurde ein Text geändert, die betroffene MP3 vorher löschen.
+
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)
 
 `src/bilder.txt` ordnet jedem Wort ein Fluent Emoji zu: `Wort=Bild` zeigt nur das Bild, `Wort~Bild` setzt das deutsche Wort darunter.
