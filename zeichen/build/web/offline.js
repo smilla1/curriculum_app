@@ -2,11 +2,12 @@
    { app: Name, ton: { Datei ohne .mp3: [Prüfsumme, Bytes] } }. Bilder (Wortwolken) stehen als "b/name" in derselben Liste. Die Prüfsumme steht in der Adresse, deshalb
    lädt ein Update nur geänderte Tondateien neu. */
 {
-const { app, ton } = window.OFFLINE, namen = Object.keys(ton);
+const { app, ton } = window.OFFLINE, namen = Object.keys(ton).filter(window.BRAUCHT || (() => true)); // BRAUCHT: nur Dateien dieser Sprachfassung
+const EN = document.documentElement.lang === "en", L = (de, en) => EN ? en : de;
 const block = document.getElementById("offline"), teil = k => block.querySelector(".off-" + k);
 const mb = n => Math.round(n / 1e6) + " MB", GESAMT = namen.reduce((s, z) => s + ton[z][1], 0);
 const adresse = z => (z.startsWith("b/") ? z + ".webp" : "a/" + z + ".mp3") + (ton[z] ? "?v=" + ton[z][0] : "");
-const WAS = namen.some(z => z.startsWith("b/")) ? "Ton und Bilder" : "Ton";
+const WAS = namen.some(z => z.startsWith("b/")) ? L("Ton und Bilder", "audio and images") : L("Ton", "audio"), NUR_TON = !namen.some(z => z.startsWith("b/"));
 window.bildAdresse = name => adresse("b/" + name); // der Service Worker legt geladene Bilder im selben Speicher ab
 const oeffne = () => self.caches ? caches.open("ton-" + app).catch(() => null) : Promise.resolve(null);
 const merk = {
@@ -28,7 +29,8 @@ let laeuft = false, halt = null, versuche = 0;
 async function fehlende() { // räumt nebenbei veraltete Fassungen weg
   const c = await oeffne(); if (!c) throw new Error("kein Speicher");
   const soll = new Map(namen.map(z => [new URL(adresse(z), location.href).href, z]));
-  for (const k of await c.keys()) if (!soll.delete(k.url)) await c.delete(k);
+  const gueltig = new Set(Object.keys(ton).map(z => new URL(adresse(z), location.href).href)); // auch die der anderen Sprache behalten
+  for (const k of await c.keys()) if (!soll.delete(k.url) && !gueltig.has(k.url)) await c.delete(k);
   return [...soll.values()];
 }
 function zeige(text, knopf, fertig = null) {
@@ -39,9 +41,10 @@ function zeige(text, knopf, fertig = null) {
 async function stand() {
   const rest = await fehlende();
   block.classList.toggle("da", !rest.length);
-  if (!rest.length) zeige("Bereit. Alles liegt auf diesem Gerät, auch " + (WAS === "Ton" ? "der Ton" : WAS) + " (" + mb(GESAMT) + ").");
-  else zeige("Lesen geht schon ohne Netz. Für " + (app === "wolken" ? "Vorlesen, Trainer, Bilder und Hörmodus" : "Vorlesen und Trainer") + " einmal " + (WAS === "Ton" ? "den Ton" : WAS) + " laden, am besten im WLAN.",
-    WAS + " laden · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
+  if (!rest.length) zeige(L("Bereit. Alles liegt auf diesem Gerät, auch " + (NUR_TON ? "der Ton" : WAS), "Ready. Everything is on this device, including " + WAS) + " (" + mb(GESAMT) + ").");
+  else zeige(L("Lesen geht schon ohne Netz. Für " + (app === "wolken" ? "Vorlesen, Trainer, Bilder und Hörmodus" : "Vorlesen und Trainer") + " einmal " + (NUR_TON ? "den Ton" : WAS) + " laden, am besten im WLAN.",
+      "Reading already works offline. For playback, trainer, pictures and listening mode, download the " + WAS + " once, ideally over Wi-Fi."),
+    L(WAS + " laden", "Download " + WAS) + " · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
   return rest;
 }
 async function lade() {
@@ -53,7 +56,7 @@ async function lade() {
   try {
     const c = await oeffne(), rest = await fehlende();
     let n = namen.length - rest.length;
-    const melde = () => zeige(`Lädt … ${n} von ${namen.length} Dateien. App bitte offen lassen.`, "Anhalten", n / namen.length);
+    const melde = () => zeige(L(`Lädt … ${n} von ${namen.length} Dateien. App bitte offen lassen.`, `Downloading … ${n} of ${namen.length} files. Please keep the app open.`), L("Anhalten", "Stop"), n / namen.length);
     melde();
     const reihe = async () => {
       for (let z; !signal.aborted && (z = rest.shift());) {
@@ -69,8 +72,8 @@ async function lade() {
   laeuft = false;
   const rest = await stand().catch(() => namen);
   if (!rest.length || !merk.an) return;
-  if (fehler && fehler.name === "QuotaExceededError") { merk.an = false; zeige("Auf dem Gerät ist zu wenig Speicher frei.", "Nochmal versuchen"); return; }
-  zeige("Unterbrochen. Lädt weiter, sobald wieder Netz da ist.", "Weiter laden", 1 - rest.length / namen.length);
+  if (fehler && fehler.name === "QuotaExceededError") { merk.an = false; zeige(L("Auf dem Gerät ist zu wenig Speicher frei.", "Not enough free space on this device."), L("Nochmal versuchen", "Try again")); return; }
+  zeige(L("Unterbrochen. Lädt weiter, sobald wieder Netz da ist.", "Interrupted. The download continues once you are back online."), L("Weiter laden", "Continue"), 1 - rest.length / namen.length);
   if (navigator.onLine && versuche++ < 4) setTimeout(weiter, 3000);
 }
 function weiter() { if (merk.an && !laeuft && !document.hidden && navigator.onLine) fehlende().then(r => r.length && lade()).catch(() => {}); }

@@ -325,3 +325,8 @@ body.py-aus .zk .mp,body.de-aus .zk .md{display:none}
 fieldset .hf{margin:10px 0 4px}
 .wort.raus{opacity:.16}.vok li.raus,.gruppe.leer{display:none}
 .vt-go:disabled{opacity:.4;cursor:default}
+
+/* Sprachumschalter auf der Startseite */
+.sprache{display:flex;justify-content:flex-end;gap:4px;margin:12px 0 -8px}
+.sprache a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--grau)}
+.sprache a[aria-current]{background:var(--fl2);color:var(--ink);font-weight:700}

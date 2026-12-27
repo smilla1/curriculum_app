@@ -33,11 +33,13 @@ def offline(ordner):
     schreibe(pfad("offline.js"), kopf + lies(os.path.join(WEB, "offline.js")).decode())
 
     # Prüfsumme an die Adressen hängen, damit nie eine alte app.js zu einer neuen Seite geladen wird
-    html = lies(pfad("index.html")).decode()
-    html = re.sub(r'"(app\.css|app\.js|offline\.js)(?:\?v=\w*)?"', lambda m: f'"{m[1]}?v={summe(lies(pfad(m[1])))}"', html)
-    schreibe(pfad("index.html"), html)
+    weitere = [d for d in ("en.html", "manifest-en.json") if os.path.exists(pfad(d))]   # englische Fassung der Wortwolken
+    for seite in ["index.html"] + [d for d in weitere if d.endswith(".html")]:
+        html = lies(pfad(seite)).decode()
+        html = re.sub(r'"(app\.css|app\.js|offline\.js)(?:\?v=\w*)?"', lambda m: f'"{m[1]}?v={summe(lies(pfad(m[1])))}"', html)
+        schreibe(pfad(seite), html)
 
-    dateien = ["index.html", "app.css", "app.js", "offline.js", "manifest.json"]
+    dateien = ["index.html", "app.css", "app.js", "offline.js", "manifest.json"] + weitere
     dateien += sorted(os.path.relpath(f, ordner).replace(os.sep, "/") for m in ("fonts/*.woff2", "icon-*.png") for f in glob.glob(pfad(m)))
     version = summe(b"".join(lies(pfad(d)) for d in dateien))
     sw = lies(os.path.join(WEB, "sw.tpl.js")).decode()

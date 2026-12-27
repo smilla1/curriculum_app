@@ -22,6 +22,8 @@ import pinyin_tools as P
 STIMME, TEMPO = "zh-CN-XiaoxiaoNeural", "-15%"
 DE_STIMME, DE_TEMPO = "de-DE-AmalaNeural", "-10%"   # wie im Lehrbuch (Wahl Thomas 19.12.2026)
 DE = "DE|"                                          # Präfix: deutscher Clip für den Trainer
+EN = "EN|"                                          # Präfix: englischer Clip (nur Wortwolken)
+EN_STIMME, EN_TEMPO = "en-US-AvaNeural", "-10%"
 SR = 24000
 PAUSE = 0.45
 HZ = re.compile(r"[\u3400-\u9fff\u2e80-\u2fdf]+")
@@ -83,7 +85,9 @@ class Clips:
 CLIPS = Clips()
 
 def stimme(text):
-    return (DE_STIMME, DE_TEMPO, text[len(DE):]) if text.startswith(DE) else (STIMME, TEMPO, text)
+    if text.startswith(DE): return DE_STIMME, DE_TEMPO, text[len(DE):]
+    if text.startswith(EN): return EN_STIMME, EN_TEMPO, text[len(EN):]
+    return STIMME, TEMPO, text
 
 def cache_pfad(text):
     st, te, t = stimme(text)

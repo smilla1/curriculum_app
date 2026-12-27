@@ -1,6 +1,8 @@
 {
 const $ = id => document.getElementById(id);
 const body = document.body;
+const EN = document.documentElement.lang === "en", L = (de, en) => EN ? en : de; // en.html nutzt dieselbe Datei; Lernstand und Einstellungen sind gemeinsam
+const anzahl = n => n === 1 ? L("1 Wort", "1 word") : n + L(" Wörter", " words");
 const speicher = {
   get(k, d) { try { const v = localStorage.getItem("ww-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("ww-" + k, JSON.stringify(v)); } catch {} }
@@ -35,7 +37,7 @@ async function clip(ref) {
 
 let zeile = null, lauf = 0, alleBtn = null;
 function markiere(el) { if (zeile) zeile.classList.remove("akt"); zeile = el; if (el) el.classList.add("akt"); }
-function alleAus() { if (alleBtn) { alleBtn.classList.remove("on"); alleBtn.querySelector("span").textContent = "alle hören"; alleBtn = null; } }
+function alleAus() { if (alleBtn) { alleBtn.classList.remove("on"); alleBtn.querySelector("span").textContent = L("alle hören", "play all"); alleBtn = null; } }
 async function spiele(ref, el) {
   const n = ++lauf; alleAus(); markiere(el);
   try { await clip(ref); } catch {}
@@ -43,7 +45,7 @@ async function spiele(ref, el) {
 }
 async function spieleListe(btn) {
   const n = ++lauf; alleAus();
-  alleBtn = btn; btn.classList.add("on"); btn.querySelector("span").textContent = "stopp";
+  alleBtn = btn; btn.classList.add("on"); btn.querySelector("span").textContent = L("stopp", "stop");
   const gruppe = btn.closest(".gruppe");
   for (const ref of btn.dataset.liste.split(" ")) {
     const li = gruppe.querySelector(`li[data-a="${ref}"]`);
@@ -128,20 +130,20 @@ function wolkeNeu() {
 const HELL = new Set(window.HELL); // dunkle Motive bekommen eine helle Karte
 function baueMosaik(el, woerter) {
   if (!woerter.length) { el.replaceChildren(neuEl("p", "klein", KEINE)); return; }
-  const zahl = neuEl("span"), zu = neuEl("button", "", "alle zudecken"), kopf = neuEl("div", "mo-kopf"), feld = neuEl("div", "mo-feld");
+  const zahl = neuEl("span"), zu = neuEl("button", "", L("alle zudecken", "cover all")), kopf = neuEl("div", "mo-kopf"), feld = neuEl("div", "mo-feld");
   const offen = () => feld.querySelectorAll(".auf").length;
-  const zaehle = () => { zahl.textContent = `${offen()} von ${woerter.length} aufgedeckt`; zu.hidden = !offen(); };
+  const zaehle = () => { zahl.textContent = L(`${offen()} von ${woerter.length} aufgedeckt`, `${offen()} of ${woerter.length} revealed`); zu.hidden = !offen(); };
   const decke = (k, auf) => { k.classList.toggle("auf", auf); k.setAttribute("aria-pressed", auf); };
   zu.type = "button"; zu.addEventListener("click", () => { feld.querySelectorAll(".auf").forEach(k => decke(k, false)); lauf++; stopp(); zaehle(); });
   for (const w of woerter) {
     const k = neuEl("button", "mk g" + w.li.closest(".gruppe").dataset.g + (HELL.has(w.bild) ? " hell" : "")), img = neuEl("img");
-    k.type = "button"; k.setAttribute("aria-pressed", "false"); k.setAttribute("aria-label", w.eindeutig ? "Bild" : w.de);
+    k.type = "button"; k.setAttribute("aria-pressed", "false"); k.setAttribute("aria-label", w.eindeutig ? L("Bild", "Picture") : w.de);
     img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = bildAdresse(w.bild);
     img.addEventListener("error", () => k.classList.add("ohne"));
     const vorn = neuEl("span", "mv", w.de), hinten = neuEl("span", "mh"), zh = neuEl("span", "mz zh", w.zh);
-    vorn.lang = "de"; if (w.eindeutig) k.classList.add("nurbild");
+    vorn.lang = L("de", "en"); if (w.eindeutig) k.classList.add("nurbild");
     zh.style.setProperty("--n", Math.min(5, Math.max(2, w.zh.length)));
-    const de = neuEl("span", "md", w.de); de.lang = "de";
+    const de = neuEl("span", "md", w.de); de.lang = L("de", "en");
     const py = neuEl("span", "mp"); py.innerHTML = w.li.querySelector(".vm .py").innerHTML; // mit Tonfarben
     hinten.append(zh, py, de);
     k.append(img, vorn, hinten);
@@ -155,7 +157,7 @@ function baueMosaik(el, woerter) {
 }
 let mosaikWahl = null; // Auswahl aus dem Trainer
 function mosaikAnsicht() {
-  $("mo-name").innerHTML = mosaikWahl.z ? `<span class="zh">${esc(mosaikWahl.z)}</span>` + (mosaikWahl.gr ? " " + esc(mosaikWahl.gr) : "") : "Alle Bereiche";
+  $("mo-name").innerHTML = mosaikWahl.z ? `<span class="zh">${esc(mosaikWahl.z)}</span>` + (mosaikWahl.gr ? " " + esc(mosaikWahl.gr) : "") : L("Alle Bereiche", "All topics");
   if (mosaikWahl.neu) { baueMosaik($("mo-feld"), mosaikWahl.w); mosaikWahl.neu = false; }
 }
 let breiteAlt = innerWidth;
@@ -221,14 +223,14 @@ addEventListener("keydown", e => { if (e.key === "Escape") karteZu(); });
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim();
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
 const stand = li => standKey(schluessel(li));
-const standText = li => ["noch nicht geübt", "in Arbeit", "sitzt"][stand(li)];
+const standText = li => L(["noch nicht geübt", "in Arbeit", "sitzt"], ["not practiced yet", "learning", "known"])[stand(li)];
 function zeichneStand() {
   document.querySelectorAll(".wort").forEach(w => { const s = stand(w.li); w.classList.toggle("s1", s === 1); w.classList.toggle("s2", s === 2); });
   document.querySelectorAll(".tk").forEach(k => {
     const x = AUSWAHL[k.hash.slice(1)], st = x.w.map(w => standKey(w.key)), sitzt = st.filter(s => s === 2).length, ab = st.filter(s => s === 1).length;
     const f = x.w.filter(faellig).length;
     k.querySelector(".tkb i").style.width = sitzt / x.w.length * 100 + "%";
-    k.querySelector("small").textContent = sitzt || ab ? `${sitzt} von ${x.w.length} sitzen` + (f ? ` · ${f} fällig` : "") : x.w.length + " Wörter";
+    k.querySelector("small").textContent = sitzt || ab ? L(`${sitzt} von ${x.w.length} sitzen`, `${sitzt} of ${x.w.length} known`) + (f ? ` · ${f} ` + L("fällig", "due") : "") : anzahl(x.w.length);
   });
 }
 
@@ -273,7 +275,7 @@ function zeige() {
   $("bartitel").textContent = v.dataset.titel;
   lauf++; stopp(); alleAus(); markiere(null); karteZu();
   if (an) {
-    $("hoch").href = "#" + v.dataset.b; $("hoch").setAttribute("aria-label", "Zurück zum Bereich " + v.dataset.bn);
+    $("hoch").href = "#" + v.dataset.b; $("hoch").setAttribute("aria-label", L("Zurück zum Bereich ", "Back to topic ") + v.dataset.bn);
     fuelle("l-vor", zk[i - 1]); fuelle("l-akt", v); fuelle("l-nach", zk[i + 1]);
     wolkeNeu();
     lade(v.id.slice(2)).catch(() => {});
@@ -347,11 +349,11 @@ function teilwahl(id, g) { // Bereich oder Wolke, mit g nur diese Untergruppe de
 }
 function beschrifte(knopf, x, tun) { // Knopftext nennt die gewählte Untergruppe
   const t = knopf.querySelector("b"); t.dataset.alle ||= t.textContent;
-  t.textContent = x.gr ? `Nur „${x.gr}“ ${tun}` : t.dataset.alle;
+  t.textContent = x.gr ? L(`Nur „${x.gr}“ ${tun}`, `${tun} “${x.gr}” only`) : t.dataset.alle;
 }
 
 /* HSK-Filter „von – bis“: eine Einstellung für Trainer, Mosaik, Liste und Anhören. Stufe 7 = HSK 3.0, Stufen 7–9 */
-const HMAX = 7, KEINE = "Keine Wörter in diesen HSK-Stufen.";
+const HMAX = 7, KEINE = L("Keine Wörter in diesen HSK-Stufen.", "No words at these HSK levels.");
 const hsk = Object.assign({ von: 1, bis: HMAX, ohne: true }, speicher.get("hsk", {})); // ohne: auch Wörter ohne HSK-Stufe
 const hskVoll = () => hsk.von === 1 && hsk.bis === HMAX;
 const hskAn = () => !hskVoll() || !hsk.ohne;
@@ -359,9 +361,9 @@ const passt = w => w.h ? w.h >= hsk.von && w.h <= hsk.bis : hsk.ohne;
 const gefiltert = x => x.w.filter(passt);
 const hskFelder = [...document.querySelectorAll(".hf")];
 for (const f of hskFelder) {
-  const wahl = k => `<select data-hsk="${k}" aria-label="HSK ${k}">` + Array.from({ length: HMAX }, (_, i) => `<option value="${i + 1}">${i + 1 === HMAX ? "7+" : i + 1}</option>`).join("") + "</select>";
-  f.innerHTML = `<div class="hfz"><span>HSK</span>${wahl("von")}<span>bis</span>${wahl("bis")}<button type="button" data-hsk="ohne">ohne Stufe</button></div>`
-    + '<p class="klein" hidden><span aria-live="polite"></span><button type="button" data-hsk="alle">Filter aus</button></p>';
+  const wahl = k => `<select data-hsk="${k}" aria-label="HSK ${L(k, k === "von" ? "from" : "to")}">` + Array.from({ length: HMAX }, (_, i) => `<option value="${i + 1}">${i + 1 === HMAX ? "7+" : i + 1}</option>`).join("") + "</select>";
+  f.innerHTML = `<div class="hfz"><span>HSK</span>${wahl("von")}<span>${L("bis", "to")}</span>${wahl("bis")}<button type="button" data-hsk="ohne">${L("ohne Stufe", "no level")}</button></div>`
+    + `<p class="klein" hidden><span aria-live="polite"></span><button type="button" data-hsk="alle">${L("Filter aus", "Clear filter")}</button></p>`;
 }
 function zeichneHsk() {
   for (const f of hskFelder) {
@@ -369,7 +371,7 @@ function zeichneHsk() {
     f.querySelector("[data-hsk=ohne]").setAttribute("aria-pressed", hsk.ohne);
     const x = f.closest("#v-hoeren") ? teilwahl(ho.id, ho.g) : f.dataset.hf ? AUSWAHL[f.dataset.hf] : vtAuswahl();
     f.classList.toggle("an", hskAn()); f.querySelector("p").hidden = !hskAn();
-    if (x) f.querySelector("p span").textContent = `${gefiltert(x).length} von ${x.w.length} Wörtern`;
+    if (x) f.querySelector("p span").textContent = L(`${gefiltert(x).length} von ${x.w.length} Wörtern`, `${gefiltert(x).length} of ${x.w.length} words`);
   }
 }
 function hskMarken() { // Wörter außerhalb des Filters: in der Wolke blass, in der Liste ausgeblendet
@@ -424,9 +426,9 @@ function zeichneVok() {
   for (const id of Object.keys(AUSWAHL)) {
     const x = teilwahl(id, gruppeVon(id));
     const sp = x.v.querySelector(".ueben span"); if (!sp) continue;
-    beschrifte(sp.parentNode, x, "trainieren");
+    beschrifte(sp.parentNode, x, L("trainieren", "Practice"));
     const m = gefiltert(x), f = m.filter(faellig).length, neu = m.filter(w => !vok[w.key]).length;
-    sp.textContent = !m.length ? "keine Wörter" : [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
+    sp.textContent = !m.length ? L("keine Wörter", "no words") : [f && f + L(" fällig", " due"), neu && neu + L(" neu", " new")].filter(Boolean).join(" · ") || L("nichts fällig", "nothing due");
   }
   zeichneStand();
 }
@@ -474,7 +476,7 @@ async function hoBaue(woerter, pause) { // → { blob, teile: [{ w, t: Beginn, z
   return { blob: new Blob(stuecke, { type: "audio/mpeg" }), teile };
 }
 const hoDauer = x => { // geschätzte Länge als Text
-  const m = gefiltert(x); if (!m.length) return "keine Wörter";
+  const m = gefiltert(x); if (!m.length) return L("keine Wörter", "no words");
   const s = m.reduce((s, w) => { const d = clipInfo(w.ton.de)[1], m = clipInfo(w.ton.zh)[1]; return d && m ? s + d[1] + 2 * m[1] + .3 : s; }, 0)
     + m.length * (+hoEinst.pause + HO.vor + HO.zwischen + HO.nach);
   return Math.max(1, Math.round(s / 60)) + " min";
@@ -482,7 +484,7 @@ const hoDauer = x => { // geschätzte Länge als Text
 function hoZeiten() {
   document.querySelectorAll("[data-hoeren]").forEach(b => {
     const id = b.dataset.hoeren, x = teilwahl(id, gruppeVon(id));
-    beschrifte(b, x, "anhören");
+    beschrifte(b, x, L("anhören", "Listen to"));
     b.querySelector("span").textContent = hoDauer(x);
   });
 }
@@ -491,12 +493,12 @@ function hoZeige() {
   if (!AUSWAHL[ho.id]) ho.id = BEREICHE[0].id;
   const x = teilwahl(ho.id, ho.g);
   $("ho-name").innerHTML = `<span class="zh">${esc(x.z)}</span> ${esc(x.de)}`;
-  if (!ho.teile.length || ho.i < 0) { const n = gefiltert(x).length; $("ho-zahl").textContent = n ? (n === 1 ? "1 Wort" : n + " Wörter") + " · " + hoDauer(x) : KEINE; $("ho-fort").style.width = 0; }
+  if (!ho.teile.length || ho.i < 0) { const n = gefiltert(x).length; $("ho-zahl").textContent = n ? anzahl(n) + " · " + hoDauer(x) : KEINE; $("ho-fort").style.width = 0; }
   zeichneHsk(); hoTaste();
 }
 function hoTaste() {
   const an = !ho.a.paused;
-  $("ho-halt").innerHTML = an ? IC_PAUSE : IC_PLAY; $("ho-halt").setAttribute("aria-label", an ? "Pause" : "Abspielen");
+  $("ho-halt").innerHTML = an ? IC_PAUSE : IC_PLAY; $("ho-halt").setAttribute("aria-label", an ? "Pause" : L("Abspielen", "Play"));
 }
 const hoLeer = () => { $("ho-de").textContent = $("ho-zh").textContent = $("ho-py").textContent = $("ho-meld").textContent = ""; };
 /* Neu zusammensetzen, möglichst beim aktuellen Wort weiter; angehalten: erst bei Play */
@@ -517,11 +519,11 @@ async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
   if (!m.length) { ho.a.pause(); hoLeer(); hoZeige(); return; }
   lauf++; stopp(); sitzung("playback"); hoFrei();
   if (ctx) ctx.suspend().catch(() => {});
-  $("ho-meld").textContent = "Lädt …";
+  $("ho-meld").textContent = L("Lädt …", "Loading …");
   const w = hoEinst.folge === "misch" ? mische(m) : m;
   let neu;
   try { neu = await hoBaue(w, +hoEinst.pause); }
-  catch { if (id === ho.bau) { ho.a.pause(); $("ho-meld").textContent = "Ton nicht geladen. Bist du offline?"; hoTaste(); } return; }
+  catch { if (id === ho.bau) { ho.a.pause(); $("ho-meld").textContent = L("Ton nicht geladen. Bist du offline?", "Audio did not load. Are you offline?"); hoTaste(); } return; }
   if (id !== ho.bau) return;
   if (ho.url) URL.revokeObjectURL(ho.url);
   ho.url = URL.createObjectURL(neu.blob); ho.teile = neu.teile;
@@ -534,7 +536,7 @@ async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
 function hoWort(i) { // Anzeige in der App und auf dem Sperrbildschirm
   ho.i = i;
   const { w } = ho.teile[i], x = teilwahl(ho.id, ho.g);
-  $("ho-zahl").textContent = `${i + 1} von ${ho.teile.length}`; $("ho-fort").style.width = (i + 1) / ho.teile.length * 100 + "%";
+  $("ho-zahl").textContent = `${i + 1} ${L("von", "of")} ${ho.teile.length}`; $("ho-fort").style.width = (i + 1) / ho.teile.length * 100 + "%";
   $("ho-de").textContent = w.de; $("ho-zh").textContent = w.zh; $("ho-py").textContent = w.py;
   $("ho-m").classList.remove("da");
   if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: w.de, artist: w.zh + " " + w.py, album: x.de });
@@ -592,10 +594,10 @@ document.addEventListener("click", e => {
   vtThemen();
 });
 function vtThemen() { // Auswahlliste mit den Wortzahlen nach HSK-Filter
-  const alt = $("vt-zei").value, zahl = x => { const n = gefiltert(x).length; return n === 1 ? "1 Wort" : n + " Wörter"; };
+  const alt = $("vt-zei").value, zahl = x => anzahl(gefiltert(x).length);
   const teil = x => `<option value="${vtTeil}">${esc(x.z)} ${esc(x.de)} · ${zahl(x)}</option>`;
-  $("vt-zei").innerHTML = `<option value="alle">Alle Themen gemischt · ${zahl(AUSWAHL.alle)}</option>`
-  + BEREICHE.map(b => `<optgroup label="${esc(b.z)} ${esc(b.de)}"><option value="${b.id}">Ganzer Bereich ${esc(b.de)} · ${zahl(b)}</option>`
+  $("vt-zei").innerHTML = `<option value="alle">${L("Alle Themen gemischt", "All topics mixed")} · ${zahl(AUSWAHL.alle)}</option>`
+  + BEREICHE.map(b => `<optgroup label="${esc(b.z)} ${esc(b.de)}"><option value="${b.id}">${L("Ganzer Bereich", "Whole topic:")} ${esc(b.de)} · ${zahl(b)}</option>`
     + THEMEN.filter(x => x.b === b.id).map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${zahl(x)}</option>` + (vtTeil && vtTeil.startsWith(x.id + ":") ? teil(vtAuswahl(vtTeil)) : "")).join("") + "</optgroup>").join("");
   if (alt) $("vt-zei").value = alt;
   if (!$("vt-zei").value) $("vt-zei").value = "alle"; // frühere Untergruppe steht nicht mehr in der Liste
@@ -616,20 +618,20 @@ function vtFormular() {
   vtZahlen();
 }
 function vtZahlen() {
-  const m = vtMenge(), zahl = n => n === 1 ? "1 Wort" : n + " Wörter";
+  const m = vtMenge(), zahl = anzahl;
   if (!m[vtWahl.w].length) vtWahl.w = m.n.length ? "n" : "l";
   zeichneHsk();
-  $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + " aus dieser Auswahl" : "gerade keine in dieser Auswahl";
-  $("vt-zl").textContent = m.l.length ? zahl(m.l.length) + ", auch noch nicht fällige" : "keine in diesen HSK-Stufen";
-  $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + " aus allen Themen" : "gerade keine";
+  $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + L(" aus dieser Auswahl", " from this selection") : L("gerade keine in dieser Auswahl", "none in this selection right now");
+  $("vt-zl").textContent = m.l.length ? zahl(m.l.length) + L(", auch noch nicht fällige", ", including those not due yet") : L("keine in diesen HSK-Stufen", "none at these HSK levels");
+  $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + L(" aus allen Themen", " from all topics") : L("gerade keine", "none right now");
   for (const k of ["n", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
-  $("vt-pause-t").textContent = vtEinst.pause + " Sekunden";
+  $("vt-pause-t").textContent = vtEinst.pause + L(" Sekunden", " seconds");
   const mosaik = vtEinst.r === "mo", bild = vtEinst.r === "bi";
   $("vt-wann-f").hidden = mosaik || bild; // bei Bildern deckt immer der Tipp auf
-  $("vt-hin").textContent = mosaik ? "Tippen deckt eine Karte auf, nochmal tippen deckt sie wieder zu. Das Mosaik ändert deinen Lernstand nicht."
-    : bild ? "Die Reihenfolge ist immer zufällig. Tippen dreht die Karte um. Wörter mit „Nochmal“ kommen in derselben Runde wieder." : HINWEIS;
+  $("vt-hin").textContent = mosaik ? L("Tippen deckt eine Karte auf, nochmal tippen deckt sie wieder zu. Das Mosaik ändert deinen Lernstand nicht.", "Tap a card to reveal it, tap again to cover it. The mosaic does not change your progress.")
+    : bild ? L("Die Reihenfolge ist immer zufällig. Tippen dreht die Karte um. Wörter mit „Nochmal“ kommen in derselben Runde wieder.", "The order is always random. Tap to flip the card. Words marked “Again” come back in the same round.") : HINWEIS;
   $("vt-start").disabled = !m[vtWahl.w].length;
-  $("vt-start").textContent = $("vt-start").disabled ? "Keine Wörter" : mosaik ? "Mosaik öffnen · " + zahl(m[vtWahl.w].length) : "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
+  $("vt-start").textContent = $("vt-start").disabled ? L("Keine Wörter", "No words") : mosaik ? L("Mosaik öffnen", "Open mosaic") + " · " + zahl(m[vtWahl.w].length) : "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
 }
 $("vt-form").addEventListener("change", e => {
   if (e.target.id === "vt-laden" || e.target.dataset.hsk) return;
@@ -678,7 +680,7 @@ async function sprich(w, spr, id) {
   const [zid, o] = clipInfo(w.ton[spr]);
   let buf;
   try { if (!o) throw 0; buf = await lade(zid); $("vt-meld").textContent = ""; }
-  catch { $("vt-meld").textContent = "Ton nicht geladen. Bist du offline?"; await warte(1500, id); return; }
+  catch { $("vt-meld").textContent = L("Ton nicht geladen. Bist du offline?", "Audio did not load. Are you offline?"); await warte(1500, id); return; }
   if (!vtHalt && ctx.state !== "running") await Promise.race([ctx.resume().catch(() => {}), nap(800)]);
   if (id !== vtLauf || urteil || tipp) return;
   const q = ctx.createBufferSource(); let aus = false;
@@ -715,7 +717,7 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   let grund = 0, n = 0;
   for (; n < 10; n++) { await nap(25); grund += pegel(); }
   const grenze = Math.max(grund / n * (4 - sens * .25), .012 - sens * .0009);
-  vtStatus("Ich höre zu …", "hoer");
+  vtStatus(L("Ich höre zu …", "Listening …"), "hoer");
   let spricht = false, laut = 0, letzte = 0, t = 0, vorher = performance.now();
   while (id === vtLauf && !urteil && !tipp) {
     await nap(30);
@@ -744,7 +746,7 @@ function vtFertig(w, gewusst) { // merken; Wörter mit „Nochmal“ kommen am E
 }
 function vtStatus(t, k = "") { $("vt-stat").textContent = t; $("vt-stat").className = "vt-stat " + k; }
 function vtTasten(u) { $("vt-noch").classList.toggle("an", u === "noch"); $("vt-gew").classList.toggle("an", u === "gew"); }
-function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? "Fortsetzen" : "Pause"); }
+function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? L("Fortsetzen", "Resume") : "Pause"); }
 function vtMerke(w, gewusst) {
   const alt = vok[w.key];
   if (!gewusst) vok[w.key] = [0, tagIn(1)];
@@ -762,10 +764,10 @@ async function bildFrage(w, an, id) {
   $("vt-img").src = $("vt-img2").src = url;
   for (const e of ["vt-izh", "vt-ipy", "vt-ide2"]) $(e).textContent = "";
   $("vt-ide").textContent = w.eindeutig ? "" : w.de;
-  k.setAttribute("aria-label", w.eindeutig ? "Bild, tippen dreht um" : w.de + ", tippen dreht um");
+  k.setAttribute("aria-label", (w.eindeutig ? L("Bild", "Picture") : w.de) + L(", tippen dreht um", ", tap to flip"));
   $("vt-noch").disabled = $("vt-gew").disabled = true;
   if (an) new Image().src = bildAdresse(an.bild);
-  vtStatus("Tippen dreht um");
+  vtStatus(L("Tippen dreht um", "Tap to flip"));
   ok($("vt-img")).then(da => { if (!da && S_aktuell(w, id)) $("vt-ide").textContent = w.de; }); // ohne Netz: Wort statt Bild
   void k.offsetWidth; k.classList.remove("sofort");
   while (id === vtLauf && !tipp) await nap(30);
@@ -774,7 +776,7 @@ async function bildFrage(w, an, id) {
   $("vt-izh").textContent = w.zh; $("vt-ipy").textContent = w.py; $("vt-ide2").textContent = w.de;
   $("vt-izh").style.setProperty("--n", Math.max(2, w.zh.length));
   k.classList.add("um"); k.setAttribute("aria-label", [w.zh, w.py, w.de].join(", "));
-  $("vt-noch").disabled = $("vt-gew").disabled = false; vtStatus("Gewusst?", "lsg");
+  $("vt-noch").disabled = $("vt-gew").disabled = false; vtStatus(L("Gewusst?", "Did you know it?"), "lsg");
   await sprich(w, "zh", id);
   while (id === vtLauf && !urteil) await nap(30);
 }
@@ -786,24 +788,24 @@ async function ablauf() {
   while (S.q.length) {
     const w = S.q[0], an = S.q[1]; urteil = null; tipp = false; S.frage = true;
     vorladen(w); if (an) vorladen(an);
-    $("vt-zahl").textContent = S.ok + " von " + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
+    $("vt-zahl").textContent = S.ok + L(" von ", " of ") + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
     if (mitBild) {
       vtTasten(null); await bildFrage(w, an, id); vtStumm();
       if (id !== vtLauf) return;
       vtFertig(w, urteil === "gew"); continue;
     }
-    $("vt-f").className = S.r === "zh" ? "zh" : ""; $("vt-f").textContent = vonDe ? w.de : S.r === "zh" ? w.zh : "Was hörst du?";
-    $("vt-l").innerHTML = ""; vtTasten(null); vtStatus("Frage");
+    $("vt-f").className = S.r === "zh" ? "zh" : ""; $("vt-f").textContent = vonDe ? w.de : S.r === "zh" ? w.zh : L("Was hörst du?", "What do you hear?");
+    $("vt-l").innerHTML = ""; vtTasten(null); vtStatus(L("Frage", "Question"));
     await sprich(w, vonDe ? "de" : "zh", id);
     if (!vonDe) { await warte(700, id); await sprich(w, "zh", id); } // Mandarin in der Frage zweimal
     if (id === vtLauf && !urteil) {
       let mik = S.a === "mic";
       if (mik) {
-        vtStatus("Mikrofon …");
+        vtStatus(L("Mikrofon …", "Microphone …"));
         try { await hoere(id); mikAus(); await nap(250); }
-        catch { mik = false; if (id === vtLauf) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
+        catch { mik = false; if (id === vtLauf) $("vt-meld").textContent = L("Mikrofon nicht verfügbar, ich warte stattdessen ", "Microphone not available, waiting instead for ") + S.pause + " s."; }
       }
-      if (!mik) { vtStatus("Deine Antwort"); await warte(+S.pause * 1000, id); }
+      if (!mik) { vtStatus(L("Deine Antwort", "Your answer")); await warte(+S.pause * 1000, id); }
     }
     mikAus(); vtStumm();
     if (id !== vtLauf) return;
@@ -813,22 +815,22 @@ async function ablauf() {
     vtTasten(frueh);
     $("vt-f").className = ""; $("vt-f").textContent = vonDe ? w.de : "";
     $("vt-l").innerHTML = `<b class="zh">${esc(w.zh)}</b><i>${esc(w.py)}</i>` + (vonDe ? "" : `<span>${esc(w.de)}</span>`);
-    vtStatus("Lösung", "lsg");
+    vtStatus(L("Lösung", "Answer"), "lsg");
     await sprich(w, vonDe ? "zh" : "de", id);
     if (frueh) await warte(1800, id); // schon vor der Lösung entschieden: Zeit zum Ansehen und Ändern
     else {
       await warte(500, id); await sprich(w, "zh", id);
-      if (id === vtLauf && !urteil) vtStatus("Gewusst?", "lsg");
+      if (id === vtLauf && !urteil) vtStatus(L("Gewusst?", "Did you know it?"), "lsg");
       while (id === vtLauf && !urteil) await nap(50);
     }
     if (id !== vtLauf) return;
     vtFertig(w, (urteil || frueh) === "gew");
   }
   const g = S.n - S.fehl.size, f = S.fehl.size;
-  $("vt-satz").textContent = `${g} von ${S.n} ${S.n === 1 ? "Wort" : "Wörtern"} auf Anhieb gewusst`;
+  $("vt-satz").textContent = L(`${g} von ${S.n} ${S.n === 1 ? "Wort" : "Wörtern"} auf Anhieb gewusst`, `${g} of ${anzahl(S.n)} known on the first try`);
   $("vt-ebalken").style.width = g / S.n * 100 + "%";
-  $("vt-wann").textContent = f ? (f === 1 ? "1 Wort kommt" : f + " Wörter kommen") + " morgen wieder." : "Die Wörter kommen in wachsenden Abständen wieder.";
-  $("vt-zurueck").textContent = zk.includes($("v-" + vtHer)) ? "Zurück zur Wolke" : "Zurück";
+  $("vt-wann").textContent = f ? L(f === 1 ? "1 Wort kommt morgen wieder." : f + " Wörter kommen morgen wieder.", anzahl(f) + (f === 1 ? " comes" : " come") + " back tomorrow.") : L("Die Wörter kommen in wachsenden Abständen wieder.", "The words come back at growing intervals.");
+  $("vt-zurueck").textContent = zk.includes($("v-" + vtHer)) ? L("Zurück zur Wolke", "Back to the cloud") : L("Zurück", "Back");
   location.replace("#fertig");
 }
 $("vt-bild").addEventListener("click", () => {
@@ -846,7 +848,7 @@ for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventLi
 
 /* Lernstand als Datei sichern und wieder laden */
 $("vt-sichern").addEventListener("click", async () => {
-  const name = "Wortwolken_Lernstand_" + tagKey(new Date()) + ".json";
+  const name = L("Wortwolken_Lernstand_", "WordClouds_progress_") + tagKey(new Date()) + ".json";
   const datei = new File([JSON.stringify({ app: "wolken", version: 1, vok })], name, { type: "application/json" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [datei] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [datei] });
@@ -854,8 +856,8 @@ $("vt-sichern").addEventListener("click", async () => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = name; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }
-    $("vt-smeld").textContent = "Datei erstellt: " + name;
-  } catch (e) { $("vt-smeld").textContent = e.name === "AbortError" ? "Abgebrochen." : "Speichern hat nicht geklappt."; }
+    $("vt-smeld").textContent = L("Datei erstellt: ", "File created: ") + name;
+  } catch (e) { $("vt-smeld").textContent = e.name === "AbortError" ? L("Abgebrochen.", "Canceled.") : L("Speichern hat nicht geklappt.", "Saving did not work."); }
 });
 $("vt-laden").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -865,8 +867,8 @@ $("vt-laden").addEventListener("change", async e => {
     let n = 0; // zusammenführen: je Wort der weiter in der Zukunft liegende Termin
     for (const [k, v] of Object.entries(d.vok)) if (Array.isArray(v) && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= 5 && tag(v[1]) && (!vok[k] || v[1] > vok[k][1])) { vok[k] = [v[0], v[1]]; n++; }
     speicher.set("vok", vok); vtZahlen(); zeichneVok();
-    $("vt-smeld").textContent = `Geladen: ${n} ${n === 1 ? "Eintrag" : "Einträge"} übernommen.`;
-  } catch { $("vt-smeld").textContent = "Das ist keine Sicherungsdatei der Wortwolken-App."; }
+    $("vt-smeld").textContent = L(`Geladen: ${n} ${n === 1 ? "Eintrag" : "Einträge"} übernommen.`, `Loaded: ${n} ${n === 1 ? "entry" : "entries"} added.`);
+  } catch { $("vt-smeld").textContent = L("Das ist keine Sicherungsdatei der Wortwolken-App.", "This is not a backup file from the Word Clouds app."); }
   e.target.value = "";
 });
 
