@@ -155,7 +155,7 @@ function baueMosaik(el, woerter) {
 }
 let mosaikWahl = null; // Auswahl aus dem Trainer
 function mosaikAnsicht() {
-  $("mo-name").innerHTML = mosaikWahl.z ? `<span class="zh">${esc(mosaikWahl.z)}</span>` : "Alle Bereiche";
+  $("mo-name").innerHTML = mosaikWahl.z ? `<span class="zh">${esc(mosaikWahl.z)}</span>` + (mosaikWahl.gr ? " " + esc(mosaikWahl.gr) : "") : "Alle Bereiche";
   if (mosaikWahl.neu) { baueMosaik($("mo-feld"), mosaikWahl.w); mosaikWahl.neu = false; }
 }
 let breiteAlt = innerWidth;
@@ -253,7 +253,7 @@ function hebeHervor(v, n) { // n = Gruppe, 0 = alle
   v.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(+c.dataset.chip === n)));
   v.dataset.nur = n || "";
   v.querySelectorAll(".gruppe").forEach(g => g.hidden = !!n && +g.dataset.g !== n);
-  hoZeiten(); // „anhören“ gilt für die hervorgehobene Gruppe
+  hoZeiten(); zeichneVok(); // Anhören und Trainer gelten für die hervorgehobene Gruppe
 }
 function fuelle(id, el) {
   const a = $(id); a.replaceChildren();
@@ -339,6 +339,15 @@ const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z,
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
 const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });
 const AUSWAHL = Object.fromEntries([...THEMEN, ...BEREICHE, { id: "alle", v: $("v-start"), w: ALLE }].map(x => [x.id, x])); // alles, was sich üben lässt
+const gruppeVon = id => +AUSWAHL[id].v.dataset.nur || 0; // in der Wolke hervorgehobene Untergruppe, 0 = alle
+function teilwahl(id, g) { // Bereich oder Wolke, mit g nur diese Untergruppe der Wolke
+  const x = AUSWAHL[id], chip = x && g && x.v.querySelector(`.chip[data-chip="${g}"]`);
+  return chip ? { ...x, gr: chip.textContent, de: x.de + " · " + chip.textContent, w: x.w.filter(w => +w.li.closest(".gruppe").dataset.g === g) } : x;
+}
+function beschrifte(knopf, x, tun) { // Knopftext nennt die gewählte Untergruppe
+  const t = knopf.querySelector("b"); t.dataset.alle ||= t.textContent;
+  t.textContent = x.gr ? `Nur „${x.gr}“ ${tun}` : t.dataset.alle;
+}
 
 /* HSK-Filter „von – bis“: eine Einstellung für Trainer, Mosaik, Liste und Anhören. Stufe 7 = HSK 3.0, Stufen 7–9 */
 const HMAX = 7, KEINE = "Keine Wörter in diesen HSK-Stufen.";
@@ -357,7 +366,7 @@ function zeichneHsk() {
   for (const f of hskFelder) {
     f.querySelector("[data-hsk=von]").value = hsk.von; f.querySelector("[data-hsk=bis]").value = hsk.bis;
     f.querySelector("[data-hsk=ohne]").setAttribute("aria-pressed", hsk.ohne);
-    const x = f.closest("#v-hoeren") ? hoAuswahl(ho.id, ho.g) : AUSWAHL[f.dataset.hf || $("vt-zei").value];
+    const x = f.closest("#v-hoeren") ? teilwahl(ho.id, ho.g) : f.dataset.hf ? AUSWAHL[f.dataset.hf] : vtAuswahl();
     f.classList.toggle("an", hskAn()); f.querySelector("p").hidden = !hskAn();
     if (x) f.querySelector("p span").textContent = `${gefiltert(x).length} von ${x.w.length} Wörtern`;
   }
@@ -411,8 +420,10 @@ $("vt-neu").addEventListener("click", () => location.replace("#trainer"));
 
 /* Zähler am Button jedes Themas */
 function zeichneVok() {
-  for (const x of Object.values(AUSWAHL)) {
+  for (const id of Object.keys(AUSWAHL)) {
+    const x = teilwahl(id, gruppeVon(id));
     const sp = x.v.querySelector(".ueben span"); if (!sp) continue;
+    beschrifte(sp.parentNode, x, "trainieren");
     const m = gefiltert(x), f = m.filter(faellig).length, neu = m.filter(w => !vok[w.key]).length;
     sp.textContent = !m.length ? "keine Wörter" : [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
   }
@@ -467,23 +478,17 @@ const hoDauer = x => { // geschätzte Länge als Text
     + m.length * (+hoEinst.pause + HO.vor + HO.zwischen + HO.nach);
   return Math.max(1, Math.round(s / 60)) + " min";
 };
-const hoGruppe = id => +AUSWAHL[id].v.dataset.nur || 0; // in der Wolke hervorgehobene Untergruppe, 0 = alle
-function hoAuswahl(id, g) { // Bereich oder Wolke, mit g nur diese Untergruppe der Wolke
-  const x = AUSWAHL[id], chip = x && g && x.v.querySelector(`.chip[data-chip="${g}"]`);
-  return chip ? { ...x, gr: chip.textContent, de: x.de + " · " + chip.textContent, w: x.w.filter(w => +w.li.closest(".gruppe").dataset.g === g) } : x;
-}
 function hoZeiten() {
   document.querySelectorAll("[data-hoeren]").forEach(b => {
-    const id = b.dataset.hoeren, x = hoAuswahl(id, hoGruppe(id)), t = b.querySelector("b");
-    t.dataset.alle ||= t.textContent;
-    t.textContent = x.gr ? `Nur „${x.gr}“ anhören` : t.dataset.alle;
+    const id = b.dataset.hoeren, x = teilwahl(id, gruppeVon(id));
+    beschrifte(b, x, "anhören");
     b.querySelector("span").textContent = hoDauer(x);
   });
 }
 function hoAus() { ho.bau++; ho.a.pause(); ho.bereit = false; ho.i = -1; if ("mediaSession" in navigator) navigator.mediaSession.metadata = null; }
 function hoZeige() {
   if (!AUSWAHL[ho.id]) ho.id = BEREICHE[0].id;
-  const x = hoAuswahl(ho.id, ho.g);
+  const x = teilwahl(ho.id, ho.g);
   $("ho-name").innerHTML = `<span class="zh">${esc(x.z)}</span> ${esc(x.de)}`;
   if (!ho.teile.length || ho.i < 0) { const n = gefiltert(x).length; $("ho-zahl").textContent = n ? (n === 1 ? "1 Wort" : n + " Wörter") + " · " + hoDauer(x) : KEINE; $("ho-fort").style.width = 0; }
   zeichneHsk(); hoTaste();
@@ -506,7 +511,7 @@ function hoFrei() {
   ho.a.loop = true; ho.a.src = stummUrl; ho.a.play().catch(() => {});
 }
 async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
-  const id = ++ho.bau, x = hoAuswahl(ho.id, ho.g), m = gefiltert(x);
+  const id = ++ho.bau, x = teilwahl(ho.id, ho.g), m = gefiltert(x);
   ho.bereit = false; ho.i = -1; ho.ab = null;
   if (!m.length) { ho.a.pause(); hoLeer(); hoZeige(); return; }
   lauf++; stopp(); sitzung("playback"); hoFrei();
@@ -527,7 +532,7 @@ async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
 }
 function hoWort(i) { // Anzeige in der App und auf dem Sperrbildschirm
   ho.i = i;
-  const { w } = ho.teile[i], x = hoAuswahl(ho.id, ho.g);
+  const { w } = ho.teile[i], x = teilwahl(ho.id, ho.g);
   $("ho-zahl").textContent = `${i + 1} von ${ho.teile.length}`; $("ho-fort").style.width = (i + 1) / ho.teile.length * 100 + "%";
   $("ho-de").textContent = w.de; $("ho-zh").textContent = w.zh; $("ho-py").textContent = w.py;
   $("ho-m").classList.remove("da");
@@ -554,7 +559,7 @@ if ("mediaSession" in navigator) for (const [k, f] of [["play", () => ho.a.pause
   try { navigator.mediaSession.setActionHandler(k, f); } catch {}
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hoeren]"); if (!b) return;
-  ho.id = b.dataset.hoeren; ho.g = hoGruppe(ho.id); speicher.set("ho-id", ho.id); speicher.set("ho-g", ho.g);
+  ho.id = b.dataset.hoeren; ho.g = gruppeVon(ho.id); speicher.set("ho-id", ho.id); speicher.set("ho-g", ho.g);
   hoLeer(); hoStart();
 });
 $("ho-halt").addEventListener("click", hoHalt);
@@ -575,22 +580,30 @@ for (const k of ["pause", "folge", "ende"]) {
 /* Auswahlseite */
 const vtEinst = Object.assign({ r: "de", a: "pau", anz: "20", pause: "4", max: "8", ruhe: "900", sens: "5" }, speicher.get("vt", {}));
 let vtWahl = { zei: null, w: null };
+let vtTeil = null; // in der Wolke gewählte Untergruppe als „t-xxxx:Gruppe“, steht zusätzlich in der Auswahlliste
+const vtAuswahl = (zei = $("vt-zei").value) => { const [id, g] = zei.split(":"); return teilwahl(id, +g || 0); };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-ueben]");
-  if (b) vtWahl = { zei: b.dataset.ueben, w: null };
+  if (!b) return;
+  const id = b.dataset.ueben, g = gruppeVon(id);
+  vtTeil = g ? id + ":" + g : null;
+  vtWahl = { zei: vtTeil || id, w: null };
+  vtThemen();
 });
 function vtThemen() { // Auswahlliste mit den Wortzahlen nach HSK-Filter
   const alt = $("vt-zei").value, zahl = x => { const n = gefiltert(x).length; return n === 1 ? "1 Wort" : n + " Wörter"; };
+  const teil = x => `<option value="${vtTeil}">${esc(x.z)} ${esc(x.de)} · ${zahl(x)}</option>`;
   $("vt-zei").innerHTML = `<option value="alle">Alle Themen gemischt · ${zahl(AUSWAHL.alle)}</option>`
   + BEREICHE.map(b => `<optgroup label="${esc(b.z)} ${esc(b.de)}"><option value="${b.id}">Ganzer Bereich ${esc(b.de)} · ${zahl(b)}</option>`
-    + THEMEN.filter(x => x.b === b.id).map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${zahl(x)}</option>`).join("") + "</optgroup>").join("");
+    + THEMEN.filter(x => x.b === b.id).map(x => `<option value="${x.id}">${esc(x.z)} ${esc(x.de)} · ${zahl(x)}</option>` + (vtTeil && vtTeil.startsWith(x.id + ":") ? teil(vtAuswahl(vtTeil)) : "")).join("") + "</optgroup>").join("");
   if (alt) $("vt-zei").value = alt;
+  if (!$("vt-zei").value) $("vt-zei").value = "alle"; // frühere Untergruppe steht nicht mehr in der Liste
 }
 vtThemen();
 for (const k of ["r", "a"]) document.querySelectorAll(`#vt-form [name=${k}]`).forEach(i => i.checked = i.value === vtEinst[k]);
 for (const k of ["anz", "pause", "max", "ruhe", "sens"]) $("vt-" + k).value = vtEinst[k];
 const vtMenge = () => {
-  const w = gefiltert(AUSWAHL[$("vt-zei").value]);
+  const w = gefiltert(vtAuswahl());
   return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(w => passt(w) && faellig(w)) };
 };
 const HINWEIS = $("vt-hin").textContent;
@@ -632,7 +645,7 @@ $("vt-form").addEventListener("submit", e => {
   e.preventDefault();
   tonAn(); // muss im Tipp laufen (iOS)
   if (vtEinst.r === "mo") {
-    mosaikWahl = { z: vtWahl.w === "f" ? "" : AUSWAHL[vtWahl.zei].z, w: vtMenge()[vtWahl.w], neu: true };
+    mosaikWahl = { z: vtWahl.w === "f" ? "" : vtAuswahl().z, gr: vtAuswahl().gr, w: vtMenge()[vtWahl.w], neu: true };
     location.hash = "mosaik"; return;
   }
   // bei begrenzter Runde zuerst Fälliges, dann der Rest, jeweils zufällig ausgewählt
