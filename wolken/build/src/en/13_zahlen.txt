@@ -1,0 +1,179 @@
+## zahlen | Numbers and Measures | 数字与度量
+
+# zahl | Numbers | 数字
+== 基数
+number /ˈnʌmbər/ A1 数字 #2 = 数字、数
+hundred /ˈhʌndrɪd/ A2 百 = 百
+thousand /ˈθaʊzənd/ A2 千 = 千
+ten thousand /ten ˈθaʊzənd/ A2 万 = 万
+hundred million /ˈhʌndrɪd ˈmɪljən/ A2 亿 = 亿
+zero /ˈzɪroʊ/ A1 零 = 零
+one /wʌn/ A1 一 = 一
+two /tuː/ A1 二 = 二
+three /θriː/ A1 三 = 三
+four /fɔːr/ A1 四 = 四
+five /faɪv/ A1 五 = 五
+six /sɪks/ A1 六 = 六
+seven /ˈsevən/ A1 七 = 七
+eight /eɪt/ A1 八 = 八
+nine /naɪn/ A1 九 = 九
+ten /ten/ A1 十 = 十
+> One hundred twenty-three plus seven is one hundred thirty. = 一百二十三加七是一百三十。
+> Take this medicine three times a day. = 这种药一天吃三次。
+> This book costs thirty-five yuan. = 这本书三十五块钱。
+== 序数
+first /fɜːrst/ A1 第一 = 第一
+second /ˈsekənd/ A1 第二 = 第二
+third /θɜːrd/ A2 第三 = 第三
+last /læst/ A2 最后 = 最后的
+order /ˈɔːrdər/ A1 顺序 = 顺序
+secondly /ˈsekəndli/ B2 其次 = 其次
+> This is my first time in China. = 这是我第一次来中国。
+== 分数与小数
+half /hæf/ A1 一半 = 一半；半
+percent /pərˈsent/ B1 百分之 = 百分之
+one third /wʌn θɜːrd/ A2 三分之一 = 三分之一
+one quarter /wʌn ˈkwɔːrtər/ A2 四分之一 = 四分之一
+decimal /ˈdesəməl/ B1 小数 = 小数
+decimal point /ˈdesəməl pɔɪnt/ B2 点 = 点
+> One third of the students are foreigners. = 三分之一的学生是外国人。
+> Eighty percent of the students passed the exam. = 百分之八十的学生通过了考试。
+== 其他数量词
+about /əˈbaʊt/ A1 大约 = 大约；关于
+pair /per/ A1 双 = 双
+times /taɪmz/ B2 倍 = 倍；次
+how many /haʊ ˈmeni/ A2 几 = 几
+odd number /ɑːd ˈnʌmbər/ B2 单数 = 单数
+plus /plʌs/ A2 加 = 加
+minus /ˈmaɪnəs/ B1 减 = 减
+multiply /ˈmʌltəplaɪ/ B2 乘 = 乘
+divided by /dɪˈvaɪdɪd baɪ/ B2 除以 = 除以
+equal /ˈiːkwəl/ B1 等于 = 等于
+> Five times six equals thirty. = 五乘六等于三十。
+
+# uhrzeit | Time of Day | 时间
+== 钟点
+time /taɪm/ A1 时间 = 时间
+hour /ˈaʊər/ A1 小时 = 小时
+minute /ˈmɪnɪt/ A1 分钟 = 分钟
+o'clock /əˈklɑːk/ A1 点钟 = 点钟
+second /ˈsekənd/ A1 秒 #2 = 秒
+quarter of an hour /ˈkwɔːrtər əv ən ˈaʊər/ A2 一刻 = 一刻
+to /tuː/ A1 差 = 差（……分到……点）
+> It's five to eight now. = 现在差五分八点。
+> I waited for you for half an hour. = 我等了你半个小时。
+== 一天之中
+early morning /ˈɜːrli ˈmɔːrnɪŋ/ A2 早上 = 早上
+morning /ˈmɔːrnɪŋ/ A1 上午 = 上午
+noon /nuːn/ A2 中午 = 中午
+afternoon /ˌæftərˈnuːn/ A1 下午 = 下午
+evening /ˈiːvnɪŋ/ A1 晚上 = 晚上
+midnight /ˈmɪdnaɪt/ A2 半夜 = 半夜
+daytime /ˈdeɪtaɪm/ B2 白天 = 白天
+at night /ət naɪt/ A1 夜里 = 夜里
+sunrise /ˈsʌnraɪz/ B1 日出 = 日出
+sunset /ˈsʌnset/ B1 日落 = 日落
+dusk /dʌsk/ B2 傍晚 = 傍晚
+> He sleeps in the daytime and works at night. = 他白天睡觉，夜里工作。
+> Let's meet at three in the afternoon, shall we? = 我们下午三点见，怎么样？
+== 先后
+before /bɪˈfɔːr/ A1 以前 = 以前
+later /ˈleɪtər/ A1 以后 = 以后；后来
+now /naʊ/ A1 现在 = 现在
+just now /dʒʌst naʊ/ A2 刚才 = 刚才
+recently /ˈriːsəntli/ A2 最近 = 最近
+future /ˈfjuːtʃər/ A1 将来 = 将来
+past /pæst/ A1 过去 = 过去
+afterwards /ˈæftərwərdz/ B1 后来 = 后来
+right away /raɪt əˈweɪ/ A2 马上 = 马上
+> I used to live in Berlin. Now I live in Hamburg. = 我以前住在柏林，现在住在汉堡。
+> Please wait a moment. I'll be there right away. = 请等一下，我马上就来。
+== 频率与快慢
+often /ˈɔːfən/ A1 经常 = 经常
+always /ˈɔːlweɪz/ A1 总是 = 总是
+sometimes /ˈsʌmtaɪmz/ A1 有时候 = 有时候
+never /ˈnevər/ A1 从来 = 从来不
+already /ɔːlˈredi/ A1 已经 = 已经
+on time /ɑːn taɪm/ A1 准时 = 准时
+in advance /ɪn ədˈvæns/ B1 提前 = 提前
+postpone /poʊstˈpoʊn/ B2 推迟 = 推迟
+> He is always on time and never late. = 他总是很准时，从来不迟到。
+
+# kalender | Calendar | 日历
+== 日与星期
+today /təˈdeɪ/ A1 今天 = 今天
+tomorrow /təˈmɑːroʊ/ A1 明天 = 明天
+yesterday /ˈjestərdeɪ/ A1 昨天 = 昨天
+the day after tomorrow /ðə deɪ ˈæftər təˈmɑːroʊ/ A2 后天 = 后天
+the day before yesterday /ðə deɪ bɪˈfɔːr ˈjestərdeɪ/ A2 前天 = 前天
+week /wiːk/ A1 星期 = 星期
+Monday /ˈmʌndeɪ/ A1 星期一 = 星期一
+Tuesday /ˈtuːzdeɪ/ A1 星期二 = 星期二
+Wednesday /ˈwenzdeɪ/ A1 星期三 = 星期三
+Thursday /ˈθɜːrzdeɪ/ A1 星期四 = 星期四
+Friday /ˈfraɪdeɪ/ A1 星期五 = 星期五
+Saturday /ˈsætərdeɪ/ A1 星期六 = 星期六
+Sunday /ˈsʌndeɪ/ A1 星期天 = 星期天
+every day /ˈevri deɪ/ A2 每天 = 每天
+> I study English every Wednesday. = 我每个星期三学英语。
+> Yesterday was Monday. Today is Tuesday. = 昨天是星期一，今天是星期二。
+== 月份与日期
+month /mʌnθ/ A1 月 = 月
+year /jɪr/ A1 年 = 年
+date /deɪt/ A1 日期 #2 = 日期
+century /ˈsentʃəri/ A2 世纪 = 世纪
+January /ˈdʒænjuːeri/ A1 一月 = 一月
+February /ˈfebrueri/ A1 二月 = 二月
+March /mɑːrtʃ/ A1 三月 = 三月
+April /ˈeɪprəl/ A1 四月 = 四月
+May /meɪ/ A1 五月 = 五月
+June /dʒuːn/ A1 六月 = 六月
+July /dʒuˈlaɪ/ A1 七月 = 七月
+August /ˈɔːɡəst/ A1 八月 = 八月
+September /sepˈtembər/ A1 九月 = 九月
+October /ɑːkˈtoʊbər/ A1 十月 = 十月
+November /noʊˈvembər/ A1 十一月 = 十一月
+December /dɪˈsembər/ A1 十二月 = 十二月
+this year /ðɪs jɪr/ A2 今年 = 今年
+next year /nekst jɪr/ A2 明年 = 明年
+last year /læst jɪr/ A2 去年 = 去年
+> My birthday is on October third. = 我的生日是十月三号。
+> I went to Shanghai last year. = 我去年去过上海。
+> Their daughter is five this year. = 他们的女儿今年五岁了。
+> They plan to get married next year. = 他们打算明年结婚。
+> Please write the date here. = 请在这儿写上日期。
+
+# masse | Measures and Weight | 度量
+== 尺寸
+meter /ˈmiːtər/ A2 米 = 米
+centimeter /ˈsentəmiːtər/ A2 厘米 = 厘米
+kilometer /kəˈlɑːmɪtər/ A2 公里 = 公里
+square meter /skwer ˈmiːtər/ A2 平方米 = 平方米
+liter /ˈliːtər/ A2 升 = 升
+length /leŋkθ/ B1 长度 = 长度
+width /wɪdθ/ B2 宽度 = 宽度
+height /haɪt/ B1 高度 #2 = 高度
+deep /diːp/ A2 深 = 深
+thick /θɪk/ A1 厚 = 厚
+area /ˈeriə/ A2 面积 = 面积
+distance /ˈdɪstəns/ B1 距离 = 距离
+> My room is twenty square meters. = 我的房间有二十平方米。
+== 重量
+weight /weɪt/ A2 重量 = 重量
+heavy /ˈhevi/ A1 重 = 重
+light /laɪt/ A1 轻 = 轻；光
+kilogram /ˈkɪləɡræm/ A2 公斤 = 公斤
+gram /ɡræm/ A2 克 = 克
+jin /dʒɪn/ B2 斤 = 斤（500克）
+ton /tʌn/ B2 吨 = 吨
+scale /skeɪl/ A2 秤 = 秤
+> I want to buy one kilogram of apples. = 我要买一公斤苹果。
+== 多与少
+many /ˈmeni/ A1 多 = 多
+few /fjuː/ A2 少 = 少
+increase /ɪnˈkriːs/ A2 增加 = 增加
+reduce /rɪˈduːs/ B1 减少 = 减少
+enough /ɪˈnʌf/ A2 够 = 够
+exceed /ɪkˈsiːd/ B2 超过 = 超过
+at least /ət liːst/ A2 至少 = 至少
+> It takes at least an hour to get to the airport from here. = 从这儿到机场至少要一个小时。

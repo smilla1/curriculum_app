@@ -223,7 +223,7 @@ $("karte-zu").addEventListener("click", karteZu);
 addEventListener("keydown", e => { if (e.key === "Escape") karteZu(); });
 
 /* Lernstand in Wolke und Übersicht: Stufe 3 und höher gilt als „sitzt“ */
-const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim();
+const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim() + (li.dataset.k ? "|" + li.dataset.k : ""); // data-k: gleiches englisches Wort, andere Bedeutung
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
 const stand = li => standKey(schluessel(li));
 const standText = li => L(["noch nicht geübt", "in Arbeit", "sitzt"], ["未练习", "学习中", "已掌握"])[stand(li)];
@@ -341,7 +341,7 @@ const STUFEN = L(["1", "2", "3", "4", "5", "6", "7+"], ["A1", "A2", "B1", "B2", 
 const hskStufe = li => EN ? STUFEN.indexOf(li.querySelector(".hsk").textContent) + 1 : +(li.querySelector(".hsk").textContent.match(/\d$/) || [0])[0]; // „HSK 4“ und „3.0·4“ → 4, „–“ → 0
 const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z, de: v.dataset.de, v, w: [...v.querySelectorAll(".vok li[data-d]")].map(li => {
   const zh = li.querySelector(".vz").textContent.trim(), py = li.querySelector(".vm .py").textContent.trim();
-  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: zh + "|" + py, li, bild: li.dataset.i, eindeutig: "iu" in li.dataset, h: hskStufe(li), ton: { zh: li.dataset.a, de: li.dataset.d } };
+  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: schluessel(li), li, bild: li.dataset.i, eindeutig: "iu" in li.dataset, h: hskStufe(li), ton: { zh: li.dataset.a, de: li.dataset.d } };
 }) }));
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
 const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });

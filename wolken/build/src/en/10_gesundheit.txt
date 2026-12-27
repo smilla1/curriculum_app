@@ -1,0 +1,226 @@
+## gesundheit | Body and Health | 身体与健康
+
+# koerper | Body | 身体
+== 身体
+body /ˈbɑːdi/ A1 身体 = 身体
+belly /ˈbeli/ A2 肚子 = 肚子
+arm /ɑːrm/ A1 胳膊 = 胳膊
+leg /leɡ/ A1 腿 = 腿
+back /bæk/ A1 背 = 背
+chest /tʃest/ A2 胸 = 胸
+shoulder /ˈʃoʊldər/ A1 肩膀 = 肩膀
+waist /weɪst/ B2 腰 = 腰
+knee /niː/ A1 膝盖 = 膝盖
+buttocks /ˈbʌtəks/ B2 屁股 = 屁股
+elbow /ˈelboʊ/ B1 肘 = 肘
+thigh /θaɪ/ B2 大腿 = 大腿
+calf /kæf/ B1 小腿 = 小腿
+> I've been sitting all day, and my back hurts. = 坐了一天，我的腰很疼。
+== 头部
+head /hed/ A1 头 = 头
+tooth /tuːθ/ A1 牙 = 牙
+neck /nek/ A1 脖子 = 脖子
+tongue /tʌŋ/ B1 舌头 = 舌头
+throat /θroʊt/ B2 喉咙 = 喉咙
+teeth /tiːθ/ A1 牙齿 = 牙齿
+eyelashes /ˈaɪlæʃɪz/ B2 睫毛 = 睫毛
+mind /maɪnd/ A1 脑子 = 脑子
+> My throat hurts. I don't want to talk. = 我喉咙疼，不想说话。
+== 手和脚
+hand /hænd/ A1 手 = 手
+foot /fʊt/ A1 脚 = 脚
+finger /ˈfɪŋɡər/ A1 手指 = 手指
+thumb /θʌm/ B1 拇指 = 拇指
+index finger /ˈɪndeks ˈfɪŋɡər/ B2 食指 = 食指
+little finger /ˈlɪtəl ˈfɪŋɡər/ B1 小指 = 小指
+fingernail /ˈfɪŋɡərneɪl/ B2 指甲 = 指甲
+palm /pɑːm/ B1 手掌 = 手掌
+wrist /rɪst/ B1 手腕 = 手腕
+fist /fɪst/ B1 拳头 = 拳头
+toe /toʊ/ A2 脚趾 = 脚趾
+heel /hiːl/ B1 脚跟 = 脚跟
+ankle /ˈæŋkəl/ A2 脚踝 = 脚踝
+> He cut his finger while cutting vegetables. = 他切菜的时候切到了手指。
+> I walked all day, and my feet hurt. = 我走了一天，脚很疼。
+
+# koerperinnen | Inside the Body | 人体内部
+== 肌肉
+muscle /ˈmʌsəl/ B1 肌肉 = 肌肉
+abs /æbz/ B2 腹肌 = 腹肌
+biceps /ˈbaɪseps/ B2 二头肌 = 二头肌
+get a cramp /ɡet ə kræmp/ B2 抽筋 = 抽筋
+tendon /ˈtendən/ C1 肌腱 = 肌腱
+physical strength /ˈfɪzɪkəl streŋkθ/ A2 力气 = 力气
+> I got a cramp in my leg while I was swimming. = 游泳的时候我的腿抽筋了。
+== 骨骼
+bone /boʊn/ A1 骨头 = 骨头
+skeleton /ˈskelətən/ B1 骨骼 = 骨骼
+skull /skʌl/ B2 头骨 = 头骨
+spine /spaɪn/ B2 脊椎 = 脊椎
+rib /rɪb/ B2 肋骨 = 肋骨
+joint /dʒɔɪnt/ B1 关节 = 关节
+pelvis /ˈpelvɪs/ C1 骨盆 = 骨盆
+> Older people's bones break easily. = 老年人的骨头容易断。
+== 内脏器官
+heart /hɑːrt/ A1 心脏 = 心脏
+lung /lʌŋ/ B1 肺 = 肺
+stomach /ˈstʌmək/ A2 胃 = 胃
+liver /ˈlɪvər/ B1 肝 = 肝
+kidney /ˈkɪdni/ B1 肾 = 肾
+intestines /ɪnˈtestənz/ B2 肠子 = 肠子
+brain /breɪn/ A1 大脑 = 大脑
+bladder /ˈblædər/ B2 膀胱 = 膀胱
+> Smoking is bad for your lungs. = 抽烟对肺不好。
+== 人体系统
+blood /blʌd/ A2 血 = 血
+blood vessel /blʌd ˈvesəl/ B1 血管 = 血管
+nerve /nɜːrv/ B2 神经 = 神经
+breathe /briːð/ A1 呼吸 = 呼吸
+digest /daɪˈdʒest/ B2 消化 = 消化
+immune system /ɪˈmjuːn ˈsɪstəm/ B2 免疫系统 = 免疫系统
+blood circulation /blʌd ˌsɜːrkjəˈleɪʃən/ B1 血液循环 = 血液循环
+cell /sel/ B1 细胞 = 细胞
+> Food is hard to digest if you eat too much at night. = 晚上吃太多不好消化。
+
+# schwangerschaft | Pregnancy and Birth | 怀孕与分娩
+== 性别与生殖器官
+gender /ˈdʒendər/ A2 性别 = 性别
+male /meɪl/ A2 男性 = 男性
+female /ˈfiːmeɪl/ A2 女性 = 女性
+uterus /ˈjuːtərəs/ C1 子宫 = 子宫
+ovary /ˈoʊvəri/ C1 卵巢 = 卵巢
+vagina /vəˈdʒaɪnə/ C1 阴道 = 阴道
+penis /ˈpiːnɪs/ C1 阴茎 = 阴茎
+testicle /ˈtestɪkəl/ C1 睾丸 = 睾丸
+female breast /ˈfiːmeɪl brest/ B1 乳房 = 乳房
+> Please fill in your gender and age here. = 请在这里填写你的性别和年龄。
+== 怀孕
+pregnant /ˈpreɡnənt/ B1 怀孕 = 怀孕
+pregnant woman /ˈpreɡnənt ˈwʊmən/ B1 孕妇 = 孕妇
+pregnancy test /ˈpreɡnənsi test/ B1 验孕棒 = 验孕棒
+fetus /ˈfiːtəs/ C1 胎儿 = 胎儿
+gynecologist /ˌɡaɪnəˈkɑːlədʒɪst/ C1 妇科医生 = 妇科医生
+ultrasound /ˌʌltrəˈsaʊnd/ B2 超声波 = 超声波
+use contraception /juːz ˌkɑːntrəˈsepʃən/ C1 避孕 = 避孕
+> She is five months pregnant. = 她怀孕五个月了。
+== 分娩
+childbirth /ˈtʃaɪldbɜːrθ/ B2 分娩 = 分娩
+have a baby /hæv ə ˈbeɪbi/ A2 生孩子 = 生孩子
+delivery room /dɪˈlɪvəri ruːm/ B1 产房 = 产房
+midwife /ˈmɪdwaɪf/ C1 助产士 = 助产士
+newborn /ˈnuːbɔːrn/ B1 新生儿 = 新生儿
+umbilical cord /ʌmˈbɪlɪkəl kɔːrd/ C1 脐带 = 脐带
+breastfeed /ˈbrestfiːd/ C1 喂奶 = 喂奶
+> The baby weighed three and a half kilos at birth. = 宝宝出生的时候三公斤半。
+
+# krankheiten | Illnesses | 症状与疾病
+== 症状与疾病
+get sick /ɡet sɪk/ A1 生病 = 生病
+cold /koʊld/ A1 感冒 = 感冒
+fever /ˈfiːvər/ A1 发烧 = 发烧
+cough /kɔːf/ B1 咳嗽 = 咳嗽
+hurt /hɜːrt/ A1 疼 = 疼
+tired /ˈtaɪərd/ A1 累 = 累
+sleepy /ˈsliːpi/ A2 困 = 困
+headache /ˈhedeɪk/ A1 头疼 = 头疼
+stomachache /ˈstʌməkeɪk/ A2 肚子疼 = 肚子疼
+runny nose /ˈrʌni noʊz/ A2 流鼻涕 = 流鼻涕
+sneeze /sniːz/ B1 打喷嚏 = 打喷嚏
+nausea /ˈnɔːziə/ B2 恶心 = 恶心
+vomit /ˈvɑːmɪt/ B2 呕吐 = 呕吐
+diarrhea /ˌdaɪəˈriːə/ B2 拉肚子 = 拉肚子
+dizzy /ˈdɪzi/ A2 头晕 = 头晕
+flu /fluː/ B1 流感 = 流感
+infect /ɪnˈfekt/ B2 传染 = 传染
+diabetes /ˌdaɪəˈbiːtiːz/ B1 糖尿病 = 糖尿病
+high blood pressure /haɪ blʌd ˈpreʃər/ A2 高血压 = 高血压
+> He ate something bad yesterday, and today he has diarrhea. = 他昨天吃坏了东西，今天拉肚子。
+> I have a cold and keep coughing. = 我感冒了，一直咳嗽。
+== 受伤
+get injured /ɡet ˈɪndʒərd/ B2 受伤 = 受伤
+wound /wuːnd/ B1 伤口 = 伤口
+bleed /bliːd/ B1 流血 = 流血
+bone fracture /boʊn ˈfræktʃər/ B2 骨折 = 骨折
+sprain /spreɪn/ B2 扭伤 = 扭伤
+get scalded /ɡet ˈskɔːldɪd/ B2 烫伤 = 烫伤
+swollen /ˈswoʊlən/ B1 肿 = 肿
+fall down /fɔːl daʊn/ A2 摔倒 = 摔倒
+> She fell down and broke her arm. = 她摔倒了，手臂骨折了。
+== 保持健康
+healthy /ˈhelθi/ A1 健康 = 健康
+rest /rest/ A2 休息 = 休息
+sleep /sliːp/ A1 睡觉 = 睡觉
+habit /ˈhæbɪt/ A1 习惯 = 习惯
+quit smoking /kwɪt ˈsmoʊkɪŋ/ A2 戒烟 = 戒烟
+medical checkup /ˈmedɪkəl ˈtʃekʌp/ B1 体检 = 体检
+prevent /prɪˈvent/ A2 预防 = 预防
+> The doctor told him to quit smoking. = 医生让他戒烟。
+> Don't forget to turn off the light before you sleep. = 睡觉前别忘了关灯。
+> You should rest more and go to bed earlier. = 你应该多休息，早点儿睡觉。
+
+# arzt | Doctor and Hospital | 看病
+== 就诊
+doctor /ˈdɑːktər/ A1 医生 = 医生
+examine /ɪɡˈzæmɪn/ B1 检查 = 检查
+see a doctor /siː ə ˈdɑːktər/ A2 看病 = 看病
+patient /ˈpeɪʃənt/ A2 病人 #2 = 病人
+make an appointment /meɪk ən əˈpɔɪntmənt/ A2 预约 = 预约
+take your temperature /teɪk jʊr ˈtemprətʃər/ A2 量体温 = 量体温
+stethoscope /ˈsteθəskoʊp/ B2 听诊器 = 听诊器
+blood pressure /blʌd ˈpreʃər/ A2 血压 = 血压
+blood test /blʌd test/ A2 验血 = 验血
+clinic /ˈklɪnɪk/ B1 诊所 = 诊所
+> I'd like to make an appointment to see a doctor tomorrow morning. = 我想预约明天上午看病。
+> The doctor gave me a checkup. = 医生给我检查了身体。
+== 医院
+hospital /ˈhɑːspɪtəl/ A1 医院 = 医院
+nurse /nɜːrs/ A1 护士 = 护士
+give an injection /ɡɪv ən ɪnˈdʒekʃən/ B2 打针 = 打针
+be hospitalized /biː ˈhɑːspɪtəlaɪzd/ B2 住院 = 住院
+leave the hospital /liːv ðə ˈhɑːspɪtəl/ A2 出院 = 出院
+surgery /ˈsɜːrdʒəri/ B1 手术 = 手术
+emergency room /ɪˈmɜːrdʒənsi ruːm/ A2 急诊室 = 急诊室
+hospital ward /ˈhɑːspɪtəl wɔːrd/ B1 病房 = 病房
+wheelchair /ˈwiːltʃer/ A2 轮椅 = 轮椅
+crutch /krʌtʃ/ B2 拐杖 = 拐杖
+get an IV drip /ɡet ən ˌaɪ ˈviː drɪp/ B2 输液 = 输液
+register at the hospital /ˈredʒɪstər ət ðə ˈhɑːspɪtəl/ B1 挂号 = 挂号
+> In China, you have to register at the hospital before you see a doctor. = 在中国看病要先挂号。
+== 药店
+medicine /ˈmedɪsən/ A1 药 = 药
+pill /pɪl/ A2 药片 = 药片
+prescription /prəˈskrɪpʃən/ B1 药方 = 药方
+painkiller /ˈpeɪnkɪlər/ B1 止疼药 = 止疼药
+cold medicine /koʊld ˈmedɪsən/ A2 感冒药 = 感冒药
+Band-Aid /bænd eɪd/ B1 创可贴 = 创可贴
+ointment /ˈɔɪntmənt/ B2 药膏 = 药膏
+eye drops /aɪ drɑːps/ A2 眼药水 = 眼药水
+antibiotic /ˌæntibaɪˈɑːtɪk/ B1 抗生素 = 抗生素
+side effect /saɪd ɪˈfekt/ A2 副作用 = 副作用
+face mask /feɪs mæsk/ B2 口罩 = 口罩
+traditional Chinese medicine /trəˈdɪʃənəl tʃaɪˈniːz ˈmedɪsən/ B1 中药 = 中药
+> Does this medicine have any side effects? = 这种药有副作用吗？
+
+# zahnarzt | Dentist and Optician | 牙科与眼镜店
+== 看牙医
+dentist /ˈdentɪst/ A2 牙医 = 牙医
+toothache /ˈtuːθeɪk/ A2 牙疼 = 牙疼
+tooth decay /tuːθ dɪˈkeɪ/ B2 蛀牙 = 蛀牙
+fill a tooth /fɪl ə tuːθ/ A2 补牙 = 补牙
+pull out a tooth /pʊl aʊt ə tuːθ/ A2 拔牙 = 拔牙
+braces /ˈbreɪsɪz/ B2 牙套 = 牙套
+dental floss /ˈdentəl flɑːs/ B1 牙线 = 牙线
+dentures /ˈdentʃərz/ B2 假牙 = 假牙
+teeth cleaning /tiːθ ˈkliːnɪŋ/ B1 洗牙 = 洗牙
+> I have a toothache. I need to see a dentist. = 我牙疼，得去看牙医。
+== 配眼镜
+eyesight /ˈaɪsaɪt/ B1 视力 = 视力
+nearsighted /ˌnɪrˈsaɪtɪd/ B2 近视 = 近视
+farsighted /ˌfɑːrˈsaɪtɪd/ B2 远视 = 远视
+contact lenses /ˈkɑːntækt ˈlenzɪz/ B1 隐形眼镜 = 隐形眼镜
+eyeglass lens /ˈaɪɡlæs lenz/ B2 镜片 = 镜片
+glasses frame /ˈɡlæsɪz freɪm/ A2 镜框 = 镜框
+reading glasses /ˈriːdɪŋ ˈɡlæsɪz/ A2 老花镜 = 老花镜
+lens strength /lenz streŋkθ/ B2 度数 = （眼镜）度数
+glasses case /ˈɡlæsɪz keɪs/ A2 眼镜盒 = 眼镜盒
+> I'm nearsighted. I can't see clearly without my glasses. = 我近视，不戴眼镜看不清楚。

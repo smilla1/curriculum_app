@@ -1,0 +1,206 @@
+## kommunikation | Communication | 通讯
+
+# computer | Computer | 电脑
+== 台式电脑
+computer /kəmˈpjuːtər/ A1 电脑 = 电脑
+screen /skriːn/ A2 屏幕 = 屏幕
+keyboard /ˈkiːbɔːrd/ B1 键盘 = 键盘
+mouse /maʊs/ A1 鼠标 = 鼠标
+computer case /kəmˈpjuːtər keɪs/ A2 主机 = 主机
+laptop /ˈlæptɑːp/ B2 笔记本电脑 = 笔记本电脑
+turn on /tɜːrn ɑːn/ A1 开机 = 开机
+shut down /ʃʌt daʊn/ A2 关机 = 关机
+> My laptop won't turn on anymore. = 我的笔记本电脑不能开机了。
+> The screen of this computer is broken. = 这台电脑的屏幕坏了。
+== 硬件与配件
+printer /ˈprɪntər/ A2 打印机 = 打印机
+scanner /ˈskænər/ A2 扫描仪 = 扫描仪
+hard drive /hɑːrd draɪv/ B2 硬盘 = 硬盘
+computer memory /kəmˈpjuːtər ˈmeməri/ A2 内存 = 内存
+processor /ˈprɑːsesər/ B1 处理器 = 处理器
+graphics card /ˈɡræfɪks kɑːrd/ B1 显卡 = 显卡
+USB drive /ˌjuː es ˈbiː draɪv/ B1 优盘 = 优盘
+data cable /ˈdeɪtə ˈkeɪbəl/ B2 数据线 = 数据线
+webcam /ˈwebkæm/ B1 摄像头 = 摄像头
+router /ˈruːtər/ B1 路由器 = 路由器
+> The printer is out of paper. = 打印机没有纸了。
+== 使用电脑
+software /ˈsɔːftwer/ A2 软件 = 软件
+computer program /kəmˈpjuːtər ˈproʊɡræm/ A2 程序 = 程序
+save a file /seɪv ə faɪl/ A2 保存 = 保存
+delete /dɪˈliːt/ B1 删除 = 删除
+copy /ˈkɑːpi/ A1 复制 = 复制
+paste /peɪst/ B1 粘贴 = 粘贴
+type /taɪp/ A1 打字 = 打字
+click /klɪk/ A2 点击 = 点击
+install /ɪnˈstɔːl/ B1 安装 = 安装
+crash /kræʃ/ B1 死机 = 死机
+virus /ˈvaɪrəs/ B1 病毒 = 病毒
+> Don't forget to save the file. = 别忘了保存文件。
+
+# internet | Internet and Phone | 网络与手机
+== 互联网
+Internet /ˈɪntərnet/ A1 互联网 = 互联网
+go online /ɡoʊ ˌɑːnˈlaɪn/ A2 上网 = 上网
+website /ˈwebsaɪt/ A2 网站 = 网站
+password /ˈpæswɜːrd/ B1 密码 = 密码
+download /ˈdaʊnloʊd/ A2 下载 = 下载
+search /sɜːrtʃ/ A2 搜索 = 搜索
+Wi-Fi /ˈwaɪ faɪ/ A2 无线网 = 无线网
+video /ˈvɪdioʊ/ A1 视频 = 视频
+upload /ˈʌploʊd/ B1 上传 = 上传
+link /lɪŋk/ B1 链接 = 链接
+username /ˈjuːzərneɪm/ A2 用户名 = 用户名
+log in /lɔːɡ ɪn/ B1 登录 = 登录
+register /ˈredʒɪstər/ B1 注册 = 注册
+social media /ˈsoʊʃəl ˈmiːdiə/ B2 社交媒体 = 社交媒体
+online friend /ˌɑːnˈlaɪn frend/ A2 网友 = 网友
+> Please enter your username and password. = 请输入用户名和密码。
+> Excuse me, what's the Wi-Fi password? = 请问，无线网的密码是什么？
+== 移动设备
+cell phone /sel foʊn/ A1 手机 = 手机
+headphones /ˈhedfoʊnz/ A2 耳机 = 耳机
+charger /ˈtʃɑːrdʒər/ B1 充电器 = 充电器
+tablet /ˈtæblət/ B1 平板电脑 = 平板电脑
+smartwatch /ˈsmɑːrtwɑːtʃ/ B1 智能手表 = 智能手表
+power bank /ˈpaʊər bæŋk/ A2 充电宝 = 充电宝
+phone case /foʊn keɪs/ A2 手机壳 = 手机壳
+battery /ˈbætəri/ A2 电池 = 电池
+touch screen /tʌtʃ skriːn/ A2 触摸屏 = 触摸屏
+app /æp/ A1 应用 = 应用
+QR code /ˌkjuː ˈɑːr koʊd/ A2 二维码 = 二维码
+> Please scan this QR code. = 请扫一下这个二维码。
+> My cell phone is dead. Do you have a charger? = 我的手机没电了，你有充电器吗？
+== 打电话
+make a phone call /meɪk ə foʊn kɔːl/ A2 打电话 = 打电话
+number /ˈnʌmbər/ A1 号码 = 号码
+text message /tekst ˈmesɪdʒ/ A2 短信 = 短信
+telephone /ˈteləfoʊn/ A1 电话 = 电话
+answer the phone /ˈænsər ðə foʊn/ A2 接电话 = 接电话
+hang up /hæŋ ʌp/ B1 挂电话 = 挂电话
+line is busy /laɪn ɪz ˈbɪzi/ A2 占线 = 占线
+leave a message /liːv ə ˈmesɪdʒ/ A2 留言 = 留言
+ringtone /ˈrɪŋtoʊn/ A2 铃声 = 铃声
+signal /ˈsɪɡnəl/ B1 信号 = 信号
+> The signal is bad here. I can't hear you clearly. = 这里信号不好，我听不清楚。
+> Send me a text message when you get home. = 到家以后给我发个短信。
+> If you have any questions, please give me a call. = 有问题的话，请给我打电话。
+
+# medien | Media | 媒体
+== 新闻
+news /nuːz/ A1 新闻 = 新闻
+message /ˈmesɪdʒ/ A1 消息 = 消息
+information /ˌɪnfərˈmeɪʃən/ A1 信息 = 信息
+advertisement /ˌædvərˈtaɪzmənt/ A2 广告 = 广告
+media /ˈmiːdiə/ B2 媒体 = 媒体
+interview /ˈɪntərvjuː/ A1 采访 #2 = 采访
+news report /nuːz rɪˈpɔːrt/ A2 报道 = 报道
+headline /ˈhedlaɪn/ B1 头条 = 头条
+> The journalist did an interview with that scientist. = 记者采访了那位科学家。
+> She cried when she heard the news. = 听到这个消息，她哭了。
+> There are too many advertisements in this show. = 这个节目的广告太多了。
+== 电视
+television /ˈteləvɪʒən/ A1 电视 = 电视
+TV show /ˌtiː ˈviː ʃoʊ/ A2 节目 = 节目
+channel /ˈtʃænəl/ B1 频道 = 频道
+TV series /ˌtiː ˈviː ˈsɪriz/ B1 电视剧 = 电视剧
+host /hoʊst/ A2 主持人 = 主持人
+documentary /ˌdɑːkjuˈmentəri/ B1 纪录片 = 纪录片
+cartoon /kɑːrˈtuːn/ A1 动画片 = 动画片
+live broadcast /laɪv ˈbrɔːdkæst/ B1 直播 = 直播
+weather forecast /ˈweðər ˈfɔːrkæst/ B1 天气预报 = 天气预报
+subtitles /ˈsʌbtaɪtəlz/ B2 字幕 = 字幕
+> I need subtitles when I watch English TV series. = 我看英语电视剧的时候需要字幕。
+== 广播
+broadcast /ˈbrɔːdkæst/ B1 广播 = 广播
+radio /ˈreɪdioʊ/ A1 收音机 = 收音机
+radio station /ˈreɪdioʊ ˈsteɪʃən/ A2 电台 = 电台
+podcast /ˈpɑːdkæst/ B1 播客 = 播客
+listener /ˈlɪsənər/ B2 听众 = 听众
+antenna /ænˈtenə/ B1 天线 = 天线
+> I listen to English podcasts on my way every day. = 我每天在路上听英语播客。
+== 报刊
+newspaper /ˈnuːzpeɪpər/ A1 报纸 = 报纸
+magazine /ˈmæɡəziːn/ A1 杂志 = 杂志
+publishing house /ˈpʌblɪʃɪŋ haʊs/ A2 出版社 = 出版社
+printing /ˈprɪntɪŋ/ A2 印刷 = 印刷
+title /ˈtaɪtəl/ A2 标题 = 标题
+article /ˈɑːrtɪkəl/ A1 文章 = 文章
+reader /ˈriːdər/ A1 读者 = 读者
+subscribe /səbˈskraɪb/ B1 订阅 = 订阅
+comic book /ˈkɑːmɪk bʊk/ A2 漫画 = 漫画
+> The title of this article is very interesting. = 这篇文章的标题很有意思。
+
+# post | Mail and Contact | 邮政与联系
+== 邮政
+letter /ˈletər/ A1 信 = 信
+stamp /stæmp/ A2 邮票 #2 = 邮票
+package /ˈpækɪdʒ/ B1 包裹 = 包裹
+mail /meɪl/ A1 寄 = 寄
+mail carrier /meɪl ˈkæriər/ B1 邮递员 = 邮递员
+express delivery /ɪkˈspres dɪˈlɪvəri/ B1 快递 = 快递
+public mailbox /ˈpʌblɪk ˈmeɪlbɑːks/ B1 邮筒 = 邮筒
+recipient /rɪˈsɪpiənt/ B1 收件人 = 收件人
+sender /ˈsendər/ B1 寄件人 = 寄件人
+zip code /zɪp koʊd/ B2 邮编 = 邮编
+> I'd like to mail a package to Germany. = 我想寄一个包裹到德国。
+== 保持联系
+send /send/ A2 发 = 发
+email /iˈmeɪl/ A1 电子邮件 = 电子邮件
+address /ˈædres/ A1 地址 = 地址
+contact /ˈkɑːntækt/ A2 联系 = 联系
+reply /rɪˈplaɪ/ A2 回答 = 回答、回复
+inbox /ˈɪnbɑːks/ B1 邮箱 = 邮箱
+attachment /əˈtætʃmənt/ B1 附件 = 附件
+receive /rɪˈsiːv/ A2 收到 = 收到
+write back /raɪt bæk/ A2 回信 = 回信
+> Did you receive my email? = 你收到我的电子邮件了吗？
+
+# sprechen | Speaking and Thinking | 交流与思考
+== 说话
+speak /spiːk/ A1 说 = 说
+tell /tel/ A1 告诉 = 告诉
+ask /æsk/ A1 问 = 问
+explain /ɪkˈspleɪn/ A2 解释 = 解释
+discuss /dɪˈskʌs/ A1 讨论 = 讨论
+introduce /ˌɪntrəˈduːs/ A1 介绍 = 介绍
+translate /trænzˈleɪt/ B1 翻译 = 翻译
+Mandarin /ˈmændərən/ B1 普通话 = 普通话
+language /ˈlæŋɡwɪdʒ/ A1 语言 = 语言
+> This novel has already been translated into German. = 这本小说已经翻译成了德语。
+> Please introduce yourself. = 请你介绍一下自己。
+== 思考
+think /θɪŋk/ A1 想 = 想；认为
+feel /fiːl/ A1 觉得 = 觉得
+believe /bɪˈliːv/ A1 认为 = 认为；相信
+know /noʊ/ A1 知道 = 知道
+get it /ɡet ɪt/ A1 明白 = 明白
+remember /rɪˈmembər/ A1 记得 = 记得
+doubt /daʊt/ A2 怀疑 = 怀疑
+> I think you're right. = 我觉得你说得对。
+> Do you still remember me? = 你还记得我吗？
+== 表达意见
+opinion /əˈpɪnjən/ A2 意见 = 意见
+agree /əˈɡriː/ A1 同意 = 同意
+oppose /əˈpoʊz/ A2 反对 = 反对
+suggestion /səˈdʒestʃən/ A1 建议 = 建议
+support /səˈpɔːrt/ A2 支持 = 支持
+refuse /rɪˈfjuːz/ B1 拒绝 = 拒绝
+decide /dɪˈsaɪd/ A2 决定 = 决定
+reason /ˈriːzən/ A1 原因 = 原因
+> I agree with your opinion. = 我同意你的意见。
+> Can you give me some suggestions? = 你能给我一些建议吗？
+== 礼貌用语
+thank you /θæŋk juː/ A1 谢谢 = 谢谢
+sorry /ˈsɑːri/ A1 对不起 = 对不起
+it doesn't matter /ɪt ˈdʌzənt ˈmætər/ A2 没关系 = 没关系
+apologize /əˈpɑːlədʒaɪz/ A2 道歉 = 道歉
+disturb /dɪˈstɜːrb/ A2 打扰 = 打扰
+trouble /ˈtrʌbəl/ A2 麻烦 = 麻烦
+courteous /ˈkɜːrtiəs/ B2 客气 = 客气
+criticize /ˈkrɪtɪsaɪz/ A2 批评 = 批评
+praise /preɪz/ B1 表扬 = 表扬
+> I'm full, thank you. = 我吃饱了，谢谢。
+> Sorry, please forgive me. = 对不起，请原谅我。
+> Sorry to disturb you. = 不好意思，打扰一下。
+> You should apologize to her. = 你应该向她道歉。
