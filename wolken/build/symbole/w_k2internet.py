@@ -26,11 +26,10 @@ def _(): funk(0, 0, -.5, 1.3, R)
 def _(): box(0, 0, 0, 2.2, .16, 1.4, "schwarz", .12); box(0, -.05, .06, 2.0, .1, 1.1, "hblau", .04); zyl(0, -.12, .08, .38, .1, R, "y"); platte([(-.13, -.19), (.21, 0), (-.13, .19)], .08, "weiss", 0, -.19, .08, r=.02); stab((-.85, -.12, -.58), (.85, -.12, -.58), .03, "grau"); stab((-.85, -.13, -.58), (-.2, -.13, -.58), .035, R); kugel(-.2, -.14, -.58, .06, R)
 def glied(x, z, ry, f):
     with T(x, 0, z, ry=ry): rohr([(-.42 + .22 * math.cos(math.radians(a)), 0, .22 * math.sin(math.radians(a))) for a in range(90, 271, 20)] + [(.42 + .22 * math.cos(math.radians(a)), 0, .22 * math.sin(math.radians(a))) for a in range(-90, 91, 20)], .09, f, zu=True)
-@w("链接", 10, 12, 1)
+@w("链接", 12, 8, 1)
 def _():
-    def g_(x, z, rx, f):
-        with T(x, 0, z, ry=-35), T(rx=rx): rohr([(-.38 + .33 * math.cos(math.radians(a)), 0, .33 * math.sin(math.radians(a))) for a in range(90, 271, 12)] + [(.38 + .33 * math.cos(math.radians(a)), 0, .33 * math.sin(math.radians(a))) for a in range(-90, 91, 12)], .12, f, zu=True)
-    g_(-.92, -.645, 20, "blau"); g_(0, 0, -70, R); g_(.92, .645, 20, "blau")
+    box(0, 0, -.62, 2.9, .16, .72, "weiss", .2); text("https://www", .44, "blau", -.0, -.12, -.6, d=.02); box(0, -.11, -.86, 2.2, .03, .04, "blau", .005)
+    text("@", 1.75, R, 0, 0, .78, d=.1)
 def formular(titel, zeilen, knopf, f): 
     box(0, .05, 0, 1.8, .12, 2.1, "weiss", .08); zyl(0, -.03, .68, .26, .06, f, "y"); kugel(0, -.07, .74, .1, "weiss", (1, .5, 1)); platte([(.17 * math.cos(math.radians(a)), .13 * math.sin(math.radians(a))) for a in range(0, 181, 20)], .05, "weiss", 0, -.07, .5, r=.005); [box(0, -.03, .22 - .34 * i, 1.4, .05, .24, "hgrau", .04) for i in range(zeilen)]; box(0, -.04, .22 - .34 * zeilen - .04, 1.4, .08, .28, f, .06); text(knopf, .19, "weiss", 0, -.1, .18 - .34 * zeilen, d=.01)
 @w("用户名", 14, 10, 1)
@@ -71,9 +70,8 @@ def _(): handy(-.2, .1, .1, 1, fn=lambda: [ring(.15, -.1, -.1, r, .025, "blau", 
 @w("应用", 14, 10, 1)
 def _():
     handy(0, .1, 0, 1.1, bild="#e4eef6", rahmen="dgrau")
-    F_ = ("blau", "gruen", "gelb", "lila", None, "orange", "tuerkis", "blau", "rosa")
-    [F_[i + 3 * j] and app(-.33 + .33 * i, .0, .62 - .4 * j, .25, F_[i + 3 * j]) for i in range(3) for j in range(3)]
-    app(0, -.35, .2, .78, R, lambda: herz(0, -.12, 0, .3, "weiss"))
+    F_ = ("blau", "gruen", "gelb", "lila", "orange", "tuerkis"); [app(-.33 + .33 * i, .0, .6 - .36 * j, .26, F_[i + 3 * j]) for i in range(3) for j in range(2)]
+    app(0, -.2, -.45, .78, R, lambda: herz(0, -.12, 0, .3, "weiss"))
 @w("二维码", 14, 8)
 def _(): box(0, 0, 0, 1.9, .08, 1.9, "weiss", .05); qr(0, -.05, 0, 1.6)
 def hoerer(x, y, z, s=1, f=R, ry=0):

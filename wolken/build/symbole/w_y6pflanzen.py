@@ -23,11 +23,14 @@ def _():
 def _(): vollbaum(stamm=G, krone=G, wurzel=R); box(0, .35, -.82, 2.6, .5, .05, "grau", .01)
 @w("树枝", 14, 8)
 def _(): vollbaum(stamm=G, krone=None, aeste=R)
-@w("树皮", 14, 8)
+@w("树皮", 12, 24)
 def _():
-    vollbaum(-.75, .4, .1, 1.35, stamm=R, krone="#8fb58a", aeste="#9a7a62")
-    with T(.85, -.4, -.35, s=.68):
-        rot(rund([(0, 1.1), (.5, 1.1), (.52, .2), (.56, -.7), (.62, -1.1), (0, -1.1)]), R); zyl(0, 0, 1.1, .48, .06, "hholz"); [ring(0, 0, 1.14, r, .015, "holz") for r in (.15, .28, .4)]; q = random.Random(4); [rohr([(.555 * math.sin(a), -.555 * math.cos(a), z), (.56 * math.sin(a + .05), -.56 * math.cos(a + .05), z - .17), (.57 * math.sin(a), -.57 * math.cos(a), z - .33)], .03, "#a51c26", weich=True) for a, z in [(q.uniform(-1.3, 1.3), q.uniform(-.5, .95)) for _ in range(22)]]
+    q = random.Random(4); w_ = [2 * math.pi * i / 6 + .35 for i in range(6)]
+    def P(u, v):
+        a = 6.2832 * u; h = 1.0 - 1.75 * v; wu = max(0, v - .45) / .55; r = .92 + .06 * math.sin(26 * a + 2.2 * math.sin(5 * v + 3 * math.sin(2 * a))) + .1 * wu + .55 * wu ** 2.4 * max(0, math.cos(3 * a + .5)) ** 1.5
+        return (r * math.cos(a), r * math.sin(a), h)
+    haut(P, R, 260, 40, .03)
+    zyl(0, 0, .96, .87, .12, "#e8c48c", b=.02); [ring(0, 0, 1.025, r, .018, "#b98a4e") for r in (.14, .3, .46, .62, .76)]; ring(0, 0, 1.0, .9, .05, "#b81f2b")
 @w("果实", 14, 8)
 def _(): vollbaum(krone=G, stamm=G); [kugel(x, -.45, z, .13, R) for x, z in ((-.55, .5), (-.2, .85), (.25, 1.05), (.55, .6), (.1, .5))]
 @w("开花", 14, 10)

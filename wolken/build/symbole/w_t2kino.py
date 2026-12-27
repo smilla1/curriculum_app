@@ -32,11 +32,7 @@ def _():
     klappe(0, .5, .35, 1.35); kopf(.15, -.55, -.55, .78, mund="froh", augen="froh", traenen=2, **MANN)
 @w("动作片", 14, 8, 1)
 def _():
-    def f():
-        q = random.Random(5)
-        for f_, r0, r1, n, y in (("#4a4754", .5, .24, 13, .0), (R, .4, .22, 13, -.08), ("orange", .27, .2, 11, -.18), ("gelb", .1, .19, 7, -.28)): [kugel(r0 * 1.0 * math.cos(6.283 * i / n), y, .25 + r0 * 1.15 * math.sin(6.283 * i / n), r1 * q.uniform(.85, 1.15), f_, (1, .5, 1)) for i in range(n)]
-        auto(0, -.55, -.95, .44, f="blau")
-    plakat("#1d2740", f)
+    plakat("#1d2740", lambda: (feuerball(0, -.12, .32, .62), auto(.02, -.75, -.95, .42, f="blau")))
 @w("恐怖片", 14, 8, 1)
 def _(): plakat("#3a2f5c", lambda: (geist(0, -.25, -.1, .8), zyl(.45, -.01, .72, .22, .04, "gelb", "y")))
 def geist(x, y, z, s=1): 

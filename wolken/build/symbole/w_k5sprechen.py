@@ -53,12 +53,12 @@ def _():
 def _(): kopf(0, 0, 0, 1, augen="seite", mund="schief", brauen="wut"); text("?", .85, R, 1.15, -.2, .85, d=.06); text("?", .6, R, 1.55, -.2, .35, d=.05)
 @w("意见", 14, 10, 1)
 def _(): [mensch(-.95 + .95 * i, 0, -1, **({**MANN, "hemd": R} if i == 1 else {**MANN, **BLASS})) for i in range(3)]; sprech(.1, -.1, 1.45, 1.0, .6, R, -1); stab((.1, -.2, 1.6), (.1, -.2, 1.42), .055, "weiss"); kugel(.1, -.2, 1.28, .06, "weiss")
-@w("同意", 16, 10, 1)
+@w("同意", 8, 8, 1)
 def _():
-    daumen2()
-@w("反对", 16, 10, 1)
+    daumenhand()
+@w("反对", 8, 8, 1)
 def _():
-    daumen2(runter=True)
+    daumenhand(runter=True)
 @w("建议", 14, 10, 1)
 def _(): sprech(0, 0, 0, 1.9, 1.5, R, -1); birne(0, -.35, .15, .6)
 @w("支持", 14, 10, 1)

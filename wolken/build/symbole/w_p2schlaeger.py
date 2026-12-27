@@ -57,7 +57,7 @@ def tee(x, y, z, s=1): rot([(0, -.9), (.05, -.7), (.07, -.1), (.22, .06), (.18, 
 def _(): golfball(0, 0, .5, .62); tee(0, 0, -.08); [halm(-.6 + .12 * i, .1 * (-1) ** i, -1.0, .32 + .08 * (i % 3), bx=.05 * (-1) ** i) for i in range(11)]; box(0, 0, -1.05, 1.7, .7, .12, "#6cc04a", .05)
 def gschl(p, q, s=1, holz=False):
     P, Q = Vector(p), Vector(q); d = Q - P; n = lambda t: tuple(P + d * t); stab(n(0), n(.28), .055 * s, "schwarz"); stab(n(.26), n(1), .028 * s, "metall")
-    if holz: kugel(q[0] + .14 * s, q[1], q[2], .2 * s, "#2b2f3d", (1.25, .9, .75))
+    if holz: kugel(q[0] + .14 * s, q[1], q[2], .2 * s, "metall", (1.25, .9, .75))
     else: platte([(-.05, -.1), (.42, -.12), (.46, .2), (.02, .06)], .09 * s, "metall", q[0], q[1], q[2], r=.02)
 @w("球杆", 14, 8)
 def _(): gschl((.55, .1, 1.2), (-.5, .1, -1.0), 1.4, False); gschl((-.45, -.15, 1.2), (.3, -.15, -1.0), 1.4, True)
