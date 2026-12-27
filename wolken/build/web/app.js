@@ -253,6 +253,7 @@ function hebeHervor(v, n) { // n = Gruppe, 0 = alle
   v.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(+c.dataset.chip === n)));
   v.dataset.nur = n || "";
   v.querySelectorAll(".gruppe").forEach(g => g.hidden = !!n && +g.dataset.g !== n);
+  hoZeiten(); // „anhören“ gilt für die hervorgehobene Gruppe
 }
 function fuelle(id, el) {
   const a = $(id); a.replaceChildren();
@@ -356,7 +357,7 @@ function zeichneHsk() {
   for (const f of hskFelder) {
     f.querySelector("[data-hsk=von]").value = hsk.von; f.querySelector("[data-hsk=bis]").value = hsk.bis;
     f.querySelector("[data-hsk=ohne]").setAttribute("aria-pressed", hsk.ohne);
-    const x = AUSWAHL[f.dataset.hf || (f.closest("#v-hoeren") ? ho.id : $("vt-zei").value)];
+    const x = f.closest("#v-hoeren") ? hoAuswahl(ho.id, ho.g) : AUSWAHL[f.dataset.hf || $("vt-zei").value];
     f.classList.toggle("an", hskAn()); f.querySelector("p").hidden = !hskAn();
     if (x) f.querySelector("p span").textContent = `${gefiltert(x).length} von ${x.w.length} Wörtern`;
   }
@@ -425,7 +426,7 @@ function zeichneVok() {
 const RB = 144, RS = .024, VERZUG = 1105 / 24000; // Rahmenbytes, Rahmendauer, Encoder-Verzug
 const HO = { vor: .4, zwischen: 1, nach: 1.2 };  // Stille in s: vor dem Wort, zwischen den beiden Mandarin-Clips, danach
 const hoEinst = Object.assign({ pause: "2", folge: "reihe", ende: "neu" }, speicher.get("ho", {}));
-const ho = { id: speicher.get("ho-id", null), a: new Audio(), teile: [], url: null, bau: 0, i: -1, ab: null, bereit: false };
+const ho = { id: speicher.get("ho-id", null), g: speicher.get("ho-g", 0), a: new Audio(), teile: [], url: null, bau: 0, i: -1, ab: null, bereit: false };
 const rahmen = s => Math.round(s / RS);
 const roh = {};
 function ladeRoh(zid) { // Bytes ab dem ersten Tonrahmen (ohne ID3 und Info-Rahmen)
@@ -466,11 +467,23 @@ const hoDauer = x => { // geschätzte Länge als Text
     + m.length * (+hoEinst.pause + HO.vor + HO.zwischen + HO.nach);
   return Math.max(1, Math.round(s / 60)) + " min";
 };
-const hoZeiten = () => document.querySelectorAll("[data-hoeren]").forEach(b => b.querySelector("span").textContent = hoDauer(AUSWAHL[b.dataset.hoeren]));
+const hoGruppe = id => +AUSWAHL[id].v.dataset.nur || 0; // in der Wolke hervorgehobene Untergruppe, 0 = alle
+function hoAuswahl(id, g) { // Bereich oder Wolke, mit g nur diese Untergruppe der Wolke
+  const x = AUSWAHL[id], chip = x && g && x.v.querySelector(`.chip[data-chip="${g}"]`);
+  return chip ? { ...x, gr: chip.textContent, de: x.de + " · " + chip.textContent, w: x.w.filter(w => +w.li.closest(".gruppe").dataset.g === g) } : x;
+}
+function hoZeiten() {
+  document.querySelectorAll("[data-hoeren]").forEach(b => {
+    const id = b.dataset.hoeren, x = hoAuswahl(id, hoGruppe(id)), t = b.querySelector("b");
+    t.dataset.alle ||= t.textContent;
+    t.textContent = x.gr ? `Nur „${x.gr}“ anhören` : t.dataset.alle;
+    b.querySelector("span").textContent = hoDauer(x);
+  });
+}
 function hoAus() { ho.bau++; ho.a.pause(); ho.bereit = false; ho.i = -1; if ("mediaSession" in navigator) navigator.mediaSession.metadata = null; }
 function hoZeige() {
   if (!AUSWAHL[ho.id]) ho.id = BEREICHE[0].id;
-  const x = AUSWAHL[ho.id];
+  const x = hoAuswahl(ho.id, ho.g);
   $("ho-name").innerHTML = `<span class="zh">${esc(x.z)}</span> ${esc(x.de)}`;
   if (!ho.teile.length || ho.i < 0) { const n = gefiltert(x).length; $("ho-zahl").textContent = n ? (n === 1 ? "1 Wort" : n + " Wörter") + " · " + hoDauer(x) : KEINE; $("ho-fort").style.width = 0; }
   zeichneHsk(); hoTaste();
@@ -493,7 +506,7 @@ function hoFrei() {
   ho.a.loop = true; ho.a.src = stummUrl; ho.a.play().catch(() => {});
 }
 async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
-  const id = ++ho.bau, x = AUSWAHL[ho.id], m = gefiltert(x);
+  const id = ++ho.bau, x = hoAuswahl(ho.id, ho.g), m = gefiltert(x);
   ho.bereit = false; ho.i = -1; ho.ab = null;
   if (!m.length) { ho.a.pause(); hoLeer(); hoZeige(); return; }
   lauf++; stopp(); sitzung("playback"); hoFrei();
@@ -514,7 +527,7 @@ async function hoStart(ab = null) { // ab: Wort, bei dem es weitergeht
 }
 function hoWort(i) { // Anzeige in der App und auf dem Sperrbildschirm
   ho.i = i;
-  const { w } = ho.teile[i], x = AUSWAHL[ho.id];
+  const { w } = ho.teile[i], x = hoAuswahl(ho.id, ho.g);
   $("ho-zahl").textContent = `${i + 1} von ${ho.teile.length}`; $("ho-fort").style.width = (i + 1) / ho.teile.length * 100 + "%";
   $("ho-de").textContent = w.de; $("ho-zh").textContent = w.zh; $("ho-py").textContent = w.py;
   $("ho-m").classList.remove("da");
@@ -541,7 +554,7 @@ if ("mediaSession" in navigator) for (const [k, f] of [["play", () => ho.a.pause
   try { navigator.mediaSession.setActionHandler(k, f); } catch {}
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hoeren]"); if (!b) return;
-  ho.id = b.dataset.hoeren; speicher.set("ho-id", ho.id);
+  ho.id = b.dataset.hoeren; ho.g = hoGruppe(ho.id); speicher.set("ho-id", ho.id); speicher.set("ho-g", ho.g);
   hoLeer(); hoStart();
 });
 $("ho-halt").addEventListener("click", hoHalt);
