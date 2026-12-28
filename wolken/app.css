@@ -273,7 +273,7 @@ body.mit-karte{padding-bottom:calc(env(safe-area-inset-bottom) + 80px + 40vh)}
 .ho-e{display:grid;grid-template-columns:.7fr 1.3fr 1fr;gap:10px;flex:none}
 .ho-e label{display:grid;gap:4px;font-size:13px;color:var(--grau);min-width:0}
 .ho-e select{font:inherit;font-size:16px;color:var(--ink);background:var(--fl2);border:1px solid var(--linie);border-radius:10px;min-height:44px;padding:0 8px;width:100%;min-width:0}
-.ho-t{grid-template-columns:1fr 1.4fr 1fr}.ho-t #ho-halt{background:var(--rot);color:#1a0d09}
+.ho-t{grid-template-columns:60px 1fr 1.4fr 1fr}.ho-t .hoch{height:auto;background:var(--orange)}.ho-t .hoch svg{fill:none}.ho-t #ho-halt{background:var(--rot);color:#1a0d09}
 
 /* Mosaik */
 .mo-kopf{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px;color:var(--grau)}
