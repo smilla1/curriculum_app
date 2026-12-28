@@ -283,7 +283,7 @@ if (!EN) $("fassung").addEventListener("click", e => { const a = e.target.closes
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim() + (li.dataset.k ? "|" + li.dataset.k : ""); // data-k: gleiches englisches Wort, andere Bedeutung
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
 const stand = li => standKey(schluessel(li));
-const ampel = w => { const s = vok[w.key]; return !s ? "neu" : s[0] >= 3 ? "ja" : s[0] ? "halb" : "nein"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
+const ampel = w => { const s = vok[w.key]; return !s ? "neu" : !s[0] ? "nein" : s[2] ? "halb" : "ja"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
 /* Tortendiagramm auf Startseite und Bereichsseiten */
 const AMPEL = [["ja", L("Gewusst", "已掌握", "Known")], ["halb", L("Unsicher", "不确定", "Unsure")], ["nein", L("Nicht gewusst", "不认识", "Not known")], ["neu", L("Noch nicht geübt", "未练习", "Not practiced yet")]];
 function torte(teile, n) { // teile = [[Art, Anzahl]]; sehr kleine Stücke mindestens 1,5 % breit, damit man sie sieht (die Zahlen daneben sind genau)
@@ -410,7 +410,8 @@ document.querySelectorAll("[data-sw]").forEach(b => b.addEventListener("click", 
 }));
 
 /* ---------- Vokabeltrainer (wie in der Zeichen-App) ----------
-   Lernstand in ww-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst. */
+   Lernstand in ww-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst.
+   Dritter Wert 1 = unsicher: vorher nicht gewusst, seitdem erst in einer Runde auf Anhieb gewusst. */
 const TRAINER = ["trainer", "frage", "fertig", "hoeren", "mosaik"]; // Ansichten mit ✕ statt Themenleiste
 const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -839,9 +840,11 @@ function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $
 function vtMerke(w, gewusst) {
   const alt = vok[w.key];
   if (!gewusst) vok[w.key] = [0, tagIn(1)];
-  else if (!runde.fehl.has(w.key) && (!alt || !alt[0] || faellig(w))) { // nur beim ersten Versuch und wenn fällig aufsteigen; nicht gewusste (Stufe 0) in einer neuen Runde sofort
-    const st = Math.min(5, (alt ? alt[0] : 0) + 1);
-    vok[w.key] = [st, tagIn(ABSTAND[st])];
+  else if (!runde.fehl.has(w.key)) { // nur beim ersten Versuch der Runde
+    const auf = !alt || !alt[0] || faellig(w); // Stufe und Termin ändern sich nur, wenn das Wort neu, nicht gewusst oder fällig war
+    const st = auf ? Math.min(5, (alt ? alt[0] : 0) + 1) : alt[0];
+    vok[w.key] = [st, auf ? tagIn(ABSTAND[st]) : alt[1]];
+    if (alt && !alt[0]) vok[w.key].push(1); // rot → gelb; beim nächsten Mal fällt die Markierung weg: gelb → grün
   }
   speicher.set("vok", vok);
 }
@@ -952,7 +955,7 @@ $("vt-laden").addEventListener("change", async e => {
     const d = JSON.parse(await f.text()), tag = x => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x);
     if (d.app !== APP || !d.vok) throw 0;
     let n = 0; // zusammenführen: je Wort der weiter in der Zukunft liegende Termin
-    for (const [k, v] of Object.entries(d.vok)) if (Array.isArray(v) && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= 5 && tag(v[1]) && (!vok[k] || v[1] > vok[k][1])) { vok[k] = [v[0], v[1]]; n++; }
+    for (const [k, v] of Object.entries(d.vok)) if (Array.isArray(v) && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= 5 && tag(v[1]) && (!vok[k] || v[1] > vok[k][1])) { vok[k] = v[2] === 1 ? [v[0], v[1], 1] : [v[0], v[1]]; n++; }
     speicher.set("vok", vok); vtZahlen(); zeichneVok();
     $("vt-smeld").textContent = L(`Geladen: ${n} ${n === 1 ? "Eintrag" : "Einträge"} übernommen.`, `已载入 ${n} 条记录。`, `Loaded: ${n} ${n === 1 ? "entry" : "entries"} added.`);
   } catch { $("vt-smeld").textContent = L("Das ist keine Sicherungsdatei der Wortwolken-App.", "这不是英语词云的备份文件。", "This is not a backup file from the Word Clouds app."); }

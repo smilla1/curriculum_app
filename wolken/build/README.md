@@ -29,7 +29,7 @@ Ist in der Wolke eine Untergruppe gewählt, nutzen Hörmodus und Trainer nur sie
 HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
-Tortendiagramm (Startseite und Bereiche, `zeichneTorten` in `web/app.js`): `ampel(w)` leitet die Farbe aus `ww-vok` ab. Grün = Stufe 3 und höher („sitzt“), Gelb = Stufe 1–2 (unsicher), Rot = Stufe 0 (zuletzt „Nochmal“), Grau = noch nicht geübt.
+Tortendiagramm (Startseite und Bereiche, `zeichneTorten` in `web/app.js`): `ampel(w)` leitet die Farbe aus `ww-vok` ab. Rot = Stufe 0 (zuletzt „Nochmal“), Gelb = dritter Wert 1 im Eintrag (war rot, seitdem erst in einer Runde auf Anhieb gewusst), Grün = alle übrigen geübten Wörter, Grau = noch nicht geübt. Unabhängig davon gilt „sitzt“ (Punkt in der Wolke, Balken der Kacheln) erst ab Stufe 3.
 Der Trainer hat dazu die Wortwahl „Nur unsichere“ (gelb) und „Nur nicht gewusste“ (rot), jeweils aus der Auswahl und auch noch nicht fällige. Rote Wörter werden gelb, sobald sie in einer neuen Runde auf Anhieb gewusst sind. Der HSK-Filter gilt auch hier.
 
 ## Geschichten
