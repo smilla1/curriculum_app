@@ -59,7 +59,7 @@ Hat ein englisches Wort mehrere Bedeutungen (orange: Farbe, Frucht), bekommt die
 
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)
 
-`src/bilder.txt` ordnet jedem Wort ein Fluent Emoji zu: `Wort=Bild` zeigt nur das Bild, `Wort~Bild` setzt das deutsche Wort darunter.
+`src/bilder.txt` ordnet jedem Wort ein Fluent Emoji zu: `Wort=Bild` heißt eindeutig (jedes Bild höchstens einmal), `Wort~Bild` nur passend. In der App steht seit 28.12.2026 unter jedem Bild das Wort (Wunsch Thomas).
 Wörter ohne Eintrag bekommen das Piktogramm ihrer Untergruppe und das deutsche Wort. Neue Untergruppen brauchen ein Piktogramm in der Zeile `g:`.
 Kommt ein Bild neu dazu, zuerst `bilder.js` laufen lassen (Anleitung im Kopf der Datei), dann `build_wolken.py`.
 

@@ -1,9 +1,9 @@
 # Bilder je Wort für Bildabfrage und Mosaik (Fluent Emoji von Microsoft, MIT-Lizenz).
 # „# Wolke“, danach „g:“ mit einem Piktogramm je Untergruppe (Reihenfolge wie in themen/*.txt).
-# Wort=Bild  Bild zeigt das Wort eindeutig, in der Frage steht nur das Bild. Jedes Bild höchstens einmal mit „=“.
-# Wort~Bild  Bild passt zum Wort, darunter steht das deutsche Wort.
+# Wort=Bild  Bild zeigt das Wort eindeutig. Jedes Bild höchstens einmal mit „=“.
+# Wort~Bild  Bild passt zum Wort, ist aber nicht eindeutig. Unter jedem Bild steht in der App das Wort.
 # Wort=3d, Wort~3d  eigenes Symbol, modelliert in symbole/ (trägt symbole/einbauen.py ein).
-# Nicht aufgeführte Wörter bekommen das Piktogramm ihrer Untergruppe und das deutsche Wort.
+# Nicht aufgeführte Wörter bekommen das Piktogramm ihrer Untergruppe.
 
 # familie
 g: 👪 🌳 💑

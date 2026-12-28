@@ -194,11 +194,11 @@ function baueMosaik(el, woerter) {
   zu.type = "button"; zu.addEventListener("click", () => { feld.querySelectorAll(".auf").forEach(k => decke(k, false)); lauf++; stopp(); zaehle(); });
   for (const w of woerter) {
     const k = neuEl("button", "mk g" + w.li.closest(".gruppe").dataset.g + (HELL.has(w.bild) ? " hell" : "")), img = neuEl("img");
-    k.type = "button"; k.setAttribute("aria-pressed", "false"); k.setAttribute("aria-label", w.eindeutig ? L("Bild", "图片", "Picture") : w.de);
+    k.type = "button"; k.setAttribute("aria-pressed", "false"); k.setAttribute("aria-label", w.de);
     img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.src = bildAdresse(w.bild);
     img.addEventListener("error", () => k.classList.add("ohne"));
     const vorn = neuEl("span", "mv", w.de), hinten = neuEl("span", "mh"), zh = neuEl("span", "mz zh", w.zh);
-    vorn.lang = L("de", "zh-CN", "en"); if (w.eindeutig) k.classList.add("nurbild");
+    vorn.lang = L("de", "zh-CN", "en");
     zh.style.setProperty("--n", L(Math.min(5, Math.max(2, w.zh.length)), Math.max(3.2, zeichenbreite(w.zh))));
     const de = neuEl("span", "md", w.de); de.lang = L("de", "zh-CN", "en");
     const py = neuEl("span", "mp"); py.innerHTML = w.li.querySelector(".vm .py").innerHTML; // mit Tonfarben
@@ -400,7 +400,7 @@ const STUFEN = L(["1", "2", "3", "4", "5", "6", "7+"], ["A1", "A2", "B1", "B2", 
 const hskStufe = li => EN ? STUFEN.indexOf(li.querySelector(".hsk").textContent) + 1 : +(li.querySelector(".hsk").textContent.match(/\d$/) || [0])[0]; // „HSK 4“ und „3.0·4“ → 4, „–“ → 0
 const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z, de: v.dataset.de, v, w: [...v.querySelectorAll(".vok li[data-d]")].map(li => {
   const zh = li.querySelector(".vz").textContent.trim(), py = li.querySelector(".vm .py").textContent.trim();
-  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: schluessel(li), li, bild: li.dataset.i, eindeutig: "iu" in li.dataset, h: hskStufe(li), ton: { zh: li.dataset.a, de: li.dataset.d } };
+  return { zh, py, de: li.querySelector(".vd").firstChild.textContent, key: schluessel(li), li, bild: li.dataset.i, h: hskStufe(li), ton: { zh: li.dataset.a, de: li.dataset.d } };
 }) }));
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
 const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });
@@ -821,19 +821,18 @@ function vtMerke(w, gewusst) {
   }
   speicher.set("vok", vok);
 }
-/* Bildkarte: Frage = Bild (bei Piktogrammen mit deutschem Wort), Tippen dreht um, dann „Nochmal“ oder „Gewusst“ */
+/* Bildkarte: Frage = Bild mit dem Wort in der Muttersprache darunter, Tippen dreht um, dann „Nochmal“ oder „Gewusst“ */
 async function bildFrage(w, an, id) {
-  const k = $("vt-dreh"), url = bildAdresse(w.bild), ok = i => i.decode().then(() => true, () => false);
+  const k = $("vt-dreh"), url = bildAdresse(w.bild);
   k.classList.add("sofort"); k.classList.remove("um"); // zurückdrehen ohne Bewegung, sonst blitzt die neue Lösung auf
   k.classList.toggle("hell", HELL.has(w.bild));
   $("vt-img").src = $("vt-img2").src = url;
   for (const e of ["vt-izh", "vt-ipy", "vt-ide2"]) $(e).textContent = "";
-  $("vt-ide").textContent = w.eindeutig ? "" : w.de;
-  k.setAttribute("aria-label", (w.eindeutig ? L("Bild", "图片", "Picture") : w.de) + L(", tippen dreht um", "，点击翻面", ", tap to flip"));
+  $("vt-ide").textContent = w.de;
+  k.setAttribute("aria-label", w.de + L(", tippen dreht um", "，点击翻面", ", tap to flip"));
   $("vt-noch").disabled = $("vt-gew").disabled = true;
   if (an) new Image().src = bildAdresse(an.bild);
   vtStatus(L("Tippen dreht um", "点击翻面", "Tap to flip"));
-  ok($("vt-img")).then(da => { if (!da && S_aktuell(w, id)) $("vt-ide").textContent = w.de; }); // ohne Netz: Wort statt Bild
   void k.offsetWidth; k.classList.remove("sofort");
   while (id === vtLauf && !tipp) await nap(30);
   if (id !== vtLauf) return;
@@ -845,7 +844,6 @@ async function bildFrage(w, an, id) {
   await sprich(w, "zh", id);
   while (id === vtLauf && !urteil) await nap(30);
 }
-const S_aktuell = (w, id) => id === vtLauf && runde && runde.q[0] === w;
 async function ablauf() {
   const id = ++vtLauf, S = runde, vonDe = S.r === "de";
   vtHalt = false; vtHaltTaste(); $("vt-meld").textContent = ""; wachAn();
