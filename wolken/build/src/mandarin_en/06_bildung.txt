@@ -1,0 +1,246 @@
+## bildung | Education and Work
+
+# schule | School Life
+== Classroom
+教室 = classroom
+黑板 = blackboard
+学生 = student
+校长 = school principal
+班 = class (group)
+年级 = grade, year (school)
+粉笔 = chalk
+课桌 = school desk
+上课 = have class
+下课 = finish class
+小学 = elementary school
+中学 = middle school
+课程表 = class schedule
+> 我们八点开始上课。 = We start class at eight o'clock.
+== School subjects
+数学 = math
+历史 = history
+体育 = PE, sports
+科学 = science
+汉语 = Chinese (language)
+外语 = foreign language
+语文 = Chinese (school subject)
+英语 = English
+德语 = German
+地理 = geography
+生物 = biology
+物理 = physics
+化学 = chemistry
+美术 = art (school subject)
+> 我最喜欢的课是地理。 = My favorite subject is geography.
+> 我对历史很感兴趣。 = I'm very interested in history.
+> 学外语需要很多时间。 = Learning a foreign language takes a lot of time.
+== Laboratory
+实验 = experiment
+实验室 = laboratory
+显微镜 = microscope
+试管 = test tube
+放大镜 = magnifying glass
+温度计 = thermometer
+护目镜 = safety goggles
+> 学生们在实验室做实验。 = The students are doing experiments in the laboratory.
+== Break
+课间 = break (between classes)
+操场 = playground, sports field
+食堂 = cafeteria, canteen
+饭盒 = lunch box
+校服 = school uniform
+滑梯 = slide
+秋千 = swing
+> 课间的时候，孩子们在操场上玩。 = During the break, the children play on the playground.
+
+# uni | University and Learning
+== University
+大学 = university
+教授 = professor
+专业 = major; professional
+毕业 = graduate
+大学生 = university student
+研究生 = graduate student
+学位 = academic degree
+论文 = paper, thesis
+讲座 = lecture, talk
+学期 = semester
+奖学金 = scholarship
+宿舍 = dormitory
+留学 = study abroad
+> 她拿到了去中国留学的奖学金。 = She got a scholarship to study in China.
+> 你的专业是什么？ = What's your major?
+> 她大学毕业以后去了中国。 = She went to China after she graduated from university.
+== Study materials
+书 = book
+词典 = dictionary
+铅笔 = pencil
+本子 = notebook
+作业 = homework
+圆珠笔 = ballpoint pen
+橡皮 = eraser
+书包 = schoolbag
+笔记 = notes
+课本 = textbook
+生词 = new words
+> 请打开课本第十页。 = Please open your textbook to page ten.
+> 我可以用一下你的词典吗？ = May I use your dictionary for a moment?
+> 我还没做完作业。 = I haven't finished my homework yet.
+== Studying and exams
+学习 = study, learn
+复习 = review (lessons)
+预习 = prepare for a lesson
+练习 = practice; exercise
+考试 = exam
+成绩 = grade, exam result
+水平 = level
+提高 = improve, raise
+记住 = memorize, remember
+忘记 = forget
+理解 = understand
+答案 = answer, solution
+及格 = pass an exam
+错误 = mistake
+分数 = score, grade
+> 我每天练习写汉字，可是常常忘记。 = I practice writing English words every day, but I often forget them.
+> 他的汉语水平提高得很快。 = His English is improving very quickly.
+
+# berufe | Jobs
+== Services and transport
+职业 = occupation
+售货员 = salesperson
+厨师 = chef
+理发师 = hairdresser, barber
+导购 = sales assistant
+保安 = security guard
+快递员 = courier
+清洁工 = cleaner
+秘书 = secretary
+会计 = accountant
+> 快递员每天送很多包裹。 = Couriers deliver many packages every day.
+== Trades and technology
+工人 = worker
+工程师 = engineer
+电工 = electrician
+木匠 = carpenter
+水管工 = plumber
+机械师 = mechanic
+农民 = farmer
+裁缝 = tailor
+程序员 = programmer
+设计师 = designer
+> 我的邻居是电工。 = My neighbor is an electrician.
+== Knowledge, law and media
+老师 = teacher
+律师 = lawyer
+记者 = journalist
+科学家 = scientist
+演员 = actor
+法官 = judge
+兽医 = vet
+心理学家 = psychologist
+摄影师 = photographer
+歌手 = singer
+政治家 = politician
+研究员 = researcher
+> 我的狗病了，我带它去看兽医。 = My dog is sick. I'm taking it to the vet.
+> 我姐姐是律师，她丈夫是记者。 = My older sister is a lawyer, and her husband is a journalist.
+> 老师给我们解释了这个词的意思。 = The teacher explained the meaning of this word to us.
+
+# bewerbung | Job Hunting and Career
+== Applying for a job
+应聘 = apply for a job
+面试 = job interview
+经验 = experience
+能力 = ability
+机会 = opportunity
+简历 = résumé
+招聘 = recruit, hire
+职位 = position
+证书 = certificate
+找工作 = look for a job
+实习 = do an internship
+> 请把简历发到我们的邮箱。 = Please send your résumé to our email address.
+> 他应聘了三家公司。 = He applied for jobs at three companies.
+> 你有这方面的工作经验吗？ = Do you have any work experience in this area?
+== Career
+工资 = salary
+奖金 = bonus
+成功 = success; succeed
+升职 = get promoted
+辞职 = resign
+失业 = be unemployed
+解雇 = fire, dismiss
+兼职 = part-time job
+全职 = full-time
+退休金 = pension
+> 他辞职以后开了一家咖啡馆。 = After he resigned, he opened a café.
+== Company structure
+公司 = company
+经理 = manager
+老板 = boss
+总经理 = general manager
+员工 = employee
+部门 = department
+人事部 = human resources
+销售部 = sales department
+财务部 = finance department
+市场部 = marketing department
+股东 = shareholder
+> 我们部门有十二个员工。 = Our department has twelve employees.
+
+# buero | Office
+== Office furniture
+办公室 = office
+办公桌 = office desk
+办公椅 = office chair
+文件柜 = filing cabinet
+复印机 = copier
+碎纸机 = paper shredder
+饮水机 = water dispenser
+> 复印机又坏了。 = The copier is broken again.
+> 我把钥匙忘在办公室了。 = I left my keys at the office.
+> 经理在办公室等你。 = The manager is waiting for you in the office.
+== Office supplies
+打印 = print
+复印 = make a copy
+材料 = material
+文件夹 = folder
+订书机 = stapler
+回形针 = paper clip
+信封 = envelope
+便利贴 = sticky note
+计算器 = calculator
+印章 = stamp, seal
+笔 = pen
+纸 = paper
+> 请把这些纸放在文件夹里。 = Please put these papers in the folder.
+> 请把会议的材料打印出来。 = Please print out the materials for the meeting.
+== Meeting room
+会议 = meeting
+同事 = colleague
+会议室 = meeting room
+投影仪 = projector
+白板 = whiteboard
+开会 = have a meeting
+报告 = report
+日程 = schedule, agenda
+> 我们下午两点在会议室开会。 = We have a meeting in the meeting room at two this afternoon.
+== Everyday office life
+工作 = work; job
+上班 = go to work
+下班 = get off work
+加班 = work overtime
+请假 = ask for time off
+出差 = go on a business trip
+忙 = busy
+完成 = complete
+负责 = be responsible for
+任务 = task
+午休 = lunch break
+名片 = business card
+客户 = client
+合作 = cooperate
+> 这是我的名片，希望我们合作愉快。 = Here is my business card. I look forward to cooperating with you.
+> 他今天又加班，八点才下班。 = He worked overtime again today and didn't get off work until eight.
+> 我下个星期要去北京出差。 = I'm going on a business trip to Beijing next week.

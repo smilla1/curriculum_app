@@ -1,0 +1,207 @@
+## kommunikation | Communication
+
+# computer | Computer
+== Desktop computer
+电脑 = computer
+屏幕 = screen
+键盘 = keyboard
+鼠标 = mouse (computer)
+主机 = computer tower
+笔记本电脑 = laptop
+开机 = turn on (a device)
+关机 = turn off (a device)
+> 我的笔记本电脑不能开机了。 = My laptop won't turn on anymore.
+> 这台电脑的屏幕坏了。 = The screen of this computer is broken.
+== Hardware and accessories
+打印机 = printer
+扫描仪 = scanner
+硬盘 = hard drive
+内存 = memory (RAM)
+处理器 = processor
+显卡 = graphics card
+优盘 = USB stick
+数据线 = data cable
+摄像头 = webcam
+路由器 = router
+> 打印机没有纸了。 = The printer is out of paper.
+== Working on a computer
+软件 = software
+程序 = computer program
+保存 = save (a file)
+删除 = delete
+复制 = copy (a file)
+粘贴 = paste
+打字 = type
+点击 = click
+安装 = install
+死机 = crash (computer)
+病毒 = virus
+> 别忘了保存文件。 = Don't forget to save the file.
+
+# internet | Internet and Phone
+== Internet
+互联网 = Internet
+上网 = go online
+网站 = website
+密码 = password
+下载 = download
+搜索 = search
+无线网 = Wi-Fi
+视频 = video
+上传 = upload
+链接 = link
+用户名 = username
+登录 = log in
+注册 = register
+社交媒体 = social media
+网友 = online friend
+> 请输入用户名和密码。 = Please enter your username and password.
+> 请问，无线网的密码是什么？ = Excuse me, what's the Wi-Fi password?
+== Mobile devices
+手机 = cell phone
+耳机 = headphones
+充电器 = charger
+平板电脑 = tablet (computer)
+智能手表 = smartwatch
+充电宝 = power bank
+手机壳 = phone case
+电池 = battery
+触摸屏 = touch screen
+应用 = app, application
+二维码 = QR code
+> 请扫一下这个二维码。 = Please scan this QR code.
+> 我的手机没电了，你有充电器吗？ = My cell phone is dead. Do you have a charger?
+== Telephone
+打电话 = make a phone call
+号码 = number (phone, room)
+短信 = text message
+电话 = telephone
+接电话 = answer the phone
+挂电话 = hang up
+占线 = be busy (phone line)
+留言 = leave a message
+铃声 = ringtone
+信号 = signal, reception
+> 这里信号不好，我听不清楚。 = The signal is bad here. I can't hear you clearly.
+> 到家以后给我发个短信。 = Send me a text message when you get home.
+> 有问题的话，请给我打电话。 = If you have any questions, please give me a call.
+
+# medien | Media
+== News
+新闻 = news
+消息 = news, message
+信息 = information
+广告 = advertisement
+媒体 = media
+采访 = interview (media)
+报道 = report (news)
+头条 = headline
+> 记者采访了那位科学家。 = The journalist did an interview with that scientist.
+> 听到这个消息，她哭了。 = She cried when she heard the news.
+> 这个节目的广告太多了。 = There are too many advertisements in this show.
+== Television
+电视 = TV
+节目 = show, program
+频道 = channel
+电视剧 = TV series
+主持人 = host, presenter
+纪录片 = documentary
+动画片 = cartoon
+直播 = broadcast live
+天气预报 = weather forecast
+字幕 = subtitles
+> 我看中国电视剧的时候需要字幕。 = I need subtitles when I watch English TV series.
+== Radio
+广播 = broadcast, announcement
+收音机 = radio
+电台 = radio station
+播客 = podcast
+听众 = listener
+天线 = antenna
+> 我每天在路上听中文播客。 = I listen to English podcasts on my way every day.
+== Print media
+报纸 = newspaper
+杂志 = magazine
+出版社 = publishing house
+印刷 = print (press)
+标题 = title, heading
+文章 = article, text
+读者 = reader
+订阅 = subscribe
+漫画 = comic book
+> 这篇文章的标题很有意思。 = The title of this article is very interesting.
+
+# post | Mail and Contact
+== Mail
+信 = letter
+邮票 = postage stamp
+包裹 = package
+寄 = send, mail
+邮递员 = mail carrier
+快递 = express delivery
+邮筒 = mailbox (public)
+收件人 = recipient
+寄件人 = sender
+邮编 = zip code
+> 我想寄一个包裹到德国。 = I'd like to mail a package to Germany.
+== Keeping in touch
+发 = send
+电子邮件 = email
+地址 = address
+联系 = contact
+回答 = answer, reply
+邮箱 = mailbox, email account
+附件 = attachment
+收到 = receive
+回信 = write back
+> 你收到我的电子邮件了吗？ = Did you receive my email?
+
+# sprechen | Speaking and Thinking
+== Speaking
+说 = say, speak
+告诉 = tell
+问 = ask
+解释 = explain
+讨论 = discuss
+介绍 = introduce
+翻译 = translate; translator
+普通话 = Mandarin (standard Chinese)
+语言 = language
+> 这本小说已经翻译成了德语。 = This novel has already been translated into German.
+> 请你介绍一下自己。 = Please introduce yourself.
+== Thinking
+想 = think; would like to
+觉得 = think, feel
+认为 = think, be of the opinion
+知道 = know
+明白 = understand, get it
+相信 = believe, trust
+记得 = remember
+怀疑 = doubt, suspect
+> 我觉得你说得对。 = I think you're right.
+> 你还记得我吗？ = Do you still remember me?
+== Giving your opinion
+意见 = opinion; objection
+同意 = agree
+反对 = oppose, be against
+建议 = suggestion; suggest
+支持 = support
+拒绝 = refuse
+决定 = decide; decision
+原因 = reason
+> 我同意你的意见。 = I agree with your opinion.
+> 你能给我一些建议吗？ = Can you give me some suggestions?
+== Being polite
+谢谢 = thank you
+对不起 = I'm sorry
+没关系 = it doesn't matter, no problem
+道歉 = apologize
+打扰 = disturb
+麻烦 = trouble (someone); troublesome
+客气 = polite, formal
+批评 = criticize
+表扬 = praise
+> 我吃饱了，谢谢。 = I'm full, thank you.
+> 对不起，请原谅我。 = Sorry, please forgive me.
+> 不好意思，打扰一下。 = Sorry to disturb you.
+> 你应该向她道歉。 = You should apologize to her.

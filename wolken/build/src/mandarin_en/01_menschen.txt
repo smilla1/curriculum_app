@@ -1,0 +1,423 @@
+## menschen | People
+
+# familie | Family
+== Immediate family
+爸爸 = dad
+妈妈 = mom
+父亲 = father
+母亲 = mother
+哥哥 = older brother
+姐姐 = older sister
+弟弟 = younger brother
+妹妹 = younger sister
+儿子 = son
+女儿 = daughter
+孩子 = child
+父母 = parents
+兄弟 = brothers
+姐妹 = sisters
+双胞胎 = twins
+> 她和她姐姐是双胞胎。 = She and her older sister are twins.
+> 我有一个哥哥和两个妹妹。 = I have an older brother and two younger sisters.
+> 她每天照顾生病的母亲。 = She takes care of her sick mother every day.
+> 孩子发烧了，我们得去医院。 = The child has a fever. We have to go to the hospital.
+> 你妈妈看起来很年轻。 = Your mom looks very young.
+> 我弟弟很聪明，就是有点儿懒。 = My younger brother is smart, just a little lazy.
+> 她长得像她妈妈。 = She looks like her mom.
+== Relatives and family tree
+爷爷 = grandfather (father's side)
+奶奶 = grandmother (father's side)
+叔叔 = uncle (father's younger brother)
+阿姨 = aunt; polite address for older women
+孙子 = grandson
+亲戚 = relatives
+外公 = grandfather (mother's side)
+外婆 = grandmother (mother's side)
+舅舅 = uncle (mother's brother)
+姑姑 = aunt (father's sister)
+表弟 = younger cousin (male; through mother or father's sister)
+孙女 = granddaughter
+侄子 = nephew (brother's son)
+家谱 = family tree
+> 我舅舅是我妈妈的弟弟。 = My uncle is my mom's younger brother.
+> 爷爷奶奶住在农村。 = Grandma and Grandpa live in the countryside.
+> 过年的时候，亲戚们都来我家。 = At Chinese New Year, all our relatives come to our home.
+> 爷爷每天看报纸，我在网上看新闻。 = Grandpa reads the newspaper every day. I read the news online.
+== Couples
+丈夫 = husband
+妻子 = wife
+男朋友 = boyfriend
+女朋友 = girlfriend
+结婚 = to get married
+离婚 = to get divorced
+爱情 = love
+约会 = date
+夫妻 = married couple
+恋爱 = to be in love, to be in a relationship
+单身 = single
+> 她的丈夫是医生。 = Her husband is a doctor.
+
+# beziehungen | Relationships
+== Friends and others
+朋友 = friend
+同学 = classmate, fellow student
+客人 = guest
+关系 = relationship, connection
+友谊 = friendship
+见面 = meet up
+聊天 = chat
+照顾 = take care of
+陌生人 = stranger
+熟人 = acquaintance
+信任 = trust
+帮助 = help
+> 谢谢你的帮助。 = Thank you for your help.
+> 我们周末见面聊天吧。 = Let's meet up and chat this weekend.
+== Stages of life
+婴儿 = baby, infant
+儿童 = child, children (formal)
+青少年 = teenager
+年轻人 = young people
+成年人 = adult
+老人 = elderly person
+童年 = childhood
+长大 = grow up
+退休 = retire
+> 他的童年是在农村过的。 = He spent his childhood in the countryside.
+> 我爷爷已经退休十年了。 = My grandfather retired ten years ago.
+> 这个展览里有很多年轻人的作品。 = There are many works by young people in this exhibition.
+== Greetings and goodbyes
+你好 = hello
+您好 = hello (polite)
+早上好 = good morning
+晚安 = good night
+再见 = goodbye
+欢迎 = welcome
+握手 = shake hands
+拥抱 = hug
+告别 = say goodbye
+> 欢迎你来我们家！ = Welcome to our home!
+> 他们见面的时候握手。 = They shake hands when they meet.
+
+# feste | Celebrations
+== Festivals of the year
+节日 = festival, holiday
+春节 = Spring Festival (Chinese New Year)
+中秋节 = Mid-Autumn Festival
+端午节 = Dragon Boat Festival
+元宵节 = Lantern Festival
+国庆节 = National Day
+圣诞节 = Christmas
+新年 = New Year
+生日 = birthday
+> 祝你生日快乐！ = Happy birthday!
+> 春节是中国最重要的节日。 = The Spring Festival is the most important holiday in China.
+> 你今年怎么过圣诞节？ = How are you going to celebrate Christmas this year?
+> 中秋节大家一起吃月饼、看月亮。 = At the Mid-Autumn Festival, everyone eats mooncakes and looks at the moon.
+== Celebrating
+过年 = celebrate Chinese New Year
+庆祝 = celebrate
+祝贺 = congratulate
+祝 = wish (someone well)
+礼物 = gift
+送 = give (as a gift); deliver
+红包 = red envelope with money
+干杯 = cheers, make a toast
+聚会 = party, get-together
+> 过年的时候，孩子们会收到红包。 = At Chinese New Year, children get red envelopes.
+> 谢谢你送我的礼物。 = Thank you for the gift you gave me.
+> 北方人过年要吃饺子。 = In northern China, people eat dumplings at New Year.
+== Festive food
+饺子 = dumplings
+月饼 = mooncake
+粽子 = sticky rice dumpling (in bamboo leaf)
+汤圆 = sweet rice balls
+年夜饭 = New Year's Eve dinner
+糖 = sugar; candy
+== Culture and customs
+文化 = culture
+传统 = tradition; traditional
+风俗 = custom
+灯笼 = lantern
+鞭炮 = firecracker
+龙 = dragon
+团圆 = reunite (family)
+打扮 = dress up
+> 我想了解中国的传统文化。 = I want to learn about traditional Chinese culture.
+> 每个地方的风俗都不一样。 = Every place has different customs.
+== Turning points
+出生 = be born
+订婚 = get engaged
+婚礼 = wedding
+新娘 = bride
+新郎 = groom
+去世 = pass away
+葬礼 = funeral
+移民 = emigrate, immigrate; immigrant
+> 我是在上海出生的。 = I was born in Shanghai.
+> 新娘的裙子真漂亮。 = The bride's dress is so beautiful.
+
+# aussehen | Appearance
+== Face
+脸 = face
+眼睛 = eye
+耳朵 = ear
+鼻子 = nose
+嘴 = mouth
+皮肤 = skin
+额头 = forehead
+眉毛 = eyebrow
+下巴 = chin
+嘴唇 = lips
+皱纹 = wrinkles
+酒窝 = dimple
+> 她笑的时候有两个酒窝。 = She has two dimples when she smiles.
+> 她的眼睛很大，头发很长。 = She has big eyes and long hair.
+== Hair
+头发 = hair
+长发 = long hair
+短发 = short hair
+卷发 = curly hair
+直发 = straight hair
+辫子 = braid
+刘海儿 = bangs
+胡子 = beard
+光头 = bald head
+染发 = dye hair
+理发 = get a haircut
+> 我想理发，不要太短。 = I'd like to get a haircut, but not too short.
+== Appearance
+高 = tall, high
+矮 = short (height)
+胖 = fat, chubby (person)
+瘦 = thin, slim
+漂亮 = pretty
+帅 = handsome
+可爱 = cute
+年轻 = young
+老 = old
+个子 = height, build
+身材 = figure, build
+苗条 = slim
+强壮 = strong
+> 他个子很高，也很瘦。 = He is very tall, and also very thin.
+
+# gefuehle | Feelings
+== Good feelings
+高兴 = glad, happy
+快乐 = happy, cheerful
+开心 = happy, in a good mood
+幸福 = happy; happiness
+满意 = satisfied
+感动 = moved, touched
+激动 = excited, moved
+放心 = be relieved, not worry
+轻松 = relaxed, easy
+愉快 = pleasant
+> 认识你很高兴。 = I'm glad to meet you.
+== Difficult feelings
+难过 = sad
+伤心 = heartbroken
+生气 = angry
+担心 = worry
+害怕 = be afraid
+着急 = anxious, in a hurry
+紧张 = nervous
+失望 = disappointed
+无聊 = boring; bored
+烦恼 = worries, troubles
+后悔 = regret
+孤独 = lonely
+嫉妒 = jealous, envious
+> 别担心，一切都会好的。 = Don't worry, everything will be fine.
+> 考试以前我总是很紧张。 = I'm always nervous before an exam.
+== Showing feelings
+笑 = laugh, smile
+哭 = cry
+爱 = love
+喜欢 = like
+讨厌 = dislike, can't stand
+羡慕 = envy
+想念 = miss (someone)
+原谅 = forgive
+> 你喜欢什么颜色？ = What color do you like?
+> 你最喜欢哪个季节？ = Which season do you like best?
+> 他周末喜欢钓鱼和下棋。 = On weekends he likes to go fishing and play chess.
+== Talking about feelings
+心情 = mood
+感觉 = feeling; feel
+感情 = feelings, affection
+压力 = pressure, stress
+突然 = suddenly
+> 你今天心情怎么样？ = How is your mood today?
+> 最近我的工作压力很大。 = I've been under a lot of pressure at work lately.
+
+# persoenlichkeit | Personality
+== Good qualities
+聪明 = smart
+热情 = warm, enthusiastic
+认真 = conscientious, serious
+努力 = hardworking; make an effort
+耐心 = patient; patience
+幽默 = humorous
+礼貌 = polite; politeness
+诚实 = honest
+勇敢 = brave
+友好 = friendly
+活泼 = lively
+自信 = confident
+善良 = kind
+谦虚 = modest
+大方 = generous
+> 我们老师很幽默，也很有耐心。 = Our teacher is very humorous and very patient.
+> 他工作认真，对人也很热情。 = He is serious about his work and friendly to people.
+> 我们队输了，但是大家都很努力。 = Our team lost, but everyone was very hardworking.
+== Difficult qualities
+懒 = lazy
+笨 = stupid, clumsy
+粗心 = careless
+骄傲 = proud; arrogant
+害羞 = shy
+奇怪 = strange
+脾气 = temper
+自私 = selfish
+小气 = stingy
+> 她小时候很害羞。 = She was very shy when she was little.
+== Describing people
+性格 = personality
+像 = resemble, look like
+优点 = strength, good point
+缺点 = weakness, shortcoming
+样子 = appearance, look
+态度 = attitude
+内向 = introverted
+外向 = extroverted
+> 我比较内向，我哥哥很外向。 = I'm rather introverted, but my older brother is very extroverted.
+> 每个人都有优点和缺点。 = Everyone has strengths and weaknesses.
+
+# kleidung | Clothes
+== Unisex clothing
+衣服 = clothes
+衬衫 = shirt, blouse
+裤子 = pants
+T恤 = T-shirt
+毛衣 = sweater
+外套 = jacket
+大衣 = coat
+牛仔裤 = jeans
+短裤 = shorts
+睡衣 = pajamas
+内衣 = underwear
+雨衣 = raincoat
+羽绒服 = down jacket
+> 冬天我常常穿羽绒服。 = In winter I often wear a down jacket.
+> 这条裤子太长了。 = These pants are too long.
+> 我可以试一下这件衬衫吗？ = May I try on this shirt?
+> 这家商店的衣服正在打折。 = The clothes in this store are on sale.
+== Women's clothing
+裙子 = skirt, dress
+连衣裙 = dress
+旗袍 = qipao (Chinese dress)
+胸罩 = bra
+丝袜 = pantyhose
+比基尼 = bikini
+> 她穿了一件红色的旗袍。 = She is wearing a red qipao.
+== Men's clothing
+西装 = suit
+领带 = tie
+领结 = bow tie
+背心 = vest, tank top
+泳裤 = swim trunks
+> 面试的时候，他穿西装、打领带。 = He wore a suit and tie to the interview.
+== Baby things
+尿布 = diaper
+奶瓶 = baby bottle
+奶嘴 = pacifier
+围嘴 = bib
+婴儿车 = stroller
+> 宝宝的尿布该换了。 = The baby's diaper needs to be changed.
+
+# accessoires | Accessories and Shoes
+== Accessories
+帽子 = hat, cap
+眼镜 = glasses
+手表 = watch
+包 = bag
+围巾 = scarf
+手套 = gloves
+腰带 = belt
+太阳镜 = sunglasses
+项链 = necklace
+戒指 = ring
+耳环 = earrings
+手链 = bracelet
+钱包 = wallet
+背包 = backpack
+> 他送给她一个戒指。 = He gave her a ring.
+> 外面很冷，戴上帽子吧。 = It's cold outside. Put on your hat.
+== Shoes and leather goods
+鞋 = shoes
+袜子 = socks
+运动鞋 = sneakers
+皮鞋 = leather shoes
+高跟鞋 = high heels
+靴子 = boots
+凉鞋 = sandals
+拖鞋 = slippers
+鞋带 = shoelace
+皮包 = leather bag
+> 进门以后请换拖鞋。 = Please change into slippers after you come in.
+== Colors
+颜色 = color
+红色 = red
+黄色 = yellow
+蓝色 = blue
+绿色 = green
+黑色 = black
+白色 = white
+灰色 = gray
+紫色 = purple
+粉色 = pink
+棕色 = brown
+橙色 = orange (color)
+> 蓝色的裙子比红色的好看。 = The blue dress looks better than the red one.
+== Trying on
+穿 = put on, wear (clothes)
+戴 = wear (hat, glasses, watch)
+试 = try, try on
+合适 = suitable
+大小 = size
+流行 = fashionable, popular
+脱 = take off (clothes)
+> 这双鞋的大小很合适。 = These shoes are a suitable size.
+
+# koerperpflege | Personal Care
+== Personal care
+毛巾 = towel
+牙刷 = toothbrush
+牙膏 = toothpaste
+刷牙 = brush your teeth
+洗脸 = wash your face
+洗澡 = take a shower or bath
+洗发水 = shampoo
+沐浴露 = body wash
+香皂 = soap
+梳子 = comb
+吹风机 = hair dryer
+剃须刀 = razor
+护手霜 = hand cream
+防晒霜 = sunscreen
+指甲刀 = nail clippers
+> 你刷牙了没有？ = Did you brush your teeth?
+> 去海边别忘了带防晒霜。 = Don't forget the sunscreen when you go to the beach.
+== Makeup
+化妆 = put on makeup
+化妆品 = cosmetics
+口红 = lipstick
+眼影 = eye shadow
+睫毛膏 = mascara
+粉底 = foundation
+指甲油 = nail polish
+香水 = perfume
+卸妆 = remove makeup
+> 她每天早上化妆要半个小时。 = It takes her half an hour to put on makeup every morning.

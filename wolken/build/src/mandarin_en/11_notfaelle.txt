@@ -1,0 +1,71 @@
+## notfaelle | Emergencies
+
+# hilfe | Calling for Help
+== First aid
+急救 = first aid
+救命 = Help!
+绷带 = bandage
+急救箱 = first-aid kit
+人工呼吸 = artificial respiration
+昏倒 = faint
+中毒 = be poisoned
+消毒 = disinfect
+触电 = get an electric shock
+心脏病 = heart disease
+> 救命！有人昏倒了！ = Help! Someone has fainted!
+== Police
+警察 = police officer
+报警 = call the police
+小偷 = thief
+偷 = steal
+抢劫 = rob; robbery
+证人 = witness
+手铐 = handcuffs
+证件 = ID, document
+罚款 = fine (penalty)
+犯罪 = commit a crime
+> 我的钱包被偷了，我要报警。 = My wallet was stolen. I want to call the police.
+> 他从小就想当警察。 = He has wanted to be a police officer since he was little.
+== Fire department
+消防员 = firefighter
+着火 = catch fire, be on fire
+灭火器 = fire extinguisher
+火灾 = fire (disaster)
+烟 = smoke; cigarette
+警报 = alarm
+紧急出口 = emergency exit
+消防栓 = fire hydrant
+> 着火了，快从紧急出口出去！ = There's a fire! Quick, leave through the emergency exit!
+
+# gefahr | In Danger
+== In the mountains
+危险 = dangerous; danger
+雪崩 = avalanche
+救援 = rescue
+救援队 = rescue team
+登山鞋 = hiking boots
+冻伤 = frostbite
+落石 = falling rocks
+山路 = mountain path
+> 一个人去爬山很危险。 = It's dangerous to climb a mountain alone.
+== At sea
+溺水 = drown
+救生圈 = life ring
+救生员 = lifeguard
+救生艇 = lifeboat
+沉船 = shipwreck
+求救 = call for help
+漩涡 = whirlpool
+> 救生员把溺水的孩子救上来了。 = The lifeguard saved the drowning child.
+== Other emergencies
+车祸 = car accident
+爆炸 = explode; explosion
+事故 = accident
+失踪 = be missing
+丢 = lose (something)
+逃跑 = escape
+避难所 = shelter
+紧急 = urgent
+安全 = safe; safety
+> 高速公路上发生了一场车祸。 = There was a car accident on the highway.
+> 我把手机丢了。 = I lost my cell phone.

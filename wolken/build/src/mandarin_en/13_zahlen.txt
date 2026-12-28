@@ -1,0 +1,181 @@
+## zahlen | Numbers and Measures
+
+# zahl | Numbers
+== Cardinal numbers
+数字 = number, digit
+百 = hundred
+千 = thousand
+万 = ten thousand
+亿 = hundred million
+零 = zero
+一 = one
+二 = two
+两 = two (before a measure word)
+三 = three
+四 = four
+五 = five
+六 = six
+七 = seven
+八 = eight
+九 = nine
+十 = ten
+> 一百二十三加七是一百三十。 = One hundred twenty-three plus seven is one hundred thirty.
+> 这种药一天吃三次。 = Take this medicine three times a day.
+> 这本书三十五块钱。 = This book costs thirty-five yuan.
+== Ordinal numbers
+第一 = first
+第二 = second (2nd)
+第三 = third
+最后 = last; finally
+顺序 = order, sequence
+其次 = secondly, next
+> 这是我第一次来中国。 = This is my first time in China.
+== Fractions
+一半 = half
+百分之 = percent (before the number)
+三分之一 = one third
+四分之一 = one quarter
+半 = half
+小数 = decimal
+点 = point (in numbers); o'clock
+> 三分之一的学生是外国人。 = One third of the students are foreigners.
+> 百分之八十的学生通过了考试。 = Eighty percent of the students passed the exam.
+== Other number words
+大约 = about
+双 = pair
+倍 = times (x-fold)
+几 = how many; a few
+单数 = odd number
+加 = plus, add
+减 = minus, subtract
+乘 = times, multiply
+除以 = divided by
+等于 = equals
+> 五乘六等于三十。 = Five times six equals thirty.
+
+# uhrzeit | Time of Day
+== Clock time
+时间 = time
+小时 = hour
+分钟 = minute
+点钟 = o'clock
+秒 = second (time)
+一刻 = quarter of an hour
+差 = lack; to (time)
+> 现在差五分八点。 = It's five to eight now.
+> 我等了你半个小时。 = I waited for you for half an hour.
+== Day and night
+早上 = early morning
+上午 = morning (before noon)
+中午 = noon
+下午 = afternoon
+晚上 = evening
+半夜 = midnight, middle of the night
+白天 = daytime
+夜里 = at night
+日出 = sunrise
+日落 = sunset
+傍晚 = early evening
+> 他白天睡觉，夜里工作。 = He sleeps in the daytime and works at night.
+> 我们下午三点见，怎么样？ = Let's meet at three in the afternoon, shall we?
+== Earlier and later
+以前 = before, in the past
+以后 = after, later
+现在 = now
+刚才 = just now
+最近 = recently
+将来 = future; in the future
+过去 = past
+后来 = afterwards, later (past)
+马上 = right away
+> 我以前住在柏林，现在住在汉堡。 = I used to live in Berlin. Now I live in Hamburg.
+> 请等一下，我马上就来。 = Please wait a moment. I'll be there right away.
+== How often, how fast?
+经常 = often
+总是 = always
+有时候 = sometimes
+从来 = always; never (with negation)
+已经 = already
+准时 = on time
+提前 = ahead of time, in advance
+推迟 = postpone
+> 他总是很准时，从来不迟到。 = He is always on time and never late.
+
+# kalender | Calendar
+== Days and weeks
+今天 = today
+明天 = tomorrow
+昨天 = yesterday
+后天 = the day after tomorrow
+前天 = the day before yesterday
+星期 = week
+星期一 = Monday
+星期二 = Tuesday
+星期三 = Wednesday
+星期四 = Thursday
+星期五 = Friday
+星期六 = Saturday
+星期天 = Sunday
+每天 = every day
+> 我每个星期三学中文。 = I study English every Wednesday.
+> 昨天是星期一，今天是星期二。 = Yesterday was Monday. Today is Tuesday.
+== Months and dates
+月 = month
+年 = year
+日期 = date (calendar)
+世纪 = century
+一月 = January
+二月 = February
+三月 = March
+四月 = April
+五月 = May
+六月 = June
+七月 = July
+八月 = August
+九月 = September
+十月 = October
+十一月 = November
+十二月 = December
+今年 = this year
+明年 = next year
+去年 = last year
+> 我的生日是十月三号。 = My birthday is on October third.
+> 我去年去过上海。 = I went to Shanghai last year.
+> 他们的女儿今年五岁了。 = Their daughter is five this year.
+> 他们打算明年结婚。 = They plan to get married next year.
+> 请在这儿写上日期。 = Please write the date here.
+
+# masse | Measures and Weight
+== Measurements
+米 = meter
+厘米 = centimeter
+公里 = kilometer
+平方米 = square meter
+升 = liter
+长度 = length
+宽度 = width
+高度 = height
+深 = deep
+厚 = thick
+面积 = area
+距离 = distance
+> 我的房间有二十平方米。 = My room is twenty square meters.
+== Weight
+重量 = weight
+重 = heavy
+轻 = light (weight)
+公斤 = kilogram
+克 = gram
+斤 = jin, half a kilo (500 g)
+吨 = ton
+秤 = scale (weighing)
+> 我要买两斤苹果。 = I want to buy one kilogram of apples.
+== More or less
+多 = many, much
+少 = few, little
+增加 = increase, add
+减少 = decrease, reduce
+够 = be enough
+超过 = exceed
+至少 = at least
+> 从这儿到机场至少要一个小时。 = It takes at least an hour to get to the airport from here.

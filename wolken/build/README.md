@@ -29,6 +29,14 @@ Ist in der Wolke eine Untergruppe gewählt, nutzen Hörmodus und Trainer nur sie
 HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
+## english.html: Mandarin-App mit englischer Oberfläche
+
+Umschalter „Deutsch / English“ oben auf der Startseite. `english.html` hat dieselben Wörter, Sätze, Bilder und denselben Lernstand (`ww-…`) wie `index.html`, nur alles Deutsche auf Englisch. Die Wahl steht in `ww-sprache`; `index.html` leitet beim nächsten Start dorthin weiter.
+
+- Texte der Oberfläche: `L(deutsch, chinesisch, englisch)` in `app.js`, `offline.js` und `build_wolken.py`, `[[deutsch¦chinesisch¦englisch]]` in `index.tpl.html`. Ohne dritten Teil gilt der deutsche Text auch für Englisch, bei neuen Texten also immer mitschreiben.
+- Inhalte: `src/mandarin_en/*.txt` (gleiche Reihenfolge wie `src/themen/`), `zeichen.tsv`, `herleitung.tsv`. Jedes neue Wort in `src/themen/` braucht dort eine Zeile, sonst bricht der Build ab.
+- Ton: Englisch aus `t-…-en.mp3` (en.html), nur dort fehlende Texte stehen in `t-…-us.mp3`. Nach Änderungen an `src/en/` oder `src/mandarin_en/` betroffene `-us.mp3` löschen und mit `--neues-audio` bauen.
+
 ## en.html: Englisch für Chinesen
 
 Eigene Lernrichtung mit eigenem Link: gelernt wird Englisch (mit Lautschrift und CEFR-Niveau), Übersetzung und Oberfläche sind chinesisch.
@@ -37,7 +45,7 @@ In `en.html` erscheinen nur Wolken, die in `src/en/` stehen. Niveau nach CEFR-J 
 
 `app.js`, `app.css` und Bilder sind gemeinsam. Oberflächentexte: `[[Deutsch¦中文]]` in `web/index.tpl.html`, `L("Deutsch", "中文")` in `app.js`, `offline.js` und im Build.
 Lernstand `we-vok`, getrennt von `ww-vok`; Schlüssel ist das Paar Wort|Lautschrift.
-Umschalter „Mandarin lernen / 学英语“ auf der Startseite: in `index.html` immer, in `en.html` erst, wenn man einmal aus der deutschen App gewechselt ist (`ww-en`). Wer nur den Link zu `en.html` hat, sieht nichts Deutsches.
+`en.html` ist eigenständig und nur über den eigenen Link erreichbar.
 
 Ton: `a/t-…-en.mp3` (Englisch) und `a/t-…-zh.mp3` (Chinesisch, normales Tempo). Nach neuen Inhalten mit `--neues-audio` bauen, erzeugt nur fehlende Tondateien. Wurde ein Text geändert, die betroffene MP3 vorher löschen.
 Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`, alle anderen rendert `symbole/englisch_text.py` neu).

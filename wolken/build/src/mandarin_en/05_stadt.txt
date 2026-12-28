@@ -1,0 +1,190 @@
+## stadt | In the City
+
+# innenstadt | Downtown
+== Buildings
+图书馆 = library
+邮局 = post office
+药店 = pharmacy
+电影院 = movie theater
+博物馆 = museum
+体育馆 = gym, sports hall
+警察局 = police station
+学校 = school
+大楼 = large building
+市政府 = city hall
+教堂 = church
+法院 = court
+大使馆 = embassy
+幼儿园 = kindergarten
+购物中心 = shopping mall
+> 大使馆在市中心。 = The embassy is downtown.
+> 图书馆旁边有一个很大的公园。 = There is a big park next to the library.
+> 我家离学校很近。 = My home is close to the school.
+> 参观这个博物馆是免费的。 = Admission to this museum is free.
+== On the street
+广场 = square, plaza
+路灯 = streetlight
+喷泉 = fountain
+雕像 = statue
+广告牌 = billboard
+公共厕所 = public restroom
+小巷 = alley
+> 广场中间有一个喷泉。 = There is a fountain in the middle of the square.
+> 晚上广场上很热闹。 = The square is very lively in the evening.
+== City life
+城市 = city
+公园 = park
+郊区 = suburbs
+农村 = countryside
+热闹 = lively, bustling
+安静 = quiet
+方便 = convenient
+居民 = resident
+市民 = citizen
+噪音 = noise
+拥挤 = crowded
+> 上下班的时候地铁很拥挤。 = The subway is very crowded at rush hour.
+> 住在城市很方便，可是不安静。 = Living in the city is convenient, but not quiet.
+> 这个城市大约有三百万人。 = About three million people live in this city.
+
+# hotel | Hotel
+== Reception
+宾馆 = hotel
+前台 = front desk
+入住 = check in
+退房 = check out
+单人间 = single room
+双人间 = double room
+房卡 = room key card
+大堂 = lobby
+> 明天几点以前要退房？ = What time do we have to check out tomorrow?
+== In the room
+保险箱 = safe (for valuables)
+叫醒服务 = wake-up call
+客房服务 = room service
+房间号 = room number
+请勿打扰 = Do Not Disturb
+> 你的房间号是多少？ = What's your room number?
+
+# bank | Bank and Money
+== Bank
+银行 = bank
+信用卡 = credit card
+取款机 = ATM
+取钱 = withdraw money
+存钱 = deposit money, save money
+账户 = account
+转账 = transfer money
+利息 = interest (bank)
+贷款 = loan
+银行卡 = bank card
+> 我要去银行取钱。 = I need to go to the bank to withdraw money.
+> 我没带现金，可以用信用卡吗？ = I don't have any cash. Can I pay by credit card?
+== Money and currency
+钱 = money
+元 = yuan (written)
+块 = yuan (spoken); piece
+角 = jiao, 0.1 yuan (written)
+现金 = cash
+零钱 = small change
+人民币 = renminbi (Chinese currency)
+硬币 = coin
+纸币 = banknote
+欧元 = euro
+美元 = US dollar
+汇率 = exchange rate
+换钱 = exchange money
+> 今天欧元的汇率是多少？ = What is today's exchange rate for the euro?
+> 你的钱够不够？ = Do you have enough money?
+== Paying and saving
+付款 = pay
+借 = borrow, lend
+还 = return, give back
+换 = change, exchange
+赚 = earn
+存 = deposit, save
+节约 = economical, thrifty
+免费 = free
+收入 = income
+花钱 = spend money
+发票 = invoice, official receipt
+退钱 = give a refund
+扫码 = scan a code
+> 在中国，很多人扫码付款。 = In China, many people scan a code to pay.
+> 这个软件可以免费下载。 = You can download this software for free.
+> 他把借的钱都还了。 = He has given back all the money he borrowed.
+
+# einkaufen | Shopping
+== Stores and shops
+商店 = store
+逛街 = go shopping
+市场 = market
+书店 = bookstore
+服装店 = clothing store
+鞋店 = shoe store
+花店 = flower shop
+理发店 = barbershop
+水果店 = fruit shop
+眼镜店 = optical store
+百货商店 = department store
+网店 = online store
+> 花店几点关门？ = What time does the flower shop close?
+== Supermarket
+超市 = supermarket
+购物车 = shopping cart
+购物袋 = shopping bag
+收银台 = checkout counter
+货架 = shelf
+排队 = stand in line
+冷冻食品 = frozen food
+保质期 = expiration date
+> 收银台前面排队的人很多。 = Many people are standing in line at the checkout counter.
+== Kiosk
+小卖部 = kiosk, small shop
+香烟 = cigarettes
+打火机 = lighter
+彩票 = lottery ticket
+口香糖 = chewing gum
+明信片 = postcard
+> 你可以在小卖部买明信片。 = You can buy postcards at the convenience store.
+== Buying and selling
+买 = buy
+卖 = sell
+价格 = price
+便宜 = cheap
+贵 = expensive
+打折 = give a discount
+质量 = quality
+顾客 = customer
+讲价 = bargain
+退货 = return goods
+特价 = special offer
+收据 = receipt
+> 在市场上可以讲价。 = You can bargain at the market.
+> 能不能便宜一点儿？ = Could you make it a little cheaper?
+
+# sehenswertes | Sights
+== Sights
+景点 = tourist attraction
+长城 = the Great Wall
+故宫 = the Forbidden City
+兵马俑 = the Terracotta Army
+天安门 = Tiananmen (Gate of Heavenly Peace)
+寺庙 = temple
+宫殿 = palace
+城堡 = castle
+游客 = tourist
+门票 = admission ticket
+> 不到长城非好汉。 = He who has never been to the Great Wall is not a true hero.
+== Architecture
+建筑 = building, architecture
+建筑师 = architect
+塔 = tower, pagoda
+柱子 = column
+拱门 = arch
+圆顶 = dome
+四合院 = courtyard house
+摩天大楼 = skyscraper
+现代 = modern
+古老 = ancient, very old
+> 北京还有一些古老的四合院。 = There are still some ancient courtyard houses in Beijing.

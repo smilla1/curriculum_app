@@ -1,0 +1,255 @@
+## natur | Earth and Nature
+
+# weltraum | Space and Earth
+== Space
+太阳 = sun
+月亮 = moon
+星星 = star
+天空 = sky
+太空 = space
+宇宙 = universe
+行星 = planet
+火星 = Mars
+银河 = the Milky Way
+流星 = shooting star
+火箭 = rocket
+宇航员 = astronaut
+卫星 = satellite
+空间站 = space station
+望远镜 = telescope
+黑洞 = black hole
+> 看到流星的时候可以许愿。 = You can make a wish when you see a shooting star.
+> 太阳从东边出来。 = The sun rises in the east.
+> 今天晚上的月亮真圆。 = The moon is really round tonight.
+== Earth
+地球 = Earth
+地震 = earthquake
+火山 = volcano
+赤道 = equator
+北极 = North Pole
+南极 = South Pole
+大气层 = atmosphere
+岩石 = rock
+> 地球一年绕太阳一圈。 = The Earth goes around the sun once a year.
+
+# weltkarte | World Map
+== Continents and oceans
+世界 = world
+国家 = country
+大陆 = continent, mainland
+欧洲 = Europe
+亚洲 = Asia
+非洲 = Africa
+北美洲 = North America
+南美洲 = South America
+大洋洲 = Oceania
+太平洋 = Pacific Ocean
+大西洋 = Atlantic Ocean
+印度洋 = Indian Ocean
+首都 = capital
+边境 = border
+> 太平洋是世界上最大的海洋。 = The Pacific Ocean is the largest ocean in the world.
+== Europe
+德国 = Germany
+奥地利 = Austria
+瑞士 = Switzerland
+法国 = France
+英国 = Britain
+意大利 = Italy
+西班牙 = Spain
+荷兰 = the Netherlands
+波兰 = Poland
+希腊 = Greece
+俄罗斯 = Russia
+瑞典 = Sweden
+> 我是德国人，住在柏林。 = I'm German, and I live in Berlin.
+== Asia
+中国 = China
+日本 = Japan
+韩国 = South Korea
+印度 = India
+泰国 = Thailand
+越南 = Vietnam
+新加坡 = Singapore
+印度尼西亚 = Indonesia
+蒙古 = Mongolia
+土耳其 = Turkey
+台湾 = Taiwan
+香港 = Hong Kong
+> 泰国的海滩非常漂亮。 = The beaches in Thailand are very beautiful.
+
+# wetter | Weather
+== Weather
+天气 = weather
+云 = cloud
+下雨 = rain
+下雪 = snow
+刮风 = windy
+晴 = sunny
+阴 = overcast
+雨伞 = umbrella
+温度 = temperature
+雾 = fog
+闪电 = lightning
+打雷 = thunder
+彩虹 = rainbow
+冰雹 = hail
+度 = degree
+> 雨停了，天上出现了彩虹。 = The rain has stopped, and there is a rainbow in the sky.
+> 今天可能下雨，带上雨伞吧。 = It might rain today. Take an umbrella.
+> 明天是晴天，温度也很高。 = It will be sunny tomorrow, and the temperature will be high.
+> 春天来了，天气越来越暖和。 = Spring is here, and the weather is getting warmer and warmer.
+== How does it feel?
+冷 = cold
+热 = hot
+暖和 = warm
+凉快 = cool
+干燥 = dry
+湿润 = moist, humid
+闷热 = muggy
+舒服 = comfortable
+> 南方的夏天很闷热。 = Summers in the south are very muggy.
+> 山上比城里凉快。 = It's cooler in the mountains than in the city.
+> 北京的冬天又冷又干燥。 = Winters in Beijing are cold and dry.
+== Seasons
+季节 = season
+春天 = spring
+夏天 = summer
+秋天 = autumn, fall
+冬天 = winter
+== Natural disasters
+自然灾害 = natural disaster
+台风 = typhoon
+洪水 = flood
+干旱 = drought
+龙卷风 = tornado
+暴雨 = heavy rain
+海啸 = tsunami
+森林火灾 = forest fire
+山体滑坡 = landslide
+> 台风来了，今天不要出门。 = A typhoon is coming. Don't go out today.
+
+# landschaft | Landscape
+== Landscape
+自然 = nature; natural
+山 = mountain
+河 = river
+海 = sea
+湖 = lake
+森林 = forest
+山谷 = valley
+岛 = island
+沙漠 = desert
+瀑布 = waterfall
+草原 = grassland
+海岸 = coast
+悬崖 = cliff
+山洞 = cave
+小溪 = stream
+田野 = fields
+> 内蒙古有很大的草原。 = There are vast grasslands in Inner Mongolia.
+== Environment
+空气 = air
+环境 = environment
+污染 = pollute; pollution
+保护 = protect
+环保 = environmental protection; eco-friendly
+气候变化 = climate change
+回收 = recycle
+塑料 = plastic
+能源 = energy
+垃圾分类 = garbage sorting
+浪费 = waste
+> 请不要浪费水。 = Please don't waste water.
+> 我们应该保护动物。 = We should protect animals.
+
+# tiere | Animals
+== Pets and farm animals
+动物 = animal
+狗 = dog
+猫 = cat
+鸟 = bird
+马 = horse
+牛 = cow, cattle
+羊 = sheep, goat
+猪 = pig
+鸡 = chicken (animal)
+兔子 = rabbit, hare
+宠物 = pet
+鸭子 = duck
+金鱼 = goldfish
+仓鼠 = hamster
+驴 = donkey
+公鸡 = rooster
+乌龟 = turtle
+> 公鸡每天早上五点叫。 = The rooster crows at five every morning.
+> 我家有一只狗和两只猫。 = We have a dog and two cats at home.
+> 这儿不可以带宠物进去。 = You can't take pets in here.
+== Wild animals
+熊猫 = panda
+老虎 = tiger
+狮子 = lion
+猴子 = monkey
+大象 = elephant
+蛇 = snake
+老鼠 = mouse, rat
+动物园 = zoo
+熊 = bear
+狼 = wolf
+狐狸 = fox
+鹿 = deer
+长颈鹿 = giraffe
+斑马 = zebra
+鲨鱼 = shark
+鲸鱼 = whale
+海豚 = dolphin
+企鹅 = penguin
+鳄鱼 = crocodile
+青蛙 = frog
+蝴蝶 = butterfly
+蜜蜂 = bee
+蜘蛛 = spider
+蚂蚁 = ant
+> 海豚是非常聪明的动物。 = Dolphins are very smart animals.
+> 熊猫最喜欢吃竹子。 = Pandas love eating bamboo.
+> 孩子们在动物园看到了老虎和大象。 = The children saw tigers and elephants at the zoo.
+== Verbs about animals
+养 = keep, raise (animals)
+喂 = feed
+飞 = fly
+游 = swim
+跑 = run
+咬 = bite
+叫 = call; bark
+爬 = climb, crawl
+抓 = catch, grab
+> 别怕，这只狗不咬人。 = Don't be afraid. This dog doesn't bite.
+
+# pflanzen | Plants
+== Plants
+植物 = plant
+树 = tree
+叶子 = leaf
+竹子 = bamboo
+根 = root
+树枝 = branch
+树皮 = bark (tree)
+果实 = fruit (of a plant)
+开花 = bloom
+仙人掌 = cactus
+苔藓 = moss
+> 春天公园里的树都开花了。 = In spring, all the trees in the park bloom.
+> 秋天，树上的叶子都黄了。 = In autumn, the leaves on the trees turn yellow.
+== Trees and flowers
+松树 = pine tree
+橡树 = oak tree
+柳树 = willow
+银杏 = ginkgo
+樱花 = cherry blossom
+梅花 = plum blossom
+荷花 = lotus flower
+菊花 = chrysanthemum
+牡丹 = peony
+向日葵 = sunflower
+兰花 = orchid
+> 夏天湖里的荷花很美。 = The lotus flowers on the lake are beautiful in summer.

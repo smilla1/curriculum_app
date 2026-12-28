@@ -1,0 +1,236 @@
+## unterwegs | Getting Around
+
+# strasse | Streets and Traffic
+== On the road
+路 = road, way
+堵车 = be stuck in traffic
+开车 = drive
+迷路 = get lost
+街道 = street
+桥 = bridge
+交通 = traffic
+高速公路 = highway
+十字路口 = intersection
+红绿灯 = traffic light
+人行道 = sidewalk
+斑马线 = crosswalk
+隧道 = tunnel
+过马路 = cross the street
+行人 = pedestrian
+停车场 = parking lot
+> 过马路的时候要看红绿灯。 = Watch the traffic lights when you cross the street.
+> 路上堵车，我可能会迟到。 = I'm stuck in traffic. I might be late.
+== Road signs
+标志 = sign, symbol
+禁止停车 = no parking
+单行道 = one-way street
+限速 = speed limit
+出口 = exit
+入口 = entrance
+停 = stop
+施工 = road work
+小心 = be careful
+> 这里禁止停车。 = No parking here.
+== Finding your way
+附近 = nearby
+旁边 = next to, beside
+对面 = opposite, across from
+中间 = in the middle, between
+前面 = in front, ahead
+后面 = behind, at the back
+里面 = inside
+外面 = outside
+远 = far
+近 = near
+左边 = left side
+右边 = right side
+一直 = straight ahead; always
+拐弯 = turn (at a corner)
+> 到了路口往左拐弯。 = Turn left at the intersection.
+> 一直往前走，银行就在左边。 = Go straight ahead. The bank is on the left.
+> 请问，附近有药店吗？ = Excuse me, is there a pharmacy nearby?
+> 银行在邮局对面。 = The bank is across from the post office.
+> 我一直想养一只猫。 = I've always wanted to have a cat.
+== Directions
+东 = east
+南 = south
+西 = west
+北 = north
+方向 = direction
+地图 = map
+指南针 = compass
+> 你走错方向了，应该往北走。 = You're going in the wrong direction. You should go north.
+
+# auto | Car
+== Types of cars
+汽车 = car
+电动车 = electric car, e-scooter
+越野车 = SUV
+跑车 = sports car
+面包车 = van, minibus
+敞篷车 = convertible
+二手车 = used car
+> 他买了一辆二手车。 = He bought a used car.
+== Exterior
+车门 = car door
+车窗 = car window
+车灯 = headlight
+轮胎 = tire
+车牌 = license plate
+后备箱 = trunk
+雨刷 = windshield wiper
+发动机 = engine
+后视镜 = rearview mirror
+> 行李放在后备箱里吧。 = Put the luggage in the trunk.
+== Interior
+方向盘 = steering wheel
+安全带 = seat belt
+刹车 = brake
+油门 = gas pedal
+喇叭 = horn
+座位 = seat
+导航 = navigation system
+儿童座椅 = child seat
+> 上车以后请系好安全带。 = Please fasten your seat belt after you get in.
+== Gas station
+加油站 = gas station
+加油 = fill up (gas); Go for it!
+汽油 = gasoline
+柴油 = diesel
+充电 = charge
+充电桩 = charging station
+洗车 = wash the car
+打气 = pump up
+> 车快没油了，前面有加油站吗？ = The car is almost out of gas. Is there a gas station ahead?
+
+# fahrzeuge | Bus, Bike and More
+== Bus and taxi
+公共汽车 = bus
+出租车 = taxi
+司机 = driver
+公交车站 = bus stop
+上车 = get on, get in (vehicle)
+下车 = get off, get out (vehicle)
+换车 = change (trains, buses)
+乘客 = passenger
+打车 = take a taxi
+车费 = fare
+> 我们在下一站下车。 = We get off at the next stop.
+== Motorcycle
+摩托车 = motorcycle
+头盔 = helmet
+踏板车 = scooter
+皮衣 = leather jacket
+> 骑摩托车必须戴头盔。 = You must wear a helmet when you ride a motorcycle.
+== Bicycle
+自行车 = bicycle
+骑车 = ride a bike
+车把 = handlebar
+车座 = bike seat
+踏板 = pedal
+车铃 = bicycle bell
+车锁 = bike lock
+车筐 = bike basket
+自行车道 = bike lane
+> 我的自行车没气了。 = My bicycle has a flat tire.
+> 我每天骑自行车上班。 = I ride my bicycle to work every day.
+== Trucks and other vehicles
+卡车 = truck
+拖拉机 = tractor
+救护车 = ambulance
+消防车 = fire truck
+警车 = police car
+垃圾车 = garbage truck
+挖掘机 = excavator
+房车 = camper van
+三轮车 = tricycle
+> 救护车马上就到。 = The ambulance will be here in a moment.
+
+# zug | Train
+== Train and subway
+火车 = train
+高铁 = high-speed train
+地铁 = subway
+车厢 = train car
+卧铺 = sleeper berth
+硬座 = hard seat (basic train class)
+餐车 = dining car
+列车员 = conductor (train)
+有轨电车 = streetcar
+> 我买了一张去西安的卧铺票。 = I bought a sleeper ticket to Xi'an.
+> 坐高铁去上海要四个小时。 = It takes four hours to get to Shanghai by high-speed train.
+== At the station
+火车站 = train station
+票 = ticket
+站台 = platform
+售票处 = ticket office
+候车室 = waiting room
+时刻表 = timetable
+单程票 = one-way ticket
+往返票 = round-trip ticket
+晚点 = be delayed, late
+检票 = check tickets
+> 火车晚点二十分钟。 = The train is delayed by twenty minutes.
+
+# flugzeug | Airplane
+== Airplane
+飞机 = airplane
+起飞 = take off (plane)
+到达 = arrive
+出发 = set off, depart
+降落 = land (plane)
+机翼 = wing
+飞行员 = pilot
+直升机 = helicopter
+航空公司 = airline
+航班 = flight
+> 飞机已经降落了。 = The airplane has already landed.
+> 飞机几点起飞？ = What time does the airplane take off?
+== On board
+靠窗 = by the window (seat)
+靠过道 = on the aisle (seat)
+空姐 = flight attendant (female)
+飞机餐 = in-flight meal
+救生衣 = life jacket
+时差 = time difference
+晕机 = be airsick
+> 我想要一个靠窗的座位。 = I'd like a window seat.
+== At the airport
+机场 = airport
+护照 = passport
+签证 = visa
+行李箱 = suitcase
+迟到 = be late
+登机牌 = boarding pass
+登机口 = boarding gate
+登机 = board a plane
+行李 = luggage
+安检 = security check
+海关 = customs
+转机 = change planes
+免税店 = duty-free shop
+> 请出示您的护照和登机牌。 = Please show your passport and boarding pass.
+> 别忘了带护照和签证。 = Don't forget your passport and visa.
+> 会议推迟到明天上午了。 = The meeting has been postponed until tomorrow morning.
+
+# schiff | Ship
+== Ship
+船 = boat, ship
+轮船 = steamship, large ship
+渡轮 = ferry
+游艇 = yacht
+船长 = captain
+水手 = sailor
+船舱 = cabin
+甲板 = deck
+晕船 = be seasick
+> 我一坐船就晕船。 = I get seasick as soon as I'm on a boat.
+== Harbor
+港口 = harbor
+码头 = dock
+灯塔 = lighthouse
+集装箱 = container
+货物 = goods, cargo
+起重机 = crane
+锚 = anchor
+> 港口里停着很多大船。 = There are many big ships in the harbor.
