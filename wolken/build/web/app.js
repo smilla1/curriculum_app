@@ -283,7 +283,7 @@ if (!EN) $("fassung").addEventListener("click", e => { const a = e.target.closes
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim() + (li.dataset.k ? "|" + li.dataset.k : ""); // data-k: gleiches englisches Wort, andere Bedeutung
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
 const stand = li => standKey(schluessel(li));
-const ampel = w => { const s = vok[w.key]; return !s ? "neu" : !s[0] ? "nein" : s[2] ? "halb" : "ja"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
+const ampel = w => { const s = vok[w.key]; return !s ? "neu" : s[2] ? "halb" : s[0] ? "ja" : "nein"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
 /* Tortendiagramm auf Startseite und Bereichsseiten */
 const AMPEL = [["ja", L("Gewusst", "已掌握", "Known")], ["halb", L("Unsicher", "不确定", "Unsure")], ["nein", L("Nicht gewusst", "不认识", "Not known")], ["neu", L("Noch nicht geübt", "未练习", "Not practiced yet")]];
 function torte(teile, n) { // teile = [[Art, Anzahl]]; sehr kleine Stücke mindestens 1,5 % breit, damit man sie sieht (die Zahlen daneben sind genau)
@@ -411,7 +411,7 @@ document.querySelectorAll("[data-sw]").forEach(b => b.addEventListener("click", 
 
 /* ---------- Vokabeltrainer (wie in der Zeichen-App) ----------
    Lernstand in ww-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst.
-   Dritter Wert 1 = unsicher: vorher nicht gewusst, seitdem erst in einer Runde auf Anhieb gewusst. */
+   Dritter Wert 1 = unsicher (gelb). Jeder Fehler geht eine Farbe zurück (grün → gelb → rot), jede Runde auf Anhieb eine vor. */
 const TRAINER = ["trainer", "frage", "fertig", "hoeren", "mosaik"]; // Ansichten mit ✕ statt Themenleiste
 const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -838,13 +838,13 @@ function vtStatus(t, k = "") { $("vt-stat").textContent = t; $("vt-stat").classN
 function vtTasten(u) { $("vt-noch").classList.toggle("an", u === "noch"); $("vt-gew").classList.toggle("an", u === "gew"); }
 function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? L("Fortsetzen", "继续", "Resume") : "Pause"); }
 function vtMerke(w, gewusst) {
-  const alt = vok[w.key];
-  if (!gewusst) vok[w.key] = [0, tagIn(1)];
+  const alt = vok[w.key], farbe = ampel(w);
+  if (!gewusst) vok[w.key] = farbe === "ja" ? [0, tagIn(1), 1] : [0, tagIn(1)]; // grün → gelb, sonst rot
   else if (!runde.fehl.has(w.key)) { // nur beim ersten Versuch der Runde
     const auf = !alt || !alt[0] || faellig(w); // Stufe und Termin ändern sich nur, wenn das Wort neu, nicht gewusst oder fällig war
     const st = auf ? Math.min(5, (alt ? alt[0] : 0) + 1) : alt[0];
     vok[w.key] = [st, auf ? tagIn(ABSTAND[st]) : alt[1]];
-    if (alt && !alt[0]) vok[w.key].push(1); // rot → gelb; beim nächsten Mal fällt die Markierung weg: gelb → grün
+    if (farbe === "nein") vok[w.key].push(1); // rot → gelb; bei gelb fällt die Markierung weg: grün
   }
   speicher.set("vok", vok);
 }
