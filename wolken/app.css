@@ -348,7 +348,7 @@ html:lang(zh-CN) .tr{grid-template-columns:minmax(0,8em) minmax(0,1fr)}html:lang
 .gesch,body.in-gesch .wolke,body.in-gesch .chips{display:none}body.in-gesch .gesch{display:block;margin-top:14px}
 .sicht:has(:nth-child(4)){grid-template-columns:1fr 1fr 1.1fr 1.5fr}
 .gesch .gkopf{display:block}.gesch h3{font-size:24px;color:var(--ink)}.gesch .gt{display:block;font-size:15px;font-weight:400;color:var(--grau)}
-.gesch .hoer{width:100%;text-align:left;position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:5}.gesch .hoer.on{background:var(--rot);color:#1a0d09}.gesch .hoer.on svg{fill:#1a0d09}.gesch .hoer.on span{color:#1a0d09}
+.gleiste{display:flex;gap:8px;margin:0 0 8px;padding:8px 0;background:var(--bg);position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:5}.gleiste .hoer{flex:1;min-width:0;margin:0;text-align:left}.gleiste .hoch{flex:none;width:60px;height:50px;border-radius:12px}.gesch .hoer.on{background:var(--rot);color:#1a0d09}.gesch .hoer.on svg{fill:#1a0d09}.gesch .hoer.on span{color:#1a0d09}
 .gesch .dz::before{content:none}.gesch .satz .zh{font-size:21px;line-height:1.65}
 .gw{font-weight:400;color:var(--gf);cursor:pointer;border-radius:6px}.gw.an{background:var(--gf);color:var(--bg)}
 .de-aus .gesch .gt,.de-aus .gesch .de,.py-aus .gesch .py{display:none}
