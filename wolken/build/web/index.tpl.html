@@ -25,6 +25,7 @@
   <div class="suche"><input id="suche" type="search" placeholder="[[Wort suchen: Hanzi, Pinyin oder Deutsch¦搜索：英文或中文¦Search: Hanzi, Pinyin or English]]" autocomplete="off" aria-label="[[Wort suchen¦搜索单词¦Search words]]"></div>
   <p class="klein" id="keintreffer" hidden>[[Kein Wort gefunden.¦没有找到单词。¦No word found.]]</p>
   <ul id="treffer"></ul>
+  <section class="torte" data-torte="alle" aria-label="[[Lernstand¦学习进度¦Progress]]"></section>
   <nav class="tks" id="kacheln">{{KACHELN}}</nav>
   <div class="hf" data-hf="alle"></div>
   <a class="ueben" href="#trainer" data-ueben="alle"><b>[[Alle Bereiche gemischt üben¦混合练习所有主题¦Practice all topics mixed]]</b><span></span></a>
@@ -37,6 +38,7 @@
 [[    <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
 ¦¦    <div class="legende"><span class="t1">ā 1st tone</span><span class="t2">á 2nd tone</span><span class="t3">ǎ 3rd tone</span><span class="t4">à 4th tone</span><span class="t5">a neutral</span></div>
 ]]    <p class="klein">[[HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Audio: synthetische Stimme.¦级别：CEFR 欧洲语言标准，A1 为入门，C2 为精通；词组和词表中没有的单词，级别为估计值。数据来源：CEFR-J Wordlist Version 1.5（投野由纪夫，东京外国语大学）；C1、C2 级：Octanove Vocabulary Profile C1/C2（Octanove Labs，CC BY-SA 4.0）。音标：美式发音。语音为合成语音。¦HSK level from the classic list (HSK 2.0, levels 1–6). <span class="hsk neu">3.0·4</span> appears only in the new HSK 3.0 list, <span class="hsk leer">–</span> is an everyday word that is not on any list. Audio: synthetic voice.]]</p>
+    <p class="klein">[[Tortendiagramm: Grün sind gewusste Wörter (ab Stufe 3, wie „sitzt“). Gelb sind unsichere: zuletzt gewusst, aber noch nicht oft genug. Rot sind Wörter, bei denen du zuletzt „Nochmal“ getippt hast. Grau hast du noch nicht geübt.¦饼图：绿色是已掌握的单词（达到第 3 级）；黄色是不确定的：上次认识，但次数还不够；红色是上次点了“再来”的单词；灰色是还没练习的。¦Pie chart: green words are known (level 3 and up). Yellow ones are unsure: you knew them last time, but not often enough yet. Red ones are words you last marked “Again”. Gray ones you have not practiced yet.]]</p>
     <p class="klein">[[HSK-Filter: gilt überall gleichzeitig, für Trainer, Mosaik, Liste und Anhören. Wörter mit <span class="hsk neu">3.0·4</span> zählen mit ihrer neuen Stufe, 7+ steht für die Stufen 7–9. Wörter mit <span class="hsk leer">–</span> sind nur dabei, wenn „ohne Stufe“ an ist. Der Lernstand bleibt unverändert.¦级别筛选：同时用于练习、图片墙、列表和听单词。学习进度不受影响。¦HSK filter: applies everywhere at once, to trainer, mosaic, list and listening mode. Words with <span class="hsk neu">3.0·4</span> count at their new level, 7+ stands for levels 7–9. Words with <span class="hsk leer">–</span> are included only when “no level” is on. Your progress stays unchanged.]]</p>
     <p class="klein">[[Bilder¦图片¦Pictures]]: <a href="b/LIZENZ.txt">Fluent Emoji</a> [[von¦来自¦by]] Microsoft.</p>
   </details>
@@ -55,6 +57,7 @@
       <label><input type="radio" name="a" value="pau">[[Nach fester Pause¦固定停顿之后¦After a fixed pause]]<small id="vt-pause-t"></small></label></div></fieldset>
     <fieldset><legend>[[Wörter¦单词¦Words]]</legend><select id="vt-zei" aria-label="[[Thema¦主题¦Topic]]"></select><div class="hf" data-hf=""></div><div class="vt-w">
       <label><input type="radio" name="w" id="vt-w-n" value="n">[[Neue und fällige¦新词和待复习¦New and due]]<small id="vt-zn"></small></label>
+      <label><input type="radio" name="w" id="vt-w-u" value="u">[[Nur unsichere¦只练不确定的¦Unsure only]]<small id="vt-zu"></small></label>
       <label><input type="radio" name="w" id="vt-w-l" value="l">[[Ganze Auswahl¦所选全部¦Whole selection]]<small id="vt-zl"></small></label>
       <label><input type="radio" name="w" id="vt-w-f" value="f">[[Alles Fällige¦全部待复习¦Everything due]]<small id="vt-zf"></small></label></div></fieldset>
     <button class="vt-go" id="vt-start">[[Start¦开始]]</button>

@@ -300,7 +300,7 @@ def seite(bereiche, bild, umfang=""):
     kacheln = "".join(kachel(b, f'<em>{wolken(len(b["themen"]))}</em>') for b in bereiche)
     bereich_html = "".join(
         f'<section class="view bk" id="v-{b["id"]}" data-titel="{E(b["de"])}" data-z="{E(b["zh"])}" data-de="{E(b["de"])}" hidden>'
-        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span>{titelpinyin(b)}</h1><p>{E(b["de"])}</p></div>{hoeren(b, L("Ganzen Bereich anhören", "听整个主题", "Listen to the whole topic"))}'
+        f'<div class="tkopf"><h1><span class="zh">{E(b["zh"])}</span>{titelpinyin(b)}</h1><p>{E(b["de"])}</p></div><section class="torte" data-torte="{b["id"]}" aria-label="{L("Lernstand", "学习进度", "Progress")}"></section>{hoeren(b, L("Ganzen Bereich anhören", "听整个主题", "Listen to the whole topic"))}'
         f'<a class="ueben" href="#trainer" data-ueben="{b["id"]}"><b>{L("Ganzen Bereich üben", "练习整个主题", "Practice the whole topic")}</b><span></span></a>'
         f'<nav class="tks">{"".join(kachel(t) for t in b["themen"])}</nav></section>' for b in bereiche)
     woerter = {w[0] for t in themen for g in t["gruppen"] for w in g["w"]}

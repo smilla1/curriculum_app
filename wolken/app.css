@@ -223,6 +223,17 @@ body.auf-start .unten,body.auf-bereich .unten{display:none}
 .tr{display:grid;grid-template-columns:minmax(0,4.6em) minmax(0,1fr);gap:0 12px;padding:8px 0;border-bottom:1px solid var(--linie);align-items:baseline}
 .tr .zh{font-size:23px;grid-row:1/3}.trp{color:var(--jade);font-size:16px}.trd{font-size:15px}.tr small{grid-column:2;color:var(--grau);font-size:12px}
 
+/* Lernstand als Tortendiagramm (Farben auch bei Rot-Grün-Schwäche unterscheidbar) */
+.torte{--ja:#2c9466;--halb:#cf9f28;--nein:#e2523f;--neu:#5b5148;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px 18px;align-items:center;margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--fl)}
+.torte[hidden],.torte.weg{display:none}
+.torte svg{width:112px;height:112px;display:block}.torte path{stroke:var(--fl);stroke-width:1;stroke-linejoin:round}
+.torte .ja{--tf:var(--ja)}.torte .halb{--tf:var(--halb)}.torte .nein{--tf:var(--nein)}.torte .neu{--tf:var(--neu)}
+.torte path,.torte circle{fill:var(--tf)}
+.torte h2{margin:0 0 4px;font-size:18px;line-height:1.3}.torte ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.65}
+.torte li{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:8px;align-items:center}
+.torte li::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--tf)}.torte li b{font-variant-numeric:tabular-nums}
+.to-u{grid-column:1/-1;display:grid;place-items:center;min-height:46px;border-radius:11px;background:var(--fl2);font-weight:700}
+
 /* Themenseite */
 .tkopf h1{margin:0;font-size:32px;line-height:1.2}.tkopf h1 .zh{color:var(--rot);font-weight:700}.tkopf h1 .pyi{font-size:.6em}
 .tkopf p{color:var(--grau);margin:2px 0 12px}
