@@ -1,0 +1,280 @@
+## zuhause | At Home
+
+# wohnung | House and Apartment
+== Rooms
+房子 = house, apartment
+房间 = room
+客厅 = living room
+厨房 = kitchen
+卫生间 = bathroom, restroom
+阳台 = balcony
+窗户 = window
+公寓 = apartment
+地下室 = basement
+屋顶 = roof
+墙 = wall
+地板 = floor
+楼梯 = stairs
+> 我们的公寓在三楼。 = Our apartment is on the third floor.
+> 我的房间不大，但是很安静。 = My room isn't big, but it's quiet.
+> 请把窗户打开。 = Please open the window.
+> 周末我常常打扫房间。 = I often clean my room on weekends.
+== Entrance
+门 = door
+钥匙 = key
+电梯 = elevator
+门口 = doorway, entrance
+门铃 = doorbell
+门锁 = door lock
+信箱 = mailbox (at home)
+走廊 = hallway
+地垫 = doormat
+衣架 = coat hanger, coat rack
+> 有人按门铃，你去开门吧。 = Someone is ringing the doorbell. Go and open the door.
+== Moving and living
+搬家 = move (house)
+租 = rent
+房东 = landlord
+邻居 = neighbor
+楼 = building; floor
+房租 = rent (payment)
+合同 = contract
+押金 = deposit (for rent)
+家具 = furniture
+> 这里的房租太贵了。 = The rent here is too expensive.
+> 我下个月搬家，你能帮我吗？ = I'm moving next month. Can you help me?
+== Electricity and heating
+电 = electricity
+插座 = outlet
+插头 = plug
+开关 = switch
+电线 = electric wire, cable
+灯泡 = light bulb
+暖气 = heating
+煤气 = gas (for cooking)
+停电 = have a power outage
+太阳能 = solar energy
+> 昨天晚上停电了。 = There was a power outage last night.
+> 房间里很冷，请把暖气打开。 = It's cold in the room. Please turn on the heating.
+
+# wohnzimmer | Living and Dining Room
+== Living room
+沙发 = sofa
+灯 = lamp, light
+茶几 = coffee table
+书架 = bookshelf
+地毯 = carpet
+窗帘 = curtain
+垫子 = cushion, pad
+壁炉 = fireplace
+花瓶 = vase
+遥控器 = remote control
+> 遥控器在沙发下面。 = The remote control is under the sofa.
+== Dining room
+桌子 = table
+椅子 = chair
+餐桌 = dining table
+桌布 = tablecloth
+蜡烛 = candle
+餐巾 = napkin
+摆桌子 = set the table
+> 晚饭做好了，请帮我摆桌子。 = Dinner is ready. Please help me set the table.
+== Furniture and appliances
+冰箱 = refrigerator
+空调 = air conditioner
+洗衣机 = washing machine
+镜子 = mirror
+柜子 = cabinet
+抽屉 = drawer
+风扇 = fan
+钟 = clock
+吸尘器 = vacuum cleaner
+> 护照在桌子的抽屉里。 = The passport is in the desk drawer.
+> 冰箱里没有牛奶了。 = There is no milk left in the refrigerator.
+
+# kueche | In the Kitchen
+== Kitchen
+水龙头 = faucet
+水槽 = kitchen sink
+炉子 = stove
+橱柜 = cupboard
+围裙 = apron
+垃圾桶 = trash can
+抽油烟机 = range hood
+> 垃圾桶满了，得倒垃圾了。 = The trash can is full. It needs to be emptied.
+== Kitchen appliances
+烤箱 = oven
+微波炉 = microwave
+洗碗机 = dishwasher
+电饭锅 = rice cooker
+水壶 = kettle
+咖啡机 = coffee maker
+烤面包机 = toaster
+搅拌机 = blender
+> 用微波炉热一下就行了。 = Just heat it up in the microwave.
+== Cookware and bakeware
+锅 = pot
+炒锅 = wok
+平底锅 = frying pan
+菜刀 = kitchen knife
+菜板 = cutting board
+铲子 = spatula, shovel
+开瓶器 = bottle opener
+量杯 = measuring cup
+擀面杖 = rolling pin
+> 小心，锅很热！ = Be careful, the pot is very hot!
+
+# zimmer | Bedroom and Other Rooms
+== Bedroom
+床 = bed
+枕头 = pillow
+被子 = quilt, comforter
+床单 = bed sheet
+床垫 = mattress
+衣柜 = wardrobe
+闹钟 = alarm clock
+台灯 = desk lamp
+毯子 = blanket
+> 我把闹钟定在六点半。 = I set my alarm clock for six thirty.
+== Children's room
+玩具 = toy
+娃娃 = doll
+积木 = building blocks
+婴儿床 = crib
+气球 = balloon
+故事书 = storybook
+> 孩子把玩具放在地上了。 = The child left the toys on the floor.
+== Teenager's room
+海报 = poster
+音箱 = speaker
+游戏机 = game console
+日记 = diary
+吉祥物 = mascot
+双层床 = bunk bed
+> 她每天睡觉前写日记。 = She writes in her diary every night before bed.
+== Study
+书桌 = desk
+书房 = study (room)
+在家办公 = work from home
+文件 = document, file
+> 我爱人每个星期在家办公两天。 = My husband works from home two days a week.
+
+# bad | In the Bathroom
+== In the bathroom
+浴缸 = bathtub
+浴室 = bathroom
+淋浴 = shower
+体重秤 = bathroom scale
+浴巾 = bath towel
+卫生纸 = toilet paper
+纸巾 = tissue, paper towel
+热水 = hot water
+> 浴室里没有热水了。 = There is no hot water left in the bathroom.
+== Plumbing
+厕所 = toilet, restroom
+马桶 = toilet bowl
+洗手池 = bathroom sink
+水管 = water pipe
+冲水 = flush
+漏水 = leak (water)
+堵 = blocked, clogged
+> 水管漏水了，得找人来修。 = The water pipe is leaking. We need to get someone to fix it.
+
+# putzen | Cleaning
+== Laundry room
+洗衣服 = do the laundry
+洗衣粉 = laundry detergent
+烘干机 = dryer
+晾衣服 = hang out the laundry
+熨斗 = iron
+熨衣服 = iron clothes
+洗衣篮 = laundry basket
+> 今天太阳很好，可以晾衣服。 = It's sunny today, so we can hang out the laundry.
+== Cleaning supplies
+扫帚 = broom
+拖把 = mop
+抹布 = cleaning cloth
+水桶 = bucket
+海绵 = sponge
+刷子 = brush
+洗洁精 = dish soap
+垃圾袋 = garbage bag
+橡胶手套 = rubber gloves
+> 请用抹布擦一下桌子。 = Please wipe the table with a cleaning cloth.
+== Housework
+打扫 = clean, sweep
+洗碗 = wash the dishes
+整理 = tidy up, put in order
+干净 = clean
+脏 = dirty
+垃圾 = garbage
+家务 = housework
+扫地 = sweep the floor
+拖地 = mop the floor
+擦 = wipe
+吸尘 = vacuum
+倒垃圾 = take out the trash
+> 我们家每个人都做家务。 = Everyone in our family does housework.
+> 你做饭，我洗碗。 = You cook, and I'll wash the dishes.
+
+# werkstatt | Workshop
+== Home workshop
+工具 = tool
+锤子 = hammer
+钉子 = nail (metal)
+螺丝 = screw
+螺丝刀 = screwdriver
+钳子 = pliers
+锯子 = saw
+电钻 = electric drill
+梯子 = ladder
+胶带 = tape
+胶水 = glue
+尺子 = ruler
+> 你有锤子和钉子吗？ = Do you have a hammer and nails?
+== Renovating
+装修 = renovate
+修理 = repair
+油漆 = paint
+刷墙 = paint the wall
+壁纸 = wallpaper
+瓷砖 = tile
+木板 = wooden board
+水泥 = cement
+砖 = brick
+> 我们打算夏天装修房子。 = We plan to renovate the house this summer.
+
+# garten | Garden
+== In the garden
+花 = flower
+草 = grass
+院子 = yard, courtyard
+草地 = lawn, meadow
+篱笆 = fence
+池塘 = pond
+长椅 = bench
+温室 = greenhouse
+玫瑰 = rose
+郁金香 = tulip
+> 院子里有一个小池塘。 = There is a small pond in the yard.
+> 奶奶在院子里种了很多花。 = Grandma has planted many flowers in the yard.
+== Garden tools
+铁锹 = spade
+耙子 = rake
+剪刀 = scissors
+花盆 = flowerpot
+割草机 = lawn mower
+喷壶 = watering can
+手推车 = wheelbarrow
+> 剪刀和花盆在院子里。 = The scissors and the flowerpots are in the yard.
+== Gardening
+种 = plant, grow
+浇水 = water the plants
+种花 = plant flowers
+割草 = mow the lawn
+挖 = dig
+施肥 = fertilize
+种子 = seed
+土 = soil, earth
+杂草 = weed
+> 天气热的时候，每天都要浇水。 = When it's hot, you have to water the plants every day.

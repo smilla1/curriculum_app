@@ -1,0 +1,227 @@
+## gesundheit | Body and Health
+
+# koerper | Body
+== Body
+身体 = body; health
+肚子 = belly
+胳膊 = arm
+腿 = leg
+背 = back
+胸 = chest
+肩膀 = shoulder
+腰 = waist, lower back
+膝盖 = knee
+屁股 = buttocks
+肘 = elbow
+大腿 = thigh
+小腿 = calf (leg)
+> 坐了一天，我的腰很疼。 = I've been sitting all day, and my back hurts.
+== Head
+头 = head
+牙 = tooth
+脖子 = neck
+舌头 = tongue
+喉咙 = throat
+牙齿 = teeth
+睫毛 = eyelashes
+脑子 = brain, mind
+> 我喉咙疼，不想说话。 = My throat hurts. I don't want to talk.
+== Hands and feet
+手 = hand
+脚 = foot
+手指 = finger
+拇指 = thumb
+食指 = index finger
+小指 = little finger
+指甲 = fingernail
+手掌 = palm
+手腕 = wrist
+拳头 = fist
+脚趾 = toe
+脚跟 = heel
+脚踝 = ankle
+> 他切菜的时候切到了手指。 = He cut his finger while cutting vegetables.
+> 我走了一天，脚很疼。 = I walked all day, and my feet hurt.
+
+# koerperinnen | Inside the Body
+== Muscles
+肌肉 = muscle
+腹肌 = abs
+二头肌 = biceps
+抽筋 = get a cramp
+肌腱 = tendon
+力气 = strength (physical)
+> 游泳的时候我的腿抽筋了。 = I got a cramp in my leg while I was swimming.
+== Skeleton
+骨头 = bone
+骨骼 = skeleton
+头骨 = skull
+脊椎 = spine
+肋骨 = rib
+关节 = joint
+骨盆 = pelvis
+> 老年人的骨头容易断。 = Older people's bones break easily.
+== Internal organs
+心脏 = heart
+肺 = lung
+胃 = stomach
+肝 = liver
+肾 = kidney
+肠子 = intestines
+大脑 = brain
+膀胱 = bladder
+> 抽烟对肺不好。 = Smoking is bad for your lungs.
+== Body systems
+血 = blood
+血管 = blood vessel
+神经 = nerve
+呼吸 = breathe
+消化 = digest
+免疫系统 = immune system
+血液循环 = blood circulation
+细胞 = cell
+> 晚上吃太多不好消化。 = Food is hard to digest if you eat too much at night.
+
+# schwangerschaft | Pregnancy and Birth
+== Sexual organs
+性别 = gender
+男性 = male; man
+女性 = female; woman
+子宫 = uterus
+卵巢 = ovary
+阴道 = vagina
+阴茎 = penis
+睾丸 = testicle
+乳房 = breast (female)
+> 请在这里填写你的性别和年龄。 = Please fill in your gender and age here.
+== Pregnancy
+怀孕 = be pregnant
+孕妇 = pregnant woman
+验孕棒 = pregnancy test
+胎儿 = fetus
+妇科医生 = gynecologist
+超声波 = ultrasound
+避孕 = use contraception
+> 她怀孕五个月了。 = She is five months pregnant.
+== Birth
+分娩 = give birth (medical)
+生孩子 = have a baby
+产房 = delivery room
+助产士 = midwife
+新生儿 = newborn
+脐带 = umbilical cord
+喂奶 = breastfeed
+宝宝 = baby (term of endearment)
+> 宝宝出生的时候三公斤半。 = The baby weighed three and a half kilos at birth.
+
+# krankheiten | Illnesses
+== Symptoms and illnesses
+生病 = get sick
+感冒 = have a cold; cold
+发烧 = have a fever
+咳嗽 = cough
+疼 = hurt, ache
+累 = tired
+困 = sleepy
+头疼 = have a headache
+肚子疼 = have a stomachache
+流鼻涕 = have a runny nose
+打喷嚏 = sneeze
+恶心 = nauseous; nausea
+呕吐 = vomit
+拉肚子 = have diarrhea
+头晕 = feel dizzy
+流感 = flu
+传染 = infect
+糖尿病 = diabetes
+高血压 = high blood pressure
+> 他昨天吃坏了东西，今天拉肚子。 = He ate something bad yesterday, and today he has diarrhea.
+> 我感冒了，一直咳嗽。 = I have a cold and keep coughing.
+== Injuries
+受伤 = get injured
+伤口 = wound
+流血 = bleed
+骨折 = break a bone
+扭伤 = sprain
+烫伤 = get scalded
+肿 = swollen
+摔倒 = fall down
+> 她摔倒了，手臂骨折了。 = She fell down and broke her arm.
+== Staying healthy
+健康 = healthy; health
+休息 = rest
+睡觉 = sleep
+习惯 = habit; get used to
+戒烟 = quit smoking
+体检 = medical checkup
+预防 = prevent
+> 医生让他戒烟。 = The doctor told him to quit smoking.
+> 睡觉前别忘了关灯。 = Don't forget to turn off the light before you sleep.
+> 你应该多休息，早点儿睡觉。 = You should rest more and go to bed earlier.
+
+# arzt | Doctor and Hospital
+== Seeing a doctor
+医生 = doctor
+检查 = examine, check
+看病 = see a doctor
+病人 = patient
+预约 = make an appointment
+量体温 = take your temperature
+听诊器 = stethoscope
+血压 = blood pressure
+验血 = do a blood test
+诊所 = clinic
+> 我想预约明天上午看病。 = I'd like to make an appointment to see a doctor tomorrow morning.
+> 医生给我检查了身体。 = The doctor gave me a checkup.
+== At the hospital
+医院 = hospital
+护士 = nurse
+打针 = give or get an injection
+住院 = be hospitalized
+出院 = leave the hospital
+手术 = surgery
+急诊室 = emergency room
+病房 = hospital ward
+轮椅 = wheelchair
+拐杖 = crutch, walking stick
+输液 = get an IV drip
+挂号 = register (at a hospital)
+> 在中国看病要先挂号。 = In China, you have to register at the hospital before you see a doctor.
+== Pharmacy
+药 = medicine
+药片 = pill
+药方 = prescription
+止疼药 = painkiller
+感冒药 = cold medicine
+创可贴 = Band-Aid
+药膏 = ointment
+眼药水 = eye drops
+抗生素 = antibiotic
+副作用 = side effect
+口罩 = face mask
+中药 = traditional Chinese medicine
+> 这种药有副作用吗？ = Does this medicine have any side effects?
+
+# zahnarzt | Dentist and Optician
+== At the dentist
+牙医 = dentist
+牙疼 = have a toothache
+蛀牙 = tooth decay
+补牙 = fill a tooth
+拔牙 = pull out a tooth
+牙套 = braces
+牙线 = dental floss
+假牙 = dentures
+洗牙 = have one's teeth cleaned
+> 我牙疼，得去看牙医。 = I have a toothache. I need to see a dentist.
+== At the optician
+视力 = eyesight
+近视 = nearsighted
+远视 = farsighted
+隐形眼镜 = contact lenses
+镜片 = eyeglass lens
+镜框 = glasses frame
+老花镜 = reading glasses
+度数 = lens strength, degree
+眼镜盒 = glasses case
+> 我近视，不戴眼镜看不清楚。 = I'm nearsighted. I can't see clearly without my glasses.

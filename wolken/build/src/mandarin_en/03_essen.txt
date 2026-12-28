@@ -1,0 +1,296 @@
+## essen | Food and Drink
+
+# fleisch | Meat and Fish
+== Meat
+牛肉 = beef
+羊肉 = lamb
+肉 = meat
+猪肉 = pork
+牛排 = steak
+香肠 = sausage
+火腿 = ham
+培根 = bacon
+肉末 = ground meat
+排骨 = ribs
+> 我不吃猪肉，牛肉可以。 = I don't eat pork, but beef is fine.
+== Poultry
+鸡肉 = chicken (meat)
+鸡腿 = chicken leg
+鸡翅 = chicken wing
+鸡胸肉 = chicken breast
+鸭肉 = duck meat
+烤鸭 = roast duck
+鹅 = goose
+> 来北京一定要吃烤鸭。 = When you come to Beijing, you must try roast duck.
+== Fish
+鱼 = fish
+三文鱼 = salmon
+金枪鱼 = tuna
+鳕鱼 = cod
+鳟鱼 = trout
+鱼片 = fish fillet
+鱼刺 = fish bone
+> 小心鱼刺！ = Watch out for the fish bones!
+== Seafood
+海鲜 = seafood
+虾 = shrimp
+螃蟹 = crab
+龙虾 = lobster
+贝壳 = shell, seashell
+牡蛎 = oyster
+鱿鱼 = squid
+> 我对海鲜过敏。 = I'm allergic to seafood.
+
+# gemuese | Vegetables and Fruit
+== Vegetables
+蔬菜 = vegetable
+西红柿 = tomato
+土豆 = potato
+胡萝卜 = carrot
+黄瓜 = cucumber
+白菜 = Chinese cabbage
+菠菜 = spinach
+生菜 = lettuce
+茄子 = eggplant
+青椒 = green pepper
+洋葱 = onion
+玉米 = corn
+南瓜 = pumpkin
+蘑菇 = mushroom
+豆子 = bean
+西兰花 = broccoli
+> 妈妈让我去买土豆和洋葱。 = Mom asked me to buy potatoes and onions.
+> 多吃水果和蔬菜对身体好。 = Eating lots of fruit and vegetables is good for you.
+== Fruit
+水果 = fruit
+苹果 = apple
+香蕉 = banana
+西瓜 = watermelon
+梨 = pear
+橙子 = orange (fruit)
+桃子 = peach
+葡萄 = grape
+草莓 = strawberry
+樱桃 = cherry
+柠檬 = lemon
+菠萝 = pineapple
+芒果 = mango
+猕猴桃 = kiwi
+荔枝 = lychee
+坚果 = nuts
+> 这些草莓又大又甜。 = These strawberries are big and sweet.
+
+# vorraete | Basic Foods
+== Dairy and eggs
+鸡蛋 = egg
+牛奶 = milk
+酸奶 = yogurt
+奶酪 = cheese
+黄油 = butter
+奶油 = cream
+奶粉 = milk powder
+蛋黄 = egg yolk
+蛋白 = egg white
+> 德国的奶酪种类很多。 = There are many kinds of cheese in Germany.
+> 我早上一般吃面包和鸡蛋。 = I usually have bread and eggs in the morning.
+== Grains and flour
+米饭 = rice (cooked)
+面条 = noodles
+面包 = bread
+大米 = rice (uncooked)
+面粉 = flour
+小麦 = wheat
+燕麦 = oats
+意大利面 = pasta, spaghetti
+米粉 = rice noodles
+豆腐 = tofu
+> 做面包需要面粉和水。 = You need flour and water to make bread.
+== Herbs and spices
+姜 = ginger
+大蒜 = garlic
+葱 = scallion, spring onion
+香菜 = cilantro
+辣椒 = chili pepper
+胡椒 = pepper
+花椒 = Sichuan pepper
+桂皮 = cinnamon
+> 请不要放香菜。 = No cilantro, please.
+== Seasonings and sauces
+盐 = salt
+白糖 = white sugar
+酱油 = soy sauce
+醋 = vinegar
+油 = oil
+番茄酱 = ketchup
+芥末 = mustard, wasabi
+蜂蜜 = honey
+果酱 = jam
+沙拉酱 = salad dressing
+> 汤里再放一点儿盐吧。 = Add a little more salt to the soup.
+
+# getraenke | Drinks
+== Soft drinks
+水 = water
+果汁 = juice
+饮料 = beverage
+矿泉水 = mineral water
+可乐 = cola
+橙汁 = orange juice
+柠檬水 = lemonade
+汽水 = soda
+豆浆 = soy milk
+冰块 = ice cube
+> 可乐里不要放冰块。 = No ice cubes in the cola, please.
+> 天气太热了，我想喝一杯果汁。 = It's too hot. I'd like a glass of juice.
+== Hot drinks
+茶 = tea
+咖啡 = coffee
+绿茶 = green tea
+红茶 = black tea
+奶茶 = milk tea
+花茶 = flower tea
+热巧克力 = hot chocolate
+开水 = boiled water
+> 中国人喜欢喝绿茶。 = Chinese people like to drink green tea.
+> 你想喝茶还是喝咖啡？ = Would you like tea or coffee?
+== Alcoholic drinks
+啤酒 = beer
+酒 = alcohol, liquor
+红酒 = red wine
+白酒 = Chinese liquor
+香槟 = champagne
+威士忌 = whiskey
+鸡尾酒 = cocktail
+喝醉 = get drunk
+> 开车的人不能喝酒。 = People who drive must not drink alcohol.
+
+# kochen | Cooking and Nutrition
+== Preparation
+做饭 = cook (a meal)
+炒 = stir-fry
+煮 = boil, cook in water
+蒸 = steam
+烤 = bake, roast, grill
+炸 = deep-fry
+切 = cut
+削皮 = peel
+搅拌 = stir
+加热 = heat up
+菜谱 = recipe
+> 先把菜切好，然后再炒。 = Cut the vegetables first, then stir-fry them.
+== Taste
+甜 = sweet
+辣 = spicy
+酸 = sour
+苦 = bitter
+咸 = salty
+新鲜 = fresh
+味道 = taste, flavor
+清淡 = light, mild (food)
+油腻 = greasy
+香 = fragrant, tasty
+好吃 = delicious
+难吃 = taste bad
+> 这个菜有点儿咸，不过味道不错。 = This dish is a little salty, but the taste is not bad.
+> 你能吃辣的吗？ = Can you eat spicy food?
+> 森林里的空气很新鲜。 = The air in the forest is very fresh.
+== Nutrition
+营养 = nutrition
+蛋白质 = protein
+脂肪 = fat
+糖分 = sugar content
+维生素 = vitamin
+热量 = calories
+素食 = vegetarian food
+过敏 = be allergic
+有机 = organic
+> 水果里有很多维生素。 = There are lots of vitamins in fruit.
+> 我吃素食，不吃肉。 = I eat vegetarian food. I don't eat meat.
+
+# mahlzeiten | Meals
+== Breakfast
+早饭 = breakfast
+包子 = steamed stuffed bun
+油条 = fried dough stick
+粥 = rice porridge
+煎蛋 = fried egg
+麦片 = cereal, oatmeal
+豆沙包 = red bean bun
+> 我早饭喜欢吃包子、喝豆浆。 = I like to have steamed buns and soy milk for breakfast.
+== Snacks and nibbles
+蛋糕 = cake
+零食 = snack
+饼干 = cookie
+巧克力 = chocolate
+薯片 = potato chips
+爆米花 = popcorn
+冰淇淋 = ice cream
+糖果 = sweets
+瓜子 = sunflower seeds
+花生 = peanut
+> 看电影的时候我喜欢吃爆米花。 = I like eating popcorn when I watch a movie.
+== Fast food
+快餐 = fast food
+汉堡包 = hamburger
+薯条 = French fries
+比萨饼 = pizza
+三明治 = sandwich
+热狗 = hot dog
+炸鸡 = fried chicken
+外卖 = takeout, food delivery
+> 今天不想做饭，我们叫外卖吧。 = I don't feel like cooking today. Let's order takeout.
+== Main meals
+午饭 = lunch
+晚饭 = dinner
+主菜 = main course
+汤 = soup
+沙拉 = salad
+火锅 = hot pot
+炒饭 = fried rice
+炒面 = fried noodles
+甜点 = dessert
+凉菜 = cold dish
+> 冬天吃火锅最舒服。 = Nothing is better than hot pot in winter.
+> 吃完晚饭，我们去公园散步吧。 = After dinner, let's take a walk in the park.
+
+# restaurant | Restaurant and Café
+== At the restaurant
+饭馆 = restaurant
+菜单 = menu
+服务员 = waiter, server
+点菜 = order food
+饿 = hungry
+饱 = full (after eating)
+买单 = pay the bill
+账单 = bill
+小费 = tip
+打包 = pack up leftovers
+预订 = book, reserve
+推荐 = recommend
+尝 = taste, try (food)
+请客 = treat someone, pay for others
+> 服务员，买单！ = Excuse me, I'd like to pay the bill!
+> 你能推荐一个菜吗？ = Can you recommend a dish?
+> 服务员，请给我菜单。 = Excuse me, could I have the menu, please?
+== Tableware
+筷子 = chopsticks
+碗 = bowl
+盘子 = plate
+杯子 = cup, glass
+勺子 = spoon
+叉子 = fork
+刀 = knife
+茶壶 = teapot
+酒杯 = wine glass
+吸管 = straw
+牙签 = toothpick
+> 请给我一双筷子和一个勺子。 = Please give me a pair of chopsticks and a spoon.
+== Cafés and bars
+咖啡馆 = café
+酒吧 = bar, pub
+茶馆 = teahouse
+面包店 = bakery
+吧台 = bar counter
+拿铁 = latte
+浓缩咖啡 = espresso
+> 我们在咖啡馆见面吧。 = Let's meet at the café.

@@ -143,8 +143,7 @@ html:lang(zh-CN) .vt-gross{font-size:52px}
 html:lang(zh-CN) .tr{grid-template-columns:minmax(0,8em) minmax(0,1fr)}html:lang(zh-CN) .tr .zh{font-size:19px}
 @media (max-width:640px){html:lang(zh-CN) .vok li{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}}
 
-/* Umschalter Mandarin / Englisch auf der Startseite */
+/* Umschalter Deutsch / English auf der Startseite */
 .fassung{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;border-radius:12px;background:var(--fl)}
-.fassung[hidden]{display:none}
 .fassung a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:16px;color:var(--grau)}
 .fassung a[aria-current]{background:var(--ink);color:#15120f;font-weight:700}

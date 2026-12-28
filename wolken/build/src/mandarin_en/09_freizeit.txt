@@ -1,0 +1,218 @@
+## freizeit | Free Time
+
+# musik | Music and Theater
+== Music
+音乐 = music
+歌 = song
+唱歌 = sing
+跳舞 = dance
+声音 = sound, voice
+音乐会 = concert
+流行音乐 = pop music
+古典音乐 = classical music
+摇滚乐 = rock music
+节奏 = rhythm
+歌词 = lyrics
+乐队 = band
+卡拉OK = karaoke
+> 我喜欢听古典音乐。 = I like listening to classical music.
+> 她一边弹钢琴，一边唱歌。 = She sings while she plays the piano.
+> 音乐会七点半开始。 = The concert starts at seven thirty.
+== Orchestra
+管弦乐团 = orchestra
+指挥 = conductor (music); conduct
+交响乐 = symphony
+乐谱 = sheet music
+合唱团 = choir
+演奏 = play (an instrument)
+> 指挥一上台，大家就鼓掌。 = As soon as the conductor came on stage, everyone applauded.
+== Musical instruments
+钢琴 = piano
+吉他 = guitar
+乐器 = musical instrument
+小提琴 = violin
+大提琴 = cello
+鼓 = drum
+笛子 = flute
+小号 = trumpet
+二胡 = erhu (Chinese fiddle)
+古筝 = guzheng (zither)
+琵琶 = pipa (lute)
+> 他拉二胡拉得真好。 = He plays the erhu really well.
+== Theater
+表演 = perform; performance
+京剧 = Peking opera
+精彩 = wonderful
+有名 = famous
+剧院 = theater
+舞台 = stage
+话剧 = play (theater)
+歌剧 = opera
+芭蕾舞 = ballet
+面具 = mask
+鼓掌 = applaud
+幕布 = stage curtain
+角色 = role
+> 他在这个话剧里演主要角色。 = He plays the leading role in this play.
+> 昨天的表演非常精彩。 = Yesterday's performance was wonderful.
+
+# kino | Movies and Photography
+== Movies
+电影 = movie
+导演 = director; direct (a film)
+电影票 = movie ticket
+喜剧 = comedy
+动作片 = action movie
+恐怖片 = horror movie
+爱情片 = romantic movie
+科幻片 = science fiction movie
+预告片 = trailer
+主角 = main character
+> 我不敢看恐怖片。 = I don't dare to watch horror movies.
+> 这个电影的故事很感人。 = The story of this movie is very touching.
+== Photography
+照相机 = camera
+照片 = photo
+拍照 = take a photo
+镜头 = lens
+闪光灯 = camera flash
+三脚架 = tripod
+自拍 = take a selfie
+相册 = photo album
+合影 = group photo
+清楚 = clear
+背景 = background
+> 这张照片拍得不清楚。 = This photo isn't clear.
+> 这里的风景太美了，我们拍张照片吧。 = The scenery here is so beautiful. Let's take a photo.
+
+# kunst | Art and Books
+== Art and crafts
+艺术 = art
+画 = picture; paint
+画画 = draw, paint
+作品 = work (of art)
+展览 = exhibition
+画家 = painter
+油画 = oil painting
+水彩 = watercolor
+雕塑 = sculpture
+素描 = sketch
+剪纸 = paper cutting
+折纸 = origami
+彩色铅笔 = colored pencil
+手工 = handicraft
+> 奶奶教我剪纸。 = Grandma is teaching me paper cutting.
+== Calligraphy
+书法 = calligraphy
+毛笔 = writing brush
+墨水 = ink
+宣纸 = rice paper
+砚台 = ink stone
+汉字 = Chinese character
+笔画 = stroke (of a character)
+> 这个汉字有几个笔画？ = How many strokes does this Chinese character have?
+> 爷爷每天用毛笔练习书法。 = Grandpa practices calligraphy with a writing brush every day.
+== Sewing and knitting
+缝纫机 = sewing machine
+针 = needle
+线 = thread
+纽扣 = button
+布 = fabric
+毛线 = knitting wool
+织毛衣 = knit a sweater
+拉链 = zipper
+缝 = sew
+绣花 = embroider
+> 外套上掉了一个纽扣。 = A button has come off the jacket.
+== Books
+小说 = novel
+作家 = writer
+作者 = author
+诗 = poem
+阅读 = read
+内容 = content
+故事 = story
+看书 = read (a book)
+童话 = fairy tale
+封面 = book cover
+书签 = bookmark
+电子书 = e-book
+> 我小时候很喜欢听童话。 = I loved listening to fairy tales when I was little.
+> 你知道这首诗的作者是谁吗？ = Do you know who the author of this poem is?
+
+# spiele | Games and Hobbies
+== Games
+游戏 = game
+下棋 = play chess, board games
+象棋 = Chinese chess
+围棋 = Go (board game)
+麻将 = mahjong
+扑克牌 = playing cards
+拼图 = jigsaw puzzle
+骰子 = dice
+电子游戏 = video game
+捉迷藏 = play hide-and-seek
+规则 = rule
+> 奶奶最喜欢打麻将。 = Grandma likes playing mahjong best.
+== Hobbies
+爱好 = hobby
+兴趣 = interest
+收集 = collect
+园艺 = gardening
+做手工 = do crafts
+旅行 = travel
+养花 = grow flowers
+模型 = model
+弹吉他 = play the guitar
+> 他喜欢收集邮票。 = He likes collecting stamps.
+> 你有什么爱好？ = What hobbies do you have?
+== Free time
+周末 = weekend
+放假 = have a holiday, have time off
+玩 = play, have fun
+休闲 = leisure
+放松 = relax
+活动 = activity
+邀请 = invite
+有空 = have time
+游乐园 = amusement park
+逛公园 = walk in the park
+> 你周末有空吗？ = Do you have time this weekend?
+> 放假的时候，我想好好放松一下。 = I want to have a good rest during the holidays.
+
+# ferien | Vacation
+== Vacation
+旅游 = travel, tour; trip
+导游 = tour guide
+风景 = scenery
+计划 = plan
+参观 = visit (a place)
+假期 = vacation
+旅行社 = travel agency
+纪念品 = souvenir
+度假 = go on vacation
+国外 = abroad
+自助游 = independent travel
+> 我想给朋友买一些纪念品。 = I want to buy some souvenirs for my friends.
+> 导游带我们参观了故宫。 = The tour guide showed us around the Forbidden City.
+== At the beach
+海滩 = beach
+沙子 = sand
+太阳伞 = beach umbrella
+晒太阳 = sunbathe
+海浪 = ocean waves
+沙堡 = sandcastle
+躺椅 = lounge chair
+游泳圈 = swim ring
+> 夏天很多人在海滩上晒太阳。 = In summer, many people sunbathe on the beach.
+== Camping
+帐篷 = tent
+露营 = camp
+睡袋 = sleeping bag
+篝火 = campfire
+手电筒 = flashlight
+野餐 = have a picnic
+烧烤 = barbecue
+蚊子 = mosquito
+瑞士军刀 = Swiss Army knife
+> 晚上山里很冷，要带睡袋。 = It's cold in the mountains at night, so bring a sleeping bag.

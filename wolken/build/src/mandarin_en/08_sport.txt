@@ -1,0 +1,189 @@
+## sport | Sports and Fitness
+
+# ballsport | Ball Sports
+== Soccer
+足球 = soccer
+队 = team
+踢球 = play soccer
+足球场 = soccer field
+球门 = goal (soccer)
+进球 = score a goal
+守门员 = goalkeeper
+前锋 = striker
+点球 = penalty kick
+红牌 = red card
+裁判 = referee
+世界杯 = World Cup
+> 裁判给了他一张红牌。 = The referee gave him a red card.
+== Handball
+手球 = handball
+传球 = pass the ball
+射门 = shoot at goal
+防守 = defend
+> 手球在德国很受欢迎。 = Handball is very popular in Germany.
+== Volleyball
+排球 = volleyball
+沙滩排球 = beach volleyball
+球网 = net
+发球 = serve
+扣球 = spike
+> 中国女子排球队很有名。 = The Chinese women's volleyball team is very famous.
+== Basketball
+篮球 = basketball
+篮筐 = basketball hoop
+投篮 = shoot a basket
+运球 = dribble
+篮板球 = rebound
+> 他打篮球打得很好。 = He plays basketball very well.
+== Other ball sports
+棒球 = baseball
+橄榄球 = rugby, American football
+冰球 = ice hockey
+保龄球 = bowling
+台球 = billiards
+水球 = water polo
+> 我们晚上去打保龄球吧。 = Let's go bowling tonight.
+
+# schlaeger | Racket Sports and Golf
+== Badminton
+羽毛球 = badminton
+球拍 = racket
+羽毛球场 = badminton court
+单打 = singles
+双打 = doubles
+> 你会打羽毛球吗？ = Can you play badminton?
+== Tennis
+网球 = tennis
+网球场 = tennis court
+正手 = forehand
+反手 = backhand
+比分 = score (game)
+> 现在比分是多少？ = What is the score now?
+== Table tennis
+乒乓球 = table tennis
+乒乓球台 = table tennis table
+乒乓球拍 = table tennis paddle
+旋转 = spin, rotate
+> 乒乓球是中国的国球。 = Table tennis is China's national sport.
+== Golf
+高尔夫球 = golf
+球杆 = golf club
+高尔夫球场 = golf course
+球洞 = hole (golf)
+球童 = caddie
+> 打高尔夫球比较贵。 = Playing golf is rather expensive.
+
+# wassersport | Water and Outdoor Sports
+== Water sports
+游泳 = swim
+游泳池 = swimming pool
+泳衣 = swimsuit
+泳镜 = swimming goggles
+自由泳 = freestyle
+蛙泳 = breaststroke
+跳水 = diving (from a board)
+冲浪 = surf
+划船 = row a boat
+皮划艇 = kayak, canoe
+> 我只会蛙泳，不会自由泳。 = I can only swim breaststroke, not freestyle.
+> 我每个星期游泳两次。 = I swim twice a week.
+== Sailing
+帆船 = sailboat
+帆 = sail
+桅杆 = mast
+绳子 = rope
+舵 = rudder
+> 今天风很大，适合玩帆船。 = It's windy today, perfect for sailing.
+== Diving
+潜水 = dive (scuba)
+氧气瓶 = oxygen tank
+潜水服 = wetsuit
+呼吸管 = snorkel
+脚蹼 = flippers
+珊瑚 = coral
+> 潜水的时候能看到很多珊瑚。 = You can see a lot of coral when you go scuba diving.
+== Horse riding
+骑马 = ride a horse
+马术 = horse riding
+马鞍 = saddle
+马场 = riding arena
+赛马 = horse race
+> 她从七岁开始学骑马。 = She started learning to ride a horse at the age of seven.
+== Fishing
+钓鱼 = go fishing
+鱼竿 = fishing rod
+鱼钩 = fishhook
+鱼饵 = bait
+渔网 = fishing net
+> 爷爷坐在河边，手里拿着鱼竿。 = Grandpa is sitting by the river with a fishing rod in his hand.
+
+# wintersport | Winter and Other Sports
+== Winter sports
+滑雪 = ski
+滑冰 = ice-skate
+滑雪板 = ski, snowboard
+滑雪场 = ski resort
+雪橇 = sled
+缆车 = cable car, ski lift
+花样滑冰 = figure skating
+冬奥会 = Winter Olympics
+> 坐缆车上山要十分钟。 = It takes ten minutes to go up the mountain by cable car.
+== Other sports
+运动 = sport; exercise
+跑步 = run, jog
+爬山 = climb a mountain, hike
+散步 = take a walk
+田径 = track and field
+马拉松 = marathon
+体操 = gymnastics
+武术 = martial arts
+太极拳 = tai chi
+拳击 = boxing
+柔道 = judo
+射箭 = archery
+攀岩 = rock climbing
+滑板 = skateboard
+跳高 = high jump
+跳远 = long jump
+> 早上公园里有很多人打太极拳。 = In the morning, many people do tai chi in the park.
+
+# fitness | Fitness and Competition
+== Fitness
+锻炼 = exercise, work out
+减肥 = lose weight
+健身房 = fitness center
+哑铃 = dumbbell
+跑步机 = treadmill
+瑜伽 = yoga
+俯卧撑 = push-up
+仰卧起坐 = sit-up
+深蹲 = squat
+热身 = warm up
+拉伸 = stretch
+出汗 = sweat
+> 运动以前应该先热身。 = You should warm up before you do sports.
+> 每天锻炼是一个好习惯。 = Exercising every day is a good habit.
+== Gym
+更衣室 = locker room
+跳绳 = jump rope
+哨子 = whistle
+看台 = stands (stadium)
+单杠 = horizontal bar
+平衡木 = balance beam
+> 更衣室在体育馆的左边。 = The locker room is on the left side of the gym.
+== Competition
+比赛 = competition, match
+赢 = win
+输 = lose (a game)
+参加 = take part in
+教练 = coach
+观众 = audience
+冠军 = champion, first place
+金牌 = gold medal
+奥运会 = the Olympics
+运动员 = athlete
+平局 = draw, tie
+决赛 = final
+纪录 = record (best result)
+> 她在奥运会上拿了金牌。 = She won a gold medal at the Olympics.
+> 昨天的足球比赛谁赢了？ = Who won yesterday's soccer game?
