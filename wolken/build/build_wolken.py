@@ -221,16 +221,18 @@ def gesch_pinyin(satz):
 
 def geschichte_html(t, geschichte):
     """Ansicht „Geschichte“; der Ton liegt als ganze Datei g-….mp3, damit er auch bei gesperrtem Bildschirm am Stück läuft."""
-    (titel, zeilen), gi, s = geschichte, "g-" + t["id"][2:], 2 if US else 1
+    (titel, zeilen), gi, s = geschichte, "g-" + t["id"][2:] + ("-en" if EN else ""), 2 if US else 1
     farbe = {w[0]: i for i, g in enumerate(t["gruppen"], 1) for w in g["w"]}
     o = [f'<div class="gesch" data-g="{gi}"><div class="gkopf"><h3><span class="zh">{E(titel[0])}</span><span class="gt">{E(titel[s])}</span></h3></div>'
-         f'<div class="gleiste"><button class="hoer" data-gesch>{Z.PLAY}<b>{L("Geschichte anhören", "", "Listen to the story")}</b><span></span></button><button class="hoch" data-gauf aria-label="{L("Nach oben zu Wolke, Liste, Mosaik, Geschichte", "", "Up to Cloud, List, Mosaic, Story")}">'
+         f'<div class="gleiste"><button class="hoer" data-gesch>{Z.PLAY}<b>{L("Geschichte anhören", "听故事", "Listen to the story")}</b><span></span></button><button class="hoch" data-gauf aria-label="{L("Nach oben zu Wolke, Liste, Mosaik, Geschichte", "回到上方：词云、列表、图片墙、故事", "Up to Cloud, List, Mosaic, Story")}">'
          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></div><p class="klein gm" role="status"></p><ul class="bsp">']
     for z in zeilen:
-        text = "".join(f'<b class="gw g{farbe[x]}" role="button" tabindex="0">{E(x)}</b>' if x in farbe else E(x) for x in markiere(z[0], farbe))
-        o.append(f'<li class="dz" data-a="{CLIPS.ref(gi, Z.GESCH + z[0])}"><div class="satz"><span class="zh">{text}</span>'
-                 f'<span class="py dpy">{Z.py_bunt(gesch_pinyin(z[0]))}</span><span class="de">{E(z[s])}</span></div></li>')
-    hinweis = L("Farbig sind die Vokabeln dieser Wolke. Tippe auf eine, um sie nachzuschlagen, oder auf einen Satz, um nur ihn zu hören.", "",
+        teile = englisch.markiere(z[0], farbe) if EN else [(x, x if x in farbe else None) for x in markiere(z[0], farbe)]
+        text = "".join(f'<b class="gw g{farbe[w]}" role="button" tabindex="0"' + (f' data-w="{E(w)}"' if w != x else "") + f'>{E(x)}</b>' if w else E(x) for x, w in teile)
+        clip = Z.GESCH_EN + englisch.ohne_zeichen(z[0]) if EN else Z.GESCH + z[0]
+        o.append(f'<li class="dz" data-a="{CLIPS.ref(gi, clip)}"><div class="satz"><span class="zh">{text}</span>'
+                 f'<span class="py dpy">{"" if EN else Z.py_bunt(gesch_pinyin(z[0]))}</span><span class="de">{E(z[s])}</span></div></li>')
+    hinweis = L("Farbig sind die Vokabeln dieser Wolke. Tippe auf eine, um sie nachzuschlagen, oder auf einen Satz, um nur ihn zu hören.", "彩色的是这个词云里的单词。点一下单词可以查看，点一下句子只听这一句。",
                 "The words of this cloud are colored. Tap one to look it up, or tap a sentence to hear just that one.")
     return "".join(o) + f'</ul><p class="klein">{hinweis}</p></div>'
 
@@ -252,7 +254,7 @@ def thema_html(t, vor, nach, bereich, bsp, bild, geschichte=None):
          hoeren(t, L("Wolke anhören", "听这个词云", "Listen to this cloud")),
          f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>{L("Vokabeln trainieren", "练习单词", "Practice vocabulary")}</b><span>{n}{L(" Wörter", "个单词", " words")}</span></a>',
          f'<div class="sicht" role="group" aria-label="{L("Ansicht", "显示方式", "View")}"><button data-sicht="wolke">{L("Wolke", "词云", "Cloud")}</button><button data-sicht="liste">{L("Liste", "列表", "List")}</button><button data-sicht="mosaik">{L("Mosaik", "图片墙", "Mosaic")}</button>'
-         + (f'<button data-sicht="geschichte">{L("Geschichte", "", "Story")}</button>' if geschichte else "") + "</div>",
+         + (f'<button data-sicht="geschichte">{L("Geschichte", "故事", "Story")}</button>' if geschichte else "") + "</div>",
          f'<div class="chips" role="group" aria-label="{L("Gruppe hervorheben", "突出显示小组", "Highlight group")}">']
     o += [f'<button class="chip g{i}" data-chip="{i}" aria-pressed="false">{E(g["t"])}</button>' for i, g in enumerate(t["gruppen"], 1)]
     o.append('</div><div class="wolke"></div><div class="mosaik"></div><div class="liste">')
@@ -289,7 +291,7 @@ def seite(bereiche, bild, umfang=""):
     themen = [t for b in bereiche for t in b["themen"]]
     zu = {t["id"]: b for b in bereiche for t in b["themen"]}
     bsp = englisch.beispiele(themen) if EN else beispiele(themen)
-    gesch = {} if EN else geschichten(themen)   # en.html hat andere Wörter und noch keine Geschichten
+    gesch = englisch.geschichten(SRC, themen) if EN else geschichten(themen)
     inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp, bild, gesch.get(t["id"]))
                      for i, t in enumerate(themen))
     kachel = lambda x, unter="": (f'<a class="tk" href="#{x["id"]}"><span class="mini" aria-hidden="true"></span><span class="tkt"><b class="zh">{E(x["zh"])}</b>'
@@ -361,8 +363,8 @@ def main():
         offs = sprites(da if a.neues_audio else {})
     falsch = [z for z, n in clips.items() if len(offs.get(z, [])) != n]
     if falsch: print("TON FEHLT ODER PASST NICHT, mit --neues-audio bauen:", " ".join(falsch))
-    erzaehlt = [z for z in clips if z.startswith("g-")]
-    ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")] + erzaehlt, "en.html": [t["id"] + x for t in themen_en for x in ("-en", "-zh")],
+    erzaehlt, erzaehlt_en = ([z for z in clips if z.startswith("g-") and z.endswith("-en") == en] for en in (False, True))
+    ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")] + erzaehlt, "en.html": [t["id"] + x for t in themen_en for x in ("-en", "-zh")] + erzaehlt_en,
            "english.html": [t["id"] + x for t in themen for x in ("", "-en", "-us")] + erzaehlt}
     for name, h in seiten.items():
         h = seiten[name] = h.replace("{{AUDIO}}", json.dumps({z: offs[z] for z in ton[name] if z in offs}, separators=(",", ":")))

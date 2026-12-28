@@ -87,7 +87,7 @@ document.addEventListener("click", e => {
     scrollTo({ top: scrollY + s.getBoundingClientRect().top - document.querySelector(".bar").offsetHeight - 10, behavior: "smooth" }); return;
   }
   const w = e.target.closest(".wort, .gw");
-  if (w && !w.li) w.li = reihen(w.closest(".zk")).find(li => li.querySelector(".vz").textContent === w.textContent);
+  if (w && !w.li) w.li = reihen(w.closest(".zk")).find(li => li.querySelector(".vz").textContent === (w.dataset.w || w.textContent));
   if (w) { zeigeKarte(w); return; }
   const t = e.target.closest("[data-a]");
   if (t) { kontext(); spiele(t.dataset.a, t.closest("li")); }
@@ -150,7 +150,7 @@ async function geschichteLade(el) { // beim Öffnen der Ansicht, damit play() sp
   const url = URL.createObjectURL(new Blob([await tonDatei(z)], { type: "audio/mpeg" }));
   if (gesch.z === z) { URL.revokeObjectURL(url); return; }
   gesch.a.pause(); if (gesch.url) URL.revokeObjectURL(gesch.url);
-  if (gesch.v) gesch.v.querySelector("[data-gesch] b").textContent = L("Geschichte anhören", "", "Listen to the story"); // vorige Geschichte beginnt wieder vorn
+  if (gesch.v) gesch.v.querySelector("[data-gesch] b").textContent = L("Geschichte anhören", "听故事", "Listen to the story"); // vorige Geschichte beginnt wieder vorn
   Object.assign(gesch, { z, url, v: el }); gesch.a.src = url;
 }
 async function geschichteTaste(el) {
@@ -162,7 +162,7 @@ async function geschichteTaste(el) {
 function geschichteStand() {
   const an = !gesch.a.paused, b = gesch.v.querySelector("[data-gesch]");
   b.classList.toggle("on", an); b.querySelector("svg").outerHTML = an ? IC_PAUSE : IC_PLAY;
-  b.querySelector("b").textContent = an ? "Pause" : gesch.a.currentTime && !gesch.a.ended ? L("Weiter anhören", "", "Continue") : L("Geschichte anhören", "", "Listen to the story");
+  b.querySelector("b").textContent = an ? L("Pause", "暂停", "Pause") : gesch.a.currentTime && !gesch.a.ended ? L("Weiter anhören", "继续听", "Continue") : L("Geschichte anhören", "听故事", "Listen to the story");
   if (!an) { if (gesch.v.contains(zeile)) markiere(null); return; }
   const i = window.AUDIO[gesch.z].findLastIndex(o => o[0] <= gesch.a.currentTime + .05), li = gesch.v.querySelectorAll("li")[Math.max(0, i)];
   if (li === zeile) return;
