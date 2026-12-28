@@ -273,7 +273,7 @@ function zeige() {
   const h = trainerAnsicht(location.hash.slice(1));
   const v = (h && document.getElementById("v-" + h)) || $("v-start");
   const tr = TRAINER.includes(h);
-  body.classList.toggle("trainer", tr); $("vt-x").hidden = !tr;
+  body.classList.toggle("trainer", tr); $("vt-x").hidden = !tr || location.hash === "#hoeren"; // Hörmodus: Pfeil unten links
   document.querySelectorAll(".view").forEach(x => x.hidden = x !== v);
   const i = zk.indexOf(v), an = i >= 0, inBereich = bk.includes(v);
   body.classList.toggle("auf-start", v === $("v-start")); body.classList.toggle("auf-bereich", inBereich);
@@ -425,6 +425,7 @@ function trainerAnsicht(h) {
   return h;
 }
 $("vt-x").addEventListener("click", () => { vtZurueck = location.hash === "#hoeren" ? null : vtHer; location.hash = vtHer; });
+$("ho-zu").addEventListener("click", () => $("vt-x").click());
 $("vt-zurueck").addEventListener("click", () => { vtZurueck = vtHer; location.hash = vtHer; });
 $("vt-neu").addEventListener("click", () => location.replace("#trainer"));
 
