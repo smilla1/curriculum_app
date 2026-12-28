@@ -13,6 +13,7 @@ const speicher = {
 
 /* ---------- Audio: eine MP3 pro Thema, Clips per Offset (Web Audio) ---------- */
 let ctx = null, quelle = null;
+const gesch = { a: new Audio(), v: null, z: null, url: null }; // Geschichte einer Wolke, siehe unten
 const puffer = {};
 function kontext() {
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -25,7 +26,7 @@ function lade(zid) {
     .catch(e => { delete puffer[zid]; throw e; });
   return puffer[zid];
 }
-function stopp() { if (quelle) { quelle.onended = null; try { quelle.stop(); } catch {} quelle = null; } }
+function stopp() { gesch.a.pause(); if (quelle) { quelle.onended = null; try { quelle.stop(); } catch {} quelle = null; } }
 async function clip(ref) {
   const [zid, i] = ref.split(":"), o = (window.AUDIO[zid] || [])[+i];
   if (!o) return;
@@ -77,7 +78,10 @@ document.addEventListener("click", e => {
     return;
   }
   if (e.target.closest(".zerl")) return;       // Klick in die Erklärzeile spielt nichts
-  const w = e.target.closest(".wort");
+  const g = e.target.closest("[data-gesch]");
+  if (g) { geschichteTaste(g.closest(".gesch")); return; }
+  const w = e.target.closest(".wort, .gw");
+  if (w && !w.li) w.li = reihen(w.closest(".zk")).find(li => li.querySelector(".vz").textContent === w.textContent);
   if (w) { zeigeKarte(w); return; }
   const t = e.target.closest("[data-a]");
   if (t) { kontext(); spiele(t.dataset.a, t.closest("li")); }
@@ -127,7 +131,49 @@ function wolkeNeu() {
   const v = document.querySelector(".zk:not([hidden])"); if (!v) return;
   if (sicht === "wolke") baueWolke(v);
   if (sicht === "mosaik" && !v.querySelector(".mosaik").children.length) baueMosaik(v.querySelector(".mosaik"), gefiltert(AUSWAHL[v.id.slice(2)]));
+  if (sicht === "geschichte") {
+    const g = v.querySelector(".gesch"), o = window.AUDIO[g.dataset.g].at(-1), s = Math.round(o[0] + o[1]);
+    g.querySelector(".hoer span").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    geschichteLade(g).catch(() => {});
+  }
 }
+
+/* ---------- Geschichte: läuft als ganze MP3 über <audio>, damit sie auf dem iPhone bei gesperrtem Bildschirm weiterspielt ---------- */
+async function geschichteLade(el) { // beim Öffnen der Ansicht, damit play() später direkt auf das Antippen folgt
+  const z = el.dataset.g; if (gesch.z === z) return;
+  const url = URL.createObjectURL(new Blob([await tonDatei(z)], { type: "audio/mpeg" }));
+  if (gesch.z === z) { URL.revokeObjectURL(url); return; }
+  gesch.a.pause(); if (gesch.url) URL.revokeObjectURL(gesch.url);
+  Object.assign(gesch, { z, url, v: el }); gesch.a.src = url;
+}
+async function geschichteTaste(el) {
+  if (gesch.z === el.dataset.g && !gesch.a.paused) { gesch.a.pause(); return; }
+  const n = ++lauf; stopp(); alleAus(); markiere(null); el.querySelector(".gm").textContent = "";
+  try { await geschichteLade(el); if (n === lauf) await gesch.a.play(); }
+  catch (e) { if (n === lauf && e.name !== "AbortError") el.querySelector(".gm").textContent = L("Ton nicht geladen. Bist du offline?", "发音加载失败，是否没有网络？", "Audio did not load. Are you offline?"); }
+}
+function geschichteStand() {
+  const an = !gesch.a.paused, b = gesch.v.querySelector("[data-gesch]");
+  b.classList.toggle("on", an);
+  b.querySelector("b").textContent = an ? "Pause" : gesch.a.currentTime && !gesch.a.ended ? L("Weiter anhören", "", "Continue") : L("Geschichte anhören", "", "Listen to the story");
+  if (!an) { if (gesch.v.contains(zeile)) markiere(null); return; }
+  const i = window.AUDIO[gesch.z].findLastIndex(o => o[0] <= gesch.a.currentTime + .05), li = gesch.v.querySelectorAll("li")[Math.max(0, i)];
+  if (li === zeile) return;
+  markiere(li);
+  const r = li.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > innerHeight - 80) scrollBy({ top: r.top - innerHeight * .3, behavior: "smooth" });
+}
+function geschichteMedien(k) {
+  if (!gesch.z) return;
+  if (k === "play") return gesch.a.play().catch(() => {});
+  if (k === "pause") return gesch.a.pause();
+  const o = window.AUDIO[gesch.z], i = o.findLastIndex(x => x[0] <= gesch.a.currentTime + .05) + (k === "nexttrack" ? 1 : -1);
+  if (i < o.length) gesch.a.currentTime = o[Math.max(0, i)][0];
+}
+for (const x of ["play", "pause", "timeupdate", "ended"]) gesch.a.addEventListener(x, () => {
+  if (x === "play" && "mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: gesch.v.querySelector("h3 .zh").textContent, artist: gesch.v.querySelector(".gt").textContent });
+  geschichteStand();
+});
 
 /* ---------- Mosaik: Bilder in Dreierreihen; Tippen deckt auf, nochmal tippen deckt wieder zu ---------- */
 const HELL = new Set(window.HELL); // dunkle Motive bekommen eine helle Karte
@@ -245,7 +291,8 @@ const zk = [...document.querySelectorAll(".zk")], bk = [...document.querySelecto
 const bereichY = {}; // Scrollstand je Bereich, für den Rückweg aus einer Wolke
 let sicht = speicher.get("sicht", "wolke");
 function setzeSicht(s) {
-  sicht = s; speicher.set("sicht", s);
+  if (sicht === "geschichte" && s !== sicht) { lauf++; stopp(); markiere(null); }
+  sicht = s; speicher.set("sicht", s); body.classList.toggle("in-gesch", s === "geschichte");
   body.classList.toggle("in-liste", s === "liste"); body.classList.toggle("in-mosaik", s === "mosaik");
   document.querySelectorAll("[data-sicht]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sicht === s));
   karteZu(); schalterStand();
@@ -283,6 +330,7 @@ function zeige() {
   if (an) {
     $("hoch").href = "#" + v.dataset.b; $("hoch").setAttribute("aria-label", L("Zurück zum Bereich ", "返回主题 ", "Back to topic ") + v.dataset.bn);
     fuelle("l-vor", zk[i - 1]); fuelle("l-akt", v); fuelle("l-nach", zk[i + 1]);
+    if (sicht === "geschichte" && !v.querySelector(".gesch")) setzeSicht("wolke"); // noch nicht jede Wolke hat eine
     wolkeNeu();
     lade(clipInfo(v.querySelector(".vok li").dataset.a)[0]).catch(() => {});
     const u = vtZurueck === h && v.querySelector(".ueben"); vtZurueck = null;
@@ -566,7 +614,8 @@ function hoSprung(d) {
 function hoHalt() { if (!ho.bereit) hoStart(ho.ab); else if (ho.a.paused) { sitzung("playback"); ho.a.play().catch(() => {}); } else ho.a.pause(); }
 for (const e of ["play", "pause", "ended"]) ho.a.addEventListener(e, hoTaste);
 for (const e of ["timeupdate", "seeked"]) ho.a.addEventListener(e, hoTakt);
-if ("mediaSession" in navigator) for (const [k, f] of [["play", () => ho.a.paused && hoHalt()], ["pause", () => ho.a.pause()], ["previoustrack", () => hoSprung(-1)], ["nexttrack", () => hoSprung(1)]])
+if ("mediaSession" in navigator) for (const [k, f] of [["play", () => ho.a.paused && hoHalt()], ["pause", () => ho.a.pause()], ["previoustrack", () => hoSprung(-1)], ["nexttrack", () => hoSprung(1)]].map(([k, f]) => // Tasten auf dem Sperrbildschirm
+  [k, () => location.hash === "#hoeren" ? f() : geschichteMedien(k)]))
   try { navigator.mediaSession.setActionHandler(k, f); } catch {}
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hoeren]"); if (!b) return;

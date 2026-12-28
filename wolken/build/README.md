@@ -29,6 +29,10 @@ Ist in der Wolke eine Untergruppe gewählt, nutzen Hörmodus und Trainer nur sie
 HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
+## Geschichten
+
+`src/geschichten/<Bereich>.txt`: `# id | 中文 | Deutsch | Englisch`, danach je Satz `中文 = Deutsch = Englisch`. Der Build bricht ab, wenn eine Vokabel der Wolke in ihrer Geschichte fehlt. Wolken mit Geschichte bekommen in `index.html` und `english.html` den vierten Reiter „Geschichte“. Pinyin entsteht automatisch und muss gegengelesen werden (Korrekturen in `src/pinyin.txt`). Ton: `a/g-<id>.mp3`, eine Datei je Geschichte, wird über `<audio>` am Stück gespielt. Nach Textänderungen diese Datei löschen und mit `--neues-audio` bauen.
+
 ## english.html: Mandarin-App mit englischer Oberfläche
 
 Umschalter „Deutsch / English“ oben auf der Startseite. `english.html` hat dieselben Wörter, Sätze, Bilder und denselben Lernstand (`ww-…`) wie `index.html`, nur alles Deutsche auf Englisch. Die Wahl steht in `ww-sprache`; `index.html` leitet beim nächsten Start dorthin weiter.
