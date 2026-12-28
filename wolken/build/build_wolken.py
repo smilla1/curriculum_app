@@ -210,18 +210,26 @@ def markiere(satz, woerter):
     return [x for x in re.split("(" + "|".join(sorted(map(re.escape, woerter), key=len, reverse=True)) + ")", satz) if x]
 
 
+def gesch_pinyin(satz):
+    """Pinyin eines Geschichtensatzes: Satzanfänge in wörtlicher Rede groß, Apostroph vor vokalischer Silbe (nǚ'ér)."""
+    py = re.sub(r"(^“?|: “|[.?!…]” “|[.?!…] “?)([^\W\d_])", lambda m: m[1] + m[2].upper(), P.pinyin(satz))
+    py = re.sub(r"([《‘]) *([^\W\d_])", lambda m: m[1] + m[2].upper() if m[1] == "《" else m[1] + m[2], re.sub(r" +([》’])", r"\1", py))
+    py = py.replace(" dé ", " de ")  # alleinstehendes 得 ist hier immer die Partikel (跑得很快)
+    for a, b in (("ǚér", "ǚ'ér"), ("ěài", "ě'ài"), ("iāoào", "iāo'ào")): py = py.replace(a, b)
+    return py
+
+
 def geschichte_html(t, geschichte):
     """Ansicht „Geschichte“; der Ton liegt als ganze Datei g-….mp3, damit er auch bei gesperrtem Bildschirm am Stück läuft."""
     (titel, zeilen), gi, s = geschichte, "g-" + t["id"][2:], 2 if US else 1
     farbe = {w[0]: i for i, g in enumerate(t["gruppen"], 1) for w in g["w"]}
-    gross = lambda py: re.sub(r"([.?!]” “)(.)", lambda m: m[1] + m[2].upper(), py)   # neuer Satz nach wörtlicher Rede
     o = [f'<div class="gesch" data-g="{gi}"><div class="gkopf"><h3><span class="zh">{E(titel[0])}</span><span class="gt">{E(titel[s])}</span></h3></div>'
          f'<div class="gleiste"><button class="hoer" data-gesch>{Z.PLAY}<b>{L("Geschichte anhören", "", "Listen to the story")}</b><span></span></button><button class="hoch" data-gauf aria-label="{L("Nach oben zu Wolke, Liste, Mosaik, Geschichte", "", "Up to Cloud, List, Mosaic, Story")}">'
          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></div><p class="klein gm" role="status"></p><ul class="bsp">']
     for z in zeilen:
         text = "".join(f'<b class="gw g{farbe[x]}" role="button" tabindex="0">{E(x)}</b>' if x in farbe else E(x) for x in markiere(z[0], farbe))
         o.append(f'<li class="dz" data-a="{CLIPS.ref(gi, Z.GESCH + z[0])}"><div class="satz"><span class="zh">{text}</span>'
-                 f'<span class="py dpy">{Z.py_bunt(gross(P.pinyin(z[0])))}</span><span class="de">{E(z[s])}</span></div></li>')
+                 f'<span class="py dpy">{Z.py_bunt(gesch_pinyin(z[0]))}</span><span class="de">{E(z[s])}</span></div></li>')
     hinweis = L("Farbig sind die Vokabeln dieser Wolke. Tippe auf eine, um sie nachzuschlagen, oder auf einen Satz, um nur ihn zu hören.", "",
                 "The words of this cloud are colored. Tap one to look it up, or tap a sentence to hear just that one.")
     return "".join(o) + f'</ul><p class="klein">{hinweis}</p></div>'
