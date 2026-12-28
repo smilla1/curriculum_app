@@ -29,6 +29,9 @@ Ist in der Wolke eine Untergruppe gewählt, nutzen Hörmodus und Trainer nur sie
 HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, Liste und Hörmodus. Die Stufe liest `web/app.js` aus dem HSK-Etikett:
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
+Tortendiagramm (Startseite und Bereiche, `zeichneTorten` in `web/app.js`): `ampel(w)` leitet die Farbe aus `ww-vok` ab. Grün = Stufe 3 und höher („sitzt“), Gelb = Stufe 1–2 (unsicher), Rot = Stufe 0 (zuletzt „Nochmal“), Grau = noch nicht geübt.
+Der Trainer hat dazu die Wortwahl „Nur unsichere“ (gelbe Wörter der Auswahl, auch noch nicht fällige). Der HSK-Filter gilt auch hier.
+
 ## Geschichten
 
 `src/geschichten/<Bereich>.txt`: `# id | 中文 | Deutsch | Englisch`, danach je Satz `中文 = Deutsch = Englisch`. Der Build bricht ab, wenn eine Vokabel der Wolke in ihrer Geschichte fehlt. Wolken mit Geschichte bekommen in `index.html` und `english.html` den vierten Reiter „Geschichte“. Seit 28.12.2026 haben alle 73 Wolken eine. Pinyin entsteht automatisch und muss gegengelesen werden (Korrekturen in `src/pinyin.txt`; `gesch_pinyin` im Build setzt Großschreibung und die Partikel 得 = de). Ton: `a/g-<id>.mp3`, eine Datei je Geschichte, wird über `<audio>` am Stück gespielt. Nach Textänderungen diese Datei löschen und mit `--neues-audio` bauen.

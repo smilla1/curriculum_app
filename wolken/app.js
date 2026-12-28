@@ -283,6 +283,28 @@ if (!EN) $("fassung").addEventListener("click", e => { const a = e.target.closes
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim() + (li.dataset.k ? "|" + li.dataset.k : ""); // data-k: gleiches englisches Wort, andere Bedeutung
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
 const stand = li => standKey(schluessel(li));
+const ampel = w => { const s = vok[w.key]; return !s ? "neu" : s[0] >= 3 ? "ja" : s[0] ? "halb" : "nein"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
+const unsicher = w => ampel(w) === "halb";
+/* Tortendiagramm auf Startseite und Bereichsseiten */
+const AMPEL = [["ja", L("Gewusst", "已掌握", "Known")], ["halb", L("Unsicher", "不确定", "Unsure")], ["nein", L("Nicht gewusst", "不认识", "Not known")], ["neu", L("Noch nicht geübt", "未练习", "Not practiced yet")]];
+function torte(teile, n) { // teile = [[Art, Anzahl]]; sehr kleine Stücke mindestens 1,5 % breit, damit man sie sieht (die Zahlen daneben sind genau)
+  const da = teile.filter(t => t[1]).map(([k, z]) => [k, Math.max(z / n, .015)]), summe = da.reduce((s, t) => s + t[1], 0);
+  if (da.length === 1) return `<circle class="${da[0][0]}" cx="50" cy="50" r="49"/>`;
+  const p = a => (50 + 49 * Math.sin(a * 2 * Math.PI)).toFixed(2) + " " + (50 - 49 * Math.cos(a * 2 * Math.PI)).toFixed(2);
+  let ab = 0;
+  return da.map(([k, t]) => { const bis = ab + t / summe, d = `M50 50L${p(ab)}A49 49 0 ${bis - ab > .5 ? 1 : 0} 1 ${p(bis)}Z`; ab = bis; return `<path class="${k}" d="${d}"/>`; }).join("");
+}
+function zeichneTorten() {
+  document.querySelectorAll(".view:not([hidden]) [data-torte]").forEach(el => {
+    const w = gefiltert(AUSWAHL[el.dataset.torte]), zahl = { ja: 0, halb: 0, nein: 0, neu: 0 };
+    el.hidden = !w.length; if (!w.length) return;
+    for (const x of w) zahl[ampel(x)]++;
+    const pz = zahl.ja / w.length * 100, pt = !pz ? "0" : pz < 1 ? "< 1" : String(Math.floor(pz));
+    el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${torte(AMPEL.map(([k]) => [k, zahl[k]]), w.length)}</svg><div class="to-t">`
+      + `<h2>${L(`${pt} % gelernt`, `已掌握 ${pt}%`, `${pt}% learned`)}</h2><ul>${AMPEL.map(([k, t]) => `<li class="${k}"><span>${t}</span><b>${zahl[k]}</b></li>`).join("")}</ul></div>`
+      + (zahl.halb ? `<a class="to-u" href="#trainer" data-ueben="${el.dataset.torte}" data-w="u">${L(`${zahl.halb} unsichere üben`, `练习 ${zahl.halb} 个不确定的单词`, `Practice ${zahl.halb} unsure`)}</a>` : "");
+  });
+}
 const standText = li => L(["noch nicht geübt", "in Arbeit", "sitzt"], ["未练习", "学习中", "已掌握"], ["not practiced yet", "learning", "known"])[stand(li)];
 function zeichneStand() {
   document.querySelectorAll(".wort").forEach(w => { const s = stand(w.li); w.classList.toggle("s1", s === 1); w.classList.toggle("s2", s === 2); });
@@ -292,6 +314,7 @@ function zeichneStand() {
     k.querySelector(".tkb i").style.width = sitzt / x.w.length * 100 + "%";
     k.querySelector("small").textContent = sitzt || ab ? L(`${sitzt} von ${x.w.length} sitzen`, `已掌握 ${sitzt}/${x.w.length}`, `${sitzt} of ${x.w.length} known`) + (f ? ` · ${f} ` + L("fällig", "待复习", "due") : "") : anzahl(x.w.length);
   });
+  zeichneTorten();
 }
 
 /* ---------- Ansichten: #start = Übersicht, #b-xxxx = Bereich, #t-xxxx = Wolke ---------- */
@@ -368,7 +391,7 @@ $("suche").addEventListener("input", e => {
     a.addEventListener("click", () => { setzeSicht("wolke"); sucheWort = w.li; });
     li.append(a); return li;
   }));
-  $("kacheln").hidden = !!q; $("keintreffer").hidden = !q || treffer.length > 0;
+  $("kacheln").hidden = !!q; document.querySelector("#v-start [data-torte]").classList.toggle("weg", !!q); $("keintreffer").hidden = !q || treffer.length > 0;
   if (!q) miniWolken();
 });
 
@@ -655,7 +678,7 @@ document.addEventListener("click", e => {
   if (!b) return;
   const id = b.dataset.ueben, g = gruppeVon(id);
   vtTeil = g ? id + ":" + g : null;
-  vtWahl = { zei: vtTeil || id, w: null };
+  vtWahl = { zei: vtTeil || id, w: b.dataset.w || null };
   vtThemen();
 });
 function vtThemen() { // Auswahlliste mit den Wortzahlen nach HSK-Filter
@@ -672,7 +695,7 @@ for (const k of ["r", "a"]) document.querySelectorAll(`#vt-form [name=${k}]`).fo
 for (const k of ["anz", "pause", "max", "ruhe", "sens"]) $("vt-" + k).value = vtEinst[k];
 const vtMenge = () => {
   const w = gefiltert(vtAuswahl());
-  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, f: ALLE.filter(w => passt(w) && faellig(w)) };
+  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, u: w.filter(unsicher), f: ALLE.filter(w => passt(w) && faellig(w)) };
 };
 const HINWEIS = $("vt-hin").textContent;
 function vtFormular() {
@@ -688,8 +711,9 @@ function vtZahlen() {
   zeichneHsk();
   $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + L(" aus dieser Auswahl", "，来自所选范围", " from this selection") : L("gerade keine in dieser Auswahl", "所选范围内暂时没有", "none in this selection right now");
   $("vt-zl").textContent = m.l.length ? zahl(m.l.length) + L(", auch noch nicht fällige", "，包括还不用复习的", ", including those not due yet") : L("keine in diesen HSK-Stufen", "这些级别没有单词", "none at these HSK levels");
+  $("vt-zu").textContent = m.u.length ? zahl(m.u.length) + L(" aus dieser Auswahl", "，来自所选范围", " from this selection") : L("gerade keine in dieser Auswahl", "所选范围内暂时没有", "none in this selection right now");
   $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + L(" aus allen Themen", "，来自所有主题", " from all topics") : L("gerade keine", "暂时没有", "none right now");
-  for (const k of ["n", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
+  for (const k of ["n", "u", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
   $("vt-pause-t").textContent = vtEinst.pause + L(" Sekunden", "秒", " seconds");
   const mosaik = vtEinst.r === "mo", bild = vtEinst.r === "bi";
   $("vt-wann-f").hidden = mosaik || bild; // bei Bildern deckt immer der Tipp auf
