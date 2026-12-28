@@ -30,7 +30,7 @@ HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, 
 `HSK 4` und `3.0·4` zählen beide als 4, `3.0·7` steht für 7–9, Wörter ohne Stufe hängen am Schalter „ohne Stufe“. Wortmengen immer über `gefiltert(…)` holen.
 
 Tortendiagramm (Startseite und Bereiche, `zeichneTorten` in `web/app.js`): `ampel(w)` leitet die Farbe aus `ww-vok` ab. Grün = Stufe 3 und höher („sitzt“), Gelb = Stufe 1–2 (unsicher), Rot = Stufe 0 (zuletzt „Nochmal“), Grau = noch nicht geübt.
-Der Trainer hat dazu die Wortwahl „Nur unsichere“ (gelbe Wörter der Auswahl, auch noch nicht fällige). Der HSK-Filter gilt auch hier.
+Der Trainer hat dazu die Wortwahl „Nur unsichere“ (gelb) und „Nur nicht gewusste“ (rot), jeweils aus der Auswahl und auch noch nicht fällige. Rote Wörter werden gelb, sobald sie in einer neuen Runde auf Anhieb gewusst sind. Der HSK-Filter gilt auch hier.
 
 ## Geschichten
 

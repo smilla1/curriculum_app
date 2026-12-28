@@ -284,7 +284,6 @@ const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.q
 const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
 const stand = li => standKey(schluessel(li));
 const ampel = w => { const s = vok[w.key]; return !s ? "neu" : s[0] >= 3 ? "ja" : s[0] ? "halb" : "nein"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
-const unsicher = w => ampel(w) === "halb";
 /* Tortendiagramm auf Startseite und Bereichsseiten */
 const AMPEL = [["ja", L("Gewusst", "已掌握", "Known")], ["halb", L("Unsicher", "不确定", "Unsure")], ["nein", L("Nicht gewusst", "不认识", "Not known")], ["neu", L("Noch nicht geübt", "未练习", "Not practiced yet")]];
 function torte(teile, n) { // teile = [[Art, Anzahl]]; sehr kleine Stücke mindestens 1,5 % breit, damit man sie sieht (die Zahlen daneben sind genau)
@@ -302,7 +301,8 @@ function zeichneTorten() {
     const pz = zahl.ja / w.length * 100, pt = !pz ? "0" : pz < 1 ? "< 1" : String(Math.floor(pz));
     el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${torte(AMPEL.map(([k]) => [k, zahl[k]]), w.length)}</svg><div class="to-t">`
       + `<h2>${L(`${pt} % gelernt`, `已掌握 ${pt}%`, `${pt}% learned`)}</h2><ul>${AMPEL.map(([k, t]) => `<li class="${k}"><span>${t}</span><b>${zahl[k]}</b></li>`).join("")}</ul></div>`
-      + (zahl.halb ? `<a class="to-u" href="#trainer" data-ueben="${el.dataset.torte}" data-w="u">${L(`${zahl.halb} unsichere üben`, `练习 ${zahl.halb} 个不确定的单词`, `Practice ${zahl.halb} unsure`)}</a>` : "");
+      + (zahl.halb || zahl.nein ? `<div class="to-u">${[["u", "halb", L("Unsichere üben", "练习不确定的", "Practice unsure")], ["r", "nein", L("Nicht gewusste üben", "练习不认识的", "Practice not known")]]
+        .map(([k, a, t]) => `<a class="${a}" ${zahl[a] ? `href="#trainer" data-ueben="${el.dataset.torte}" data-w="${k}"` : 'role="link" aria-disabled="true"'}>${t}</a>`).join("")}</div>` : "");
   });
 }
 const standText = li => L(["noch nicht geübt", "in Arbeit", "sitzt"], ["未练习", "学习中", "已掌握"], ["not practiced yet", "learning", "known"])[stand(li)];
@@ -695,7 +695,7 @@ for (const k of ["r", "a"]) document.querySelectorAll(`#vt-form [name=${k}]`).fo
 for (const k of ["anz", "pause", "max", "ruhe", "sens"]) $("vt-" + k).value = vtEinst[k];
 const vtMenge = () => {
   const w = gefiltert(vtAuswahl());
-  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, u: w.filter(unsicher), f: ALLE.filter(w => passt(w) && faellig(w)) };
+  return { n: w.filter(x => !vok[x.key] || faellig(x)), l: w, u: w.filter(x => ampel(x) === "halb"), r: w.filter(x => ampel(x) === "nein"), f: ALLE.filter(w => passt(w) && faellig(w)) };
 };
 const HINWEIS = $("vt-hin").textContent;
 function vtFormular() {
@@ -711,9 +711,9 @@ function vtZahlen() {
   zeichneHsk();
   $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + L(" aus dieser Auswahl", "，来自所选范围", " from this selection") : L("gerade keine in dieser Auswahl", "所选范围内暂时没有", "none in this selection right now");
   $("vt-zl").textContent = m.l.length ? zahl(m.l.length) + L(", auch noch nicht fällige", "，包括还不用复习的", ", including those not due yet") : L("keine in diesen HSK-Stufen", "这些级别没有单词", "none at these HSK levels");
-  $("vt-zu").textContent = m.u.length ? zahl(m.u.length) + L(" aus dieser Auswahl", "，来自所选范围", " from this selection") : L("gerade keine in dieser Auswahl", "所选范围内暂时没有", "none in this selection right now");
+  for (const k of ["u", "r"]) $("vt-z" + k).textContent = m[k].length ? zahl(m[k].length) + L(" aus dieser Auswahl", "，来自所选范围", " from this selection") : L("gerade keine in dieser Auswahl", "所选范围内暂时没有", "none in this selection right now");
   $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + L(" aus allen Themen", "，来自所有主题", " from all topics") : L("gerade keine", "暂时没有", "none right now");
-  for (const k of ["n", "u", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
+  for (const k of ["n", "u", "r", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
   $("vt-pause-t").textContent = vtEinst.pause + L(" Sekunden", "秒", " seconds");
   const mosaik = vtEinst.r === "mo", bild = vtEinst.r === "bi";
   $("vt-wann-f").hidden = mosaik || bild; // bei Bildern deckt immer der Tipp auf
@@ -839,7 +839,7 @@ function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $
 function vtMerke(w, gewusst) {
   const alt = vok[w.key];
   if (!gewusst) vok[w.key] = [0, tagIn(1)];
-  else if (!runde.fehl.has(w.key) && (!alt || faellig(w))) { // nur beim ersten Versuch und wenn fällig aufsteigen
+  else if (!runde.fehl.has(w.key) && (!alt || !alt[0] || faellig(w))) { // nur beim ersten Versuch und wenn fällig aufsteigen; nicht gewusste (Stufe 0) in einer neuen Runde sofort
     const st = Math.min(5, (alt ? alt[0] : 0) + 1);
     vok[w.key] = [st, tagIn(ABSTAND[st])];
   }
