@@ -147,3 +147,12 @@ html:lang(zh-CN) .tr{grid-template-columns:minmax(0,8em) minmax(0,1fr)}html:lang
 .fassung{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;border-radius:12px;background:var(--fl)}
 .fassung a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:16px;color:var(--grau)}
 .fassung a[aria-current]{background:var(--ink);color:#15120f;font-weight:700}
+
+/* Geschichte: Vokabeln der Wolke in der Farbe ihrer Gruppe */
+.gesch,body.in-gesch .wolke,body.in-gesch .chips{display:none}body.in-gesch .gesch{display:block;margin-top:14px}
+.sicht:has(:nth-child(4)){grid-template-columns:1fr 1fr 1.1fr 1.5fr}
+.gesch .gkopf{display:block}.gesch h3{font-size:24px;color:var(--ink)}.gesch .gt{display:block;font-size:15px;font-weight:400;color:var(--grau)}
+.gesch .hoer{width:100%;text-align:left;position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:5}.gesch .hoer.on{background:var(--rot);color:#1a0d09}.gesch .hoer.on svg{fill:#1a0d09}.gesch .hoer.on span{color:#1a0d09}
+.gesch .dz::before{content:none}.gesch .satz .zh{font-size:21px;line-height:1.65}
+.gw{font-weight:400;color:var(--gf);cursor:pointer;border-radius:6px}.gw.an{background:var(--gf);color:var(--bg)}
+.de-aus .gesch .gt,.de-aus .gesch .de,.py-aus .gesch .py{display:none}

@@ -183,6 +183,49 @@ def stufe_html(wort):
     return o
 
 
+def geschichten(themen):
+    """src/geschichten/*.txt: „# id | 中文 | Deutsch | Englisch“, danach je Zeile „中文 = Deutsch = Englisch“. Jede Vokabel der Wolke muss vorkommen.
+    Ergebnis: Wolke → (Titel, Zeilen), jeweils als (中文, Deutsch, Englisch)."""
+    o, wolken = {}, {t["id"]: t for t in themen}
+    for f in sorted(glob.glob(os.path.join(SRC, "geschichten", "*.txt"))):
+        for nr, z in enumerate(open(f, encoding="utf-8"), 1):
+            z = z.strip()
+            if not z: continue
+            teile = [x.strip() for x in (z[1:].split("|") if z.startswith("#") else z.split(" = "))]
+            if z.startswith("#"):
+                ti = "t-" + teile.pop(0)
+                if ti not in wolken: sys.exit(f"{f}:{nr}: Wolke unbekannt")
+                o[ti] = (teile, [])
+            else: o[ti][1].append(teile)
+            if len(teile) != 3: sys.exit(f"{f}:{nr}: drei Teile erwartet")
+    for ti, (_, zeilen) in o.items():
+        woerter = {w[0] for g in wolken[ti]["gruppen"] for w in g["w"]}
+        fehlt = woerter - {x for z in zeilen for x in markiere(z[0], woerter)}
+        if fehlt: sys.exit(f"Geschichte {ti}: diese Vokabeln fehlen: {' '.join(sorted(fehlt))}")
+    return o
+
+
+def markiere(satz, woerter):
+    """Satz in Vokabeln der Wolke und Text dazwischen zerlegen, längstes Wort zuerst (床单 vor 床)."""
+    return [x for x in re.split("(" + "|".join(sorted(map(re.escape, woerter), key=len, reverse=True)) + ")", satz) if x]
+
+
+def geschichte_html(t, geschichte):
+    """Ansicht „Geschichte“; der Ton liegt als ganze Datei g-….mp3, damit er auch bei gesperrtem Bildschirm am Stück läuft."""
+    (titel, zeilen), gi, s = geschichte, "g-" + t["id"][2:], 2 if US else 1
+    farbe = {w[0]: i for i, g in enumerate(t["gruppen"], 1) for w in g["w"]}
+    gross = lambda py: re.sub(r"([.?!]” “)(.)", lambda m: m[1] + m[2].upper(), py)   # neuer Satz nach wörtlicher Rede
+    o = [f'<div class="gesch" data-g="{gi}"><div class="gkopf"><h3><span class="zh">{E(titel[0])}</span><span class="gt">{E(titel[s])}</span></h3></div>'
+         f'<button class="hoer" data-gesch>{Z.PLAY}<b>{L("Geschichte anhören", "", "Listen to the story")}</b><span></span></button><p class="klein gm" role="status"></p><ul class="bsp">']
+    for z in zeilen:
+        text = "".join(f'<b class="gw g{farbe[x]}" role="button" tabindex="0">{E(x)}</b>' if x in farbe else E(x) for x in markiere(z[0], farbe))
+        o.append(f'<li class="dz" data-a="{CLIPS.ref(gi, z[0])}"><div class="satz"><span class="zh">{text}</span>'
+                 f'<span class="py dpy">{Z.py_bunt(gross(P.pinyin(z[0])))}</span><span class="de">{E(z[s])}</span></div></li>')
+    hinweis = L("Farbig sind die Vokabeln dieser Wolke. Tippe auf eine, um sie nachzuschlagen, oder auf einen Satz, um nur ihn zu hören.", "",
+                "The words of this cloud are colored. Tap one to look it up, or tap a sentence to hear just that one.")
+    return "".join(o) + f'</ul><p class="klein">{hinweis}</p></div>'
+
+
 def aussprache_html(py):
     if EN: return f'<span class="py ipa">{E(py)}</span>'
     return f'<span class="py">{Z.py_bunt(py)}</span><span class="aus">{E(mandarin_en.aussprache(py, P) if US else P.aussprache(py))}</span>'
@@ -191,7 +234,7 @@ def aussprache_html(py):
 def titelpinyin(x): return "" if EN else f' <span class="pyi">{E(P.pinyin(x["zh"]))}</span>'
 
 
-def thema_html(t, vor, nach, bereich, bsp, bild):
+def thema_html(t, vor, nach, bereich, bsp, bild, geschichte=None):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
     heben = 4 - max(groesse(kenn(w)) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
@@ -199,7 +242,8 @@ def thema_html(t, vor, nach, bereich, bsp, bild):
          f'<p>{E(t["de"])} · {n}{L(" Wörter", "个单词", " words")}</p></div>',
          hoeren(t, L("Wolke anhören", "听这个词云", "Listen to this cloud")),
          f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>{L("Vokabeln trainieren", "练习单词", "Practice vocabulary")}</b><span>{n}{L(" Wörter", "个单词", " words")}</span></a>',
-         f'<div class="sicht" role="group" aria-label="{L("Ansicht", "显示方式", "View")}"><button data-sicht="wolke">{L("Wolke", "词云", "Cloud")}</button><button data-sicht="liste">{L("Liste", "列表", "List")}</button><button data-sicht="mosaik">{L("Mosaik", "图片墙", "Mosaic")}</button></div>',
+         f'<div class="sicht" role="group" aria-label="{L("Ansicht", "显示方式", "View")}"><button data-sicht="wolke">{L("Wolke", "词云", "Cloud")}</button><button data-sicht="liste">{L("Liste", "列表", "List")}</button><button data-sicht="mosaik">{L("Mosaik", "图片墙", "Mosaic")}</button>'
+         + (f'<button data-sicht="geschichte">{L("Geschichte", "", "Story")}</button>' if geschichte else "") + "</div>",
          f'<div class="chips" role="group" aria-label="{L("Gruppe hervorheben", "突出显示小组", "Highlight group")}">']
     o += [f'<button class="chip g{i}" data-chip="{i}" aria-pressed="false">{E(g["t"])}</button>' for i, g in enumerate(t["gruppen"], 1)]
     o.append('</div><div class="wolke"></div><div class="mosaik"></div><div class="liste">')
@@ -223,6 +267,7 @@ def thema_html(t, vor, nach, bereich, bsp, bild):
                      f'<span class="py dpy">{"" if EN else Z.py_bunt(P.pinyin(hz))}</span><span class="de">{E(de)}</span></div></li>')
         o.append("</ul></div>")
     o.append("</div>")
+    if geschichte: o.append(geschichte_html(t, geschichte))
     nb = lambda x, text: f'<a class="nb" href="#{x["id"]}">{text}</a>' if x else "<span></span>"
     o.append('<nav class="zeichennav">' + nb(vor, f'← <span class="zh">{E(vor["zh"])}</span>' if vor else "")
              + f'<a class="nb mitte" href="#{bereich["id"]}">{E(bereich["de"])}</a>'
@@ -235,7 +280,8 @@ def seite(bereiche, bild, umfang=""):
     themen = [t for b in bereiche for t in b["themen"]]
     zu = {t["id"]: b for b in bereiche for t in b["themen"]}
     bsp = englisch.beispiele(themen) if EN else beispiele(themen)
-    inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp, bild)
+    gesch = {} if EN else geschichten(themen)   # en.html hat andere Wörter und noch keine Geschichten
+    inhalt = "".join(thema_html(t, themen[i - 1] if i else None, themen[i + 1] if i + 1 < len(themen) else None, zu[t["id"]], bsp, bild, gesch.get(t["id"]))
                      for i, t in enumerate(themen))
     kachel = lambda x, unter="": (f'<a class="tk" href="#{x["id"]}"><span class="mini" aria-hidden="true"></span><span class="tkt"><b class="zh">{E(x["zh"])}</b>'
                                   f'<span>{E(x["de"])}</span>{unter}</span><span class="tkb"><i></i></span><small></small></a>')
@@ -306,8 +352,9 @@ def main():
         offs = sprites(da if a.neues_audio else {})
     falsch = [z for z, n in clips.items() if len(offs.get(z, [])) != n]
     if falsch: print("TON FEHLT ODER PASST NICHT, mit --neues-audio bauen:", " ".join(falsch))
-    ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")], "en.html": [t["id"] + x for t in themen_en for x in ("-en", "-zh")],
-           "english.html": [t["id"] + x for t in themen for x in ("", "-en", "-us")]}
+    erzaehlt = [z for z in clips if z.startswith("g-")]
+    ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")] + erzaehlt, "en.html": [t["id"] + x for t in themen_en for x in ("-en", "-zh")],
+           "english.html": [t["id"] + x for t in themen for x in ("", "-en", "-us")] + erzaehlt}
     for name, h in seiten.items():
         h = seiten[name] = h.replace("{{AUDIO}}", json.dumps({z: offs[z] for z in ton[name] if z in offs}, separators=(",", ":")))
         open(os.path.join(ZIEL, name), "w", encoding="utf-8").write(h)
