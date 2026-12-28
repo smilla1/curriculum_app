@@ -31,7 +31,7 @@ HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, 
 
 ## Geschichten
 
-`src/geschichten/<Bereich>.txt`: `# id | 中文 | Deutsch | Englisch`, danach je Satz `中文 = Deutsch = Englisch`. Der Build bricht ab, wenn eine Vokabel der Wolke in ihrer Geschichte fehlt. Wolken mit Geschichte bekommen in `index.html` und `english.html` den vierten Reiter „Geschichte“. Pinyin entsteht automatisch und muss gegengelesen werden (Korrekturen in `src/pinyin.txt`). Ton: `a/g-<id>.mp3`, eine Datei je Geschichte, wird über `<audio>` am Stück gespielt. Nach Textänderungen diese Datei löschen und mit `--neues-audio` bauen.
+`src/geschichten/<Bereich>.txt`: `# id | 中文 | Deutsch | Englisch`, danach je Satz `中文 = Deutsch = Englisch`. Der Build bricht ab, wenn eine Vokabel der Wolke in ihrer Geschichte fehlt. Wolken mit Geschichte bekommen in `index.html` und `english.html` den vierten Reiter „Geschichte“. Seit 28.12.2026 haben alle 73 Wolken eine. Pinyin entsteht automatisch und muss gegengelesen werden (Korrekturen in `src/pinyin.txt`; `gesch_pinyin` im Build setzt Großschreibung und die Partikel 得 = de). Ton: `a/g-<id>.mp3`, eine Datei je Geschichte, wird über `<audio>` am Stück gespielt. Nach Textänderungen diese Datei löschen und mit `--neues-audio` bauen.
 
 ## english.html: Mandarin-App mit englischer Oberfläche
 
