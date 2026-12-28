@@ -167,7 +167,7 @@ def bilder(bereiche):
         for g, p in zip(x["gruppen"], gruppe[k]): o.update({v[0]: eigen.get(v[0], (p, False)) for v in g["w"]})
     fehlt = {b for b, _ in o.values() if not os.path.exists(os.path.join(ZIEL, "b", b + ".webp"))}
     if fehlt: sys.exit(f"Bilder fehlen, zuerst bilder.js laufen lassen: {' '.join(sorted(fehlt))}")
-    print(f"Bilder: {sum(e for _, e in o.values())} Wörter nur mit Bild, {sum(not e for _, e in o.values())} mit deutschem Wort darunter")
+    print(f"Bilder: {len(o)} Wörter, davon {sum(e for _, e in o.values())} mit eindeutigem Bild")
     return o
 
 
@@ -267,7 +267,7 @@ def thema_html(t, vor, nach, bereich, bsp, bild, geschichte=None):
             zl = "" if EN else Z.zerlegung(hz, py, "")
             vz = (f'<button class="vz zh auf" aria-expanded="false" aria-label="{L(f"Zeichen von {E(hz)} erklären", "", f"Explain the characters of {E(hz)}")}">{E(hz)}</button>'
                   if zl else f'<span class="vz zh">{E(hz)}</span>')
-            o.append(f'<li data-a="{ref}" data-d="{mutterclip(ti, de)}" data-s="{groesse(k) + heben}" data-i="{bild[k][0]}"' + (" data-iu" if bild[k][1] else "") + (f' data-k="{w[3]}"' if EN and w[3] else "")
+            o.append(f'<li data-a="{ref}" data-d="{mutterclip(ti, de)}" data-s="{groesse(k) + heben}" data-i="{bild[k][0]}"' + (f' data-k="{w[3]}"' if EN and w[3] else "")
                      + (f' data-b="{lernclip(*bsp[ti, hz])}"' if (ti, hz) in bsp else "") + f'>{vz}'
                      f'<span class="vm">{aussprache_html(py)}</span>'
                      f'<span class="vd">{E(de)}</span>{stufe_html(k)}'
