@@ -279,10 +279,9 @@ addEventListener("keydown", e => { if (e.key === "Escape") karteZu(); });
 /* Umschalter Deutsch / English: die Wahl gilt auch beim nächsten Start (siehe Kopf von index.html) */
 if (!EN) $("fassung").addEventListener("click", e => { const a = e.target.closest("a"); if (a) speicher.set("sprache", a.lang); });
 
-/* Lernstand in Wolke und Übersicht: Stufe 3 und höher gilt als „sitzt“ */
+/* Lernstand: eine Farbregel für Diagramm, Wolke, Wortkarte und Kacheln */
 const schluessel = li => li.querySelector(".vz").textContent.trim() + "|" + li.querySelector(".vm .py").textContent.trim() + (li.dataset.k ? "|" + li.dataset.k : ""); // data-k: gleiches englisches Wort, andere Bedeutung
-const standKey = key => { const s = vok[key]; return !s ? 0 : s[0] >= 3 ? 2 : 1; };
-const stand = li => standKey(schluessel(li));
+const stand = li => ampel({ key: schluessel(li) });
 const ampel = w => { const s = vok[w.key]; return !s ? "neu" : s[2] ? "halb" : s[0] ? "ja" : "nein"; }; // grün gewusst, gelb unsicher, rot nicht gewusst, grau noch nicht geübt
 /* Tortendiagramm auf Startseite und Bereichsseiten */
 const AMPEL = [["ja", L("Gewusst", "已掌握", "Known")], ["halb", L("Unsicher", "不确定", "Unsure")], ["nein", L("Nicht gewusst", "不认识", "Not known")], ["neu", L("Noch nicht geübt", "未练习", "Not practiced yet")]];
@@ -305,14 +304,14 @@ function zeichneTorten() {
         .map(([k, a, t]) => `<a class="${a}" ${zahl[a] ? `href="#trainer" data-ueben="${el.dataset.torte}" data-w="${k}"` : 'role="link" aria-disabled="true"'}>${t}</a>`).join("")}</div>` : "");
   });
 }
-const standText = li => L(["noch nicht geübt", "in Arbeit", "sitzt"], ["未练习", "学习中", "已掌握"], ["not practiced yet", "learning", "known"])[stand(li)];
+const standText = li => AMPEL.find(([k]) => k === stand(li))[1];
 function zeichneStand() {
-  document.querySelectorAll(".wort").forEach(w => { const s = stand(w.li); w.classList.toggle("s1", s === 1); w.classList.toggle("s2", s === 2); });
+  document.querySelectorAll(".wort").forEach(w => { w.dataset.st = stand(w.li); });
   document.querySelectorAll(".tk").forEach(k => {
-    const x = AUSWAHL[k.hash.slice(1)], st = x.w.map(w => standKey(w.key)), sitzt = st.filter(s => s === 2).length, ab = st.filter(s => s === 1).length;
+    const x = AUSWAHL[k.hash.slice(1)], gewusst = x.w.filter(w => ampel(w) === "ja").length, geuebt = x.w.some(w => vok[w.key]);
     const f = x.w.filter(faellig).length;
-    k.querySelector(".tkb i").style.width = sitzt / x.w.length * 100 + "%";
-    k.querySelector("small").textContent = sitzt || ab ? L(`${sitzt} von ${x.w.length} sitzen`, `已掌握 ${sitzt}/${x.w.length}`, `${sitzt} of ${x.w.length} known`) + (f ? ` · ${f} ` + L("fällig", "待复习", "due") : "") : anzahl(x.w.length);
+    k.querySelector(".tkb i").style.width = gewusst / x.w.length * 100 + "%";
+    k.querySelector("small").textContent = geuebt ? L(`${gewusst} von ${x.w.length} gewusst`, `已掌握 ${gewusst}/${x.w.length}`, `${gewusst} of ${x.w.length} known`) + (f ? ` · ${f} ` + L("fällig", "待复习", "due") : "") : anzahl(x.w.length);
   });
   zeichneTorten();
 }
