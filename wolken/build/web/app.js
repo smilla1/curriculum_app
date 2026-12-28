@@ -150,6 +150,7 @@ async function geschichteLade(el) { // beim Öffnen der Ansicht, damit play() sp
   const url = URL.createObjectURL(new Blob([await tonDatei(z)], { type: "audio/mpeg" }));
   if (gesch.z === z) { URL.revokeObjectURL(url); return; }
   gesch.a.pause(); if (gesch.url) URL.revokeObjectURL(gesch.url);
+  if (gesch.v) gesch.v.querySelector("[data-gesch] b").textContent = L("Geschichte anhören", "", "Listen to the story"); // vorige Geschichte beginnt wieder vorn
   Object.assign(gesch, { z, url, v: el }); gesch.a.src = url;
 }
 async function geschichteTaste(el) {
