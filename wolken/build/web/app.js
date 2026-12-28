@@ -80,6 +80,12 @@ document.addEventListener("click", e => {
   if (e.target.closest(".zerl")) return;       // Klick in die Erklärzeile spielt nichts
   const g = e.target.closest("[data-gesch]");
   if (g) { geschichteTaste(g.closest(".gesch")); return; }
+  const auf1 = e.target.closest("[data-gauf]");
+  if (auf1) { // Pfeil neben „Geschichte anhören“: zurück zu den Reitern
+    gesch.folgt = false; // beim Weiterspielen nicht gleich wieder zum Satz springen
+    const s = auf1.closest(".zk").querySelector(".sicht");
+    scrollTo({ top: scrollY + s.getBoundingClientRect().top - document.querySelector(".bar").offsetHeight - 10, behavior: "smooth" }); return;
+  }
   const w = e.target.closest(".wort, .gw");
   if (w && !w.li) w.li = reihen(w.closest(".zk")).find(li => li.querySelector(".vz").textContent === w.textContent);
   if (w) { zeigeKarte(w); return; }
@@ -148,20 +154,21 @@ async function geschichteLade(el) { // beim Öffnen der Ansicht, damit play() sp
 }
 async function geschichteTaste(el) {
   if (gesch.z === el.dataset.g && !gesch.a.paused) { gesch.a.pause(); return; }
-  const n = ++lauf; stopp(); alleAus(); markiere(null); el.querySelector(".gm").textContent = "";
+  const n = ++lauf; stopp(); alleAus(); markiere(null); gesch.folgt = true; el.querySelector(".gm").textContent = "";
   try { await geschichteLade(el); if (n === lauf) await gesch.a.play(); }
   catch (e) { if (n === lauf && e.name !== "AbortError") el.querySelector(".gm").textContent = L("Ton nicht geladen. Bist du offline?", "发音加载失败，是否没有网络？", "Audio did not load. Are you offline?"); }
 }
 function geschichteStand() {
   const an = !gesch.a.paused, b = gesch.v.querySelector("[data-gesch]");
-  b.classList.toggle("on", an);
+  b.classList.toggle("on", an); b.querySelector("svg").outerHTML = an ? IC_PAUSE : IC_PLAY;
   b.querySelector("b").textContent = an ? "Pause" : gesch.a.currentTime && !gesch.a.ended ? L("Weiter anhören", "", "Continue") : L("Geschichte anhören", "", "Listen to the story");
   if (!an) { if (gesch.v.contains(zeile)) markiere(null); return; }
   const i = window.AUDIO[gesch.z].findLastIndex(o => o[0] <= gesch.a.currentTime + .05), li = gesch.v.querySelectorAll("li")[Math.max(0, i)];
   if (li === zeile) return;
+  const vor = zeile && zeile.getBoundingClientRect(), folgt = !vor || gesch.folgt && vor.bottom > 0 && vor.top < innerHeight; // wer weggescrollt hat, bleibt dort
   markiere(li);
   const r = li.getBoundingClientRect();
-  if (r.top < 70 || r.bottom > innerHeight - 80) scrollBy({ top: r.top - innerHeight * .3, behavior: "smooth" });
+  if (folgt && (r.top < 120 || r.bottom > innerHeight - 80)) scrollBy({ top: r.top - innerHeight * .3, behavior: "smooth" });
 }
 function geschichteMedien(k) {
   if (!gesch.z) return;

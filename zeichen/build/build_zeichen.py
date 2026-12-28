@@ -25,6 +25,7 @@ DE = "DE|"                                          # Präfix: deutscher Clip f�
 EN = "EN|"                                          # Präfix: englischer Clip (nur Wortwolken)
 EN_STIMME, EN_TEMPO = "en-US-AvaNeural", "-10%"
 ZH = "ZH|"                                          # Präfix: Chinesisch als Muttersprache, normales Tempo (en.html)
+GESCH = "GESCH|"                                    # Präfix: Geschichten der Wortwolken, 80 % des Lerntempos (Wunsch Thomas 28.12.2026)
 SR = 24000
 PAUSE = 0.45
 HZ = re.compile(r"[\u3400-\u9fff\u2e80-\u2fdf]+")
@@ -89,6 +90,7 @@ def stimme(text):
     if text.startswith(DE): return DE_STIMME, DE_TEMPO, text[len(DE):]
     if text.startswith(EN): return EN_STIMME, EN_TEMPO, text[len(EN):]
     if text.startswith(ZH): return STIMME, "+0%", text[len(ZH):]
+    if text.startswith(GESCH): return STIMME, "-32%", text[len(GESCH):]
     return STIMME, TEMPO, text
 
 def cache_pfad(text):
