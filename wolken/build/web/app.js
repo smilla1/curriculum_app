@@ -30,20 +30,14 @@ function schnitt(u, [start, dauer]) { // 3 Rahmen Vorlauf (Stille im Sprite): sp
   return u.subarray(von * RB, Math.min(bis * RB, u.length - u.length % RB));
 }
 
-let ctx = null; // Web Audio nur für den Trainer (Mikrofon, lückenloser Ablauf)
+let ctx = null; // Web Audio nur für das Mikrofon im Trainer
 const gesch = { a: new Audio(), v: null, z: null, url: null }; // Geschichte einer Wolke, siehe unten
-const puffer = {};
 function kontext() {
   if (!ctx || ctx.state === "closed") ctx = new (window.AudioContext || window.webkitAudioContext)();
   if (ctx.state !== "running") ctx.resume().catch(() => {});
   return ctx;
 }
-function lade(zid) {
-  if (!puffer[zid]) puffer[zid] = tonDatei(zid)
-    .then(b => new Promise((ok, fehler) => (ctx || kontext()).decodeAudioData(b, ok, fehler)))
-    .catch(e => { delete puffer[zid]; throw e; });
-  return puffer[zid];
-}
+function kontextZu() { if (ctx && ctx.state !== "closed") ctx.close().catch(() => {}); ctx = null; }
 /* Wörter und Sätze laufen über ein <audio>-Element, nicht über Web Audio: Web Audio bleibt auf dem iPhone nach einem
    App-Wechsel oft stumm. Aus dem Sprite wird dafür das Stück MP3 des Clips kopiert. Das Element muss im Tipp
    starten; fehlt die Datei noch, spielt es so lange Stille. */
@@ -52,7 +46,7 @@ let quelle = null, spUrl = null, spLos = null;
 const leer = n => { const u = new Uint8Array(n * RB); for (let i = 0; i < n; i++) u.set([0xff, 0xf3, 0x64, 0xc4], i * RB); return u; }; // leere Rahmen = Stille
 function spQuelle(...stuecke) {
   if (spUrl) URL.revokeObjectURL(spUrl);
-  sp.src = spUrl = URL.createObjectURL(new Blob(stuecke, { type: "audio/mpeg" }));
+  sp.src = spUrl = URL.createObjectURL(stuecke[0] instanceof Blob ? stuecke[0] : new Blob(stuecke, { type: "audio/mpeg" }));
   return sp.play();
 }
 function stopp() { gesch.a.pause(); quelle = null; spLos = null; sp.pause(); }
@@ -392,7 +386,7 @@ function zeige() {
   body.classList.toggle("auf-start", v === $("v-start")); body.classList.toggle("auf-bereich", inBereich);
   $("leiste").hidden = !an; $("bartitel").hidden = an;
   $("bartitel").textContent = v.dataset.titel;
-  lauf++; stopp(); alleAus(); markiere(null); karteZu();
+  lauf++; if (h !== "frage") stopp(); alleAus(); markiere(null); karteZu();
   if (an) {
     $("hoch").href = "#" + v.dataset.b; $("hoch").setAttribute("aria-label", L("Zurück zum Bereich ", "返回主题 ", "Back to topic ") + v.dataset.bn);
     fuelle("l-vor", zk[i - 1]); fuelle("l-akt", v); fuelle("l-nach", zk[i + 1]);
@@ -530,7 +524,7 @@ let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio 
 // wird von zeige() bei jedem Ansichtswechsel gerufen
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde || h === "mosaik" && !mosaikWahl) h = "trainer";
-  if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx && ctx.state !== "closed") { ctx.close().catch(() => {}); summen = false; } } // gibt die Tonausgabe frei
+  if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); sp.pause(); kontextZu(); }
   if (h !== "hoeren") hoAus();
   if (TRAINER.includes(h)) { /* vtHer bleibt: dorthin führt ✕ zurück */ }
   else vtHer = h && document.getElementById("v-" + h) ? h : "start";
@@ -755,7 +749,6 @@ $("vt-form").addEventListener("change", e => {
 const mische = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 $("vt-form").addEventListener("submit", e => {
   e.preventDefault();
-  tonAn(); // muss im Tipp laufen (iOS)
   if (vtEinst.r === "mo") {
     mosaikWahl = { z: vtWahl.w === "f" ? "" : vtAuswahl().z, gr: vtAuswahl().gr, w: vtMenge()[vtWahl.w], neu: true };
     location.hash = "mosaik"; return;
@@ -763,6 +756,7 @@ $("vt-form").addEventListener("submit", e => {
   // bei begrenzter Runde zuerst Fälliges, dann der Rest, jeweils zufällig ausgewählt
   const w = mische([...vtMenge()[vtWahl.w]]).sort((a, b) => faellig(b) - faellig(a)).slice(0, +vtEinst.anz);
   runde = { ...vtEinst, q: mische(w), n: w.length, ok: 0, fehl: new Set() };
+  stopp(); tonAn(); // muss im Tipp laufen (iOS)
   location.hash = "frage";
   ablauf();
 });
@@ -771,32 +765,44 @@ $("vt-form").addEventListener("submit", e => {
 let vq = null;
 const sitzung = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch {} };
 const nap = ms => new Promise(r => setTimeout(r, ms));
-let summen = false;
-function tonAn() {
-  sitzung("playback"); // auch bei Stummschalter hörbar
-  const k = kontext();
-  if (!summen) { // unhörbarer Dauerton hält Lautsprecher und Bluetooth wach
-    const o = k.createOscillator(), g = k.createGain();
-    o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(k.destination); o.start(); summen = true;
-  }
-  k.resume().catch(() => {});
+const brumm = (() => { // 1 s unhörbarer Dauerton (30 Hz) als WAV: hält zwischen den Clips Lautsprecher und Bluetooth wach
+  const n = 8000, d = new DataView(new ArrayBuffer(44 + 2 * n)), t = (p, x) => [...x].forEach((c, i) => d.setUint8(p + i, c.charCodeAt(0)));
+  t(0, "RIFF"); d.setUint32(4, 36 + 2 * n, true); t(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, n, true); d.setUint32(28, 2 * n, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); t(36, "data"); d.setUint32(40, 2 * n, true);
+  for (let i = 0; i < n; i++) d.setInt16(44 + 2 * i, Math.round(7 * Math.sin(2 * Math.PI * 30 * i / n)), true);
+  return new Blob([d], { type: "audio/wav" });
+})();
+function brummen() { sp.loop = true; spQuelle(brumm).catch(() => {}); }
+function tonAn() { // im Tipp rufen (iOS): beim Start, nach Pause und nach App-Wechsel
+  if (!strom) sitzung("playback"); // auch bei Stummschalter hörbar
+  if (vq) sp.play().catch(() => {}); else if (sp.paused || !sp.loop) brummen();
+  if (runde && runde.a === "mic") mikKontext();
 }
-function vtStumm() { if (vq) { try { vq.stop(); } catch {} vq = null; } }
+function mikKontext() {
+  const neu = !ctx || ctx.state === "closed", k = kontext();
+  if (neu) { const o = k.createOscillator(), g = k.createGain(); o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(k.destination); o.start(); }
+  return k;
+}
+function vtStumm() { if (vq) { vq.aus = true; vq = null; brummen(); } }
+sp.addEventListener("ended", () => { if (vq) vq.aus = true; });
+/* App verlassen: Trainer hält an und gibt Ton und Mikrofon frei. Weiter geht es mit einem Tipp, nur dann erlaubt iOS den Ton sicher. */
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden || location.hash !== "#frage" || !runde) return;
+  vtHalt = true; vtHaltTaste(); sp.pause(); mikAus(); kontextZu();
+});
 const clipInfo = ref => { const [zid, i] = ref.split(":"); return [zid, (window.AUDIO[zid] || [])[+i]]; };
-function vorladen(w) { for (const r of [w.ton.zh, w.ton.de]) lade(clipInfo(r)[0]).catch(() => {}); }
+function vorladen(w) { for (const r of [w.ton.zh, w.ton.de]) vorholen(clipInfo(r)[0]).catch(() => {}); }
 async function sprich(w, spr, id) {
   if (id !== vtLauf || urteil || tipp) return;
   const [zid, o] = clipInfo(w.ton[spr]);
-  let buf;
-  try { if (!o) throw 0; buf = await lade(zid); $("vt-meld").textContent = ""; }
+  try { if (!o) throw 0; if (!fertigeRoh[zid]) await vorholen(zid); $("vt-meld").textContent = ""; }
   catch { $("vt-meld").textContent = L("Ton nicht geladen. Bist du offline?", "发音加载失败，是否没有网络？", "Audio did not load. Are you offline?"); await warte(1500, id); return; }
-  if (!vtHalt && ctx.state !== "running") await Promise.race([ctx.resume().catch(() => {}), nap(800)]);
+  while (vtHalt && id === vtLauf && !urteil && !tipp) await nap(50);
   if (id !== vtLauf || urteil || tipp) return;
-  const q = ctx.createBufferSource(); let aus = false;
-  q.buffer = buf; q.connect(ctx.destination); q.onended = () => aus = true; vq = q;
-  q.start(ctx.currentTime + .05, o[0], o[1] + .05);
-  while (id === vtLauf && !urteil && !aus) {
-    if (!vtHalt && ctx.state !== "running") ctx.resume().catch(() => {}); // nach Anruf o. Ä.
+  const q = vq = { aus: false };
+  sp.loop = false; spQuelle(leer(4), schnitt(fertigeRoh[zid], o), leer(4)).catch(() => {});
+  for (let n = 1; id === vtLauf && !urteil && !q.aus && !sp.error; n++) {
+    if (!vtHalt && sp.paused && !sp.ended && n % 15 === 0) sp.play().catch(() => {}); // nach Anruf o. Ä.
     await nap(30);
   }
   if (vq === q) vtStumm();
@@ -808,7 +814,7 @@ async function warte(ms, id) { for (let t = 0; t < ms;) { if (id !== vtLauf || u
 let strom = null, mikQ = null;
 function mikAus() {
   if (!strom) return;
-  strom.getTracks().forEach(t => t.stop()); mikQ.disconnect(); strom = mikQ = null;
+  strom.getTracks().forEach(t => t.stop()); if (mikQ) mikQ.disconnect(); strom = mikQ = null;
   sitzung("playback");
 }
 async function hoere(id) { // endet nach der Antwort, nach langer Stille oder bei Abbruch
@@ -818,7 +824,15 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   catch (e) { sitzung("playback"); throw e; }
   if (id !== vtLauf || urteil || tipp) { s.getTracks().forEach(t => t.stop()); sitzung("playback"); return; }
   strom = s;
-  if (ctx.state !== "running" && !vtHalt) await Promise.race([ctx.resume().catch(() => {}), nap(800)]);
+  const neustart = async () => { // Mikrofon war weg (App-Wechsel): nach der Pause von vorn zuhören
+    if (strom === s) mikAus(); else s.getTracks().forEach(t => t.stop());
+    while (vtHalt && id === vtLauf && !urteil && !tipp) await nap(50);
+    if (id === vtLauf && !urteil && !tipp) return hoere(id);
+  };
+  if (vtHalt) return neustart();
+  if (mikKontext().state !== "running") await Promise.race([ctx.resume().catch(() => {}), nap(800)]);
+  if (strom !== s || vtHalt) return neustart();
+  if (ctx.state !== "running") throw new Error("Tonausgabe steht");
   mikQ = ctx.createMediaStreamSource(s);
   const an = ctx.createAnalyser(); an.fftSize = 1024; mikQ.connect(an);
   const buf = new Float32Array(an.fftSize), sens = +runde.sens;
@@ -830,6 +844,7 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   let spricht = false, laut = 0, letzte = 0, t = 0, vorher = performance.now();
   while (id === vtLauf && !urteil && !tipp) {
     await nap(30);
+    if (strom !== s) return neustart();
     const jetzt = performance.now(), dt = jetzt - vorher; vorher = jetzt;
     if (vtHalt) { laut = 0; continue; }
     t += dt;
@@ -946,13 +961,13 @@ $("vt-bild").addEventListener("click", () => {
   if (!runde || !runde.frage || urteil || tipp) return;
   tipp = true; vtStumm();
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  ctx.resume().catch(() => {});
+  tonAn();
 });
-$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ctx.suspend() : ctx.resume(); });
+$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); if (!vtHalt) return tonAn(); sp.pause(); if (ctx) ctx.suspend().catch(() => {}); });
 for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventListener("click", () => {
   urteil = u; vtTasten(u);
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  ctx.resume().catch(() => {});
+  tonAn();
 });
 
 /* Lernstand als Datei sichern und wieder laden */
