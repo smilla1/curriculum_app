@@ -312,7 +312,7 @@ body.py-aus .zk .mp,body.de-aus .zk .md{display:none}
 /* Bildkarte im Trainer */
 .dreh,#v-frage.bild #vt-f,#v-frage.bild #vt-l,#v-frage.bild #vt-halt{display:none}
 #v-frage.bild .vt-bild{gap:12px;padding:12px 2px}#v-frage.bild #vt-meld:empty{display:none}
-#v-frage.bild .dreh{display:block;position:relative;width:100%;flex:1 1 auto;min-height:300px;max-height:560px;padding:0;perspective:1100px}
+#v-frage.bild .dreh{display:block;touch-action:manipulation;position:relative;width:100%;flex:1 1 auto;min-height:300px;max-height:560px;padding:0;perspective:1100px}
 .seite{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;
   -webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,.1,.2,1)}
 .hinten{transform:rotateY(180deg)}.dreh.um .vorn{transform:rotateY(-180deg)}.dreh.um .hinten{transform:none}.dreh.sofort .seite{transition:none}
