@@ -6,32 +6,69 @@ const speicher = {
   set(k, v) { try { localStorage.setItem("zw-" + k, JSON.stringify(v)); } catch {} }
 };
 
-/* ---------- Audio: eine MP3 pro Zeichen, Clips per Offset (Web Audio) ---------- */
-let ctx = null, quelle = null;
+/* ---------- Audio: eine MP3 pro Zeichen, Clips per Offset ---------- */
+/* Die Sprite-MP3s haben feste Rahmen (48 kbit/s, 24 kHz, mono): 144 Byte = 24 ms, deshalb genügt Kopieren ohne Dekodieren. */
+const RB = 144, RS = .024, VERZUG = 1105 / 24000; // Rahmenbytes, Rahmendauer, Encoder-Verzug
+const roh = {};
+function ladeRoh(zid) { // Bytes ab dem ersten Tonrahmen (ohne ID3 und Info-Rahmen)
+  if (!roh[zid]) roh[zid] = tonDatei(zid).then(b => {
+    const u = new Uint8Array(b); let p = 0;
+    if (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) p = 10 + (u[6] << 21 | u[7] << 14 | u[8] << 7 | u[9]);
+    const kbit = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160][u[p + 2] >> 4];
+    if (/Info|Xing/.test(String.fromCharCode(...u.subarray(p, p + 40)))) p += 3 * kbit + (u[p + 2] >> 1 & 1);
+    return u.subarray(p);
+  }).catch(e => { delete roh[zid]; throw e; });
+  return roh[zid];
+}
+function schnitt(u, [start, dauer]) { // 3 Rahmen Vorlauf (Stille im Sprite): spätere Rahmen greifen auf Bytes davor zurück
+  const von = Math.max(0, Math.floor((start + VERZUG) / RS) - 3), bis = Math.ceil((start + dauer + VERZUG) / RS) + 1;
+  return u.subarray(von * RB, Math.min(bis * RB, u.length - u.length % RB));
+}
+
+let ctx = null; // Web Audio nur für den Trainer (Mikrofon, lückenloser Ablauf)
 const puffer = {};
 function kontext() {
-  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-  if (ctx.state === "suspended") ctx.resume();
+  if (!ctx || ctx.state === "closed") ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state !== "running") ctx.resume().catch(() => {});
   return ctx;
 }
 function lade(zid) {
   if (!puffer[zid]) puffer[zid] = tonDatei(zid)
-    .then(b => new Promise((ok, fehler) => kontext().decodeAudioData(b, ok, fehler)))
+    .then(b => new Promise((ok, fehler) => (ctx || kontext()).decodeAudioData(b, ok, fehler)))
     .catch(e => { delete puffer[zid]; throw e; });
   return puffer[zid];
 }
-function stopp() { if (quelle) { quelle.onended = null; try { quelle.stop(); } catch {} quelle = null; } }
+/* Wörter und Sätze laufen über ein <audio>-Element, nicht über Web Audio: Web Audio bleibt auf dem iPhone nach einem
+   App-Wechsel oft stumm. Aus dem Sprite wird dafür das Stück MP3 des Clips kopiert. Das Element muss im Tipp
+   starten; fehlt die Datei noch, spielt es so lange Stille. */
+const sp = new Audio(), fertigeRoh = {};
+let quelle = null, spUrl = null, spLos = null;
+const leer = n => { const u = new Uint8Array(n * RB); for (let i = 0; i < n; i++) u.set([0xff, 0xf3, 0x64, 0xc4], i * RB); return u; }; // leere Rahmen = Stille
+function spQuelle(...stuecke) {
+  if (spUrl) URL.revokeObjectURL(spUrl);
+  sp.src = spUrl = URL.createObjectURL(new Blob(stuecke, { type: "audio/mpeg" }));
+  return sp.play();
+}
+function stopp() { quelle = null; spLos = null; sp.pause(); }
+const vorholen = async zid => { fertigeRoh[zid] = await ladeRoh(zid); };
 async function clip(ref) {
   const [zid, i] = ref.split(":"), o = (window.AUDIO[zid] || [])[+i];
-  if (!o) return;
-  const k = kontext(), buf = await lade(zid);
   stopp();
-  return new Promise(fertig => {
-    const s = k.createBufferSource(); s.buffer = buf; s.connect(k.destination);
-    s.onended = () => { if (quelle === s) quelle = null; fertig(); };
-    quelle = s; s.start(0, o[0], o[1] + 0.05);
-  });
+  if (!o) return;
+  const ich = quelle = {}; // wird ersetzt, sobald etwas anderes spielt
+  try {
+    if (!fertigeRoh[zid]) { sp.loop = true; spQuelle(leer(40)).catch(() => {}); await vorholen(zid); }
+    if (quelle !== ich) return new Promise(() => {});
+    sp.loop = false;
+    const ende = new Promise(r => spLos = r);
+    await spQuelle(leer(4), schnitt(fertigeRoh[zid], o), leer(4));
+    await ende;
+  } catch (e) { if (quelle !== ich) return new Promise(() => {}); stopp(); throw e; }
 }
+sp.addEventListener("ended", () => { if (spLos) { quelle = null; spLos(); spLos = null; } });
+sp.addEventListener("pause", () => { // von iOS angehalten, z. B. beim App-Wechsel
+  if (quelle && spLos && sp.paused && !sp.ended) { lauf++; stopp(); alleAus(); markiere(null); }
+});
 
 let zeile = null, lauf = 0, alleBtn = null;
 function markiere(el) { if (zeile) zeile.classList.remove("akt"); zeile = el; if (el) el.classList.add("akt"); }
@@ -57,7 +94,6 @@ async function spieleListe(btn) {
 document.addEventListener("click", e => {
   const alle = e.target.closest(".alle");
   if (alle) {
-    kontext();
     if (alle === alleBtn) { lauf++; stopp(); alleAus(); markiere(null); return; }
     spieleListe(alle); return;
   }
@@ -71,7 +107,7 @@ document.addEventListener("click", e => {
   }
   if (e.target.closest(".zerl")) return;       // Klick in die Erklärzeile spielt nichts
   const t = e.target.closest("[data-a]");
-  if (t) { kontext(); spiele(t.dataset.a, t.closest("li")); }
+  if (t) spiele(t.dataset.a, t.closest("li"));
 });
 
 /* ---------- Ansichten: #start = Übersicht, #z-xxxx = Zeichen ---------- */
@@ -98,7 +134,7 @@ function zeige() {
   if (an) {
     fuelle("l-vor", zk[i - 1]); fuelle("l-akt", v); fuelle("l-nach", zk[i + 1]);
     speicher.set("zuletzt", h);
-    lade(v.id.slice(2)).catch(() => {});
+    vorholen(v.id.slice(2)).catch(() => {});
     const u = vtZurueck === h && v.querySelector(".ueben"); vtZurueck = null;
     if (u) u.scrollIntoView({ block: "center", behavior: "instant" }); else scrollTo(0, 0);
     zeichneVok();
@@ -157,7 +193,7 @@ let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio 
 // wird von zeige() bei jedem Ansichtswechsel gerufen
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
-  if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx && ctx.state === "suspended") ctx.resume(); }
+  if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx && ctx.state !== "closed") { ctx.close().catch(() => {}); summen = false; } } // gibt die Tonausgabe frei
   if (TRAINER.includes(h)) { $("bartitel").textContent = "Vokabeltrainer"; }
   else vtHer = h && document.getElementById("v-" + h) ? h : "start";
   if (h === "trainer") vtFormular();
@@ -248,7 +284,7 @@ function tonAn() {
     const o = k.createOscillator(), g = k.createGain();
     o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(k.destination); o.start(); summen = true;
   }
-  k.resume();
+  k.resume().catch(() => {});
 }
 function vtStumm() { if (vq) { try { vq.stop(); } catch {} vq = null; } }
 const clipInfo = ref => { const [zid, i] = ref.split(":"); return [zid, (window.AUDIO[zid] || [])[+i]]; };
@@ -383,13 +419,13 @@ $("vt-bild").addEventListener("click", () => {
   if (!runde || !runde.frage || urteil || tipp) return;
   tipp = true; vtStumm();
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  ctx.resume();
+  ctx.resume().catch(() => {});
 });
 $("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ctx.suspend() : ctx.resume(); });
 for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventListener("click", () => {
   urteil = u; vtTasten(u);
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  ctx.resume();
+  ctx.resume().catch(() => {});
 });
 
 /* Lernstand als Datei sichern und wieder laden */
