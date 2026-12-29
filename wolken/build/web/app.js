@@ -519,6 +519,7 @@ document.addEventListener("click", e => {
 });
 const faellig = w => !!vok[w.key] && vok[w.key][1] <= tagKey(new Date());
 let vtHer = "start", vtZurueck = null, vtLauf = 0, vtHalt = false, urteil = null, runde = null;
+let nochmal = false; // Tipp auf die umgedrehte Bildkarte: Wort noch einmal sprechen
 let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio und Mikrofon abzuwarten
 
 // wird von zeige() bei jedem Ansichtswechsel gerufen
@@ -882,7 +883,7 @@ function vtMerke(w, gewusst) {
   }
   speicher.set("vok", vok);
 }
-/* Bildkarte: Frage = Bild mit dem Wort in der Muttersprache darunter, Tippen dreht um, dann „Nochmal“ oder „Gewusst“ */
+/* Bildkarte: Frage = Bild mit dem Wort in der Muttersprache darunter, Tippen dreht um, jeder weitere Tipp spricht das Wort erneut, dann „Nochmal“ oder „Gewusst“ */
 async function bildFrage(w, an, id) {
   const k = $("vt-dreh"), url = bildAdresse(w.bild);
   k.classList.add("sofort"); k.classList.remove("um"); // zurückdrehen ohne Bewegung, sonst blitzt die neue Lösung auf
@@ -902,8 +903,8 @@ async function bildFrage(w, an, id) {
   $("vt-izh").style.setProperty("--n", Math.max(L(2, 4.5), zeichenbreite(w.zh)));
   k.classList.add("um"); k.setAttribute("aria-label", [w.zh, w.py, w.de].join(", "));
   $("vt-noch").disabled = $("vt-gew").disabled = false; vtStatus(L("Gewusst?", "认识吗？", "Did you know it?"), "lsg");
-  await sprich(w, "zh", id);
-  while (id === vtLauf && !urteil) await nap(30);
+  do { nochmal = false; await sprich(w, "zh", id); while (id === vtLauf && !urteil && !nochmal) await nap(30); }
+  while (id === vtLauf && !urteil);
 }
 async function ablauf() {
   const id = ++vtLauf, S = runde, vonDe = S.r === "de";
@@ -958,8 +959,9 @@ async function ablauf() {
   location.replace("#fertig");
 }
 $("vt-bild").addEventListener("click", () => {
-  if (!runde || !runde.frage || urteil || tipp) return;
-  tipp = true; vtStumm();
+  if (!runde || urteil || tipp) return;
+  if (runde.frage) tipp = true; else if (runde.r === "bi") nochmal = true; else return;
+  vtStumm();
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
   tonAn();
 });
