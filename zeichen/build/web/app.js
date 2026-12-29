@@ -11,27 +11,12 @@ let ctx = null, quelle = null;
 const puffer = {};
 function kontext() {
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-  if (ctx.state !== "running") ctx.resume().catch(() => {}); // iOS kennt neben "suspended" auch "interrupted"
+  if (ctx.state === "suspended") ctx.resume();
   return ctx;
-}
-/* Nach einem App-Wechsel bleibt der Ton auf dem iPhone oft stumm, auch nach resume(). Deshalb beim nächsten Tipp eine
-   neue Tonausgabe öffnen; die geladenen Clips gelten weiter. Nur aus einem Tipp heraus rufen, sonst sperrt iOS den Ton. */
-let warWeg = false, summen = false;
-document.addEventListener("visibilitychange", () => { if (document.hidden) warWeg = true; });
-function weckeTon() {
-  if (ctx && !strom && (warWeg || ctx.state === "interrupted")) { ctx.close().catch(() => {}); ctx = null; }
-  if (!strom) warWeg = false; // bei offenem Mikrofon erst beim nächsten Tipp
-  const neu = !ctx, k = kontext();
-  if (neu && summen) summe();
-  return k;
-}
-function summe() { // unhörbarer Dauerton hält Lautsprecher und Bluetooth wach
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(ctx.destination); o.start(); summen = true;
 }
 function lade(zid) {
   if (!puffer[zid]) puffer[zid] = tonDatei(zid)
-    .then(b => new Promise((ok, fehler) => (ctx || kontext()).decodeAudioData(b, ok, fehler)))
+    .then(b => new Promise((ok, fehler) => kontext().decodeAudioData(b, ok, fehler)))
     .catch(e => { delete puffer[zid]; throw e; });
   return puffer[zid];
 }
@@ -39,8 +24,7 @@ function stopp() { if (quelle) { quelle.onended = null; try { quelle.stop(); } c
 async function clip(ref) {
   const [zid, i] = ref.split(":"), o = (window.AUDIO[zid] || [])[+i];
   if (!o) return;
-  kontext();
-  const buf = await lade(zid), k = kontext();
+  const k = kontext(), buf = await lade(zid);
   stopp();
   return new Promise(fertig => {
     const s = k.createBufferSource(); s.buffer = buf; s.connect(k.destination);
@@ -73,7 +57,7 @@ async function spieleListe(btn) {
 document.addEventListener("click", e => {
   const alle = e.target.closest(".alle");
   if (alle) {
-    weckeTon();
+    kontext();
     if (alle === alleBtn) { lauf++; stopp(); alleAus(); markiere(null); return; }
     spieleListe(alle); return;
   }
@@ -87,7 +71,7 @@ document.addEventListener("click", e => {
   }
   if (e.target.closest(".zerl")) return;       // Klick in die Erklärzeile spielt nichts
   const t = e.target.closest("[data-a]");
-  if (t) { weckeTon(); spiele(t.dataset.a, t.closest("li")); }
+  if (t) { kontext(); spiele(t.dataset.a, t.closest("li")); }
 });
 
 /* ---------- Ansichten: #start = Übersicht, #z-xxxx = Zeichen ---------- */
@@ -173,7 +157,7 @@ let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio 
 // wird von zeige() bei jedem Ansichtswechsel gerufen
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
-  if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx) kontext(); }
+  if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); if (ctx && ctx.state === "suspended") ctx.resume(); }
   if (TRAINER.includes(h)) { $("bartitel").textContent = "Vokabeltrainer"; }
   else vtHer = h && document.getElementById("v-" + h) ? h : "start";
   if (h === "trainer") vtFormular();
@@ -256,10 +240,15 @@ $("vt-form").addEventListener("submit", e => {
 let vq = null;
 const sitzung = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch {} };
 const nap = ms => new Promise(r => setTimeout(r, ms));
+let summen = false;
 function tonAn() {
   sitzung("playback"); // auch bei Stummschalter hörbar
-  weckeTon();
-  if (!summen) summe();
+  const k = kontext();
+  if (!summen) { // unhörbarer Dauerton hält Lautsprecher und Bluetooth wach
+    const o = k.createOscillator(), g = k.createGain();
+    o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(k.destination); o.start(); summen = true;
+  }
+  k.resume();
 }
 function vtStumm() { if (vq) { try { vq.stop(); } catch {} vq = null; } }
 const clipInfo = ref => { const [zid, i] = ref.split(":"); return [zid, (window.AUDIO[zid] || [])[+i]]; };
@@ -276,7 +265,6 @@ async function sprich(w, spr, id) {
   q.buffer = buf; q.connect(ctx.destination); q.onended = () => aus = true; vq = q;
   q.start(ctx.currentTime + .05, o[0], o[1] + .05);
   while (id === vtLauf && !urteil && !aus) {
-    if (q.context !== ctx) return sprich(w, spr, id); // Tonausgabe neu geöffnet: Clip noch einmal
     if (!vtHalt && ctx.state !== "running") ctx.resume().catch(() => {}); // nach Anruf o. Ä.
     await nap(30);
   }
@@ -395,13 +383,13 @@ $("vt-bild").addEventListener("click", () => {
   if (!runde || !runde.frage || urteil || tipp) return;
   tipp = true; vtStumm();
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  weckeTon();
+  ctx.resume();
 });
-$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ctx.suspend() : weckeTon(); });
+$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ctx.suspend() : ctx.resume(); });
 for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventListener("click", () => {
   urteil = u; vtTasten(u);
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  weckeTon();
+  ctx.resume();
 });
 
 /* Lernstand als Datei sichern und wieder laden */
