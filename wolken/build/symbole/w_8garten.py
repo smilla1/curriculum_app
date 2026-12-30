@@ -56,7 +56,8 @@ def _():
 def _():
     with T(ry=18):
         stab((0, 0, -.75), (0, 0, 1.4), .06, "holz"); box(0, 0, -.8, 1.3, .12, .12, "rot"); [stab((-.58 + .194 * i, 0, -.82), (-.58 + .194 * i, -.12, -1.2), .035, "metall") for i in range(7)]
-    for i, (x, y, f) in enumerate(((-.6, -.35, "orange"), (-.25, -.5, "rot"), (-1.0, -.3, "gelb"), (.15, -.45, "orange"), (-.75, -.65, "braun"))): blattgr(x, y, -1.25, .3, 50 * i, 0, 0, f)
+    import random; Z = random.Random(8)
+    for i in range(34): blattgr(-.45 + Z.gauss(0, .42), -.35 + Z.gauss(0, .2), -1.3 + .035 * (i % 9), .36, Z.uniform(0, 360), Z.uniform(-20, 20), Z.uniform(-25, 10), ("orange", "#d8a400", "rot", "#b5562a", "orange")[i % 5], .62)
 @w("剪刀", 14, 10)
 def _():
     with T(ry=20):
@@ -86,10 +87,10 @@ def _():
     pflaenzchen(-.15, 0, 1.22, .75)
 def beet(b=1.1, t=.6, h=.3): kugel(0, 0, 0, 1, "erde", (b, t, h))
 @w("种", 20, 16)
-def _(): beet(); pflaenzchen(0, -.05, .25, 1.15); [hand(k * .52, -.1, .42, rx=0, ry=-k * 65, s=.62) for k in (-1, 1)]; pfeil((0, -.2, 1.6), (0, -.2, 1.05), "gelb", .06, .17)
+def _(): beet(); pflaenzchen(0, -.05, .25, 1.3, .95); from handmodell import hand3; [hand3(x=k * .55, y=-.2, z=.42, ry=-k * 68, s=.68, spiegel=k > 0, dick=.025, arm=.25) for k in (-1, 1)]; pfeil((0, -.2, 1.6), (0, -.2, 1.05), "gelb", .06, .17)
 @w("浇水", 16, 14)
 def _():
-    beet(.8, .5, .2); pflaenzchen(0, 0, .15, 1.3); kanne(1.1, 0, 1.15, .9, -28); [tropfen(.05 + .1 * i, -.1 * (i % 2), .85 + .12 * ((i * 2) % 3), .24) for i in range(4)]
+    beet(.8, .5, .2); pflaenzchen(0, 0, .15, 1.3, .95); kanne(1.3, 0, 1.2, .9, -28); [tropfen(-.06 + .1 * i, -.1 * (i % 2), 1.02 + .1 * ((i * 2) % 3), .24) for i in range(4)]
 @w("种花", 20, 16)
 def _():
     person(-.6, .15, 0, 25, "gruen", haar="orange", lang=True, li=(-.0, -.5, .72), re=(.38, -.5, .85)); 
@@ -119,8 +120,14 @@ def _():
     import random; R = random.Random(6); rot([(1.15, 0), (1.0, .14), (.7, .45), (.35, .78), (.12, .9), (0, .92)], "erde")
     for _ in range(150): r = R.uniform(.05, 1.15); a = R.uniform(0, 6.283); kugel(r * math.cos(a), r * math.sin(a), max(0, .93 - .86 * r), R.uniform(.05, .13), R.choice(["erde", "dbraun", "#8a5735"]))
     with blass(), T(.3, .1, .75, ry=18): stab((0, 0, .1), (0, 0, 1.35), .06, "holz"); platte([(-.3, .3), (.3, .3), (.3, -.3), (-.3, -.3)], .06, "metall"); ring(0, 0, 1.52, .17, .055, "holz", "y")
-@w("杂草", 22, 18)
+@w("杂草", 22, 30)
 def _():
-    with blass(): kugel(0, 0, 0, 1, "erde", (1.5, .8, .25)); [blume(x, .05, .18, .6, "rosa", 1.1) for x in (-1.0, -.45, 1.0)]
-    for i in range(9): blattgr(.35, -.2, .2, .5 + .1 * (i % 3), 40 * i, 0, -25 - 12 * (i % 3)); 
-    stab((.35, -.2, .2), (.35, -.2, .95), .03, "gruen"); bluete(.35, -.22, .98, .55, "gelb", "orange", 9); stab((.35, -.2, .2), (.55, -.25, .7), .025, "gruen"); kugel(.55, -.25, .75, .1, "gelb"); pfeil((.35, -.3, 1.95), (.35, -.3, 1.3), "rot", .07, .2)
+    with blass(): kugel(0, 0, 0, 1, "erde", (1.0, .75, .22))
+    def distelblatt(l, rz, ry, f):  # gezacktes, gebogenes Blatt
+        n = 9; r = [(l * i / n, l * (.34 if i % 2 else .17) * math.sin(math.pi * min(1, (i + .8) / (n + .8))) ** .7) for i in range(n)] + [(l, 0)]
+        with T(0, 0, .12, rz=rz): b = lambda x: x * math.sin(math.radians(ry)) - .55 * x * x / l * math.sin(math.radians(ry)); P = [(x, y) for x, y in r] + [(x, -y) for x, y in r[-2::-1]]; m = len(P); v = [(x, y, b(x) + .35 * abs(y) + d) for d in (-.02, .02) for x, y in P]; fertig(netz(v, [tuple(range(m))[::-1], tuple(range(m, 2 * m))] + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]), f, kante=.015); rohr([(x, 0, b(x) + .015) for x in [l * i / 8 for i in range(9)]], .02, "#6fce7a", weich=True)
+    [distelblatt(1.0, 45 * i + 10, 38, ("gruen", "#2fa84f")[i % 2]) for i in range(8)]; [distelblatt(.72, 60 * i + 30, 62, ("#2fa84f", "gruen")[i % 2]) for i in range(6)]
+    for a, h, r in ((0, 1.25, .16), (-.4, .92, .13), (.42, 1.0, .13)):
+        rohr([(0, 0, .2), (a * .35, 0, .6), (a, 0, h)], .05, "dgruen", weich=True); kugel(a, 0, h + r * .8, r, "gruen", (1, 1, 1.2)); [stab((a, 0, h + r * 1.4), (a + r * .8 * math.cos(j * .7), r * .8 * math.sin(j * .7), h + r * 3.1), .025, "#a5e07a", .012) for j in range(9)]
+        for i in range(46):
+            c = 1 - 2 * (i + .5) / 46; q = math.sqrt(1 - c * c); w_ = i * 2.39996; d = Vector((q * math.cos(w_), q * math.sin(w_), c)); p = Vector((a, 0, h + r * .8)); d.z < .6 and stab(p + d * r * .9, p + (d + Vector((0, 0, .5))) * r * 1.35, .022, "dgruen", .006)

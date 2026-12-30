@@ -39,7 +39,8 @@ def _():
     mik((1.25, -.5, -1.25), (.8, -.55, -.55), "dgrau", "schwarz")
 @w("唱歌", 14, 10)
 def _():
-    kopf(-.35, 0, 0, 1, mund="froh", augen="zu", **FRAU); mik((.45, -1.1, -1.05), (.02, -1.25, -.62), "dgrau", "schwarz"); note(1.0, -.2, .75, .85, R); note(1.65, -.2, .05, .85, R); note(1.05, -.2, -.75, .85, R)
+    kopf(-.35, 0, 0, 1, mund="froh", augen="zu", **FRAU); note(1.0, -.2, .75, .85, R); note(1.65, -.2, .05, .85, R); note(1.12, -.2, -.75, .85, R)
+    stab((.38, -1.35, -1.55), (-.0, -1.4, -1.0), .1, "dgrau", .14); kugel(-.1, -1.42, -.82, .26, "schwarz"); ring(-.03, -1.41, -.95, .2, .045, "metall", ry=-32)
 @w("跳舞", 14, 10)
 def _(): mensch(-.5, 0, 0, 25, hemd="blau", hose="dblau", li=(-.35, -.3, 1.7), re=(.45, -.25, 1.3), bein=((0, 0), (.12, -.15)), **MANN); mensch(.45, -.1, 0, -25, hemd=R, rock=R, li=(-.4, -.2, 1.35), re=(.55, -.1, 1.55), bein=((0, 0), (.25, .1)), mund="froh", **FRAU); note(1.25, 0, 1.9, .38, "gelb")
 @w("声音", 14, 10, 1)
@@ -61,7 +62,7 @@ def _(): gitarre(-.1, 0, -.3, .9, 28, R, True); blitz(-.75, -.2, 1.0, .5)
 def _(): 
     platte([(-.65, -.9), (.65, -.9), (.3, .95), (-.3, .95)], .6, "holz", r=.05); platte([(-.45, -.45), (.45, -.45), (.22, .75), (-.22, .75)], .04, "creme", 0, -.31, 0, r=.01); [stab((-.12, -.34, -.2 + .15 * i), (.12, -.34, -.2 + .15 * i), .012, "dgrau") for i in range(6)]; stab((0, -.4, -.45), (.45, -.4, 1.05), .03, "metall"); box(.27, -.4, .45, .22, .08, .2, R, .02, ry=17); bogenpfeil(0, -.4, -.45, 1.75, 72, 108, "gelb", .045, .16)
 @w("歌词", 14, 10, 1)
-def _(): box(-.1, 0, 0, 1.6, .06, 2.0, "weiss", .02); [(stab((-.7, -.05, .7 - .38 * i), (.45 - .25 * (i % 2), -.05, .7 - .38 * i), .035, R), stab((-.7, -.05, .55 - .38 * i), (.2, -.05, .55 - .38 * i), .022, "hgrau")) for i in range(5)]; note(.85, -.3, -.1, .75, "gelb")
+def _(): box(-.1, 0, 0, 1.6, .06, 2.0, "weiss", .02); [(stab((-.7, -.05, .7 - .38 * i), (.45 - .25 * (i % 2), -.05, .7 - .38 * i), .035, R), stab((-.7, -.05, .55 - .38 * i), (.2, -.05, .55 - .38 * i), .022, "hgrau")) for i in range(5)]; note(1.12, -.3, -.15, .95, "gelb")
 @w("乐队", 14, 12)
 def _():
     trommel(0, .75, .45, .7); mensch(0, 1.15, .15, hemd="blau", li=(-.4, -.4, 1.05), re=(.4, -.4, 1.05), **{**MANN, "stil": "igel"}); mensch(-1.05, 0, 0, hemd=R, li=(-.25, -.42, .95), re=(.4, -.38, 1.2), **MANN); gitarre(-1.0, -.42, .85, .42, 62, "gelb", True); mensch(.0, -.35, 0, hemd="lila", rock="lila", re=(.2, -.42, 1.3), mund="froh", **FRAU); mik((.18, -.78, 1.2), (.06, -.82, 1.42), "dgrau", "schwarz"); mensch(1.05, 0, 0, hemd="gruen", li=(-.3, -.42, .95), re=(.4, -.38, 1.2), **OPA); gitarre(1.1, -.42, .85, .42, 62, "orange")
@@ -127,7 +128,7 @@ def _():
     kopf(0, 0, 0, 1, haut_="weiss", stil=None, ohren=False, nase=False, mund="klein", lippen="rot", augen=None); [(platte(weichform([(.08, .02), (.35, .32), (.75, .5), (.72, .15), (.42, -.12)]) if k > 0 else weichform([(-.08, .02), (-.35, .32), (-.75, .5), (-.72, .15), (-.42, -.12)]), .1, "schwarz", 0, -.93, .0, r=.02), kugel(k * .38, -1.0, .1, .1, "weiss", (1.2, .5, .7)), kugel(k * .38, -1.05, .1, .045, "schwarz"), kugel(*auf(k * .6, -.25, .97), .28, "#ff6a7a", (1, .3, 1.1), rz=k * 35)) for k in (-1, 1)]; platte([(-.1, .3), (0, .85), (.1, .3)], .08, R, 0, -.92, 0, r=.02)
     rot(rund([(0, 1.2), (.7, .95), (1.08, .35), (1.05, .25), (0, .3)]), "gold", 0, .12, .1); [kugel(1.05 * math.sin(a), .12 - 1.05 * math.cos(a), .55, .12, f) for a, f in zip([math.radians(q) for q in range(-75, 76, 25)], (R, "blau", "weiss", R, "weiss", "blau", R))]; [kugel(.7 * math.sin(a), .05 - .7 * math.cos(a), 1.12, .15, R) for a in (-.7, 0, .7)]; [(rohr([(k * .5, .3, 1.2), (k * 1.1, .4, 1.9), (k * 1.7, .4, 1.8), (k * 1.95, .4, 1.2)], .06, "#c98a4b", weich=True), rohr([(k * 1.05, 0, .3), (k * 1.12, 0, -.2), (k * 1.08, 0, -.75)], .05, "gelb"), kugel(k * 1.08, 0, -.85, .12, R)) for k in (-1, 1)]
 @w("精彩", 14, 10, 1)
-def _(): daumen(-.2, 0, -.15, .95); funkel(.95, -.3, .85, .35); funkel(-.95, -.3, .95, .22); funkel(1.15, -.3, .05, .2)
+def _(): from runde3 import daumen_hoch; daumen_hoch(-.15, 0, -.25, 1.25); funkel(1.05, -.3, 1.0, .35); funkel(-.75, -.3, 1.05, .22); funkel(1.3, -.3, .3, .2)
 def daumen(*a): from w_m5gefuehle import daumen as d; d(*a)
 @w("有名", 14, 10, 1)
 def _(): platte([((1.1 if i % 2 == 0 else .5) * math.sin(math.pi * i / 5), (1.1 if i % 2 == 0 else .5) * math.cos(math.pi * i / 5)) for i in range(10)], .25, "gold", 0, .2, .1, r=.04); kopf(0, -.15, .05, .42, mund="froh", **FRAU); sonnenb(0, -.15, .05, .42)
@@ -152,7 +153,10 @@ def _():
 @w("面具", 14, 8)
 def _(): maske_(-.5, .1, .15, .85, True); maske_(.6, -.3, -.2, .85, False, "hblau")
 @w("鼓掌", 14, 10)
-def _(): [hand(k * .32, 0, -.1, ry=-k * 14, rz=k * 50, s=.95, aermel=R) for k in (-1, 1)]; [stab((r * math.sin(a), 0, .35 + r * math.cos(a)), (r * 1.25 * math.sin(a), 0, .35 + r * 1.25 * math.cos(a)), .045, "gelb") for a in (-.7, 0, .7) for r in (1.15,)]
+def _():
+    from handmodell import hand3
+    for k in (-1, 1): hand3(x=k * .8, y=-.05 * k, z=-.1, rz=k * 46, ry=k * 4, spiegel=k < 0, s=1.15, dick=.03, arm=.4, aermel=R)
+    [stab((r * math.sin(a), 0, .15 + r * math.cos(a)), (r * 1.2 * math.sin(a), 0, .15 + r * 1.2 * math.cos(a)), .045, "gelb") for a in (-.65, 0, .65) for r in (1.15,)]
 @w("幕布", 14, 8)
 def _(): vorhang(1.4, 2.4, R, .5); 
 @w("角色", 14, 10, 1)

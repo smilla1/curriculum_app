@@ -9,7 +9,7 @@ def zuhr(h, m=0, x=0, y=0, z=0, r=1.0, zeiger=("schwarz", "schwarz"), sek=None, 
 @w("时间", 14, 8)
 def _(): zuhr(10, 10, rand=R)
 @w("小时", 14, 8, 1)
-def _(): zuhr(1, 0, feld=(0, 60), zeiger=("schwarz", "schwarz"))
+def _(): zuhr(1, 0, feld=(0, 5), zeiger=("schwarz", "schwarz"))
 @w("分钟", 14, 8, 1)
 def _(): zuhr(12, 5, zeiger=("grau", R))
 @w("点钟", 14, 8)

@@ -18,7 +18,7 @@ def _(): wolke_w(0, 0, .25, 1.2, "hgrau"); regen(REG)
 def _(): wolke_w(0, 0, .35, 1.2); [flocke(x, -.05, z, .2) for x, z in ((-.55, -.4), (.0, -.6), (.55, -.35), (-.3, -1.0), (.35, -1.05))]
 def wind(x=0, z=0, s=1, f="hblau"): [rohr([(x - 1.2 * s, 0, z + a * s), (x + b * s, 0, z + a * s), (x + (b + .28) * s, 0, z + (a + .16) * s), (x + (b + .12) * s, 0, z + (a + .36) * s), (x + (b - .12) * s, 0, z + (a + .24) * s)], .07 * s, f, weich=True) for a, b in ((.25, .35), (-.15, .75), (-.55, .1))]
 @w("刮风", 14, 8)
-def _(): wind(-.4, .1, .8); baum_wind(.75, 0, -.95)
+def _(): from runde3 import windlinien; windlinien(-.45, 0, .05, .85, "hblau", .075); baum_wind(.95, 0, -.95)
 def baum_wind(x, y, z): rohr([(x, y, z), (x + .05, y, z + .6), (x + .3, y, z + 1.1)], .09, "braun", weich=True); [kugel(x + a, y + b, z + c, r, "gruen") for a, b, c, r in ((.35, 0, 1.3, .38), (.65, 0, 1.45, .3), (.55, -.1, 1.15, .3))]
 @w("晴", 14, 8, 1)
 def _(): box(0, .4, 0, 2.6, .1, 2.0, "#6bbcf5", .06); sonne3(0, .1, 0, .8)
@@ -60,7 +60,12 @@ def _(): riss(); verd_()
 def riss(): [platte([(x + a * .3, y + b * .3) for a, b in ((-1, -.6), (0, -1), (1, -.55), (.95, .6), (.05, 1), (-1, .55))], .14, "#d9a566", 0, 0, -.6, rx=0, r=.03) for x, y in [(-1.0 + .66 * i + .33 * (j % 2), -.55 + .5 * j) for i in range(4) for j in range(3)]]
 def verd_(): rohr([(.1, 0, -.55), (.12, 0, 0), (.3, 0, .35), (.55, 0, .3), (.65, 0, .05)], .045, "#8a6a3a", weich=True); [kugel(x, 0, z, .13, "#a5813f", (1.5, .4, .7), ry=r) for x, z, r in ((-.02, -.1, 40), (.3, .1, -40))]; kugel(.67, 0, -.02, .15, "#a5813f", (1, .7, 1.1))
 @w("湿润", 14, 8, 1)
-def _(): blatt_gross("gruen"); [kugel(x, -.14, z, r, "wasser", (1, .6, 1.1)) for x, z, r in ((-.2, .3, .13), (.2, -.1, .16), (-.15, -.35, .1), (.12, .5, .09))]; blutstropfen(-.02, -.15, -1.25, .22, "wasser")
+def _():
+    from modell import guss
+    S = "#ffd23a"; q = random.Random(3)  # nasser Schwamm: tropft, steht in einer Pfütze
+    box(0, 0, .25, 1.9, .95, .72, S, .16); [kugel(q.uniform(-.78, .78), -.472, q.uniform(.02, .48), q.uniform(.035, .075), "#d99a16", (1.2, .3, 1)) for _ in range(20)]; [kugel(q.uniform(-.75, .75), q.uniform(-.35, .35), .61, q.uniform(.04, .075), "#d99a16", (1.2, 1, .25)) for _ in range(12)]
+    [guss(lambda: (kugel(x, -.44, z, r, "wasser", (1, .55, 1)), stab((x, -.47, z), (x, -.47, z - l), r * .75, "wasser", r * .95)), "wasser", .02, 5) for x, z, r, l in ((-.6, .0, .1, .22), (.1, .05, .12, .34), (.66, .02, .09, .18))]
+    [tropfen(x, -.4, z, .42) for x, z in ((-.58, -.72), (.1, -.86), (.62, -.68))]; platte(weichform([(-1.1, .0), (-.75, -.45), (.1, -.55), (.85, -.4), (1.15, .05), (.6, .4), (-.4, .45)]), .06, "wasser", 0, -.1, -1.05, rx=0, r=.025)
 def blatt_gross(f="gruen", ader="dgruen", x=0, z=0, s=1): platte([(x + s * a, z + s * b) for a, b in weichform([(0, 1.1), (.45, .6), (.58, 0), (.35, -.55), (0, -.9), (-.35, -.55), (-.58, 0), (-.45, .6)], 6)], .14 * s, f, r=.05); stab((x, -.09 * s, z + .95 * s), (x, -.09 * s, z - 1.0 * s), .03 * s, ader); [stab((x, -.09 * s, z + (b - .25) * s), (x + k * .38 * s * (1 - abs(b) * .5), -.09 * s, z + b * s), .018 * s, ader) for k in (-1, 1) for b in (-.4, -.05, .3, .62)]
 @w("闷热", 14, 8, 1)
 def _(): kopf(-.45, 0, -.1, .8, haut_="#ff8a5c", mund="welle", augen="strich"); [tropfen(*p, .35) for p in ((-.95, -.65, .2), (.0, -.75, .35))]; wolke_w(.75, .2, .75, .6, "grau"); sonne3(1.05, .6, 1.1, .4); blutstropfen(.95, -.2, -.2, .22, "wasser"); blutstropfen(1.2, -.2, .05, .15, "wasser")

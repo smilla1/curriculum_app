@@ -29,7 +29,7 @@ def welt(rot_=(), mitte=11, ozean=None, grund=LANDF, ant=False):
                 q = schneide([[a + d, b] for a, b in r], mitte - 179, mitte + 179)
                 if len(q) > 2: platte([w_(a, max(-54 if not ant else -80, b)) for a, b in q], .14 if n in rot_ else .08, R if n in rot_ else grund, 0, -.0, 0, r=.003)
 @w("世界", 14, 12)
-def _(): globus(0, 0, -.9, 1.3)
+def _(): from runde3 import globus3; globus3(0, 0, -.9, 1.3)
 @w("国家", 14, 8, 1)
 def _(): k = K["de"]; box(0, .1, 0, 2.06, .12, 2.06, MEER, .05); [platte(r, .08, LANDF, 0, .02, 0, r=.004) for r in k["um"]]; [platte(r, .2, R, 0, -.02, 0, r=.012) for r in k["land"]]
 @w("大陆", 14, 8, 1)
@@ -43,8 +43,10 @@ def _(): welt(mitte=-30, ozean=[[(-60, 62), (0, 64), (0, 45), (-5, 20), (12, 0),
 def _(): welt(mitte=80, ozean=[[(40, 12), (60, 26), (95, 24), (98, 2), (115, -10), (125, -35), (125, -50), (25, -50), (28, -30)]])
 @w("首都", 14, 8, 1)
 def _(): k = K["de"]; box(0, .1, 0, 2.06, .12, 2.06, MEER, .05); [platte(r, .08, LANDF, 0, .02, 0, r=.004) for r in k["um"]]; [platte(r, .2, "weiss", 0, -.02, 0, r=.012) for r in k["land"]]; stern(.42, -.2, .3, .26, R); text("Berlin", .26, R, .38, -.16, -.06, d=.02)
-@w("边境", 14, 12, 1)
-def _(): box(0, .1, -.95, 3.0, 1.9, .1, "hgrau", .03); [box(-.0, -.75 + .3 * i, -.88, .1, .18, .05, R, .01) for i in range(7)]; box(-.55, .1, -.6, .3, .3, .7, "weiss", .04); [stab((-.55 + .3 * i, -.1, -.35 + .14 * i), (-.25 + .3 * i, -.1, -.21 + .14 * i), .07, R if i % 2 == 0 else "weiss") for i in range(6)]; [fahne(c, x, .6, -.9, 1.35) for c, x in (("de", -1.25), ("fr", .55))]
+@w("边境", 14, 34, 1)
+def _():
+    for k, f in ((-1, "#f2c94c"), (1, "#7fc96b")): box(k * .82, .1, -.95, 1.6, 2.0, .16, f, .03)
+    [box(0, -.72 + .41 * i, -.85, .13, .25, .06, R, .02) for i in range(5)]; [(stab((0, y, -.9), (0, y, -.3), .07, "weiss"), zyl(0, y, -.48, .077, .14, R)) for y in (-.8, .1, 1.0)]; [fahne(c, x, .35, -.9, 1.6) for c, x in (("de", -1.35), ("fr", .35))]
 for _w, _c, _a in (("德国", "de", {}), ("奥地利", "at", dict(fx=-.75, fz=.05)), ("瑞士", "ch", dict(fx=-.95, fz=.1)), ("法国", "fr", dict(fx=-.98, fz=.1)), ("英国", "gb", dict(fx=.2, fz=.1)), ("意大利", "it", dict(fx=.2, fz=.1)), ("西班牙", "es", dict(fx=.2, fz=-.95)), ("荷兰", "nl", dict(fx=-.95, fz=.05)), ("波兰", "pl", dict(fx=-.98, fz=-.95)), ("希腊", "gr", dict(fx=.25, fz=.1)), ("俄罗斯", "ru", dict(fx=-.4, fz=-.98)), ("瑞典", "se", dict(fx=-.95, fz=.0)),
                    ("中国", "cn", dict(fx=-.95, fz=-1.0)), ("日本", "jp", dict(fx=-.9, fz=.1)), ("韩国", "kr", dict(fx=.25, fz=-.95)), ("印度", "in", dict(fx=.2, fz=-1.0)), ("泰国", "th", dict(fx=.25, fz=-.98)), ("越南", "vn", dict(fx=-.95, fz=-.95)), ("新加坡", "sg", dict(fx=.2, fz=-.95)), ("印度尼西亚", "id", dict(fx=-.95, fz=-1.0)), ("蒙古", "mn", dict(fx=.2, fz=-1.0)), ("土耳其", "tr", dict(fx=-.95, fz=.15)), ("台湾", "tw", dict(fx=-.95, fz=.05)), ("香港", "hk", dict(fx=.2, fz=-.98))):
     w(_w, 14, 8)(lambda c=_c, a=_a: land(c, **a))

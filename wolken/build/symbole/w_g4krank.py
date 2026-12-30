@@ -72,7 +72,9 @@ def _(): unterarm(); platte(weichform([(-.35, .02), (0, .1), (.35, .02), (0, -.0
 def _(): knochen_h((-1.15, 0, -.35), (-.12, 0, .12), 1); knochen_h((1.15, 0, -.35), (.12, 0, .02), 1); blitz(0, -.2, .85, .62, R)
 def knochen_h(p, q, k): P, Q = Vector(p), Vector(q); d = (Q - P).normalized(); o = Vector((-d.z, 0, d.x)); stab(p, q, .2, "weiss"); [kugel(*(P + o * m * .2), .29, "weiss") for m in (-1, 1)]; [stab(q, tuple(Q + d * l + o * a), .08, "weiss", .01) for l, a in ((.22, .12), (.14, -.02), (.24, -.13))]
 @w("扭伤", 14, 10)
-def _(): fuss(); kugel(.5, -.12, .08, .34, R, (1, .95, .85)); bogenpfeil(.5, -.75, .1, .75, 200, 330, "gelb", .06, .2)
+def _():
+    from runde3 import fuss3
+    fuss3(); kugel(.5, -.13, .0, 1, R, (.3, .2, .29)); bogenpfeil(.35, -.8, .1, .85, 200, 330, "blau", .06, .2)
 @w("烫伤", 14, 10)
 def _(): hand(-.1, 0, -.1, s=1.25, aermel="blau"); kugel(-.1, -.13, -.1, .22, R, (1, .5, 1)); feuer(1.0, -.2, -.75, 1.3)
 @w("肿", 14, 8)

@@ -19,9 +19,9 @@ def spieler(x, f, k=1, sch="gelb", **q):
 def _(): spieler(-1.2, R); spieler(1.2, "blau", -1); netzq(); tennisball(.1, -.3, 1.9, .13)
 def netzq(): netz_(0, .1, .85, 1.3, 9, 5, 0, "weiss", .014, "y"); [stab((0, k * .65, 0), (0, k * .65, .9), .04, "dgrau") for k in (-1, 1)]; stab((0, -.65, .85), (0, .65, .85), .03, "weiss")
 @w("双打", 14, 16, 1)
-def _(): 
+def _():
     for y, z in ((.75, 0), (-.35, 0)):
-        with T(0, y, z): spieler(-1.2 - .25 * (y < 0), R, **(FRAU if y > 0 else {})); spieler(1.2 + .25 * (y < 0), "blau", -1, **(FRAU if y > 0 else {}))
+        with T(0, y, z): spieler(-1.2 - .25 * (y < 0), R, **(FRAU if y > 0 else {})); spieler(1.45 + .72 * (y > 0), "blau", -1, **(FRAU if y > 0 else {}))
     netzq(); tennisball(.1, -.3, 1.95, .13)
 @w("网球", 14, 10)
 def _(): schlaeger(-.35, .1, .5, 1, ry=-22, f="blau"); tennisball(.75, -.4, -.55, .42)
@@ -59,8 +59,8 @@ def gschl(p, q, s=1, holz=False):
     P, Q = Vector(p), Vector(q); d = Q - P; n = lambda t: tuple(P + d * t); stab(n(0), n(.28), .055 * s, "schwarz"); stab(n(.26), n(1), .028 * s, "metall")
     if holz: kugel(q[0] + .14 * s, q[1], q[2], .2 * s, "metall", (1.25, .9, .75))
     else: platte([(-.05, -.1), (.42, -.12), (.46, .2), (.02, .06)], .09 * s, "metall", q[0], q[1], q[2], r=.02)
-@w("球杆", 14, 8)
-def _(): gschl((.55, .1, 1.2), (-.5, .1, -1.0), 1.4, False); gschl((-.45, -.15, 1.2), (.3, -.15, -1.0), 1.4, True)
+@w("球杆", 10, 10)
+def _(): from runde3 import golfschlaeger; golfschlaeger(.5, .1, 0, 1, 1, True); golfschlaeger(-.5, -.25, 0, 1, -1, False)
 def loch(x, y, s=1, f=R): zyl(x, y, .012, .13 * s, .02, "schwarz"); stab((x, y, 0), (x, y, 1.35 * s), .025 * s, "weiss"); platte([(0, 0), (.55 * s, -.17 * s), (0, -.36 * s)], .03, f, x + .02, y, 1.34 * s, r=.005)
 @w("高尔夫球场", 22, 26)
 def _(): box(0, 0, -.12, 3.4, 2.2, .24, "#5fb846", .06); platte(weichform([(-.2, .0), (.3, .65), (1.1, .7), (1.45, .1), (.9, -.4), (.2, -.45)]), .04, "#8fdc6a", 0, 0, .015, rx=0, r=.01); loch(.75, .15, .95); platte(weichform([(-1.2, -.3), (-.9, .1), (-.4, -.1), (-.3, -.6), (-.9, -.8)]), .04, "#f0d9a0", 0, 0, .015, rx=0, r=.01); platte(weichform([(-1.4, .4), (-1.0, .9), (-.4, .75), (-.6, .4)]), .04, "wasser", 0, 0, .015, rx=0, r=.01); baum(1.4, -.65, 0, .38); baum(-.05, .9, 0, .42); golfball(.4, -.15, .1, .07)

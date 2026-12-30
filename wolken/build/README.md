@@ -57,7 +57,7 @@ Lernstand `we-vok`, getrennt von `ww-vok`; Schlüssel ist das Paar Wort|Lautschr
 `en.html` ist eigenständig und nur über den eigenen Link erreichbar.
 
 Ton: `a/t-…-en.mp3` (Englisch) und `a/t-…-zh.mp3` (Chinesisch, normales Tempo). Nach neuen Inhalten mit `--neues-audio` bauen, erzeugt nur fehlende Tondateien. Wurde ein Text geändert, die betroffene MP3 vorher löschen.
-Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`, alle anderen rendert `symbole/englisch_text.py` neu).
+Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird (`symbole/englisch_text.py` rendert sie neu, auch „ich“ → „me“).
 Hat ein englisches Wort mehrere Bedeutungen (orange: Farbe, Frucht), bekommt die zweite `#2` hinter dem Bild und damit einen eigenen Lernstand.
 
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)
@@ -69,3 +69,5 @@ Kommt ein Bild neu dazu, zuerst `bilder.js` laufen lassen (Anleitung im Kopf der
 Eigene 3D-Symbole (`=3d`, `~3d`) entstehen in `symbole/` mit Blender als Python-Modul (`pip install bpy pillow`):
 `w_*.py` enthält je Wort eine Funktion, `python3 rendern.py ORDNER` rendert sie, `python3 einbauen.py ORDNER WOLKE …` übernimmt sie nach `../b/s-*.webp`.
 Bilder liegen in `../b/`, Lizenz in `../b/LIZENZ.txt`.
+
+Durchsicht aller fertigen Bilder: `symbole/abnahme/gesamt.py ZIEL` baut eine Seite mit den Bildern aus `b/`, nach Bereichen, mit Anmerkung je Bild. Die Anmerkungen stehen in der Datenbank der Seite unter `marken-<Bereich>/<Codepunkte>`, Aufbau siehe Kopf des Skripts in `gesamt.html`. Test: `gesamt_test.js`.

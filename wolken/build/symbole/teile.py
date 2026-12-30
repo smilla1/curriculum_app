@@ -74,8 +74,8 @@ def bluete(x, y, z, s=1, f="rosa", mitte="gelb", n=6, rx=60, rz=0):
         for i in range(n): a = 2 * math.pi * i / n; kugel(.2 * math.cos(a), .2 * math.sin(a), 0, .15, f, (1.15, .85, .4), rz=math.degrees(a))
         kugel(0, 0, .04, .12, mitte, (1, 1, .7))
 def halm(x, y, z, h, f="gruen", bx=0, by=0, r=.03): stab((x, y, z), (x + bx, y + by, z + h), r, f, r * .4)
-def blattgr(x, y, z, l=.35, rz=0, rx=0, ry=-35, f="gruen"):
-    with T(x, y, z, rx, ry, rz): kugel(l / 2, 0, 0, l / 2, f, (1, .45, .14))
+def blattgr(x, y, z, l=.35, rz=0, rx=0, ry=-35, f="gruen", breit=.45):
+    with T(x, y, z, rx, ry, rz): kugel(l / 2, 0, 0, l / 2, f, (1, breit, .14))
 def blume(x, y, z, h=.7, f="rosa", s=1, mitte="gelb", rz=20):
     stab((x, y, z), (x, y, z + h), .03 * s, "dgruen"); blattgr(x, y, z + h * .25, .3 * s, 10); blattgr(x, y, z + h * .35, .3 * s, 180); bluete(x, y - .03, z + h, s, f, mitte, rz=rz)
 def gras(x, y, z, s=1, n=9, f="gruen", seed=1):
@@ -83,8 +83,8 @@ def gras(x, y, z, s=1, n=9, f="gruen", seed=1):
     with T(x, y, z, s=s):
         for i in range(n):
             a = R.uniform(0, 6.28); k = R.uniform(.1, .35); rohr([(.1 * math.cos(a), .1 * math.sin(a), 0), (.12 * math.cos(a) + k * .4 * math.cos(a), .1 * math.sin(a), R.uniform(.3, .4)), (k * 1.6 * math.cos(a), k * math.sin(a), R.uniform(.55, .85))], .055, f if i % 3 else "dgruen", weich=True, spitz=True)
-def pflaenzchen(x, y, z, s=1):
-    with T(x, y, z, s=s): stab((0, 0, 0), (0, 0, .4), .035, "gruen"); blattgr(0, 0, .38, .42, 0); blattgr(0, 0, .38, .42, 180)
+def pflaenzchen(x, y, z, s=1, breit=.45):
+    with T(x, y, z, s=s): stab((0, 0, 0), (0, 0, .4), .035, "gruen"); blattgr(0, 0, .38, .42, 0, breit=breit); blattgr(0, 0, .38, .42, 180, breit=breit)
 def topf(x=0, y=0, z=0, s=1, f="ziegel", erde=True):
     with T(x, y, z, s=s):
         rot([(0, 0), (.3, 0), (.33, .03), (.45, .6), (.53, .6), (.55, .63), (.55, .8), (.52, .82), (.46, .8), (.44, .68), (0, .68)], f)

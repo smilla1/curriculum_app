@@ -13,7 +13,7 @@ def _(): box(0, 0, 0, 1.9, 1.6, .22, "weiss", .1); box(0, -.45, .12, .7, .35, .0
 def _():
     box(0, .95, 1.25, 3.7, .1, 2.6, "#cfd3dd", .02); box(0, 0, -.05, 3.7, 2.0, .1, "dgrau", .02); text("FITNESS", .42, R, .0, .86, 2.3, d=.03)
     laufband(-1.05, .2, 0, .68, "grau")
-    mensch(.75, -.15, 0, hemd=R, hose="schwarz", li=(-.5, -.1, 1.75), re=(.5, -.1, 1.75), mund="lach", s=.95, **MANN); stab((-.3, -.24, 1.72), (1.8, -.24, 1.72), .045, "metall"); [(zyl(.75 + k * .86, -.24, 1.72, .33, .1, "schwarz", "x"), zyl(.75 + k * .97, -.24, 1.72, .24, .1, "schwarz", "x")) for k in (-1, 1)]
+    mensch(.75, -.05, 0, hemd=R, hose="schwarz", li=(-.6, -.52, 1.78), re=(.6, -.52, 1.78), mund="lach", s=.95, **MANN); stab((-.3, -.55, 1.72), (1.8, -.55, 1.72), .045, "metall"); [(zyl(.75 + k * .86, -.55, 1.72, .33, .1, "schwarz", "x"), zyl(.75 + k * .97, -.55, 1.72, .24, .1, "schwarz", "x")) for k in (-1, 1)]
     hantel(-.75, -.75, .15, .3, rz=15, f="blau")
 def langh(x, y, z, s=1):
     with T(x, y, z, rz=90, s=s): stab((-1.3, 0, 0), (1.3, 0, 0), .04, "metall"); [(zyl(k * 1.0, 0, 0, .42, .12, R, "x"), zyl(k * 1.14, 0, 0, .3, .1, "schwarz", "x")) for k in (-1, 1)]
@@ -57,7 +57,7 @@ def gestell(h, b=1.6): [stab((k * b / 2, 0, 0), (k * b / 2, 0, h), .06, "dgrau")
 @w("单杠", 18, 10)
 def _(): gestell(2.4, 1.8); mensch(0, .02, .55, hemd="blau", hose="weiss", li=(-.32, -.02, 1.85), re=(.32, -.02, 1.85), s=1, **MANN)
 @w("平衡木", 18, 12)
-def _(): box(0, 0, .8, 3.0, .22, .2, R, .04); [(stab((k * 1.1, 0, .72), (k * 1.1, 0, .05), .07, "dgrau"), box(k * 1.1, 0, .04, .35, 1.0, .08, "dgrau", .02)) for k in (-1, 1)]; figur(0, 0, .9, .85, K=(.0, 1.66), S=(0, 1.12), H=(0, .64), A=(((.3, 1.15), (.65, 1.25)), ((-.3, 1.15), (-.65, 1.25))), B=(((.02, .36), (.02, .08)), ((-.4, .6), (-.8, .5))), hemd="blau", hose="blau", schuh="haut", stil="dutt", blick=55)
+def _(): from runde3 import ath; box(0, 0, .8, 3.0, .22, .2, R, .04); [(stab((k * 1.1, 0, .72), (k * 1.1, 0, .05), .07, "dgrau"), box(k * 1.1, 0, .04, .35, 1.0, .08, "dgrau", .02)) for k in (-1, 1)]; ath(0, 0, 0, 1, boden=.9, lean=10, arme=((98, 96), (-82, -86)), beine=((2, 0), (-62, -84)), hemd="blau", hose="blau", aermel=True, barfuss=True, stil="dutt", blick=55)
 def podest(farben=("gold", "grau", "grau"), y=0): [(box(x, y, h / 2, .85, .8, h, f, .03), text(t, .4, "weiss", x, y - .42, h / 2, d=.02)) for x, h, f, t in ((0, 1.0, farben[0], "1"), (-.86, .7, farben[1], "2"), (.86, .5, farben[2], "3"))]
 @w("比赛", 14, 10, 1)
 def _(): 
@@ -70,7 +70,7 @@ def pokal_liegt(x, y, z):
     with T(x, y, z, ry=100, s=.6): 
         with blass(): pokal(0, 0, -.4, 1)
 @w("参加", 14, 12, 1)
-def _(): [mensch(x, .5, 0, hemd="grau", s=.85, haut_="hgrau", hose="grau", haar="dgrau", stil="kurz") for x in (-.2, .55, 1.3)]; mensch(-.95, -.2, 0, 25, hemd=R, bein=((-.05, -.25), (.05, .28)), re=(.35, -.3, 1.95), mund="froh", s=.95, **MANN); pfeil((-.6, -.55, .35), (.3, -.35, .35), R, .07, .21)
+def _(): [mensch(x, .5, 0, hemd="grau", s=.85, haut_="hgrau", hose="grau", haar="dgrau", stil="kurz") for x in (-.2, .55, 1.3)]; mensch(-.95, -.2, 0, 25, hemd=R, bein=((-.05, -.25), (.05, .28)), re=(.35, -.3, 1.95), mund="froh", s=.95, **MANN)
 @w("教练", 14, 10)
 def _(): 
     from w_p1ball import pfeife

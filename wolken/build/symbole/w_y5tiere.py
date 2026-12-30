@@ -53,7 +53,15 @@ def _(): vogel()
 def _(): pferd(lauf=False)
 def hoerner(K, f="creme", b=.28, h=.32): [rohr([(K.x - .02, j * .18, K.z + .25), (K.x, j * (.18 + b), K.z + .32), (K.x + .02, j * (.2 + b), K.z + .32 + h)], .055, f, weich=True) for j in (-1, 1)]
 @w("牛", 14, 10)
-def _(): tier("weiss", l=.85, h=.48, b=.42, bein=.52, br=.12, hals=(.6, .35), hr=.26, k=.34, schn=(.25, .24), sf="#ffb9b0", nase=None, ohr="seite", of="schwarz", schwanz="quaste", huf="schwarz", fn=lambda K, Z: (flecken(.85, .42, .48, Z, 7, "schwarz", .22, 3), hoerner(K, b=.12, h=.18), kugel(-.35, 0, Z - .45, .17, "#ffb9b0"), [kugel(K.x + .56, j * .09, K.z - .06, .035, "#b0606a") for j in (-1, 1)]))
+def _(): tier("weiss", l=.85, h=.48, b=.42, bein=.52, br=.12, hals=(.6, .35), hr=.26, k=.34, schn=(.25, .24), sf="#ffb9b0", nase=None, ohr="seite", of="schwarz", schwanz="quaste", huf="schwarz", fn=lambda K, Z: (kuhflecken(Z), spitzhorn(K), kugel(-.35, 0, Z - .45, .17, "#ffb9b0"), [kugel(K.x + .56, j * .09, K.z - .06, .035, "#b0606a") for j in (-1, 1)]))
+def spitzhorn(K): [rohr([(K.x - .02, j * .16, K.z + .24), (K.x, j * .3, K.z + .33), (K.x + .03, j * .4, K.z + .46), (K.x + .06, j * .4, K.z + .64)], .085, "creme", weich=True, spitz=True) for j in (-1, 1)]
+def kuhflecken(Z):
+    """Flecken als dünne Schicht auf dem Rumpf statt aufgesetzter Kugeln."""
+    q = random.Random(3)
+    for u, a, r in ((-.55, .75, .34), (.1, 1.15, .3), (-.2, -.2, .32), (.45, .2, .26), (-.75, 1.7, .2), (-.3, -1.3, .32), (.4, -1.2, .28)):
+        ph = q.uniform(0, 6)
+        def P(s_, t): w_ = 6.28318 * s_; k = r * t * (1 + .16 * math.sin(2 * w_ + ph) + .1 * math.sin(3 * w_ + 2 * ph)); return ruecken(.85, .42, .48, Z, max(-.97, min(.97, u + k * 1.15 * math.cos(w_))), a + k * 2.0 * math.sin(w_), 1.012)
+        haut(P, "schwarz", 40, 8, .02)
 @w("羊", 14, 10)
 def _(): tier("weiss", l=.6, h=.42, b=.42, bein=.42, br=.085, hals=(.55, .3), hr=.2, k=.28, kf="#4a4452", schn=(.2, .15), nase=None, ohr="seite", schwanz="kurz", huf="schwarz", fn=wolle_)
 def wolle_(K, Z): q = random.Random(2); [kugel(*ruecken(.6, .42, .42, Z, u, a, .95), .17, "weiss") for u in (-.95, -.7, -.35, 0, .35, .7, .92) for a in [2 * math.pi * i / 9 for i in range(9)]]; [kugel(K.x - .08 + .1 * math.cos(a), .16 * math.sin(a), K.z + .26, .13, "weiss") for a in (0, 1.6, 3.1, 4.7)]

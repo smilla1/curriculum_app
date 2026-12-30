@@ -21,12 +21,14 @@ def _():
 @w("机会", 14, 8, 1)
 def _():
     from w_s1stadt import stern
-    stern(.55, -.1, 2.55, .62, "leucht:#ffc51f"); box(-.35, 0, -.12, 1.3, .9, .22, "grau", .04)
+    stern(.55, -.1, 2.55, .62, "leucht:#ffc51f")
     mensch(-.35, 0, .35, rz=20, hemd=R, re=(.62, -.15, 1.8), li=(-.5, .05, .9), bein=((-.12, .2), (.05, -.25)), mund="froh", neig=-4, **MANN)
 @w("简历", 14, 10)
 def _(): lebenslauf()
 @w("招聘", 14, 10, 1)
-def _(): [mensch(-.9 + .9 * i, .25, 0, **({**dict(hemd=R), **MANN} if i == 1 else {**(FRAU if i else MANN), **BLASS})) for i in range(3)]; lupe(.05, -.75, 1.55, .85, "blau", -40, "klar")
+def _():
+    [mensch(-.9 + .9 * i, .25, 0, **({**dict(hemd=R), **MANN} if i == 1 else {**(FRAU if i else MANN), **BLASS})) for i in range(3)]
+    with T(.05, -.75, 1.55, ry=-40, s=1.25): ring(0, 0, 0, .55, .08, "blau", "y"); stab((0, 0, -.62), (0, 0, -.8), .06, "metall"); stab((0, 0, -.8), (0, 0, -1.5), .1, "blau")
 @w("职位", 14, 10, 1)
 def _(): [(stab((a, b, 0), (a, b, .5), .05, "stahl"), kugel(a, b, .05, .07, "schwarz")) for a, b in ((-.4, -.3), (.4, -.3), (-.4, .35), (.4, .35))]; box(0, 0, .58, 1.05, .95, .2, R, .08); box(0, .45, 1.2, 1.0, .16, 1.0, R, .08); text("?", .75, "weiss", 0, .34, 1.2, d=.03)
 @w("证书", 14, 10)
@@ -52,11 +54,13 @@ def kiste_mit(x, y, z): karton(x, y, z, .6, .42, .36); pflanze(x + .12, y, z + .
 @w("辞职", 14, 10, 1)
 def _(): tuer_(1.2, .4); mensch(-.3, 0, 0, 0, hemd=R, li=(-.55, -.2, 1.5), re=(.3, -.5, 1.1), **MANN); platte([(-.3, -.22), (.3, -.22), (.3, .22), (-.3, .22)], .04, "weiss", -.05, -.6, 1.15, r=.01); text("ICH", .12, "dgrau", -.05, -.64, 1.2, d=.005); text("KÜNDIGE", .12, R, -.05, -.64, 1.06, d=.005); pfeil((.25, -.3, .35), (1.0, -.3, .35), R, .07, .22)
 @w("失业", 14, 10, 1)
-def _(): box(0, .15, .42, 1.9, .5, .1, "braun", .03); box(0, .38, .8, 1.9, .08, .35, "braun", .03); [stab((k * .75, .15, 0), (k * .75, .15, .4), .06, "dgrau") for k in (-1, 1)]; mensch(-.1, .1, .0, sitzt=True, hemd=R, li=(-.3, -.35, 1.35), re=(.3, -.35, 1.35), mund="traurig", brauen="sorge", **MANN); karton(.85, .1, .48, .45, .4, .35)
+def _(): box(.2, .15, .42, 2.4, .5, .1, "braun", .03); box(.2, .38, .8, 2.4, .08, .35, "braun", .03); [stab((.2 + k * 1.0, .15, 0), (.2 + k * 1.0, .15, .4), .06, "dgrau") for k in (-1, 1)]; mensch(-.35, .1, .0, sitzt=True, hemd=R, li=(-.4, -.3, .68), re=(.4, -.3, .68), mund="traurig", brauen="sorge", **MANN); karton(.85, .08, .48, .85, .55, .62)
 @w("解雇", 14, 10, 1)
-def _(): 
-    with blass(): mensch(-1.0, .2, 0, hemd="grau", re=(.65, -.2, 1.35), brauen="wut", mund="gerade", **MANN); tuer_(1.45, .5)
-    mensch(.45, -.1, 0, 25, hemd=R, li=(-.3, -.45, 1.0), re=(.3, -.45, 1.0), mund="traurig", brauen="sorge", **MANN); kiste_mit(.68, -.58, 1.0); pfeil((.95, -.5, .3), (1.6, -.5, .3), R, .06, .19)
+def _():
+    from runde3 import zu
+    with blass(): mensch(-1.15, .0, 0, rz=80, hemd="grau", re=(.3, .1, .72), li=zu(-1.15, 0, 80, (-.43, -.28, 1.3)), brauen="wut", mund="gerade", **MANN); tuer_(1.85, .5)
+    g = lambda p: zu(.2, -.1, 80, p)
+    mensch(.2, -.1, 0, 80, hemd=R, li=g((.62, -.34, .92)), re=g((.62, .14, .92)), mund="traurig", brauen="sorge", **MANN); karton(.8, -.1, .92, .5, .42, .36); pflanze(.8, -.1, 1.24, .27); pfeil((.95, -.5, .3), (1.75, -.5, .3), R, .06, .19)
 def tagkreis(anteil, f=R): 
     zyl(0, .02, 0, 1.0, .12, "hgrau", "y"); n = int(48 * anteil); platte([(0, 0)] + [(.92 * math.sin(2 * math.pi * anteil * i / n), .92 * math.cos(2 * math.pi * anteil * i / n)) for i in range(n + 1)], .1, f, 0, -.06, 0, r=.01)
 @w("兼职", 14, 10, 1)

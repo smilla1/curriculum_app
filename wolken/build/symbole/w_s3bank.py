@@ -21,9 +21,9 @@ def automat(): box(0, .2, 1.1, 1.3, .8, 2.2, "blau", .08); box(0, -.2, 1.5, .85,
 @w("取款机", 20, 12)
 def _(): automat(); schein(0, -.42, .62, .4, rx=40)
 @w("取钱", 20, 12, 1)
-def _(): 
+def _():
     with blass(): automat()
-    schein(0, -.55, .6, .55, rx=25); pfeil((0, -.8, .35), (0, -1.0, -.35), R, .07, .21); hand(.62, -.95, .35, rx=20, ry=-70, s=.55)
+    schein(0, -.55, .6, .55, rx=25); pfeil((0, -.8, .35), (0, -1.0, -.35), R, .07, .21)
 @w("存钱", 20, 12, 1)
 def _(): sparschwein(); coin(0, 0, 1.45, .3); pfeil((.6, 0, 1.75), (.6, 0, 1.0), R, .06, .19)
 def sparschwein(f="#ff9fb8"): kugel(0, 0, .3, .8, f, (1.15, .9, .88)); box(0, 0, 1.0, .5, .1, .04, "#b0405e", .01); zyl(.95, 0, .3, .25, .25, "#ff7f9f", "x"); [kugel(1.08, k * .09, .32, .045, "#b0405e") for k in (-1, 1)]; [platte([(-.18, 0), (.18, 0), (.05, .32)], .1, "#ff7f9f", .45, k * .35, .85, rz=30 * k) for k in (-1, 1)]; [kugel(.72, k * .42, .55, .06, "schwarz") for k in (-1, 1)]; [zyl(a, b, -.4, .16, .35, "#ff7f9f") for a in (-.45, .45) for b in (-.35, .35)]; rohr([(-.88, 0, .4), (-1.05, .05, .5), (-1.0, .1, .62), (-1.12, .05, .7)], .04, "#ff7f9f", weich=True)
@@ -46,12 +46,15 @@ def _(): coin(0, 0, 0, 1.0, "¥", "stahl")
 def _(): coin(-.6, .1, 0, .65, "¥", "stahl"); text("=", .5, "weiss", .28, 0, 0, d=.05); [coin(.75 + .33 * (i % 4) - .05 * (i // 4), -.1 - .05 * i, .4 - .4 * (i // 4), .17, "1") for i in range(10)]
 @w("现金", 16, 16)
 def _(): [schein(-.3 + .25 * i, .1 * -i, .5, .85, f, ry=-20 + 20 * i) for i, f in enumerate(("#7fc98a", "#e0a05a", "#7fa8e0"))]; [coin(x, -.7, z, .24, rx=0) for x, z in ((-.35, -.35), (.15, -.4), (.65, -.32))]
-@w("零钱", 28, 42)
-def _(): hand_offen(rz=-60); [zyl(x, y, z, .2, .07, f) for x, y, z, f in ((-.2, -.1, .22, "gold"), (.15, .05, .22, "stahl"), (-.05, .2, .24, "#c9772f"), (.1, -.25, .24, "gold"), (0, 0, .3, "stahl"))]
+@w("零钱", 22, 52)
+def _():
+    from handmodell import hand3
+    hand3(h=dict(zeige=(12, 16, 10, 2), mittel=(12, 16, 10, 0), ring=(13, 16, 10, -2), klein=(16, 18, 12, -5), daumen=(6, -14, 0, 4, 4)), rx=90, rz=90, dick=.03, s=1.25, arm=.45)
+    for x, y, z, f in ((-.1, .02, .285, "weiss"), (.22, -.08, .26, "#9ea3b5"), (.12, .24, .275, "weiss"), (.08, .05, .335, "#9ea3b5")): zyl(x, y, z, .15, .05, f, b=.015); ring(x, y, z + .025, .115, .01, "dgrau" if f != "weiss" else "grau", "z")
 def hand_offen(x=0, y=0, z=0, s=1, rz=0):
     with T(x, y, z, rz=rz, s=s): box(0, 0, 0, 1.0, 1.0, .28, "haut", .13); [stab((-.36 + .24 * i, .45, .02), (-.4 + .27 * i, 1.0 - .08 * abs(i - 1.5), .14), .12, "haut") for i in range(4)]; stab((.42, -.2, .02), (.82, .2, .16), .13, "haut"); stab((0, -.5, 0), (0, -1.0, -.05), .33, "haut"); zyl(0, -1.1, -.05, .42, .5, "blau", "y")
 @w("人民币", 16, 14, 1)
-def _(): [schein(.05 * i, .15 * i, .25 * i, 1.0, f, "¥", ry=-5) for i, f in enumerate(("#e0565a", "#5fb57a", "#5f8fd0"))][::-1]; flagge_cn(1.0, -.3, -.55, .6)
+def _(): [schein(.05 * i, .15 * i, .25 * i, 1.0, f, "¥", ry=-5) for i, f in enumerate(("#e0565a", "#5fb57a", "#5f8fd0"))][::-1]; flagge_cn(1.15, -.35, .1, .85)
 def flagge_cn(x, y, z, s=1):
     with T(x, y, z, s=s): stab((-.6, 0, -.7), (-.6, 0, .62), .035, "stahl"); platte([(-.57, .6), (.6, .6), (.6, -.2), (-.57, -.2)], .05, R, r=.01); stern(-.32, -.04, .36, .17); [stern(-.05, -.04, .5 - .12 * i, .05) for i in range(3)]
 @w("硬币", 16, 12)
@@ -73,9 +76,10 @@ def _():
     from w_s4kaufen import kasse
     kasse(0, .1, 0, .9); karte(1.15, -.75, 1.0, .5, "blau", "", ry=-25); hand(1.55, -.7, .8, ry=-60, s=.5, aermel=R)
 def leih(rueck):
-    mensch(-1.0, 0, 0, hemd=R, re=(.5, -.4, 1.1), **MANN)
-    with blass(): mensch(1.0, 0, 0, li=(-.5, -.4, 1.1), rock="grau", **FRAU)
-    buch(0, -.35, 1.25, s=.42, f="blau"); pfeil((.55, -.5, 1.85), (-.55, -.5, 1.85), "gelb", .06, .2) if not rueck else pfeil((-.55, -.5, 1.85), (.55, -.5, 1.85), "gelb", .06, .2)
+    from runde3 import zu
+    mensch(-1.0, 0, 0, rz=58, hemd=R, re=(.3, -.3, .75), li=zu(-1.0, 0, 58, (-.4, -.35, 1.1)), **MANN)
+    with blass(): mensch(1.0, 0, 0, rz=-58, li=(-.3, -.3, .75), re=zu(1.0, 0, -58, (.4, -.35, 1.1)), rock="grau", **FRAU)
+    buch(0, -.35, 1.25, s=.42, f="blau"); pfeil((.5, -.5, 2.1), (-.5, -.5, 2.1), "gelb", .06, .2) if not rueck else pfeil((-.55, -.5, 1.85), (.55, -.5, 1.85), "gelb", .06, .2)
 @w("借", 14, 10, 1)
 def _(): leih(False)
 def ellpfeil(a, b, von, bis, f="gelb", r=.07, k=.22, y=0, z=0):
@@ -97,13 +101,13 @@ def _():
     ellpfeil(1.25, 1.05, 140, 48); ellpfeil(1.25, 1.05, -40, -132)
 def stiel_(): rohr([(0, 0, .7), (.02, 0, .85), (.1, 0, 1.05)], .05, "dbraun", weich=True)
 @w("赚", 14, 12, 1)
-def _(): mensch(-.5, 0, 0, hemd=R, mund="froh", augen="froh", li=(-.55, -.2, 1.5), re=(.5, -.35, 1.1), **MANN); sack_geld(.65, -.3, 0, .75); pfeil((1.45, -.2, .3), (1.45, -.2, 1.6), "gruen", .08, .24)
+def _(): mensch(-.5, 0, 0, hemd=R, mund="froh", augen="froh", li=(-.55, -.2, 1.5), re=(.55, -.2, 1.5), **MANN); sack_geld(.75, -.3, 0, .75); pfeil((1.55, -.2, .3), (1.55, -.2, 1.6), "gruen", .08, .24)
 def sack_geld(x, y, z, s=1, w_="€"):
     with T(x, y, z, s=s): rot(rund([(0, 0), (.55, 0), (.78, .4), (.6, .85), (.25, 1.1), (.35, 1.35), (.3, 1.35)]), "#c9a06a"); ring(0, 0, 1.1, .27, .05, "dbraun"); text(w_, .7, "dgruen", 0, -.76, .5, d=.04)
 @w("存", 14, 16, 1)
 def _(): box(0, 0, 0, 1.5, 1.0, 1.0, "dgrau", .06); box(0, -.5, 0, 1.3, .08, .8, "hgrau", .04); zyl(0, -.58, 0, .22, .1, "metall", "y"); [stab((0, -.64, 0), (.28 * math.cos(a), -.64, .28 * math.sin(a)), .03, "metall") for a in (.4, 2.0, 3.55, 5.1)]; box(0, 0, .52, .7, .12, .05, "schwarz", .01); schein(0, 0, .95, .42, rz=0); pfeil((.75, 0, 1.45), (.75, 0, .7), R, .06, .19)
 @w("节约", 14, 14, 1)
-def _(): sparschwein(); [coin(x, y, z, .16) for x, y, z in ((-.1, 0, 1.25), (.12, 0, 1.55))]; haken(1.0, -.7, 1.3, .8)
+def _(): sparschwein(); [coin(x, y, z, .16) for x, y, z in ((-.1, 0, 1.25), (.12, 0, 1.55))]; haken(1.4, -.4, 1.5, .8)
 @w("免费", 14, 10, 1)
 def _(): platte([(-1.0, -.42), (.75, -.42), (1.1, 0), (.75, .42), (-1.0, .42)], .1, "gruen", r=.03); zyl(.78, -.05, 0, .08, .08, "weiss", "y"); text("0 €", .55, "weiss", -.2, -.07, 0, d=.03); rohr([(.78, 0, 0), (1.2, 0, .25), (1.35, 0, .6)], .025, "creme", weich=True)
 @w("收入", 14, 12, 1)

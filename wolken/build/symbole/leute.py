@@ -26,6 +26,7 @@ def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund=
             elif augen == "herz": 
                 with T(*auf(X, Z, 1.03), rz=k * 18): herz(s=.24)
             elif augen == "seite": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X + .09, Z - .02, 1.09), .085, "schwarz", (1, .5, 1.1))
+            elif augen == "oben": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X + .02, Z + .1, 1.08), .09, "schwarz", (1, .5, 1.1))
             elif augen == "unten": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X, Z - .1, 1.08), .09, "schwarz", (1, .5, 1.1))
             elif augen == "strich": strich([(X - .15, Z), (X, Z), (X + .15, Z)])
             elif augen == "kreuz": strich([(X - .12, Z - .12), (X, Z), (X + .12, Z + .12)]); strich([(X - .12, Z + .12), (X, Z), (X + .12, Z - .12)])
@@ -84,7 +85,7 @@ def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund=
         if stil == "flaum": rohr([(0, -.35, .95), (.1, -.5, 1.12), (.22, -.4, 1.18)], .05, haar, weich=True)
 
 
-def mensch(x=0, y=0, z=0, rz=0, s=1, hemd="blau", hose="dblau", li=(-.42, -.15, .68), re=(.42, -.15, .68), rock=None, kind=False, sitzt=False, schuh="dgrau", bein=None, k=.37, kz=1.63, haut_="haut", neig=0, ueber=None, **kw):
+def mensch(x=0, y=0, z=0, rz=0, s=1, hemd="blau", hose="dblau", li=(-.42, -.15, .68), re=(.42, -.15, .68), rock=None, kind=False, sitzt=False, schuh="dgrau", bein=None, k=.37, kz=1.63, haut_="haut", neig=0, ueber=None, faeuste=(True, True), **kw):
     """Figur wie person(), Kopf über kopf(). kind: kleiner Körper, großer Kopf. rock: Farbe."""
     if kind: s *= .72; k = .46; kz = 1.68
     with T(x, y, z, rz=rz, s=s):
@@ -95,8 +96,8 @@ def mensch(x=0, y=0, z=0, rz=0, s=1, hemd="blau", hose="dblau", li=(-.42, -.15, 
             z0 = -.5
             rot([(0, .48 + z0), (.26, .5 + z0), (.31, .66 + z0), (.3, .95 + z0), (.24, 1.18 + z0), (.12, 1.29 + z0), (0, 1.31 + z0)], hemd)
             if rock: rot([(.27, .85 + z0), (.33, .7 + z0), (.52, .3 + z0), (.48, .3 + z0), (0, .5 + z0)], rock)
-            for i, h in ((-.25, li), (.25, re)):
-                if h: stab((i, 0, 1.12 + z0), (h[0], h[1], h[2] + z0), .085, hemd); kugel(h[0], h[1], h[2] + z0, .115, haut_)
+            for i, h, fa in ((-.25, li, faeuste[0]), (.25, re, faeuste[1])):
+                if h: stab((i, 0, 1.12 + z0), (h[0], h[1], h[2] + z0), .085, hemd); fa and kugel(h[0], h[1], h[2] + z0, .115, haut_)
             kopf(0, 0, kz + z0, k, haut_=haut_, **kw)
 
 # Typen
@@ -124,7 +125,7 @@ def stammbaum(kn, li, s=.4):
         if f: fig()
         else:
             with blass(): fig()
-        if n == "ich": text("ich", .3, "gelb", x, -.2, z - 2.05 * k, d=.02)
+        if n == "ich": zyl(x, .42, z - .17, .77, .06, "gruen", "y", b=.02); text("ich", .34, "gelb", x, -.2, z - .17 - .77 - .2, d=.02)
 
 
 def splat(x=0, y=0, z=0, f="rot", s=1):

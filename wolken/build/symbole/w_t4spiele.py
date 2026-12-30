@@ -57,7 +57,7 @@ def _(): baum(.75, .3, -.9, 1.0) ; mensch(1.25, .55, -.9, s=.75, hemd=R, mund="f
 @w("规则", 14, 10, 1)
 def _(): box(0, 0, 0, 1.7, .1, 2.2, "weiss", .04); box(0, -.05, .85, 1.5, .06, .3, R, .03); text("REGELN", .22, "weiss", 0, -.09, .85, d=.01); [(text(str(i + 1), .26, R, -.6, -.06, .42 - .42 * i, d=.02), stab((-.35, -.06, .42 - .42 * i), (.6, -.06, .42 - .42 * i), .035, "grau")) for i in range(4)]
 @w("爱好", 14, 10, 1)
-def _(): herz(0, .2, .1, .85); fussball(-.8, -.35, -.55, .36); gitarre(.75, -.35, -.35, .5) ; pinsel_(-.75, .75)
+def _(): from w_b1schule import pinsel; herz(0, .2, .1, .85); fussball(-.8, -.35, -.55, .36); gitarre(.75, -.35, -.35, .5); pinsel((-1.15, -.35, .2), (-.6, -.35, 1.0), "gelb")
 def pinsel_(x, z): from w_b1schule import pinsel; pinsel((x - .25, -.3, z + .35), (x + .25, -.35, z - .3), "gelb")
 @w("兴趣", 14, 10, 1)
 def _(): mensch(-.45, 0, 0, hemd="blau", augen="auf", mund="froh", re=(.55, -.55, 1.15), **JUNGE); lupe(.5, -.5, 1.45, .75, "schwarz", 0) ; stern(.5, -.35, 1.5, .28, R)

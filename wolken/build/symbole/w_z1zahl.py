@@ -60,8 +60,11 @@ def _(): text("3", 1.5, "weiss", -.85, 0, 0, d=.1); text(",14", 1.5, R, .45, 0, 
 def _(): text("3", 1.5, "weiss", -.7, 0, 0, d=.1); text(",", 2.2, R, .05, 0, .1, d=.14); text("5", 1.5, "weiss", .75, 0, 0, d=.1)
 @w("大约", 14, 6, 1)
 def _(): text("≈", 1.5, R, -.75, 0, .05, d=.1); text("10", 1.3, "weiss", .75, 0, 0, d=.1)
-@w("双", 14, 14, 1)
-def _(): [schuh_(k * .5) for k in (-1, 1)]
+@w("双", 24, 20, 1)
+def _():
+    from modell import Schuh
+    for x, y in ((-.1, -.42), (.22, .5)):
+        with T(x, y, 0, rz=0): s = Schuh(); s.huelle(R); s.huelle("weiss", .66, auf=.022); s.sohle("weiss", .15); s.oeffnung(R); s.schnuere(4, "weiss")
 def schuh_(x): 
     with T(x, 0, 0, rz=65): platte(weichform([(-.8, -.3), (-.78, 0), (-.35, .15), (.1, .5), (.7, .5), (.72, -.3)], 6), .5, R, r=.14); platte(weichform([(-.88, -.42), (.78, -.42), (.78, -.24), (-.88, -.24)], 4), .58, "weiss", r=.05); [stab((-.25 + .14 * i, -.15, .27 + .1 * i), (-.25 + .14 * i, .15, .27 + .1 * i), .035, "weiss") for i in range(3)]; kugel(.42, 0, .5, .2, "dgrau", (1.1, .85, .2))
 @w("倍", 14, 8, 1)

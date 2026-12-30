@@ -28,7 +28,8 @@ def _(): eltkind(JUNGE)
 def _(): eltkind(MAED)
 @w("孩子", 10, 8)
 def _():
-    grau(-.72, .45, 0, **MANN); grau(.72, .45, 0, rock="grau", **FRAU); mensch(0, -.4, 0, hemd=R, re=(.5, -.2, 1.45), mund="froh", **JUNGE)
+    grau(-.95, .5, 0, **MANN); grau(.95, .5, 0, rock="grau", **FRAU)
+    mensch(-.42, -.4, 0, hemd=R, re=(.42, -.15, .68), li=(-.5, -.2, 1.45), mund="froh", **JUNGE); mensch(.42, -.4, 0, hemd=R, rock=R, re=(.5, -.2, 1.45), mund="froh", **MAED)
 @w("父母", 10, 8)
 def _(): mensch(-.42, .1, 0, hemd=R, **MANN); mensch(.42, .1, 0, hemd=R, rock=R, **FRAU); grau(0, -.6, 0, s=.85, **JUNGE)
 @w("兄弟", 10, 8)
@@ -49,7 +50,7 @@ def baumchen(wer, seite="v", typ=None, was="eltern"):
         e = (MANN if seite == "v" else FRAU); k = dict(opa=(-.6, 2.3, OPA, None), oma=(.6, 2.3, OMA, None), e=(0, .7, e, None), ich=(0, -.85, JUNGE, None)); li = [("=", "opa", "oma"), (("opa", "oma"), "e"), ("e", "ich")]
     if was == "tante":
         e = (MANN if seite == "v" else FRAU); k = dict(opa=(-.6, 2.3, OPA, None), oma=(.6, 2.3, OMA, None), e=(-.7, .7, e, None), x=(.7, .7, typ, None), ich=(-.7, -.85, JUNGE, None)); li = [("=", "opa", "oma"), (("opa", "oma"), "e"), (("opa", "oma"), "x"), ("e", "ich")]
-    if was == "enkel": k = dict(ich=(-.6, 2.3, OPA, None), oma=(.6, 2.3, OMA, None), e=(0, .7, MANN, None), x=(0, -.85, typ, None)); li = [("=", "ich", "oma"), (("ich", "oma"), "e"), ("e", "x")]
+    if was == "enkel": k = dict(ich=(-.75, 2.35, OPA, None), oma=(.75, 2.35, OMA, None), e=(0, .7, MANN, None), x=(0, -.85, typ, None)); li = [("=", "ich", "oma"), (("ich", "oma"), "e"), ("e", "x")]
     if was == "vetter": k = dict(opa=(-.6, 2.3, OPA, None), oma=(.6, 2.3, OMA, None), e=(-.7, .7, FRAU, None), t=(.7, .7, FRAU, None), ich=(-.7, -.85, JUNGE, None), x=(.7, -.85, typ, None)); li = [("=", "opa", "oma"), (("opa", "oma"), "e"), (("opa", "oma"), "t"), ("e", "ich"), ("t", "x")]
     if was == "neffe": k = dict(v=(0, 2.3, MANN, None), ich=(-.7, .7, MANN, None), b=(.7, .7, MANN, None), x=(.7, -.85, typ, None)); li = [("v", "ich"), ("v", "b"), ("b", "x")]
     k[wer] = k[wer][:3] + (R,); stammbaum(k, li, .5)

@@ -78,7 +78,7 @@ def hoerer(x, y, z, s=1, f=R, ry=0):
     """Telefonhörer, Bogen nach links offen."""
     with T(x, y, z, ry=ry, s=s): rohr([(-.75, 0, 0), (-.5, 0, .22), (.5, 0, .22), (.75, 0, 0)], .15, f, weich=True); [zyl(k * .72, 0, -.1, .25, .26, f) for k in (-1, 1)]; [zyl(k * .72, 0, -.24, .2, .05, "dgrau") for k in (-1, 1)]
 @w("打电话", 14, 10, 1)
-def _(): kopf(-.2, 0, 0, 1, mund="froh", stil="lang"); hoerer(.92, -.45, -.12, .62, R, 82)
+def _(): kopf(-.2, 0, 0, 1, mund="froh", stil="lang"); hoerer(.92, -.6, -.15, .95, R, 82)
 @w("号码", 14, 10, 1)
 def _(): [box(-.55 + .55 * i, 0, .75 - .5 * j, .46, .16, .42, "hgrau" if j < 4 else "gruen", .1) for i in range(3) for j in range(4)]; [text(t, .3, "schwarz", -.55 + .55 * (i % 3), -.1, .75 - .5 * (i // 3), d=.02) for i, t in enumerate("123456789*0#")]; box(0, 0, 1.3, 1.6, .14, .42, "schwarz", .06); text("0176 88", .27, "leucht:gruen", 0, -.09, 1.3, d=.01)
 @w("短信", 16, 10)

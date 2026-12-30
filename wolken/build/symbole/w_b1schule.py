@@ -7,7 +7,7 @@ def _(): box(0, 1.2, 1.1, 3.4, .1, 2.2, "creme", .02); box(0, 0, -.05, 3.4, 2.5,
 def _(): tafel(0, 0, 0, 2.6, 1.6); text("ABC", .5, "weiss", 0, -.09, .15, d=.01); box(-.6, -.15, -.78, .3, .1, .1, "gelb", .02); [stab((.2 + .3 * i, -.16, -.8), (.4 + .3 * i, -.16, -.8), .03, f) for i, f in enumerate(("weiss", R))]
 @w("学生", 18, 8)
 def _():
-    schulkind(ranzen=True, li=(-.4, -.2, .72), re=(.55, -.2, 1.35), mund="froh")
+    schulkind(ranzen=True, li=(-.42, -.2, .7), re=(.42, -.2, .7), mund="froh")
 @w("校长", 16, 10, 1)
 def _(): 
     with blass(): haus_schule(.0, .9, 0, .95)
@@ -32,7 +32,11 @@ def _(): tafel(0, .8, 1.5, 2.2, 1.2); text("1+1", .5, "weiss", .25, .7, 1.55, d=
 @w("下课", 14, 10, 1)
 def _(): glocke(-.95, 0, 1.55, .8); [mensch(x, y, 0, 40, hemd=f, bein=((-.05, -.28), (.05, .3)), li=(-.5, -.2, 1.5), re=(.5, -.2, 1.5), mund="froh", augen="froh", s=1.05, **t) for x, y, f, t in ((.1, -.3, R, JUNGE), (1.0, .2, "gelb", MAED))]
 @w("小学", 16, 12)
-def _(): haus_schule(); [mensch(x, -.9, 0, hemd=f, s=.62, **t) for x, f, t in ((-1.0, R, JUNGE), (-.4, "gelb", MAED))]
+def _():
+    haus_schule(); box(0, -.29, .42, .57, .05, .87, "braun", .03); kugel(.18, -.33, .42, .035, "gold"); [mensch(x, -.9, 0, hemd=f, s=.62, **t) for x, f, t in ((-1.15, R, JUNGE), (-.62, "gelb", MAED))]
+    X, Y_ = 1.05, -1.0  # Klettergerüst
+    for y in (Y_ - .3, Y_ + .3): [stab((X + k * .5, y, 0), (X + k * .3, y, .85), .032, "blau") for k in (-1, 1)]; stab((X - .3, y, .85), (X + .3, y, .85), .032, "blau")
+    [stab((X + k * (.5 - .2 * t), Y_ - .3, .85 * t), (X + k * (.5 - .2 * t), Y_ + .3, .85 * t), .026, "gelb") for k in (-1, 1) for t in (.3, .65)]; [stab((X - .3 + .2 * i, Y_ - .3, .85), (X - .3 + .2 * i, Y_ + .3, .85), .026, "gelb") for i in range(4)]
 @w("中学", 16, 12)
 def _():
     box(0, .4, .95, 3.0, 1.0, 1.9, "#d9b98a", .03); fenster(-1.4, 1.4, .75, 1.8, 6, 2, -.12, "#a9dcfa"); box(0, .4, 1.95, 3.15, 1.15, .14, R, .03); box(0, -.12, .32, .7, .05, .62, "dbraun", .02)
@@ -52,7 +56,8 @@ def _():
     pfeil((-1.9, -.75, .05), (1.85, -.75, .05), R, .07, .22); [kugel(x, -.75, .05, .13, "weiss") for x in (-1.2, .2, 1.05)]
 @w("体育", 14, 10, 1)
 def _():
-    schulkind(-.35, 0, 0, 35, hemd="weiss", hose=R, bein=((-.1, -.35), (.1, .4)), li=(-.45, .25, 1.2), re=(.4, -.5, 1.3), mund="froh"); ball(.85, -.5, .35, .35)
+    from sport import fussball
+    schulkind(-.35, 0, 0, 35, hemd="weiss", hose=R, bein=((-.1, -.35), (.1, .4)), li=(-.45, .25, 1.2), re=(.4, -.5, 1.3), mund="froh"); fussball(.85, -.5, .35, .35)
 def ball(x, y, z, r):
     kugel(x, y, z, r, "weiss"); g = [(0, 0)] + [(1.15 * math.cos(a), 1.15 * math.sin(a)) for a in [2 * math.pi * i / 5 + .3 for i in range(5)]]
     for a, b in g:
@@ -95,7 +100,7 @@ def globus(x=0, y=0, z=0, s=1, staender=True, f="#3fa0ff"):
         for a, b, r, e in ((-.45, .45, .36, 1.2), (-.2, .15, .2, 1), (-.25, -.4, .28, .7), (.55, .5, .32, 1.3), (.6, .05, .25, .8), (.9, .3, .2, 1), (.5, -.5, .16, 1), (-1.1, .1, .25, .8), (1.3, -.3, .22, 1)): kugel(.72 * math.sin(a) * math.cos(b), -.72 * math.cos(a) * math.cos(b), .72 * math.sin(b), r, "gruen", (e, 1, 1))
         if staender: ring(0, 0, 0, 1.08, .05, "gold", "y"); stab((0, 0, -1.05), (0, 0, -1.4), .07, "gold"); zyl(0, 0, -1.42, .5, .1, "dbraun")
 @w("地理", 14, 12, 1)
-def _(): globus()
+def _(): from runde3 import globus3; globus3()
 @w("生物", 14, 12, 1)
 def _(): 
     P = lambda k, t: (k * .42 * math.cos(t * 1.25 * math.pi * 2), -.42 * k * math.sin(t * 1.25 * math.pi * 2), -1.2 + 2.4 * t); n = 24

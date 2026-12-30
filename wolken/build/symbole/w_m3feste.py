@@ -79,7 +79,7 @@ def _():
 @w("礼物", 28, 20)
 def _(): geschenk()
 @w("送", 12, 10, 1)
-def _(): mensch(-.95, 0, 0, rz=55, hemd=R, li=(-.2, -.55, .95), re=(.25, -.55, .95), **MANN); grau(.95, 0, 0, rz=-55, li=(-.25, -.5, .95), re=(.2, -.5, .95), mund="froh", **FRAU); geschenk(-.18, -.25, .85, .33); pfeil((-.45, -.4, .45), (.55, -.4, .45), "gelb", .05, .15)
+def _(): mensch(-.95, 0, 0, rz=55, hemd=R, li=(-.2, -.55, .95), re=(.25, -.55, .95), **MANN); grau(.95, 0, 0, rz=-55, li=(-.25, -.5, .95), re=(.2, -.5, .95), mund="froh", **FRAU); geschenk(-.18, -.25, .85, .33)
 @w("红包", 14, 10)
 def _(): box(0, 0, 0, 1.25, .1, 1.9, "rot", .06); platte([(-.6, .92), (.6, .92), (.6, .6), (0, .28), (-.6, .6)], .05, "#d11f2a", 0, -.06, 0); zyl(0, -.1, .32, .2, .06, "gold", "y"); ring(0, -.06, -.4, .38, .03, "gold", "y"); box(0, -.06, -.4, .3, .04, .3, "gold", .02, ry=45); box(.1, .06, .35, 1.05, .04, 1.6, "gruen", .02)
 def glas(x, y, z, s=1, ry=0, f="gelb"):
@@ -104,13 +104,9 @@ def _(): mondkuchen(-.3, .1, 0, 1);
 def _():
     for a, l in ((-6, 1.4), (186, 1.4), (55, 1.3), (125, 1.3), (-45, 1.2), (225, 1.2)):
         with T(0, 0, .0, rz=a): tuch(lambda u, v, l=l: (l * u, (v - .5) * .95 * math.sin(math.pi * min(1, .16 + .84 * u)) ** .8, .03 + .3 * u ** 2.2 + .12 * (2 * v - 1) ** 2), "gruen", 24, 9, .05); rohr([(l * u, 0, .07 + .3 * u ** 2.2) for u in (.1, .4, .7, .95)], .022, "dgruen", weich=True)
-    o = netz([(-.8, -.5, 0), (.8, -.5, 0), (0, .7, 0), (0, -.02, 1.15)], [(0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)]); 
-    with T(0, .05, .22): fertig(o, "weiss", kante=.16, seg=5)
-    import random; Z = random.Random(5); E = [Vector(p) for p in ((-.8, -.5, 0), (.8, -.5, 0), (0, .7, 0), (0, -.02, 1.15))]
-    for i, j in ((0, 1), (1, 2), (2, 0)):
-        for _ in range(75):
-            p, q = Z.random(), Z.random(); p, q = (p, q) if p + q < 1 else (1 - p, 1 - q); c = (E[0] + E[1] + E[2] + E[3]) / 4
-            v = E[3] + (E[i] - E[3]) * p + (E[j] - E[3]) * q; v = c + (v - c) * .95; kugel(v.x, v.y + .05, v.z + .22, .09, "#f7f5fb", (1.5, .75, .75), rz=Z.uniform(0, 180), ry=Z.uniform(-50, 50))
+    rot([(.7, .1)] + [(.7 * math.cos(a), .16 + .66 * math.sin(a)) for a in [math.pi / 2 * i / 12 for i in range(12)]] + [(0, .82)], "#aeabbd"); import random; Z = random.Random(5); n = 420
+    for i in range(n):  # Reiskörner gleichmäßig auf dem runden Haufen
+        c = 1 - i / n * 1.02; a = i * 2.39996; r = math.sqrt(max(0, 1 - c * c)); kugel(.76 * r * math.cos(a), .64 * r * math.sin(a), .16 + .72 * c, .07, ("#c3c0cf", "#b8b4c6")[i % 2], (1.6, .8, .8), rz=Z.uniform(0, 180), ry=Z.uniform(-35, 35))
 @w("汤圆", 18, 32)
 def _(): schale(0, 0, 0, 1.2, "rot", "creme"); [kugel(.42 * math.cos(a) * r, .42 * math.sin(a) * r, .76, .23, f) for a, r, f in ((.5, 1, "weiss"), (1.75, 1, "rosa"), (3.0, 1, "weiss"), (4.3, 1, "weiss"), (5.5, 1, "rosa"))]
 @w("年夜饭", 12, 30, 1)
@@ -168,9 +164,12 @@ def _():
     stab((.85, .3, 0), (.85, .3, .3), .06, "gold"); zyl(.85, .3, .04, .4, .08, "gold"); mensch(-.45, -.1, 0, rz=35, hemd=R, rock=R, re=(.38, -.2, 1.35), wangen=True, lippen="rot", stil="dutt"); [kugel(-.45 + .3 * math.cos(a), -.1 + .3 * math.sin(a), 1.24, .05, "gold") for a in [math.pi / 7 * i for i in range(14)]]
 @w("出生", 12, 14)
 def _():
-    box(0, 0, .35, 1.9, 1.1, .12, "weiss"); [box(0, k * .53, .55, 1.9, .05, .45, "glas", .01) for k in (-1, 1)]; [box(k * .93, 0, .55, .05, 1.1, .45, "hblau") for k in (-1, 1)]; [stab((x, y, 0), (x, y, .3), .04, "stahl") for x in (-.8, .8) for y in (-.4, .4)]; kopf(-.55, -.05, .72, .32, rx=-60, stil="flaum", augen="zu", wangen=True); box(.25, 0, .55, 1.15, .8, .28, R, .13); herz(.25, -.6, .55, .16)
+    from modell import wickelbaby
+    box(0, 0, .35, 2.1, 1.1, .1, "blau"); box(0, 0, .43, 1.95, .98, .1, "hblau", .05); [box(0, k * .53, .58, 2.0, .05, .45, "glas", .01) for k in (-1, 1)]; [box(k * 1.03, 0, .6, .06, 1.1, .5, "blau") for k in (-1, 1)]; [stab((x, y, 0), (x, y, .3), .045, "stahl") for x in (-.9, .9) for y in (-.4, .4)]
+    with T(.86, .02, .82, rz=0, ry=-86): wickelbaby(s=.68, rz=42, kz=8, kx=-4, augen="zu")
+    herz(.55, -.62, .56, .17)
 @w("订婚", 14, 8)
-def _(): mensch(-.75, 0, -.25, rz=65, hemd="blau", re=(.25, -.55, 1.15), bein=((.1, -.2), (-.1, .25)), **MANN); mensch(.75, 0, 0, rz=-55, hemd=R, rock=R, li=(-.12, -.32, 1.25), re=(.12, -.32, 1.25), mund="froh", **FRAU); ring(-.2, -.25, 1.25, .16, .04, "gold", "y"); kugel(-.2, -.25, 1.46, .09, "#cdf3ff")
+def _(): mensch(-.95, 0, 0, rz=65, hemd="blau", re=(.2, -.6, .95), **MANN); mensch(.95, 0, 0, rz=-55, hemd=R, rock=R, li=(-.12, -.32, 1.2), re=(.12, -.32, 1.2), mund="froh", **FRAU); ring(.0, -.1, 1.52, .18, .04, "gold", "y"); kugel(.0, -.1, 1.765, .09, "#8fd8f5")
 @w("婚礼", 14, 10, 1)
 def _():
     [zyl(k * 1.2, .4, 1.25, .07, 2.5, "weiss") for k in (-1, 1)]; ring(0, .4, 2.5, 1.2, .1, "gruen", "y", 0, 180); [bluete(1.2 * math.cos(a), .25, 2.5 + 1.2 * math.sin(a), .75, f, rx=85) for a, f in zip([math.pi / 7 * i for i in range(8)], ("rosa", "weiss", "rot", "rosa") * 2)]; paar()
