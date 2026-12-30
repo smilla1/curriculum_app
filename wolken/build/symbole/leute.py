@@ -124,7 +124,7 @@ def stammbaum(kn, li, s=.4):
         if f: fig()
         else:
             with blass(): fig()
-        if n == "ich": text("ich", .3, "gelb", x, -.2, z - 2.05 * k, d=.02)
+        if n == "ich": zyl(x, .42, z - .17, .77, .06, "gruen", "y", b=.02); text("ich", .34, "gelb", x, -.2, z - .17 - .77 - .2, d=.02)
 
 
 def splat(x=0, y=0, z=0, f="rot", s=1):

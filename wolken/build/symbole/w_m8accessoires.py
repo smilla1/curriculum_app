@@ -1,5 +1,6 @@
 from leute import *
 from w_m7kleidung import oberteil, hose, T_, knoepfe, kragen
+from modell import Schuh, HALB, socke, stiefel, pumps
 R = "rot"
 def grau(*a, **k):
     with blass(): mensch(*a, **k)
@@ -26,10 +27,12 @@ def _():
 def _():
     with blass(): kopf(0, 0, 1.0, .85); rot(rund([(0, -1.5), (1.05, -1.5), (1.02, -.7), (.75, -.25), (.35, -.02), (.3, .3), (0, .3)]), "grau")
     haut(lambda u, v: (lambda a: ((.66 + .13 * math.sin(math.pi * v)) * math.sin(a), -(.66 + .13 * math.sin(math.pi * v)) * math.cos(a) - .08, -.22 + .52 * v + .07 * math.cos(a) - .1 * math.cos(a) * (1 - v)))(u * 2 * math.pi), R, 48, 10, .14)
-    for x, l, y, r in ((-.2, 1.25, -1.0, 7), (.2, 1.0, -.96, -8)):
-        with T(x, y, .02, ry=r):
-            box(0, .02, -l / 2, .44, .15, l, R, .05); [box(0, -.06, -l + .2 + .17 * i, .42, .05, .08, "weiss", .01) for i in range(2)]; [stab((-.16 + .08 * j, 0, -l), (-.16 + .08 * j, 0, -l - .16), .026, R) for j in range(5)]
-    kugel(0, -.95, .02, .24, R, (1.1, .7, .95))
+    leib = [(-1.6, 1.06), (-.7, 1.02), (-.45, .92), (-.25, .76), (-.02, .45), (.2, .3)]  # Umriss des Körpers, damit der Schal aufliegt
+    rad_ = lambda z: next(a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0]) for a, b in zip(leib, leib[1:]) if z <= b[0])
+    for x, l, dy, k in ((-.22, 1.3, .16, -.1), (.2, 1.02, .24, .12)):
+        bahn = lambda von, bis, auf, f, d: haut(lambda u, v: (lambda X, Z: (X, -max(math.sqrt(max(0, rad_(Z) ** 2 - X * X)) + dy, .86 + dy * .3) - auf, Z))(x + k * (von + (bis - von) * v) + (u - .5) * .44, -(von + (bis - von) * v) * l), f, 12, 24, d)
+        bahn(0, 1, 0, R, .1); bahn(.72, .79, .05, "weiss", .04); bahn(.87, .94, .05, "weiss", .04)
+    kugel(0, -.98, .02, .25, R, (1.1, .75, .95))
 @w("手套", 14, 6)
 def _():
     for k in (-1, 1):
@@ -61,22 +64,25 @@ def schnuere(n=3, f="weiss", x=.02, z=.35, d=(.13, -.075)): [stab((x + d[0] * i,
 def paar(fn, dy=.75, dx=.25):
     fn()
     with T(dx, dy, 0): fn()
-@w("鞋", 24, 22)
-def _(): paar(lambda: (halb(R, "weiss"), schnuere()))
-@w("袜子", 14, 10)
+@w("鞋", 30, 24)
 def _():
-    for x, y in ((-.35, 0), (.35, .35)):
-        with T(x, y, 0): platte([(-.32, 1.0), (.3, 1.0), (.3, -.1), (.85, -.45), (.92, -.72), (.75, -.9), (0, -.9), (-.3, -.6)], .34, R, r=.13); [box(-.01, 0, z, .64, .37, .1, "weiss", .04) for z in (.85, .62)]
-@w("运动鞋", 14, 14)
+    def einer(): s = Schuh(); s.huelle(R); s.sohle("weiss"); s.oeffnung(R); s.schnuere(4)
+    paar(einer, .78, .22)
+@w("袜子", 20, 12)
 def _():
-    halb("weiss", "blau", .48); platte([(.62, -.26), (.95, -.26), (.97, -.12), (.82, .03)], .6, R, r=.06); [stab((-.15 + .17 * i, -.3, -.2), (-.3 + .17 * i, -.29, .12), .045, R) for i in range(3)]; schnuere(4, "blau", -.05, .42); box(-.8, 0, .15, .14, .5, .5, R, .06)
-@w("皮鞋", 16, 14)
-def _(): halb("#5e3014", "schwarz", .36, 1); platte([(.6, -.27), (.93, -.27), (.95, -.12), (.8, .03), (.62, .08)], .6, "#7a4220", r=.08); schnuere(3, "schwarz", .0, .3); kugel(.78, -.2, .0, .08, "#c08a60", (1.6, .4, .5))
-@w("高跟鞋", 12, 10)
+    socke()
+    with T(.62, .62, 0): socke()
+@w("运动鞋", 28, 20)
 def _():
-    rohr([(-.75, 0, .35), (-.45, 0, .2), (-.05, 0, -.3), (.35, 0, -.5), (.95, 0, -.52)], .06, "#a81822", weich=True); platte([(-.88, .75), (-.7, .72), (-.55, .42), (-.1, -.02), (.3, -.22), (.62, -.26), (.95, -.42), (1.0, -.5), (.35, -.5), (-.05, -.28), (-.45, .2), (-.78, .32)], .44, R, r=.09); stab((-.74, 0, .35), (-.68, 0, -.55), .11, "#a81822", .045)
-@w("靴子", 16, 10)
-def _(): platte([(-.72, 1.15), (.12, 1.15), (.08, .25), (.4, .02), (.85, -.05), (.97, -.25), (.95, -.42), (-.72, -.42), (-.78, 0)], .6, "#8a4b24", r=.13); platte([(-.78, -.55), (-.3, -.55), (-.25, -.46), (.95, -.5), (1.0, -.38), (-.78, -.38)], .64, "dbraun", r=.04); box(-.3, 0, 1.1, .94, .68, .22, "creme", .1); stab((-.55, -.33, .05), (.05, -.33, .15), .04, "gold")
+    s = Schuh(); W = "#cccad8"; s.huelle(W); s.huelle(R, .66, auf=.022); s.huelle(R, bis=-.72, auf=.022); s.sohle("blau", .15); s.oeffnung(W); s.schnuere(4, "blau")
+    [rohr([s.pt(-.3 + .16 * i + .16 * j / 6, 8 + 44 * j / 6, .012) for j in range(7)], .04, R, weich=True) for i in range(3)]
+@w("皮鞋", 28, 20)
+def _():
+    s = Schuh([(x, b, h * .93) for x, b, h in HALB]); L = "#6e3a1a"; s.huelle(L); s.huelle("#8a4b26", .56, auf=.014); rohr([s.pt(.565, 180 * j / 20, .02) for j in range(21)], .018, "#4a240f"); s.sohle("schwarz", .09); box(-.58, 0, -.42, .5, .5, .15, "schwarz", .06); s.oeffnung(L, r=.035); s.schnuere(3, "schwarz", w_=30)
+@w("高跟鞋", 32, 22)
+def _(): pumps()
+@w("靴子", 24, 14)
+def _(): stiefel()
 @w("凉鞋", 26, 26)
 def _():
     platte([(-.85 , -.2), (-.6, -.34), (-.1, -.27), (.45, -.38), (.85, -.25), (.95, 0), (.85, .25), (.45, .36), (-.1, .27), (-.6, .32), (-.85, .2)], .14, "holz", 0, 0, -.35, rx=0, r=.05)
@@ -88,10 +94,12 @@ def _():
         platte([(-.85, -.2), (-.6, -.32), (0, -.28), (.55, -.36), (.9, -.2), (.95, 0), (.9, .2), (.55, .36), (0, .28), (-.6, .32), (-.85, .2)], .16, "creme", 0, 0, -.35, rx=0, r=.06)
         tuch(lambda u, v: (.0 + .92 * v - .12 * math.sin(math.pi * u) * (1 - v), -(.33 if v < .75 else .33 - .75 * (v - .75) ) * math.cos(math.pi * u), -.32 + (.42 - .3 * v * v) * math.sin(math.pi * u)), R, 26, 14, .07)
     paar(f, .85, -.12)
-@w("鞋带", 14, 14)
+@w("鞋带", 40, 26)
 def _():
-    with blass(): halb("rot", "weiss", .46)
-    schnuere(4, R, -.05, .4); [rohr([(.0, -.05, .42), (-.05 + k * .1, -.25 * 1, .75), (k * .5, -.3, .85), (k * .45, -.3, .5), (.0, -.05, .42)], .045, R, weich=True) for k in (-1, 1)]; [rohr([(0, -.05, .42), (k * .2 + .1, -.38, .3), (k * .3 + .15, -.42, -.05)], .04, R, weich=True) for k in (-1, 1)]
+    s = Schuh()
+    with blass(): s.huelle("rot"); s.sohle("weiss"); s.oeffnung("rot")
+    s.schnuere(4, R, r=.036); x, y, z = s.pt(-.04, 90, .06); kugel(x, y, z, .085, R)
+    for k in (-1, 1): p = lambda r, h, v=0: (x + .77 * k * r + .5 * v, y + .64 * k * r - .6 * v, z + h); rohr([p(0, 0), p(.24, .3), p(.52, .36), p(.6, .16), p(.3, .02), p(0, 0)], .048, R, weich=True); rohr([p(0, 0), p(.14, .02, .12), p(.24, -.16, .3), p(.27, -.36, .36)], .042, R, weich=True)
 FARB = {"红色": "#f0202c", "黄色": "#ffd21f", "蓝色": "#2468e8", "绿色": "#1fae48", "黑色": "#17171c", "白色": "#ffffff", "灰色": "#8b909c", "紫色": "#8636d8", "粉色": "#ff8dc0", "棕色": "#7a4522", "橙色": "#ff8412"}
 def pinselbild(f):
     splat(0, .15, -.05, f, 1.0); d = (.5, -.12, .62); p = lambda t: tuple(a + b * t for a, b in zip((-.1, -.3, -.25), d))
@@ -105,7 +113,7 @@ def _():
 def _(): 
     grau(0, .05, 0, li=(-.75, -.1, 1.25), re=(.5, -.1, .75), **MANN)
     haut(lambda u, v: ((.33 + .02) * math.cos(-.2 + 3.6 * u + 1.2), .05 + .3 * math.sin(-.2 + 3.6 * u + 1.2), .62 + .66 * v), R, 30, 10, .06)
-    stab((-.28, 0, 1.17), (-.6, -.07, 1.22), .13, R); stab((.28, 0, 1.17), (.44, -.05, .92), .13, R)
+    stab((-.28, 0, 1.17), (-.6, -.07, 1.22), .13, R); stab((.28, 0, 1.17), (.44, -.05, .92), .13, R); pfeil((-1.75, -.1, .78), (-.6, -.1, .78), "#f5b800", .07, .2)
 @w("戴", 12, 6, 1)
 def _():
     with blass(): kopf(stil="kurz")

@@ -24,12 +24,9 @@ def _():
         if i == 4: kopf(x, 0, z, .5); rot([(0, 0), (.42, 0), (.4, .2), (.2, .36), (0, .38)], R, x, .05, z - .85)
         else:
             with blass(): kopf(x, 0, z, .4, **(FRAU if i % 2 else MANN))
-def handschlag(f1="blau", f2=R):
-    for k, f in ((-1, f1), (1, f2)):
-        stab((k * 1.7, 0, -.15), (k * .95, 0, -.03), .32, f); zyl(k * .85, 0, -.02, .3, .14, "weiss", "x"); box(k * .38, .06 * k, 0, .85, .26, .55, "haut" if k < 0 else "#ffb35c", .12)
-    [stab((.0 + .02 * i, -.2, .2 - .14 * i), (.42, -.2, .16 - .14 * i), .08, "haut") for i in range(4)]; stab((-.3, -.1, .3), (.1, -.12, .42), .09, "haut"); stab((.3, .05, .3), (-.05, .1, .42), .09, "#ffb35c")
+from modell import handschlag, wickelbaby
 @w("友谊", 10, 10, 1)
-def _(): handschlag(); herz(0, -.1, 1.05, .4)
+def _(): handschlag(); herz(0, -.1, 1.15, .42)
 @w("见面", 12, 10, 1)
 def _():
     mensch(-1.0, 0, 0, rz=60, hemd="blau", re=(.35, -.35, 1.35), mund="froh", **MANN); mensch(1.0, 0, 0, rz=-60, hemd=R, rock=R, li=(-.35, -.35, 1.35), mund="froh", **FRAU)
@@ -56,7 +53,7 @@ def _():
     with blass(): rohr([(.92, -.62, 0), (.92, -.62, .85), (.92, -.55, .97), (.92, -.42, .93)], .04, "holz", weich=True)
     mensch(-.5, .05, 0, rz=25, hemd=R, li=(-.42, -.15, .68), re=(.62, -.2, .95), mund="froh", **FRAU)
 @w("婴儿", 10, 8)
-def _(): baby(f="hblau"); 
+def _(): wickelbaby(ry=8)
 @w("儿童", 12, 8, 1)
 def _(): mensch(-.5, 0, 0, hemd="blau", re=(.45, -.1, .8), mund="froh", **JUNGE); mensch(.5, 0, 0, hemd=R, rock=R, li=(-.45, -.1, .8), mund="froh", **MAED)
 @w("青少年", 12, 8, 1)
@@ -81,8 +78,9 @@ def _():
     pfeil((-1.6, -.2, 1.3), (.2, -.2, 2.35), "gelb", .05, .16)
 @w("退休", 14, 12, 1)
 def _():
-    with T(0, 0, 0): [box(0, .28, .55 + .2 * i, 1.0, .06, .15, "blau", rx=-20) for i in range(4)]; box(0, -.15, .5, 1.0, .9, .08, "blau"); [stab((k * .5, -.55, 0), (k * .5, .3, .7), .04, "holz") for k in (-1, 1)]; [stab((k * .5, .3, 0), (k * .5, -.5, .6), .04, "holz") for k in (-1, 1)]
-    mensch(0, 0, .02, sitzt=True, hemd=R, augen="zu", **{k: v for k, v in OPA.items()}); rohr([(1.0, .2, 0), (1.05, .2, 1.4), (1.0, .2, 2.6)], .05, "holz"); rot([(1.3, 0), (.7, .35), (0, .5), (0, .42), (.68, .28), (1.28, 0)], "gelb", 1.0, .2, 2.3)
+    [box(0, .4 + .07 * i, .62 + .2 * i, 1.0, .05, .15, "blau", rx=-20) for i in range(4)]; box(0, .02, .39, .96, .6, .07, "blau")
+    for k in (-1, 1): stab((k * .54, -.4, 0), (k * .54, .66, 1.3), .04, "holz"); stab((k * .54, .42, 0), (k * .54, -.32, .72), .04, "holz")
+    mensch(0, -.02, .02, sitzt=True, hemd=R, augen="zu", li=(-.4, -.3, .72), re=(.4, -.3, .72), **OPA); rohr([(1.05, .2, 0), (1.1, .2, 1.4), (1.05, .2, 2.6)], .05, "holz"); rot([(1.3, 0), (.7, .35), (0, .5), (0, .42), (.68, .28), (1.28, 0)], "#e8ac00", 1.05, .2, 2.3)
 @w("你好", 12, 8)
 def _(): mensch(0, 0, 0, hemd=R, re=(.55, -.2, 1.65), mund="froh", **MANN); [ring(.55, -.2, 1.68, r, .025, "gelb", "y", 20, 80) for r in (.25, .36)]
 @w("您好", 14, 10, 1)
@@ -106,6 +104,9 @@ def _():
     mensch(-.27, .05, 0, rz=62, hemd="blau", li=(-.12, -.62, 1.0), re=(.3, -.48, 1.05), augen="zu", **MANN); mensch(.3, -.02, 0, rz=-62, hemd=R, li=(-.3, -.5, 1.0), re=(.15, -.62, 1.1), augen="zu", **FRAU)
 @w("告别", 12, 8, 1)
 def _():
-    with blass():
-        box(.8, .5, 1.15, 4.4, .9, 1.7, "blau", .16); [box(-.85 + .7 * i, .03, 1.42, .5, .04, .6, "weiss", .05) for i in range(6)]; box(.8, .03, .65, 4.4, .03, .1, "weiss"); [rad(x, .12, .22, .24, ax="y") for x in (-.9, -.3, 2.1, 2.7)]
-    mensch(-1.0, -.7, -.1, rz=30, s=1.3, hemd=R, re=(.5, -.2, 1.65), mund="traurig", traenen=1, **FRAU)
+    with blass(), T(.75, 1.0, 0, rz=-32):
+        box(0, 0, 1.2, 4.0, 1.5, 1.6, "blau", .22); box(0, 0, 2.02, 3.8, 1.2, .16, "dgrau", .08); box(0, 0, .42, 3.7, 1.2, .16, "dgrau")
+        [box(-1.45 + .72 * i, -.76, 1.45, .5, .04, .6, "schwarz", .06) for i in range(4)]; box(1.5, -.76, 1.15, .5, .04, 1.2, "dgrau", .06); box(1.5, -.79, 1.45, .32, .03, .45, "schwarz", .05)
+        box(2.01, 0, 1.15, .04, .56, 1.2, "dgrau", .06); [box(2.01, k * .52, 1.5, .04, .3, .5, "schwarz", .06) for k in (-1, 1)]
+        [rad(x, y, .24, .26, ax="y") for x in (-1.5, -.9, .9, 1.5) for y in (-.6, .6)]
+    mensch(-1.35, -1.0, 0, rz=30, s=1.2, hemd=R, re=(.5, -.2, 1.65), mund="traurig", traenen=1, **FRAU)

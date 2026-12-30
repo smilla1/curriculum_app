@@ -18,8 +18,8 @@ def daumen(x=0, y=0, z=0, s=1, f="haut", runter=False):
     with T(x, y, z, ry=180 if runter else 0, s=s): box(0, 0, 0, .6, .4, .6, f, .12); [stab((.1, -.18, .2 - .14 * i), (-.22, -.24, .2 - .14 * i), .085, f) for i in range(4)]; stab((-.1, 0, .2), (-.12, 0, .68), .12, f); zyl(.48, 0, -.02, .28, .35, "blau", "x")
 @w("满意", 12, 6, 1)
 def _():
-    kopf(mund="lach", augen="zu", wangen=True)
-    with T(1.25, -.95, -.6, s=(-.85, .85, .85)): daumen()
+    from modell import daumenhoch
+    kopf(mund="lach", augen="zu", wangen=True); daumenhoch(1.12, -1.15, -.66, s=1.0, k=-1)
 @w("感动", 12, 6, 1)
 def _(): kopf(mund="lach", brauen="sorge", traenen=1, stil="lang"); herz(1.15, -.85, -.65, .42)
 @w("激动", 12, 6, 1)
@@ -30,8 +30,14 @@ def _():
     kopf(mund="klein", augen="zu"); [rohr([(-.35 - .22 * i - .25 * j, -1.05 - .08 * i, -.55 - .13 * j + .05 * math.sin(i * 2)) for i in range(5)], .05, "hblau", weich=True) for j in (0, 1)]
 @w("轻松", 12, 8, 1)
 def _():
-    [stab((k * 2.0, 0, 0), (k * 1.75, 0, 1.75), .08, "holz") for k in (-1, 1)]; tuch(lambda u, v: ((u - .5) * 3.4, (v - .5) * .9, 1.55 - .95 * (1 - (2 * u - 1) ** 2) + .05 * (2 * v - 1) ** 2), R, 40, 14, .06)
-    with T(.1, 0, 1.12, ry=-84): mensch(0, 0, -1.0, rz=90, hemd="blau", augen="zu", li=(-.3, .2, 1.6), re=(.3, .2, 1.6), **MANN)
+    [stab((k * 2.0, 0, 0), (k * 1.8, 0, 1.85), .08, "holz") for k in (-1, 1)]; h = lambda x: 1.62 - 1.0 * (1 - (x / 1.75) ** 2); g = lambda x, d=0: (lambda n: (x - 2 * x / 3.06 * d / n, h(x) + d / n))(math.hypot(1, 2 * x / 3.06))
+    tuch(lambda u, v: ((u - .5) * 3.5, (v - .5) * 1.15 * (1 - .75 * abs(2 * u - 1) ** 3), h((u - .5) * 3.5) + .16 * (2 * v - 1) ** 2), R, 50, 14, .06)
+    P = lambda x, d, y=0: (lambda q: (q[0], y, q[1]))(g(x, d))
+    from modell import guss, kette
+    guss(lambda: kette([P(-.55, .3), P(-.3, .31), P(0, .3), P(.18, .27)], (.2, .27, .25, .2), "blau"), "blau", .025, 8)
+    for k in (-1, 1): guss(lambda: kette([P(.2, .26, k * .13), P(.55, .24, k * .14), P(.88, .23, k * .15), P(1.15, .22, k * .16)], (.14, .13, .115, .1), "dblau"), "dblau", .025, 5); q = P(1.27, .3, k * .17); kugel(*q, .13, "dgrau", (.7, .85, 1.4), ry=-35)
+    q = P(-.93, .42); guss(lambda: kette([P(-.5, .36, -.24), P(-.28, .5, -.42), P(-.02, .6, -.22)], (.1, .09, .085), "blau"), "blau", .02, 4); kugel(*P(.06, .62, -.12), .11, "haut")
+    with T(q[0], 0, q[2], ry=-52): kopf(0, 0, 0, .37, rz=20, rx=-22, augen="zu")
 def note(x, y, z, s=1, f="gelb"):
     with T(x, y, z, s=s): kugel(0, 0, 0, .16, f, (1.2, .7, .85), ry=-20); stab((.16, 0, .05), (.16, 0, .7), .035, f); rohr([(.16, 0, .7), (.35, 0, .55), (.38, 0, .35)], .04, f, weich=True)
 @w("愉快", -14, 6, 1)

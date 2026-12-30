@@ -14,9 +14,9 @@ def _(): mensch(0, 0, 0, hemd=R, li=(-.75, -.3, 1.2), re=(.75, -.3, 1.2), mund="
 def _(): tisch(0, -.5, 0, 1.6, .7, .9); mensch(0, .1, .05, hemd="blau", li=(-.3, -.5, 1.0), re=(.3, -.5, 1.0), neig=10, brille="schwarz", mund="gerade", **MANN); box(0, -.6, .92, .55, .4, .03, "weiss", .01); stab((.22, -.62, .98), (.34, -.62, 1.3), .03, R)
 @w("努力", 14, 10, 1)
 def _():
-    platte([(-1.6, 0), (1.3, 0), (1.3, 1.25)], 1.0, "grau", 0, .2, 0); 
-    with T(.12, 0, .93): kugel(0, 0, .28, .55, "dgrau")
-    mensch(-.72, -.05, .42, rz=75, s=.85, hemd=R, neig=28, li=(-.2, -.62, 1.15), re=(.2, -.62, 1.15), bein=((-.05, -.1), (.05, .35)), mund="zaehne", brauen="sorge", **MANN); tropfen(-.75, -.45, 2.0, .3)
+    platte([(-1.6, 0), (1.5, 0), (1.5, 1.336)], 1.0, "grau", 0, .2, 0)
+    with T(-1.6, 0, 0, ry=-23.31):  # auf der Schräge: x läuft bergauf
+        kugel(2.27, 0, .565, .55, "dgrau"); mensch(.92, 0, .015, rz=75, s=.85, hemd=R, neig=28, li=(-.2, -.62, 1.15), re=(.2, -.62, 1.15), bein=((0, -.16), (0, .3)), mund="gerade", brauen="sorge", **MANN)
 @w("耐心", 14, 10, 1)
 def _():
     mensch(-.6, 0, 0, hemd=R, sitzt=True, li=(-.15, -.45, .75), re=(.15, -.45, .75), mund="lach", augen="zu", **MANN); box(-.6, .05, .25, .7, .6, .45, "holz")
@@ -29,7 +29,9 @@ def _():
 def _():
     mensch(-.55, 0, 0, rz=50, hemd=R, neig=25, li=(-.12, -.32, .85), re=(.12, -.32, .85), augen="zu", **MANN); grau(.85, .1, 0, rz=-50, **OMA)
 @w("诚实", 12, 6, 1)
-def _(): mensch(0, 0, 0, hemd=R, li=(-.42, -.15, .68), re=(.62, -.2, 1.65), **MANN); stab((.62, -.2, 1.7), (.62, -.2, 1.95), .045, "haut"); stab((.7, -.2, 1.7), (.74, -.2, 1.93), .045, "haut")
+def _():
+    from modell import schwurhand
+    mensch(0, 0, 0, hemd=R, li=(-.42, -.15, .68), re=(.66, -.2, 1.42), **MANN); schwurhand(.7, -.22, 1.62, s=.62, k=-1, ry=6)
 @w("勇敢", 14, 6, 1)
 def _():
     tuch(lambda u, v: ((u - .5) * (.6 + 1.1 * v), .25 + .35 * v + .06 * math.sin(u * 14) * v, 1.25 - 1.1 * v), "gelb", 40, 16, .05); mensch(0, 0, 0, hemd=R, li=(-.42, -.1, .78), re=(.42, -.1, .78), bein=((-.12, 0), (.12, 0)), mund="schief", brauen="wut", **MANN); platte([((.2 if i % 2 == 0 else .085) * math.sin(math.pi * i / 5), (.2 if i % 2 == 0 else .085) * math.cos(math.pi * i / 5)) for i in range(10)], .06, "gelb", 0, -.33, .95)
@@ -78,7 +80,7 @@ def _():
 @w("小气", 14, 8, 1)
 def _():
     mensch(0, 0, 0, hemd=R, li=(-.28, -.45, .85), re=(.28, -.45, .85), augen="seite", mund="gerade", brauen="wut", **MANN)
-    rot(rund([(.0, .5), (.3, .52), (.36, .7), (.22, .98), (.1, 1.05), (.18, 1.15)]), "holz", 0, -.6, 0); text("€", .3, "dbraun", 0, -.95, .74, d=.02); schloss(0, -.85, 1.12, .28)
+    rot(rund([(.0, .5), (.3, .52), (.36, .7), (.22, .98), (.1, 1.05), (.18, 1.15)]), "holz", 0, -.6, 0); text("€", .24, "dbraun", 0, -.97, .65, d=.02); schloss(0, -1.02, 1.03, .56)
 @w("性格", 12, 6, 1)
 def _():
     kopf(stil="", mund="", augen="", nase=False, haut_="grau")
@@ -94,11 +96,14 @@ def _(): mensch(-.35, 0, 0, hemd="blau", mund="froh", **MANN); plus(.75, -.3, 1.
 def _(): mensch(-.35, 0, 0, hemd="blau", mund="traurig", **MANN); plus(.75, -.3, 1.35, .9, R, True)
 @w("样子", 14, 8, 1)
 def _():
-    box(.7, .25, 1.25, 1.15, .1, 1.9, "gold", .05); box(.7, .18, 1.25, .95, .04, 1.7, "#cfeeff", .02); kopf(.72, .02, 1.35, .32, stil="lang"); rot([(0, 0), (.32, 0), (.26, .3), (0, .36)], R, .72, .08, .72); mensch(-.65, -.25, 0, rz=60, hemd=R, rock=R, **FRAU)
+    box(.72, .3, 1.08, 1.35, .1, 2.3, "gold", .05); box(.72, .24, 1.08, 1.15, .04, 2.1, "#8fc4e6", .02)
+    from modell import backen
+    with T(.72, .1, 0): backen(lambda: mensch(0, 0, 0, rz=-22, hemd=R, rock=R, **FRAU), Matrix.Diagonal((1, .25, 1, 1)))
+    mensch(-.75, .0, 0, rz=60, hemd=R, rock=R, **FRAU)
 @w("态度", 12, 8, 1)
 def _(): [mensch(x, 0, 0, hemd=f, **k) for x, f, k in ((-.75, "gruen", dict(mund="froh", re=(.5, -.25, 1.4), **MANN)), (.75, R, dict(mund="traurig", brauen="wut", li=(-.15, -.36, .98), re=(.15, -.36, .9), **MANN)))]; plus(-.75, -.1, 2.35, .4, "gruen"); plus(.75, -.1, 2.35, .4, R, True)
 @w("内向", 14, 10, 1)
 def _():
-    mensch(-.95, -.2, 0, hemd=R, sitzt=True, s=.95, li=(-.15, -.42, .85), re=(.15, -.42, .85), augen="zu", mund="klein", **MANN); box(-.95, -.15, .24, .6, .55, .42, "holz"); box(-.95, -.68, .95, .42, .06, .3, "blau"); [grau(x, .7, 0, mund="froh", rock="grau" if t is FRAU else None, **t) for x, t in ((.45, MANN), (1.2, FRAU))]
+    mensch(-.95, -.2, 0, hemd=R, sitzt=True, s=.95, li=(-.15, -.42, .85), re=(.15, -.42, .85), augen="zu", mund="klein", **MANN); box(-.95, -.15, .24, .6, .55, .42, "holz"); offenbuch(-.95, -.72, .95, .36, "blau", rx=-58); [grau(x, .7, 0, mund="froh", rock="grau" if t is FRAU else None, **t) for x, t in ((.45, MANN), (1.2, FRAU))]
 @w("外向", 12, 8, 1)
 def _(): mensch(0, -.35, 0, hemd=R, li=(-.75, -.15, 1.35), re=(.75, -.15, 1.35), mund="froh", augen="froh", **MANN); [grau(x, .5, 0, mund="froh", rock="grau" if t is FRAU else None, **t) for x, t in ((-1.0, FRAU), (1.05, MANN))]

@@ -65,8 +65,10 @@ def _(): gk(stil="kurz", mund=""); kopf(stil="", mund="", augen="", nase=False, 
 def _(): kopf(stil="glatze"); funkel(.5, -.75, .85, .28, "leucht:#ffffff")
 @w("染发", 16, 8)
 def _():
-    haarkopf(stil="bob", haar="lila"); 
-    with T(1.35, -.5, .75, ry=-48): stab((0, 0, -.1), (0, 0, -1.1), .08, "schwarz"); box(0, 0, .1, .5, .12, .3, "schwarz"); box(0, 0, .36, .46, .1, .28, "lila")
+    haarkopf(stil="bob", haar="lila")
+    with T(1.28, -.8, .95, ry=-52, s=1.75):
+        platte([(-.06, -1.15), (.06, -1.15), (.085, -.7), (.06, -.3), (.2, -.1), (-.2, -.1), (-.06, -.3), (-.085, -.7)], .12, "schwarz", r=.05); box(0, 0, .02, .46, .16, .24, "metall", .03)
+        [stab((-.19 + .0475 * i, y, .12), (-.23 + .0575 * i, y * .4, .52 + .05 * math.sin(i * 2.1)), .035, "lila", .02) for i in range(9) for y in (-.04, .04)]
 @w("理发", 16, 8)
 def _():
     gk(stil="bob")
@@ -110,7 +112,9 @@ def _():
     mensch(-.1, -.3, 0, hemd=R, mund="froh", **JUNGE)
     with blass(): mensch(.75, .15, 0, s=1.15, **{**MANN, "bart": "dbraun"})
 @w("老", 10, 6)
-def _(): paarv(lambda: mensch(1.0, 0, 0, hemd=R, **OPA), lambda: mensch(0, .1, 0, stil="igel"))
+def _():
+    paarv(lambda: mensch(.95, 0, 0, rz=42, neig=30, hemd=R, li=(-.3, -.3, .75), re=(.3, -.62, 1.02), **OPA), lambda: mensch(-.35, .1, 0, stil="igel"))
+    with T(.95, 0, 0, rz=42): rohr([(.3, -1.0, 0), (.3, -.97, .72), (.3, -.93, .84), (.3, -.8, .87), (.3, -.7, .8)], .045, "holz", weich=True)
 @w("个子", 12, 6, 1)
 def _():
     mensch(0, 0, 0, hemd=R, **MANN); box(-.95, .1, 1.1, .3, .1, 2.2, "gelb"); [box(-.86 if i % 2 else -.9, .04, .2 + .2 * i, .12 if i % 2 else .2, .04, .03, "schwarz", .005) for i in range(10)]; box(-.35, .0, 2.08, 1.3, .4, .07, "holz")
