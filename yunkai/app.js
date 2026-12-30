@@ -1,0 +1,513 @@
+/* 云开 · Yúnkāi. Eine Runde: treffen (Töne nachwischen), hören (Wort in der Wolke finden), Wind (Töne aus dem Kopf wischen). */
+"use strict";
+const $ = (s, w = document) => w.querySelector(s), app = $("#app"), blatt = $("#blatt");
+const E = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const misch = (a, zufall = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Daten und Lernstand ---------- */
+const WORT = new Map(), THEMA = new Map();
+THEMEN.forEach(t => {
+  THEMA.set(t.id, t);
+  t.w = t.w.map(([k, z, p, n, de, en, h, i, ie, s]) => { const w = { k, z, p: p.split(" "), n: [...n].map(Number), de, en, h, i, ie: ie || i, s, t }; WORT.set(k, w); return w; });
+});
+const ALLE = [...WORT.values()], SPEICHER = "yk-stand";
+let st = { lang: (navigator.language || "de").startsWith("de") ? "de" : "en", ton: true, tippen: false, stufe: 1, dauer: 1, thema: "", w: {}, daily: {}, runden: 0, wische: 0, klar: 0 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(SPEICHER)) || {}); } catch {}
+const sichere = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch {} };
+const heute = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
+const TAG1 = Date.UTC(2026, 11, 31) / 864e5, tagNr = () => Math.max(1, heute() - TAG1 + 1);
+const PAUSE = [1, 1, 2, 4, 8, 16, 35, 90];
+const faellige = () => ALLE.filter(w => st.w[w.k] && st.w[w.k][1] <= heute());
+function merke(w, fehler) { // Fehler werfen nie auf null zurück
+  const alt = st.w[w.k], h = heute(); let b = alt ? alt[0] : 1;
+  if (alt) { if (fehler > 2) b = Math.max(1, b - 2); else if (!fehler && alt[1] <= h) b = Math.min(PAUSE.length - 1, b + 1); else if (alt[1] > h) { sichere(); return; } }
+  st.w[w.k] = [b, h + PAUSE[b]]; sichere();
+}
+
+/* ---------- Texte ---------- */
+const DE = {
+  neuH: "Kopf voll?", neuU: "Wisch die Wolken weg. Jede Handbewegung ist ein chinesischer Ton, und nach drei Minuten ist der Himmel frei.",
+  wolkig: "Es zieht zu.", wolkigU: n => n === 1 ? "Ein Wort will wieder zu dir." : `${n} Wörter wollen wieder zu dir.`, klar: "Klarer Himmel.", klarU: "Heute ist alles gesagt. Neue Wolken gibt es trotzdem immer.", bereit: "Zeit für frische Luft.", bereitU: "Nichts ist fällig. Hol dir ein paar neue Wörter.",
+  los: "Himmel frei machen", min: ["1 Min.", "3 Min.", "6 Min."], thema: "Thema", stufe: "Stufe", ueber: "Überraschung", stufen: ["", "HSK 1", "bis HSK 2", "bis HSK 3", "bis HSK 4", "bis HSK 5", "bis HSK 6", "alles"],
+  daily: "Himmel des Tages", dailyU: n => `Nr. ${n}, für alle gleich`, dailyF: "heute geschafft", post: "Wolkenpost", postU: "Nachricht unter Wolken", sterne: "Sternenhimmel", sterneU: (a, b) => `${a} von ${b} Sternen`,
+  ein: "Einatmen", aus: "Ausatmen", tippW: "Tippen zum Überspringen",
+  tonname: ["", "Hoch und gerade. Wisch waagrecht.", "Steigt an. Wisch nach oben.", "Tief, dann hoch. Wisch ein Tal.", "Fällt. Wisch nach unten.", "Kurz und leicht. Nur antippen."],
+  war: ["", "Das ist der 1. Ton: gerade.", "Das ist der 2. Ton: nach oben.", "Das ist der 3. Ton: ein Tal.", "Das ist der 4. Ton: nach unten.", "Das ist der leichte Ton: nur antippen."],
+  finde: "Welches Wort ist das?", kopfW: "Wisch die Töne aus dem Kopf.", nochmal: "Noch einmal hören", raus: "Runde verlassen", weiter: "Weiter",
+  frei: z => `Kopf frei in ${z}.`, neueS: n => n === 1 ? "Ein neuer Stern" : `${n} neue Sterne`, keineS: "Deine Sterne leuchten wieder", imBild: (a, b, t) => `${a} von ${b} im Sternbild ${t}`,
+  teile: "Meinen Himmel teilen", schick: "Wolke senden", noch: "Noch eine", fertig: "Fertig", dailyT: "Ergebnis teilen", morgen: "Morgen zieht ein neuer Himmel auf.",
+  teilT: z => `Kopf frei in ${z}. Ich habe gerade meinen Himmel leer gewischt, mit chinesischen Tönen:`, dailyText: (n, r, z) => `云开 Nr. ${n}\n${r}\n${z}`,
+  kopiert: "Kopiert. Jetzt irgendwo einfügen.", bildDa: "Bild gespeichert, Text kopiert.", geht: "Teilen hat nicht geklappt.",
+  pH: "Versteck eine Nachricht unter Wolken", pU: "Wer sie lesen will, muss den Himmel frei wischen und lernt dabei fünf Wörter. Ganz ohne Konto.", pText: "Deine Nachricht", pBsp: "Prüfung vorbei! Um acht Hotpot bei mir?", pName: "Dein Name (freiwillig)", pW: "Diese fünf Wörter liegen darüber", pNeu: "Andere Wörter", pLos: "Link teilen", pProbe: "Selbst ausprobieren", pLeer: "Schreib erst eine Nachricht.", pPriv: "Die Nachricht steckt nur im Link selbst. Wer den Link hat, kann sie lesen.", pTeil: "Ich habe dir etwas unter die Wolken gelegt:",
+  bH: n => n ? `${n} hat dir etwas unter die Wolken gelegt.` : "Jemand hat dir etwas unter die Wolken gelegt.", bU: "Wisch den Himmel frei, dann kannst du es lesen. Fünf chinesische Wörter, etwa zwei Minuten, keine Vorkenntnisse.", bLos: "Wolken wegwischen", bVon: n => n ? `Von ${n}` : "Deine Nachricht", bAnt: "Mit einer Wolke antworten", bMehr: "Meinen Himmel ansehen", bKaputt: "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.",
+  sU: "Jedes Wort ist ein Stern, jedes Thema ein Zeichen.", sLeer: "Mach deinen ersten Himmel frei, dann gehen hier Sterne auf.", sListe: "Alle Sternbilder", sHin: "Hier üben", einst: "Einstellungen", sprache: "Sprache", ton: "Ton und Klang", an: "an", aus2: "aus", tippen: "Töne mit Tasten statt Wischen", offline: "Für unterwegs laden", offU: "alle Wörter und Bilder, etwa 40 MB", offL: (a, b) => `${a} von ${b} geladen`, offF: "Alles geladen, läuft jetzt ohne Netz.", offX: "Nicht alles geladen. Später noch einmal antippen.",
+  recht: "Zeichenstriche der Sternbilder: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Bilder wie in der Wortwolken-App.", zu: "Schließen", zurueck: "Zurück", hoer: "Anhören", bild: "Woran denkst du bei diesem Bild?" };
+const EN = {
+  neuH: "Head full?", neuU: "Swipe the clouds away. Every stroke of your hand is a Chinese tone, and in three minutes the sky is clear.",
+  wolkig: "Clouds moving in.", wolkigU: n => n === 1 ? "One word wants to come back to you." : `${n} words want to come back to you.`, klar: "Clear sky.", klarU: "You're done for today. There are always more clouds if you want them.", bereit: "Time for fresh air.", bereitU: "Nothing is due. Pick up a few new words.",
+  los: "Clear my sky", min: ["1 min", "3 min", "6 min"], thema: "Topic", stufe: "Level", ueber: "Surprise me", stufen: ["", "HSK 1", "up to HSK 2", "up to HSK 3", "up to HSK 4", "up to HSK 5", "up to HSK 6", "everything"],
+  daily: "Sky of the day", dailyU: n => `No. ${n}, same for everyone`, dailyF: "done for today", post: "Cloud mail", postU: "a message under clouds", sterne: "Night sky", sterneU: (a, b) => `${a} of ${b} stars`,
+  ein: "Breathe in", aus: "Breathe out", tippW: "Tap to skip",
+  tonname: ["", "High and level. Swipe straight across.", "Rising. Swipe upwards.", "Low, then up. Swipe a valley.", "Falling. Swipe downwards.", "Short and light. Just tap."],
+  war: ["", "That's tone 1: level.", "That's tone 2: upwards.", "That's tone 3: a valley.", "That's tone 4: downwards.", "That's the light tone: just tap."],
+  finde: "Which word is this?", kopfW: "Swipe the tones from memory.", nochmal: "Hear it again", raus: "Leave this round", weiter: "Next",
+  frei: z => `Head clear in ${z}.`, neueS: n => n === 1 ? "One new star" : `${n} new stars`, keineS: "Your stars are shining again", imBild: (a, b, t) => `${a} of ${b} in the constellation ${t}`,
+  teile: "Share my sky", schick: "Send a cloud", noch: "One more", fertig: "Done", dailyT: "Share result", morgen: "A new sky comes in tomorrow.",
+  teilT: z => `Head clear in ${z}. I just swiped my sky empty using Chinese tones:`, dailyText: (n, r, z) => `云开 No. ${n}\n${r}\n${z}`,
+  kopiert: "Copied. Paste it anywhere.", bildDa: "Image saved, text copied.", geht: "Sharing didn't work.",
+  pH: "Hide a message under clouds", pU: "To read it, your friend has to swipe the sky clear and learns five words on the way. No account needed.", pText: "Your message", pBsp: "Exam's over! Hotpot at mine at eight?", pName: "Your name (optional)", pW: "These five words cover it", pNeu: "Other words", pLos: "Share link", pProbe: "Try it yourself", pLeer: "Write a message first.", pPriv: "The message lives only in the link itself. Anyone with the link can read it.", pTeil: "I left something under the clouds for you:",
+  bH: n => n ? `${n} left something under the clouds for you.` : "Someone left something under the clouds for you.", bU: "Swipe the sky clear to read it. Five Chinese words, about two minutes, no experience needed.", bLos: "Swipe the clouds away", bVon: n => n ? `From ${n}` : "Your message", bAnt: "Reply with a cloud", bMehr: "See my sky", bKaputt: "This link is incomplete. Ask your friend to send it again.",
+  sU: "Every word is a star, every topic a character.", sLeer: "Clear your first sky and stars will rise here.", sListe: "All constellations", sHin: "Practice here", einst: "Settings", sprache: "Language", ton: "Sound", an: "on", aus2: "off", tippen: "Use keys instead of swiping", offline: "Load for offline use", offU: "all words and pictures, about 40 MB", offL: (a, b) => `${a} of ${b} loaded`, offF: "All loaded, works without a connection now.", offX: "Not everything loaded. Tap again later.",
+  recht: "Strokes of the constellations: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Pictures as in the Word Clouds app.", zu: "Close", zurueck: "Back", hoer: "Listen", bild: "What does this picture make you think of?" };
+let L = st.lang === "de" ? DE : EN;
+const sinn = w => w[st.lang], tname = t => t[st.lang], bildUrl = w => `../wolken/b/${st.lang === "de" ? w.i : w.ie}.webp`;
+
+const I = {
+  zurueck: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  laut: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4.5 4.5 0 010 6M18 6.500a8 8 0 010 11"/></svg>', stumm: '<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.5L12 18V6L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg>',
+  regler: '<svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h2M12 16h8"/><circle cx="16" cy="8" r="2.500"/><circle cx="9" cy="16" r="2.500"/></svg>', liste: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+  sonne: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>',
+  brief: '<svg viewBox="0 0 24 24"><path d="M7 17.500h10a4 4 0 00.700-7.900A6 6 0 006.300 9.300 4.200 4.200 0 007 17.500z"/><path d="M9.500 12.500l2.500 2 2.500-2"/></svg>', stern: '<svg viewBox="0 0 24 24"><path d="M5 17l5-9 5 4 4-7"/><circle cx="5" cy="17" r="1.500"/><circle cx="10" cy="8" r="1.500"/><circle cx="15" cy="12" r="1.500"/><circle cx="19" cy="5" r="1.500"/></svg>' };
+
+/* ---------- Klang ---------- */
+/* Wörter laufen über ein <audio>-Element (Web Audio bleibt auf dem iPhone nach App-Wechseln oft stumm).
+   Web Audio macht nur Wind, Regen und den Ton unter dem Finger und wird beim Verlassen der App geschlossen. */
+const sprecher = new Audio(), clips = new Map();
+let entsperrt = false;
+const holeClip = k => { if (!clips.has(k)) clips.set(k, fetch(`a/${k}.mp3`).then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => { clips.delete(k); return null; })); return clips.get(k); };
+let sprichNr = 0;
+async function sprich(k) { // endet, wenn der Clip zu Ende ist
+  if (!st.ton) return;
+  const nr = ++sprichNr, u = await holeClip(k); if (!u || nr !== sprichNr) return;
+  sprecher.src = u;
+  await new Promise(r => { sprecher.onended = sprecher.onerror = sprecher.onpause = r; sprecher.play().catch(r); setTimeout(r, 6000); });
+}
+const still = () => { sprichNr++; sprecher.pause(); };
+let ac = null, regen = null, wind = null, stimme = null;
+function klangAn() {
+  if (!st.ton) return;
+  if (!entsperrt) { entsperrt = true; sprecher.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; sprecher.play().catch(() => {}); }
+  if (ac) { if (ac.state !== "running") ac.resume().catch(() => {}); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC();
+  const n = ac.sampleRate * 3, puffer = ac.createBuffer(1, n, ac.sampleRate), d = puffer.getChannelData(0); let b = 0;
+  for (let i = 0; i < n; i++) { b = (b + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = b * 3; }
+  const rausch = (typ, f, q) => { const s = ac.createBufferSource(), fi = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = puffer; s.loop = true; fi.type = typ; fi.frequency.value = f; fi.Q.value = q; g.gain.value = 0; s.connect(fi).connect(g).connect(ac.destination); s.start(0, Math.random() * 2); return { g, fi }; };
+  regen = rausch("highpass", 900, .3); wind = rausch("bandpass", 420, .8);
+  const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = "triangle"; f.type = "lowpass"; f.frequency.value = 900; g.gain.value = 0; o.connect(f).connect(g).connect(ac.destination); o.start(); stimme = { o, g };
+}
+function klangZu() { if (ac) ac.close().catch(() => {}); ac = regen = wind = stimme = null; }
+const regle = (p, v, z = .08) => ac && p.setTargetAtTime(v, ac.currentTime, z);
+const regnen = c => regen && regle(regen.g.gain, c * .22, .8);
+function glocke(stufe) { // Fünftonleiter, steigt mit dem Himmel
+  if (!ac || !st.ton) return;
+  const f = 392 * Math.pow(2, ([0, 2, 4, 7, 9][stufe % 5] + 12 * Math.floor(stufe / 5 % 2)) / 12), t = ac.currentTime;
+  [[1, .11, 1.3], [2.01, .035, .7], [3.98, .012, .35]].forEach(([m, l, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(l, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); });
+}
+function grollen() { if (wind) { wind.fi.frequency.setTargetAtTime(90, ac.currentTime, .02); regle(wind.g.gain, 1.1, .05); setTimeout(() => { if (wind) { regle(wind.g.gain, 0, .3); wind.fi.frequency.setTargetAtTime(420, ac.currentTime, .4); } }, 260); } }
+document.addEventListener("visibilitychange", () => { if (document.hidden) { still(); klangZu(); } });
+addEventListener("pagehide", klangZu);
+addEventListener("pointerdown", klangAn, true); addEventListener("pointerup", klangAn, true);
+
+/* ---------- Wischen ---------- */
+const FORM = ["", "M12 24 H88", "M14 74 C38 68 64 46 86 14", "M12 36 C20 70 36 78 48 74 C64 68 74 44 88 20", "M16 10 C34 20 62 46 84 76", ""];
+function tonAus(p) { // Punkte [x,y] mit y nach unten → Ton 1…5
+  const xs = p.map(q => q[0]), ys = p.map(q => q[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  if (Math.hypot(w, h) < 16) return 5;
+  if (h < .28 * w) return 1;
+  const tief = Math.max(...ys), i = ys.lastIndexOf(tief), runter = tief - Math.min(...ys.slice(0, i + 1)), hoch = tief - Math.min(...ys.slice(i));
+  if (runter > .22 * h && hoch > .22 * h) return 3;
+  return ys[ys.length - 1] < ys[0] ? 2 : 4;
+}
+const erlaubt = (w, i) => { const n = w.n[i], a = [n]; if (n === 3 && w.n[i + 1] === 3) a.push(2); if (/一/.test(w.z) && /^y[iīíǐì]$/.test(w.p[i])) a.push(1, 2, 4); if (/不/.test(w.z) && /^b[uùú]$/.test(w.p[i])) a.push(2, 4); return a; };
+const spur = $("#spur"), sx = spur.getContext("2d"); let strich = null, reste = [], wischer = null, spurLaeuft = false;
+function groesse() { const d = Math.min(2, devicePixelRatio || 1); spur.width = innerWidth * d; spur.height = innerHeight * d; sx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener("resize", groesse); groesse();
+function maleSpur() {
+  sx.clearRect(0, 0, innerWidth, innerHeight); const jetzt = performance.now();
+  reste = reste.filter(s => s === strich || jetzt - s.ende < 520);
+  for (const s of reste) {
+    const a = s === strich ? 1 : 1 - (jetzt - s.ende) / 520, p = s.p;
+    sx.lineCap = sx.lineJoin = "round";
+    for (const [b, f] of [[26, .10], [12, .22], [4, .95]]) {
+      sx.strokeStyle = `rgba(${s.farbe || "255,255,255"},${f * a})`; sx.lineWidth = b; sx.beginPath(); sx.moveTo(p[0][0], p[0][1]);
+      for (let i = 1; i < p.length; i++) { const m = [(p[i - 1][0] + p[i][0]) / 2, (p[i - 1][1] + p[i][1]) / 2]; sx.quadraticCurveTo(p[i - 1][0], p[i - 1][1], m[0], m[1]); }
+      sx.lineTo(p[p.length - 1][0], p[p.length - 1][1]); sx.stroke();
+    }
+  }
+  if (reste.length) requestAnimationFrame(maleSpur); else spurLaeuft = false;
+}
+function wischAn(seite) {
+  seite.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || strich) return;
+    strich = { id: e.pointerId, p: [[e.clientX, e.clientY]], ende: 0 }; reste.push(strich); try { seite.setPointerCapture(e.pointerId); } catch {}
+    if (!spurLaeuft) { spurLaeuft = true; requestAnimationFrame(maleSpur); }
+    if (stimme) { stimme.o.frequency.setTargetAtTime(tonhoehe(e.clientY, e.clientY), ac.currentTime, .005); }
+  });
+  seite.addEventListener("pointermove", e => {
+    if (!strich || e.pointerId !== strich.id) return;
+    const l = strich.p[strich.p.length - 1], dx = e.clientX - l[0], dy = e.clientY - l[1]; if (Math.hypot(dx, dy) < 4) return;
+    strich.p.push([e.clientX, e.clientY]); Himmel.boe(e.clientX, e.clientY, dx * 2.2, dy * 2.2);
+    if (stimme) { regle(stimme.g.gain, .07, .03); stimme.o.frequency.setTargetAtTime(tonhoehe(strich.p[0][1], e.clientY), ac.currentTime, .02); regle(wind.g.gain, Math.min(.5, Math.hypot(dx, dy) / 40), .05); }
+  });
+  const los = e => {
+    if (!strich || e.pointerId !== strich.id) return; const s = strich; strich = null; s.ende = performance.now();
+    if (stimme) { regle(stimme.g.gain, 0, .04); regle(wind.g.gain, 0, .25); }
+    if (e.type === "pointerup" && wischer) wischer(tonAus(s.p), s);
+  };
+  seite.addEventListener("pointerup", los); seite.addEventListener("pointercancel", los);
+}
+const tonhoehe = (y0, y) => Math.max(110, Math.min(620, 240 * Math.pow(2, (y0 - y) / 190)));
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (!blatt.hidden) blattZu(); else if (location.hash) history.back(); return; }
+  if (wischer && blatt.hidden && /^[1-5]$/.test(e.key) && !e.metaKey && !e.ctrlKey) wischer(+e.key, null);
+});
+
+/* ---------- Wortwahl ---------- */
+const MENGE = [3, 7, 14];
+function passend(t) { const g = st.stufe; return t.w.filter(w => g === 7 || (w.h && w.h <= g)); }
+function neueWoerter(n, id) {
+  const frei = l => l.filter(w => !st.w[w.k] && w.p.length < 5), reihe = l => misch(l).sort((a, b) => (a.h || 8) - (b.h || 8));
+  if (id) { const t = THEMA.get(id), a = misch(frei(passend(t))), b = reihe(frei(t.w).filter(w => !a.includes(w))); return [...a, ...b].slice(0, n); }
+  const th = misch(THEMEN).map(t => frei(passend(t))), voll = th.find(l => l.length >= n); if (voll) return misch(voll).slice(0, n);
+  const rest = misch(frei(ALLE).filter(w => st.stufe === 7 || (w.h && w.h <= st.stufe)));
+  return [...rest, ...reihe(frei(ALLE).filter(w => !rest.includes(w)))].slice(0, n);
+}
+function waehle(n, id) {
+  const f = misch(faellige().filter(w => !id || w.t.id === id)), alt = f.slice(0, id ? n : Math.ceil(n * .6));
+  let l = [...alt, ...neueWoerter(n - alt.length, id)];
+  for (const quelle of [f, id ? THEMA.get(id).w : ALLE]) if (l.length < n) l = [...l, ...misch(quelle.filter(w => !l.includes(w)))].slice(0, n); // alles gelernt: wiederholen
+  return misch(l);
+}
+function saat(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function tagesWoerter(nr) { // jeden Tag für alle dieselben sechs: ein Thema, HSK 1 bis 3, höchstens drei Silben
+  const z = saat(nr * 7919 + 17), th = THEMEN.map(t => t.w.filter(w => w.h && w.h < 4 && w.p.length < 4)).filter(l => l.length >= 6);
+  return misch(misch(th, z)[0], z).slice(0, 6);
+}
+
+/* ---------- Seiten ---------- */
+let lauf = 0; // jede neue Seite beendet eine laufende Runde
+function seite(klasse, html) {
+  lauf++; wischer = null; Himmel.ohneMond = klasse === "sterne"; still(); document.documentElement.lang = st.lang; $("#karte").hidden = klasse !== "sterne"; app.className = klasse === "sterne" ? "durch" : ""; app.style.pointerEvents = klasse === "sterne" ? "none" : "";
+  app.innerHTML = `<div class="seite ${klasse}">${html}</div>`; return app.firstChild;
+}
+const zeit = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const an = (w, s, f) => { const e = $(s, w); if (e) e.addEventListener("click", f); };
+let hTimer; function hinweis(t) { const h = $("#hinweis"); h.textContent = t; h.classList.add("da"); clearTimeout(hTimer); hTimer = setTimeout(() => h.classList.remove("da"), 2600); }
+const gehe = h => { if (location.hash === h) zeige(); else location.hash = h; };
+const kopfZurueck = (mitte = "", rechts = '<span class="rund"></span>') => `<div class="kopf"><button class="rund" data-zurueck aria-label="${L.zurueck}">${I.zurueck}</button><span>${mitte}</span>${rechts}</div>`;
+
+function start() {
+  Himmel.farbe(); regnen(0);
+  const f = faellige().length, n = Object.keys(st.w).length, heuteKlar = st.klar === heute(), neu = !n;
+  const [h, u] = neu ? [L.neuH, L.neuU] : f ? [L.wolkig, L.wolkigU(f)] : heuteKlar ? [L.klar, L.klarU] : [L.bereit, L.bereitU];
+  Himmel.setze(neu ? .92 : f ? Math.min(.92, .5 + f * .03) : heuteKlar ? .1 : .4);
+  const d = st.daily.nr === tagNr();
+  const s = seite("start", `<div class="kopf"><span class="marke">云开<small>Yúnkāi</small></span><span><button class="rund" id="ton" aria-label="${L.ton}" aria-pressed="${st.ton}">${st.ton ? I.laut : I.stumm}</button><button class="rund" id="einst" aria-label="${L.einst}">${I.regler}</button></span></div>
+  <div class="mitte"><h1>${h}</h1><p class="unter">${u}</p></div>
+  <div class="wahl"><button id="thema">${L.thema}: <b>${st.thema ? E(tname(THEMA.get(st.thema))) : L.ueber}</b></button><button id="stufe">${L.stufe}: <b>${L.stufen[st.stufe]}</b></button></div>
+  <div class="dauer" role="group">${L.min.map((m, i) => `<button data-d="${i}" aria-pressed="${i === st.dauer}">${m}</button>`).join("")}</div>
+  <button class="haupt" id="los">${L.los}</button>
+  <div class="drei"><button id="daily">${I.sonne}${L.daily}<small>${d ? L.dailyF : L.dailyU(tagNr())}</small></button><button id="post">${I.brief}${L.post}<small>${L.postU}</small></button><button id="sterne">${I.stern}${L.sterne}<small>${L.sterneU(n, ALLE.length)}</small></button></div>`);
+  s.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { st.dauer = +b.dataset.d; sichere(); s.querySelectorAll("[data-d]").forEach(c => c.setAttribute("aria-pressed", c === b)); });
+  an(s, "#ton", () => { st.ton = !st.ton; sichere(); if (!st.ton) { still(); klangZu(); } else klangAn(); const b = $("#ton", s); b.innerHTML = st.ton ? I.laut : I.stumm; b.setAttribute("aria-pressed", st.ton); });
+  an(s, "#einst", einstellungen); an(s, "#thema", () => themenBlatt(id => { st.thema = id; sichere(); start(); }, st.thema)); an(s, "#stufe", stufenBlatt);
+  an(s, "#los", () => spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], st.thema) }));
+  an(s, "#daily", () => d ? ende({ art: "daily", woerter: tagesWoerter(tagNr()), neu: 0, alt: true, ...st.daily }) : spiele({ art: "daily", nr: tagNr(), woerter: tagesWoerter(tagNr()) }));
+  an(s, "#post", () => gehe("#post")); an(s, "#sterne", () => gehe("#sterne"));
+}
+
+/* ---------- Eine Runde ---------- */
+let runde = null;
+function spiele(r) { runde = r; if (location.hash === "#himmel") spielSeite(); else location.hash = "#himmel"; }
+class Abbruch extends Error {}
+async function spielSeite() {
+  const r = runde; if (!r) return gehe("");
+  r.fehler = Object.fromEntries(r.woerter.map(w => [w.k, 0])); r.bekannt = new Set(r.woerter.filter(w => st.w[w.k]).map(w => w.k));
+  const s = seite("spiel", `<div class="kopf"><button class="rund" data-zurueck aria-label="${L.raus}">${I.x}</button><div class="bahn"><i style="left:0"></i></div><span class="rund"></span></div><div class="buehne"></div>${st.tippen ? `<div class="tasten" hidden>${[1, 2, 3, 4, 5].map(n => `<button data-ton="${n}" aria-label="${E(L.tonname[n])}"><svg viewBox="0 0 100 86">${n < 5 ? `<path d="${FORM[n]}"/>` : '<circle cx="50" cy="45" r="9"/>'}</svg></button>`).join("")}</div>` : ""}`);
+  const mein = lauf, b = $(".buehne", s), lebt = () => { if (mein !== lauf) throw new Abbruch(); }, pause = async ms => { await warte(ms); lebt(); };
+  s.querySelectorAll("[data-ton]").forEach(k => k.onclick = () => wischer && wischer(+k.dataset.ton, null));
+  wischAn(s); if (r.art !== "frei") Himmel.farbe(r.art === "daily" ? ["morgen", "tag", "abend"][r.nr % 3] : undefined);
+  const schritte = r.woerter.length * 3; let fertig = 0; const w0 = .97;
+  const schritt = () => { fertig++; const a = fertig / schritte; Himmel.setze(w0 * (1 - a) + .16 * a); regnen(1 - a); $(".bahn i", s).style.left = a * 100 + "%"; glocke(fertig); };
+  Himmel.setze(w0); regnen(1);
+  r.woerter.forEach(w => { holeClip(w.k); new Image().src = bildUrl(w); });
+  const ctx = { s, b, r, lebt, pause, schritt };
+  try {
+    if (r.art === "frei") await atmen(ctx);
+    const t0 = performance.now(); let weg = 0;
+    const versteckt = () => { if (document.hidden) weg -= performance.now(); else weg += performance.now(); }; document.addEventListener("visibilitychange", versteckt);
+    try {
+      for (let i = 0; i < r.woerter.length; i += 7) {
+        const teil = r.woerter.slice(i, i + 7);
+        for (const w of teil) await toene(ctx, w, false);
+        await finden(ctx, teil);
+        for (const w of misch(teil)) { await toene(ctx, w, true); merke(w, r.fehler[w.k]); }
+      }
+    } finally { document.removeEventListener("visibilitychange", versteckt); }
+    r.sek = Math.round((performance.now() - t0 - weg) / 1000); r.neu = r.woerter.filter(w => !r.bekannt.has(w.k)).length;
+    st.runden++; st.klar = heute();
+    if (r.art === "daily" && st.daily.nr !== r.nr) st.daily = { nr: r.nr, sek: r.sek, reihe: r.woerter.map(w => ["☀️", "🌤️", "⛅"][r.fehler[w.k]] || "🌧️").join("") };
+    if (r.art === "daily") Object.assign(r, st.daily);
+    sichere(); runde = null; history.replaceState(null, "", location.pathname + location.search); ende(r);
+  } catch (e) { if (!(e instanceof Abbruch)) throw e; }
+}
+async function atmen({ s, b, pause }) {
+  b.innerHTML = `<div class="atem"><h1></h1><p>${L.tippW}</p></div>`; const h = $("h1", b); let zu = false; const skip = () => { zu = true; }; s.addEventListener("pointerup", skip);
+  try {
+    for (const [t, ziel, ls] of [[L.ein, 1, ".06em"], [L.aus, 0, "-.02em"]]) {
+      h.textContent = t; h.offsetWidth; h.style.letterSpacing = ls;
+      for (let i = 0; i < 100 && !zu; i++) { if (!Himmel.ruhig.matches) Himmel.z.atem += (ziel - Himmel.z.atem) * .035; await pause(40); }
+    }
+  } finally { s.removeEventListener("pointerup", skip); const zurueck = setInterval(() => { Himmel.z.atem *= .8; if (Himmel.z.atem < .01) { Himmel.z.atem = 0; clearInterval(zurueck); } }, 40); }
+}
+const melodie = (w, blind) => `<div class="melodie">${w.n.map((n, i) => `<div class="silbe${blind ? " blind" : ""}"><svg viewBox="0 0 100 86" aria-hidden="true">${n < 5 ? `<path d="${FORM[n]}"/>${Himmel.ruhig.matches ? "" : `<circle class="fuehrer" r="7" opacity="0"><animateMotion dur="1.9s" repeatCount="indefinite" path="${FORM[n]}" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear"/></circle>`}` : '<circle class="punkt" cx="50" cy="46" r="9"/>'}<circle class="frage" cx="50" cy="44" r="17"/></svg><span>${blind ? "" : E(w.p[i])}</span></div>`).join("")}</div>`;
+async function toene(ctx, w, blind) { // ein Wort Silbe für Silbe wischen; blind = Kontur und Pinyin erst nach dem Treffer
+  const { s, b, r, lebt, pause, schritt } = ctx;
+  b.innerHTML = `<div class="wort"><img class="bildw" src="${bildUrl(w)}" alt=""><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="bed">${E(sinn(w))}</p>${melodie(w, blind)}<p class="sagt" role="status"></p></div>`;
+  const tafel = $(".wort", b), silben = [...b.querySelectorAll(".silbe")], sagt = $(".sagt", b), tasten = $(".tasten", s);
+  if (!blind) sprich(w.k);
+  if (tasten) tasten.hidden = false;
+  for (let i = 0; i < w.n.length; i++) {
+    const si = silben[i], n = w.n[i]; si.classList.add("dran"); const fu = $(".fuehrer", si); if (fu) fu.setAttribute("opacity", "1");
+    sagt.textContent = blind ? (i ? "" : L.kopfW) : st.wische < 14 || n === 5 ? L.tonname[n] : "";
+    for (let versuche = 0; ; ) {
+      const [ton, zug] = await new Promise(ok => { wischer = (t, z) => ok([t, z]); const p = setInterval(() => { try { lebt(); } catch { clearInterval(p); ok([0]); } if (!wischer) clearInterval(p); }, 250); });
+      wischer = null; lebt();
+      if (erlaubt(w, i).includes(ton)) { if (zug) zug.farbe = "255,207,92"; else Himmel.boe(innerWidth / 2, innerHeight * .6, 60, [0, 0, -90, 30, 90, 0][n]); st.wische++; break; }
+      versuche++; if (blind || versuche > 1) r.fehler[w.k] += blind ? 1 : 0;
+      Himmel.blitz(); grollen(); si.classList.remove("blind", "ruck"); si.offsetWidth; si.classList.add("ruck"); $("span", si).textContent = w.p[i]; if (blind) sagt.textContent = L.war[n]; else sagt.textContent = L.tonname[n];
+    }
+    si.classList.remove("blind", "dran"); si.classList.add("gut"); $("span", si).textContent = w.p[i]; if (fu) fu.remove();
+  }
+  if (tasten) tasten.hidden = true;
+  schritt(); sagt.textContent = "";
+  await Promise.all([sprich(w.k), warte(blind ? 750 : 900)]); lebt();
+  verwehe(tafel); await pause(380);
+}
+function verwehe(e, x = Math.random() < .5 ? -1 : 1) {
+  const q = e.getBoundingClientRect(); e.style.setProperty("--wx", x * (90 + Math.random() * 90) + "px"); e.style.setProperty("--wy", -40 - Math.random() * 90 + "px"); e.style.setProperty("--wr", x * 9 + "deg"); e.classList.add("weg");
+  for (let i = 0; i < 3; i++) Himmel.boe(q.left + q.width * (.3 + i * .2), q.top + q.height / 2, x * 150, -70);
+}
+async function finden({ b, r, lebt, pause, schritt }, teil) { // Bild und Ton → Wort in der Wolke antippen
+  const gleich = w => teil.some(x => x.z === w.z || x.de === w.de || x.en === w.en), koeder = misch(teil[0].t.w.filter(w => !gleich(w) && w.z.length < 5)).slice(0, 2), alle = misch([...teil, ...koeder]);
+  b.innerHTML = `<div class="ruf"></div><div class="wolke">${alle.map(w => `<button lang="zh" data-k="${w.k}" data-hilfe="${E(sinn(w))}" style="font-size:${[...w.z].length > 3 ? 27 : 32 + Math.random() * 14 | 0}px;--sd:${4 + Math.random() * 3}s;--sv:-${Math.random() * 5}s">${E(w.z)}</button>`).join("")}</div>`;
+  const ruf = $(".ruf", b), wolke = $(".wolke", b); await pause(250);
+  for (const w of misch(teil)) {
+    const nurTon = st.ton && r.bekannt.has(w.k), bild = `<img src="${bildUrl(w)}" alt="${E(sinn(w))}">`;
+    ruf.innerHTML = nurTon ? `<button class="ohr" aria-label="${L.nochmal}">${I.laut}</button>` : `${bild}<p class="bed">${E(sinn(w))}</p>`;
+    if (nurTon) $(".ohr", ruf).onclick = () => sprich(w.k); sprich(w.k);
+    for (let versuche = 0; ; ) {
+      const k = await new Promise(ok => { wolke.onclick = e => { const k = e.target.closest("button"); if (k && !k.classList.contains("weg")) ok(k); }; const p = setInterval(() => { try { lebt(); } catch { clearInterval(p); ok(null); } if (!wolke.isConnected) clearInterval(p); }, 250); });
+      wolke.onclick = null; lebt();
+      wolke.querySelectorAll(".falsch").forEach(f => f.classList.remove("falsch"));
+      if (k.dataset.k === w.k) { verwehe(k); k.style.visibility = ""; setTimeout(() => { k.style.visibility = "hidden"; k.disabled = true; }, 600); break; }
+      r.fehler[w.k]++; versuche++; k.classList.add("falsch"); Himmel.blitz(); grollen();
+      if (nurTon && versuche === 1) ruf.innerHTML = `${bild}<p class="bed">${E(sinn(w))}</p>`;
+      if (versuche > 1) wolke.querySelector(`[data-k="${w.k}"]`).classList.add("tipp"); sprich(w.k);
+    }
+    schritt(); await pause(420);
+  }
+  ruf.innerHTML = ""; wolke.querySelectorAll("button:not(.weg)").forEach(k => verwehe(k)); await pause(520);
+}
+
+/* ---------- Ende einer Runde ---------- */
+function sternbild(t, neu = new Set(), gr = 104) {
+  const s = sterne(t), seg = (l, k) => l.map(q => `<polyline points="${q.map(p => p.map(Math.round).join()).join(" ")}" ${k}/>`).join("");
+  return `<svg viewBox="-20 -20 1064 1064" width="${gr}" height="${gr}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${seg(t.m, 'stroke="#fff" stroke-opacity=".28" stroke-width="12"')}${t.w.map((w, i) => st.w[w.k] ? seg(s[i].seg, `stroke="${neu.has(w.k) ? "#ffcf5c" : "#fff"}" stroke-width="26"`) + `<circle cx="${s[i].x}" cy="${s[i].y}" r="${neu.has(w.k) ? 42 : 27}" fill="${neu.has(w.k) ? "#ffcf5c" : "#fff"}"/>` : "").join("")}</svg>`;
+}
+function ende(r) {
+  Himmel.setze(.16); regnen(0); const daily = r.art === "daily", brief = r.art === "brief";
+  if (daily) Himmel.farbe(["morgen", "tag", "abend"][r.nr % 3]);
+  const themen = {}; r.woerter.forEach(w => themen[w.t.id] = (themen[w.t.id] || 0) + 1); const t = THEMA.get(Object.keys(themen).sort((a, b) => themen[b] - themen[a])[0]);
+  const neu = new Set(r.bekannt ? r.woerter.filter(w => !r.bekannt.has(w.k)).map(w => w.k) : []), z = zeit(r.sek || 0);
+  const s = seite("ende", `<div class="kopf"><span class="marke">云开</span><button class="rund" id="zu" aria-label="${L.fertig}">${I.x}</button></div>
+  <div class="mitte">${brief ? `<p>${E(L.bVon(r.name))}</p><p class="brief" id="brief"></p>` : `<div class="gross" lang="zh">云开</div><h2 style="margin-top:12px">${L.frei(z)}</h2>`}${daily ? `<p class="wetter">${r.reihe}</p>` : ""}
+  <div class="bilanz">${sternbild(t, neu)}<p><b>${r.alt ? L.morgen : neu.size ? L.neueS(neu.size) : L.keineS}</b><br>${L.imBild(t.w.filter(w => st.w[w.k]).length, t.w.length, E(tname(t)))}</p></div>
+  <div class="ernte">${r.woerter.map(w => `<button data-k="${w.k}"><b lang="zh">${E(w.z)}</b><span><i>${E(w.p.join(""))}</i>${E(sinn(w))}</span></button>`).join("")}</div></div>
+  <div class="stapel">${brief ? `<button class="haupt" id="antwort">${L.bAnt}</button><button class="neben" id="heim">${L.bMehr}</button>` : `<button class="haupt" id="teile">${daily ? L.dailyT : L.teile}</button><div class="paar"><button class="neben" id="schick">${L.schick}</button><button class="neben" id="noch">${daily ? L.fertig : L.noch}</button></div>`}</div>`);
+  if (brief) $("#brief", s).textContent = r.text;
+  s.querySelectorAll("[data-k]").forEach(b => b.onclick = () => wortBlatt(WORT.get(b.dataset.k)));
+  const heim = () => { if (location.hash) location.hash = ""; else start(); };
+  an(s, "#zu", heim); an(s, "#heim", heim); an(s, "#antwort", () => gehe("#post"));
+  an(s, "#schick", () => { postWoerter = r.woerter.filter(w => w.p.length < 5).slice(0, 5); while (postWoerter.length < 5) postWoerter.push(...neueWoerter(5 - postWoerter.length, t.id).filter(w => !postWoerter.includes(w)), ...misch(t.w.filter(w => !postWoerter.includes(w) && w.p.length < 5)).slice(0, 5 - postWoerter.length)); postWoerter.length = 5; gehe("#post"); });
+  an(s, "#noch", () => daily ? heim() : spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], st.thema) }));
+  an(s, "#teile", () => daily ? teile({ text: L.dailyText(r.nr, r.reihe, z), url: HIER }) : teileBild(r, z));
+}
+
+/* ---------- Teilen ---------- */
+const HIER = location.origin + location.pathname.replace(/index\.html$/, "");
+async function kopiere(t) { try { await navigator.clipboard.writeText(t); return true; } catch { const f = document.createElement("textarea"); f.value = t; document.body.append(f); f.select(); const ok = document.execCommand("copy"); f.remove(); return ok; } }
+async function teile(d) {
+  if (navigator.share) try { await navigator.share(d); return; } catch (e) { if (e.name === "AbortError") return; }
+  hinweis(await kopiere(`${d.text}\n${d.url}`) ? L.kopiert : L.geht);
+}
+function himmelsBild(r, z) { // Hochformat 1080 × 1920
+  const b = 1080, h = 1920, c = document.createElement("canvas"); c.width = b; c.height = h; const x = c.getContext("2d"), hi = Himmel.bild(b, h);
+  if (hi) x.drawImage(hi, 0, 0); else { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#103a73"); g.addColorStop(1, "#f0b27a"); x.fillStyle = g; x.fillRect(0, 0, b, h); }
+  const text = (t, px, py, gr, dick = 300, al = "left") => { x.font = `${dick} ${gr}px SHS, sans-serif`; x.textAlign = al; x.fillText(t, px, py); return x.measureText(t).width; };
+  x.fillStyle = "#fff"; x.shadowColor = "rgba(10,16,36,.55)"; x.shadowBlur = 34;
+  text("云开", 84, 330, 230); text(L.frei(z), 92, 430, 58);
+  const l = r.woerter.slice(0, 7), abst = Math.min(172, 1060 / l.length); let y = 1660 - abst * (l.length - 1);
+  l.forEach((w, i) => { const px = 92 + [0, 150, 50, 210, 20, 120, 80][i], n = [...w.z].length, gr = n > 3 ? 74 : 96, br = text(w.z, px, y + i * abst, gr), py = w.p.join(""), rest = b - px - br - 100; let s = 36; x.font = `700 ${s}px SHS`; text(py, px + br + 26, y + i * abst - 44, 36, 700);
+    let m = sinn(w); x.font = "400 34px SHS"; while (x.measureText(m).width > rest && m.length > 4) m = m.slice(0, -2).trimEnd() + (m.endsWith("…") ? "" : "…"); text(m, px + br + 26, y + i * abst, 34, 400); });
+  text(HIER.replace(/^https?:\/\//, "").replace(/\/$/, ""), 92, 1830, 32, 400); return c;
+}
+async function teileBild(r, z) {
+  await document.fonts.ready; const c = himmelsBild(r, z), blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", .9)), text = L.teilT(z), datei = new File([blob], "yunkai.jpg", { type: "image/jpeg" });
+  if (navigator.canShare && navigator.canShare({ files: [datei] })) try { await navigator.share({ files: [datei], text: `${text} ${HIER}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "yunkai.jpg"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  hinweis(await kopiere(`${text} ${HIER}`) ? L.bildDa : L.geht);
+}
+
+/* ---------- Wolkenpost ---------- */
+let postWoerter = null, entwurf = { text: "", name: "" };
+const packe = o => { const u = new TextEncoder().encode(JSON.stringify([1, o.text, o.name, o.k])); let s = ""; u.forEach(c => s += String.fromCharCode(c)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+function entpacke(s) {
+  try { const [v, text, name, k] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+    if (v !== 1 || typeof text !== "string" || !text || !Array.isArray(k)) return null;
+    const w = [...new Set(k)].map(x => WORT.get(x)).filter(Boolean).slice(0, 7); return { text: text.slice(0, 280), name: String(name || "").slice(0, 40), woerter: w.length >= 3 ? w : tagesWoerter(1).slice(0, 5) }; } catch { return null; }
+}
+function post() {
+  Himmel.farbe(); Himmel.setze(.75); regnen(0);
+  const neu = () => { const l = misch(THEMEN).map(t => t.w.filter(w => w.h && w.h < 4 && w.p.length < 4)).find(l => l.length >= 5); return misch(l).slice(0, 5); };
+  postWoerter = postWoerter || neu();
+  const s = seite("post", `${kopfZurueck()}<div class="mitte" style="margin:auto 0;padding:10px 0 20px"><h2>${L.pH}</h2><p class="unter" style="font-size:16px">${L.pU}</p>
+  <label for="ptext">${L.pText}</label><textarea id="ptext" maxlength="200" placeholder="${E(L.pBsp)}"></textarea><label for="pname">${L.pName}</label><input type="text" id="pname" maxlength="30" autocomplete="given-name">
+  <label>${L.pW}</label><div class="zeile"><div class="fuenf" lang="zh"></div></div><button id="pneu" style="min-height:44px;border-bottom:1px solid rgba(255,255,255,.5)">${L.pNeu}</button><p style="font-size:14px;margin-top:14px;color:var(--leise)">${L.pPriv}</p></div>
+  <div class="stapel"><button class="haupt" id="plos">${L.pLos}</button><button class="neben" id="pprobe">${L.pProbe}</button></div>`);
+  const t = $("#ptext", s), n = $("#pname", s), w = () => $(".fuenf", s).innerHTML = postWoerter.map(w => `<span>${E(w.z)}</span>`).join(""); w(); t.value = entwurf.text; n.value = entwurf.name;
+  t.oninput = n.oninput = () => { entwurf = { text: t.value, name: n.value }; };
+  const link = () => { if (!t.value.trim()) { hinweis(L.pLeer); t.focus(); return null; } return "#p=" + packe({ text: t.value.trim(), name: n.value.trim(), k: postWoerter.map(w => w.k) }); };
+  an(s, "#pneu", () => { postWoerter = neu(); w(); });
+  an(s, "#plos", () => { const l = link(); if (l) teile({ text: L.pTeil, url: HIER + l }); }); an(s, "#pprobe", () => { const l = link(); if (l) gehe(l); });
+}
+function brief(code) {
+  const p = entpacke(code); Himmel.farbe(); Himmel.setze(.97);
+  if (!p) { const s = seite("post", `${kopfZurueck()}<div class="mitte" style="margin:auto 0"><h2>${L.bKaputt}</h2></div><button class="haupt" id="heim">${L.bMehr}</button>`); return an(s, "#heim", () => gehe("")); }
+  const s = seite("post", `<div class="kopf"><span class="marke">云开<small>Yúnkāi</small></span><button class="rund" id="spr" style="width:auto;padding:0 12px">${st.lang === "de" ? "English" : "Deutsch"}</button></div><div class="mitte" style="margin:auto 0"><h1 style="font-size:clamp(34px,9.500vw,52px)">${E(L.bH(p.name))}</h1><p class="brief zu" aria-hidden="true"></p><p class="unter">${L.bU}</p></div><button class="haupt" id="los">${L.bLos}</button>`);
+  $(".brief", s).textContent = p.text.replace(/\S/g, "o"); // erst am Ende lesbar, auch nicht im Quelltext der Seite
+  an(s, "#spr", () => { sprache(st.lang === "de" ? "en" : "de"); brief(code); }); an(s, "#los", () => spiele({ art: "brief", ...p }));
+}
+
+/* ---------- Sternenhimmel ---------- */
+const sternCache = new Map();
+function sterne(t) { // Wörter gleichmäßig auf die Strichlänge des Zeichens verteilen; jedes trägt sein Stück Strich
+  if (sternCache.has(t)) return sternCache.get(t);
+  const n = t.w.length, laenge = t.m.map(m => m.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - m[i][0], p[1] - m[i][1]), 0)), ges = laenge.reduce((a, b) => a + b), o = t.w.map(() => ({ x: 0, y: 0, seg: [] }));
+  let l0 = 0;
+  t.m.forEach((m, si) => {
+    let l = l0;
+    for (let i = 1; i < m.length; i++) {
+      const a = m[i - 1], b = m[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!d) continue; const bei = s => [a[0] + (b[0] - a[0]) * (s - l) / d, a[1] + (b[1] - a[1]) * (s - l) / d];
+      for (let k = Math.floor(l / ges * n); k < n && k / n * ges < l + d - 1e-6; k++) {
+        const von = Math.max(l, k / n * ges), bis = Math.min(l + d, (k + 1) / n * ges), mi = (k + .5) / n * ges; if (bis <= von) continue;
+        const q = o[k].seg, letzt = q[q.length - 1]; if (letzt && letzt.si === si) letzt.push(bei(bis)); else { const neu = [bei(von), bei(bis)]; neu.si = si; q.push(neu); }
+        if (mi >= l && mi <= l + d) [o[k].x, o[k].y] = bei(mi);
+      }
+      l += d;
+    }
+    l0 += laenge[si];
+  });
+  sternCache.set(t, o); return o;
+}
+const ORT = THEMEN.map((t, i) => { const r = 205 * Math.sqrt(i + .6), a = i * 2.399963; return { t, x: Math.cos(a) * r, y: Math.sin(a) * r * 1.12 }; }), GR = 200;
+const kam = { x: 0, y: 0, s: .3, zx: 0, zy: 0, zs: .3 }; let fokus = null, sternLauf = 0;
+function sternSeite() {
+  const n = Object.keys(st.w).length; Himmel.farbe("nacht"); Himmel.setze(.12); regnen(0);
+  const s = seite("sterne", `${kopfZurueck(L.sterneU(n, ALLE.length), `<button class="rund" id="liste" aria-label="${L.sListe}">${I.liste}</button>`)}<div class="fuss"><p>${n ? L.sU : L.sLeer}</p></div>`);
+  const klein = Math.min(innerWidth, innerHeight) / 3900 * 1.02; Object.assign(kam, { x: 0, y: 0, s: klein * 1.6, zx: 0, zy: 0, zs: klein * 1.15 }); fokus = null;
+  kam.min = klein * .8;
+  an(s, "#liste", () => themenBlatt(id => fokussiere(ORT.find(o => o.t.id === id))));
+  const best = THEMEN.map(t => t.w.filter(w => st.w[w.k]).length), m = Math.max(...best); if (m) setTimeout(() => { if ($(".sterne") && !fokus) fokussiere(ORT[best.indexOf(m)]); }, 1300);
+  const nr = ++sternLauf; const takt = () => { if (nr !== sternLauf || $("#karte").hidden) return; maleSterne(); requestAnimationFrame(takt); }; requestAnimationFrame(takt);
+}
+function fokussiere(o) {
+  fokus = o; kam.zx = o.x; kam.zy = o.y + 14; kam.zs = Math.min(innerWidth, innerHeight * .62) / (GR * 1.1);
+  const f = $(".sterne .fuss"), t = o.t; if (!f) return;
+  f.innerHTML = `<div class="fokus"><div><b>${E(tname(t))}</b><small>${E(t.zh)} ${E(t.py)}</small><small>${L.sterneU(t.w.filter(w => st.w[w.k]).length, t.w.length)}</small></div><button class="haupt">${L.sHin}</button></div>`;
+  $("button", f).onclick = () => spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], t.id) });
+}
+const kx = $("#karte").getContext("2d");
+function maleSterne() {
+  const c = kx.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
+  const f = Himmel.ruhig.matches ? 1 : .09; kam.x += (kam.zx - kam.x) * f; kam.y += (kam.zy - kam.y) * f; kam.s *= Math.pow(kam.zs / kam.s, f);
+  kx.setTransform(d, 0, 0, d, 0, 0); kx.clearRect(0, 0, b, h); kx.fillStyle = "rgba(5,9,26,.5)"; kx.fillRect(0, 0, b, h);
+  const s = kam.s, e = GR / 1024 * s, jetzt = performance.now() / 1000, tag = heute(); kx.lineCap = kx.lineJoin = "round"; kx.textAlign = "center"; const belegt = [];
+  for (const o of ORT) {
+    const X = b / 2 + (o.x - kam.x) * s, Y = h / 2 + (o.y - kam.y) * s, gr = GR * s; if (X < -gr || X > b + gr || Y < -gr || Y > h + gr) continue;
+    const u = X - gr / 2, v = Y - gr / 2, zug = l => { kx.moveTo(u + l[0][0] * e, v + l[0][1] * e); for (let i = 1; i < l.length; i++) kx.lineTo(u + l[i][0] * e, v + l[i][1] * e); };
+    const st0 = sterne(o.t), da = o.t.w.map(w => st.w[w.k]), n = da.filter(Boolean).length;
+    kx.strokeStyle = `rgba(170,195,255,${fokus === o ? .3 : .17})`; kx.lineWidth = Math.max(.6, 1.1 * s); kx.beginPath(); o.t.m.forEach(zug); kx.stroke();
+    if (n) { kx.beginPath(); da.forEach((x, i) => x && st0[i].seg.forEach(zug)); kx.strokeStyle = "rgba(255,214,120,.25)"; kx.lineWidth = 8 * s; kx.stroke(); kx.strokeStyle = "#ffe2a0"; kx.lineWidth = Math.max(1, 1.8 * s); kx.stroke(); }
+    o.t.w.forEach((w, i) => {
+      const x = u + st0[i].x * e, y = v + st0[i].y * e, m = da[i];
+      if (m) { const matt = m[1] <= tag, puls = 1 + .16 * Math.sin(jetzt * 1.7 + i * 2.1), r = (1.9 + m[0] * .28) * Math.max(.42, Math.min(1.25, s)) * puls; kx.fillStyle = matt ? "rgba(214,160,110,.3)" : "rgba(255,232,170,.28)"; if (s > .5) { kx.beginPath(); kx.arc(x, y, r * 2.4, 0, 7); kx.fill(); } kx.fillStyle = matt ? "#d9a574" : "#fff6dc"; kx.beginPath(); kx.arc(x, y, r, 0, 7); kx.fill(); }
+      else { kx.fillStyle = "rgba(190,208,255,.55)"; kx.beginPath(); kx.arc(x, y, Math.max(.45, Math.min(1.7, 1.15 * s)), 0, 7); kx.fill(); }
+      if (s > 1.1 && (m || s > 2.6)) { kx.fillStyle = m ? "rgba(255,255,255,.95)" : "rgba(200,215,255,.6)"; kx.font = `400 ${m ? 14 : 12}px SHS`; 
+        const br = [...w.z].length * (m ? 7.5 : 6.5); for (const [dx, dy] of [[0, -11], [0, 21], [br + 9, 5], [-br - 9, 5]]) { const k = [x + dx - br, y + dy - 12, x + dx + br, y + dy + 3]; if (belegt.some(q => k[0] < q[2] && k[2] > q[0] && k[1] < q[3] && k[3] > q[1])) continue; belegt.push(k); kx.fillText(w.z, x + dx, y + dy); break; } }
+    });
+    if (gr > 62 && fokus !== o) { kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; kx.font = `400 ${Math.min(16, 9 + gr / 30)}px SHS`; kx.fillText(tname(o.t), X, Y + gr * .62); }
+  }
+}
+{ // ziehen, spreizen, Rad, antippen
+  const c = $("#karte"), f = new Map(); let weg = 0, abstand = 0;
+  const zoom = (z, x, y) => { const s = Math.max(kam.min, Math.min(6, kam.s * z)), wx = kam.x + (x - innerWidth / 2) / kam.s, wy = kam.y + (y - innerHeight / 2) / kam.s; kam.s = kam.zs = s; kam.x = kam.zx = wx - (x - innerWidth / 2) / s; kam.y = kam.zy = wy - (y - innerHeight / 2) / s; };
+  c.addEventListener("pointerdown", e => { c.setPointerCapture(e.pointerId); f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) weg = 0; abstand = 0; });
+  c.addEventListener("pointermove", e => { const a = f.get(e.pointerId); if (!a) return; const n = [e.clientX, e.clientY]; f.set(e.pointerId, n); weg += Math.hypot(n[0] - a[0], n[1] - a[1]);
+    if (f.size === 1) { if (weg > 6) { kam.x = kam.zx = Math.max(-2100, Math.min(2100, kam.x - (n[0] - a[0]) / kam.s)); kam.y = kam.zy = Math.max(-2200, Math.min(2200, kam.y - (n[1] - a[1]) / kam.s)); kam.zs = kam.s; } }
+    else { const [p, q] = [...f.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoom(d / abstand, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); abstand = d; weg = 99; } });
+  const los = e => { if (!f.delete(e.pointerId) || e.type !== "pointerup" || weg > 8 || f.size) return; const wx = kam.x + (e.clientX - innerWidth / 2) / kam.s, wy = kam.y + (e.clientY - innerHeight / 2) / kam.s;
+    const o = ORT.reduce((a, b) => Math.hypot(b.x - wx, b.y - wy) < Math.hypot(a.x - wx, a.y - wy) ? b : a);
+    if (kam.s > 1) { const k = GR / 1024, l = sterne(o.t).map((q, i) => [Math.hypot(o.x - GR / 2 + q.x * k - wx, o.y - GR / 2 + q.y * k - wy) * kam.s, i]).sort((a, b) => a[0] - b[0])[0]; if (l[0] < 26) return wortBlatt(o.t.w[l[1]]); }
+    if (Math.hypot(o.x - wx, o.y - wy) < GR) fokussiere(o); };
+  c.addEventListener("pointerup", los); c.addEventListener("pointercancel", los); c.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
+}
+
+/* ---------- Blätter ---------- */
+let vorher = null;
+function blattAuf(titel, html) {
+  if (blatt.hidden) vorher = document.activeElement;
+  blatt.innerHTML = `<div class="blatt"><div class="kopf"><h3>${titel}</h3><button class="rund" id="bzu" aria-label="${L.zu}">${I.x}</button></div>${html}</div>`; blatt.hidden = false; app.inert = true; $("#bzu").onclick = blattZu; $("#bzu").focus({ preventScroll: true }); return blatt.firstChild;
+}
+function blattZu() { blatt.hidden = true; blatt.innerHTML = ""; app.inert = false; if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
+blatt.addEventListener("click", e => { if (e.target === blatt) blattZu(); });
+function wortBlatt(w) {
+  const s = w.s && SAETZE[w.s], b = blattAuf(E(tname(w.t)), `<div class="karte"><img src="${bildUrl(w)}" alt=""><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="py">${E(w.p.join(""))}</p><p>${E(sinn(w))}</p><button class="ohr klein" id="sag" style="margin:12px auto 0" aria-label="${L.hoer}">${I.laut}</button>
+  ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small><button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button></div>` : ""}</div>`);
+  an(b, "#sag", () => sprich(w.k)); an(b, "#sagsatz", () => sprich(w.s)); sprich(w.k);
+}
+function themenBlatt(f, akt) {
+  let bereich = ""; const b = blattAuf(L.thema, `<div class="liste">${akt === undefined ? "" : `<button data-t="" aria-pressed="${!akt}"><b>云</b><span>${L.ueber}</span></button>`}${THEMEN.map(t => { const k = st.lang === "de" ? t.b : t.be, h = k !== bereich ? `<h4>${E(k)}</h4>` : ""; bereich = k; return `${h}<button data-t="${t.id}" aria-pressed="${akt === t.id}"><b lang="zh">${t.c}</b><span>${E(tname(t))}</span><small>${t.w.filter(w => st.w[w.k]).length}/${t.w.length}</small></button>`; }).join("")}</div>`);
+  b.querySelectorAll("[data-t]").forEach(k => k.onclick = () => { blattZu(); f(k.dataset.t); });
+}
+function stufenBlatt() {
+  const b = blattAuf(L.stufe, `<div class="liste">${L.stufen.map((s, i) => i ? `<button data-s="${i}" aria-pressed="${st.stufe === i}"><span>${s}</span></button>` : "").join("")}</div>`);
+  b.querySelectorAll("[data-s]").forEach(k => k.onclick = () => { st.stufe = +k.dataset.s; sichere(); blattZu(); start(); });
+}
+function sprache(l) { st.lang = l; L = l === "de" ? DE : EN; sichere(); }
+function einstellungen() {
+  const b = blattAuf(L.einst, `<div class="liste"><button id="spr"><span>${L.sprache}</span><small>${st.lang === "de" ? "Deutsch" : "English"}</small></button><button id="tip" aria-pressed="${st.tippen}"><span>${L.tippen}</span><small>${st.tippen ? L.an : L.aus2}</small></button><button id="off"><span>${L.offline}</span><small>${L.offU}</small></button></div><p style="font-size:14px;color:var(--leise);margin-top:18px">${L.recht}</p>`);
+  an(b, "#spr", () => { sprache(st.lang === "de" ? "en" : "de"); start(); einstellungen(); }); an(b, "#tip", () => { st.tippen = !st.tippen; sichere(); einstellungen(); }); an(b, "#off", offline);
+}
+let laedt = false;
+async function offline() {
+  if (laedt) return; laedt = true; const melde = t => { const s = $("#off small"); if (s) s.textContent = t; };
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3`, bildUrl(w)]), ...Object.keys(SAETZE).map(k => `a/${k}.mp3`)])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
+    await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = rest.pop()); ) { try { const r = await fetch(u); if (!r.ok) throw 0; await c.put(u, r); n++; } catch { fehl++; } if (n % 20 === 0) melde(L.offL(n, alle.length)); } }));
+    melde(fehl ? L.offX : L.offF);
+  } catch { melde(L.offX); } laedt = false;
+}
+
+/* ---------- Wege ---------- */
+document.addEventListener("click", e => { if (e.target.closest("[data-zurueck]")) gehe(""); });
+function zeige() {
+  if (!blatt.hidden) blattZu(); const h = location.hash;
+  if (h === "#himmel") return runde ? spielSeite() : (history.replaceState(null, "", location.pathname), start());
+  runde = null; if (h === "#sterne") sternSeite(); else if (h === "#post") post(); else if (h.startsWith("#p=")) brief(h.slice(3)); else start();
+}
+addEventListener("hashchange", zeige); zeige();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

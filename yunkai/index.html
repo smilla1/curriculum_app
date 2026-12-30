@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10172c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="云开">
+<title>云开 · Yúnkāi</title>
+<meta name="description" content="Kopf voll? Wisch die Wolken weg und lern dabei Chinesisch. Head full? Swipe the clouds away and learn Chinese.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="云开 · Yúnkāi">
+<meta property="og:description" content="Kopf voll? Wisch die Wolken weg. / Head full? Swipe the clouds away.">
+<meta property="og:url" content="https://smilla1.github.io/curriculum_app/yunkai/">
+<meta property="og:image" content="https://smilla1.github.io/curriculum_app/yunkai/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/shs-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="himmel" aria-hidden="true"></canvas>
+<canvas id="karte" hidden></canvas>
+<canvas id="spur" aria-hidden="true"></canvas>
+<main id="app"></main>
+<div id="blatt" role="dialog" aria-modal="true" hidden></div>
+<div id="hinweis" role="status" aria-live="polite"></div>
+<noscript>Diese App braucht JavaScript.</noscript>
+<script src="daten.js"></script>
+<script src="himmel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
