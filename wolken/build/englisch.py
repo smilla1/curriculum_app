@@ -43,7 +43,8 @@ def lade(src, bereiche, bild, ordner):
             if (m[1], w[3]) in da: sys.exit(f"{wo}: {m[1]} steht schon in einer Wolke, andere Bedeutung mit #2 kennzeichnen")
             da.add((m[1], w[3])); stufe[w] = m[3]
             name, eindeutig = bild[m[4]]
-            if os.path.exists(os.path.join(ordner, "b", "en-" + name + ".webp")): name = "en-" + name   # Fassung ohne deutsche Beschriftung
+            for v in ("zh-", "en-"):   # Fassung mit chinesischer Beschriftung, sonst eine ohne deutsche
+                if os.path.exists(os.path.join(ordner, "b", v + name + ".webp")): name = v + name; break
             bilder[w] = (name, eindeutig)
             gruppen[-1]["w"].append(w)
     return o, stufe, bilder

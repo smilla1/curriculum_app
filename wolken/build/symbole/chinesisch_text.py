@@ -11,7 +11,7 @@ MONATE = dict(zip("Januar Februar März April Mai Juni Juli August September Okt
 TEXT = {**MONATE, **dict(zip("Mo Di Mi Do Fr Sa So".split(), "一二三四五六日")), "ich": "我", "ICH": "", "KÜNDIGE": "辞职", "ATM": "取款", "ROMAN": "小说", "NEU": "注册", "NEU!": "新品!", "EXIT": "出口",
         "N": "北", "O": "东", "S": "南", "W": "西", "2. HAND": "二手车", "PASSPORT": "护照", "WC": "厕所", "RESERVED": "已预订", "POLICE": "警察", "SHOPPING": "购物中心", "RECHNUNG": "发票", "1A": "一班",
         "TICKETS": "售票处", "TICKET": "门票", "JOBS": "招聘", "FIRMA": "公司", "ERROR": "错误", "WOW!": "重磅!", "LIVE": "直播", "NEWS": "新闻", "KINO": "电影", "TITEL": "标题", "Komm": "欢迎参加", "zur Party!": "派对!",
-        "NOTFALL": "急诊", "Rezept": "处方", "SOAP": "香皂", "TUNA": "金枪鱼", "CN 88": "京A88", "DIESEL": "柴油", "BUS": "公交", "VISA": "签证", "GATE 7": "登机口7", "ZOLL": "海关", "SALE": "促销", "BANK": "银行",
+        "NOTFALL": "急诊", "Rezept": "处方", "SOAP": "", "TUNA": "金枪鱼", "CN 88": "京A88", "DIESEL": "柴油", "BUS": "公交", "VISA": "签证", "GATE 7": "登机口7", "ZOLL": "海关", "SALE": "促销", "BANK": "银行",
         "TEST": "考试", "LOTTO": "彩票", "ZIEL": "终点", "ON AIR": "直播中", "BUM": "砰!", "Oh!": "啊!", "AUTOR": "作者", "REGELN": "规则", "ANMELDUNG": "挂号", "Hilfe!": "救命!", "AUSWEIS": "身份证", "VERMISST": "寻人",
         "REISEN": "旅行社", "STOP": "停", "TAXI": "出租", "ZOO": "动物园", "JAHRE": "年", "BIO": "有机", "CHEF": "老板", "OK": "确定", "SUPERMARKT": "超市", "GUM": "口香糖", "ANGEBOT": "特价", "FITNESS": "健身",
         "LA LA LA": "啦啦啦", "Hallo!": "你好!", "STYLE": "时尚", "LOGIN": "登录", "STRAFE": "罚款", "HOTEL": "宾馆", "DUTY FREE": "免税店", "M": "地铁", "Berlin": "北京"}
@@ -40,7 +40,7 @@ def text(s, g, *a, **k):
         breite = (v[0] - u[0]) * {1: 1.9, 2: 1.3}.get(len(s), 1.04); hoehe = (v[1] - u[1]) * (1.9 if wagen else 1.3 if len(s) < 3 else 1.45 if len(s) < 6 else 2.4 if s == "KÜNDIGE" else 1.7)
         o.data.size = g * min(breite / (q[0] - p[0]), hoehe / (q[1] - p[1]))
     bpy.context.view_layer.update(); p, q = grenzen(o)
-    o.matrix_world = o.matrix_world @ Matrix.Translation(((u[0] + v[0] - p[0] - q[0]) / 2, (u[1] + v[1] - p[1] - q[1]) / 2 + ({"KÜNDIGE": .35}.get(s, 0) * (v[1] - u[1])), .05 if s == "SOAP" else 0)); return o
+    o.matrix_world = o.matrix_world @ Matrix.Translation(((u[0] + v[0] - p[0] - q[0]) / 2, (u[1] + v[1] - p[1] - q[1]) / 2 + ({"KÜNDIGE": .35}.get(s, 0) * (v[1] - u[1])), 0)); return o
 
 
 def hauptstadt():
