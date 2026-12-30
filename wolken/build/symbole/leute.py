@@ -26,6 +26,7 @@ def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund=
             elif augen == "herz": 
                 with T(*auf(X, Z, 1.03), rz=k * 18): herz(s=.24)
             elif augen == "seite": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X + .09, Z - .02, 1.09), .085, "schwarz", (1, .5, 1.1))
+            elif augen == "oben": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X + .02, Z + .1, 1.08), .09, "schwarz", (1, .5, 1.1))
             elif augen == "unten": kugel(*auf(X, Z), .2, "weiss", (1, .4, 1.1)); kugel(*auf(X, Z - .1, 1.08), .09, "schwarz", (1, .5, 1.1))
             elif augen == "strich": strich([(X - .15, Z), (X, Z), (X + .15, Z)])
             elif augen == "kreuz": strich([(X - .12, Z - .12), (X, Z), (X + .12, Z + .12)]); strich([(X - .12, Z + .12), (X, Z), (X + .12, Z - .12)])

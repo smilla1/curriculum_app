@@ -53,7 +53,7 @@ def spritze(x=0, y=0, z=0, s=1, ry=0, f=R):
 @w("打针", 14, 10)
 def _(): mensch(-.4, 0, 0, hemd="hblau", mund="traurig", augen="strich", **{**JUNGE, "kind": False}); spritze(.62, -.25, 1.18, .75, 65)
 @w("住院", 14, 14)
-def _(): liegebett(); liegende(hemd="hblau", kopf_=dict(augen="zu", mund="klein", **MANN)); infstaender(-.7 + 2.0, .55, 0, 2.1)
+def _(): liegebett(); kopf(-.92, -.05, 1.22, .34, rx=-72, rz=90, augen="zu", mund="klein", **MANN); kugel(-.42, 0, .87, .3, "hblau", (1.2, 1.2, .7)); infstaender(-.7 + 2.0, .55, 0, 2.1)
 @w("出院", 14, 10)
 def _(): 
     with T(.75, .6, 0): praxis(s=.95, b=1.7, h=1.5)

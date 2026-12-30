@@ -77,5 +77,8 @@ def schildw(x, y, z, s, f=R):
 def _(): 
     rumpf(); herz_o(.05, -.15, .32, .42, R, False)
     [(rohr([(.05 + k * .12, -.05, .35 + .1 * 1), (k * .5, -.05, .75), (k * .68, -.05, .2), (k * .42, -.05, -.4), (k * .4, -.05, -.95), (k * .12, -.05, -.95), (k * .08, -.05, .1)], .06, f, weich=True)) for k, f in ((-1, "blau"), (1, R))]
-@w("细胞", 24, 30)
-def _(): rot(rund([(0, .32), (.8, .3), (1.15, 0), (.8, -.35), (0, -.4)]), "#8fd3ff"); ring(0, 0, .28, .92, .1, "#5fb5f0"); kugel(-.1, 0, .32, .42, R, (1, 1, .75)); kugel(-.15, -.2, .55, .14, "#b5202c"); [kugel(.62 * math.cos(a), .62 * math.sin(a), .34, .12, f, (1.5, .9, .7), rz=math.degrees(a)) for a, f in ((.2, "gelb"), (1.4, "gruen"), (2.6, "gelb"), (4.0, "gruen"), (5.2, "lila"))]
+@w("细胞", 8, 8)
+def _():
+    platte(weichform([(1.05 * (1 + .05 * math.sin(3 * a)) * math.cos(a), .95 * (1 + .05 * math.sin(3 * a)) * math.sin(a)) for a in [2 * math.pi * i / 14 for i in range(14)]]), .2, "#cfeaff", 0, 0, 0, r=.06)
+    rohr([(1.05 * (1 + .05 * math.sin(3 * a)) * math.cos(a), -.04, .95 * (1 + .05 * math.sin(3 * a)) * math.sin(a)) for a in [2 * math.pi * i / 48 for i in range(48)]], .085, "#4f9ff0", zu=True)
+    kugel(-.05, -.1, .02, .4, R, (1, .35, 1)); kugel(.05, -.23, .1, .14, "#a81822", (1, .5, 1)); [kugel(x, -.11, z, .15, f, (1.35, .5, .75), ry=r) for x, z, f, r in ((.62, .35, "gruen", 40), (-.62, -.32, "gruen", 40), (.42, -.55, "gelb", 0), (-.5, .52, "gelb", -20))]

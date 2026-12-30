@@ -32,7 +32,15 @@ def _():
     klappe(0, .5, .35, 1.35); kopf(.15, -.55, -.55, .78, mund="froh", augen="froh", traenen=2, **MANN)
 @w("动作片", 14, 8, 1)
 def _():
-    plakat("#1d2740", lambda: (feuerball(0, -.12, .32, .62), auto(.02, -.75, -.95, .42, f="blau")))
+    plakat("#1d2740", lambda: (explosion(0, -.5, .02, .56), auto(.02, -.75, -.95, .42, f="blau")))
+def explosion(x, y, z, s):
+    """Feuerball auf dem Autodach, darüber steigt der Rauch auf."""
+    q = random.Random(5)
+    with T(x, y, z, s=s):
+        for n, l0, l1, r, f, yy in ((11, .85, 1.2, .28, R, .12), (9, .62, .9, .25, "orange", -.08), (8, .4, .62, .22, "gelb", -.3)):
+            for i in range(n): a = 2 * math.pi * (i + q.uniform(-.2, .2)) / n; l = q.uniform(l0, l1); stab((.16 * math.cos(a), yy, .16 * math.sin(a)), (l * math.cos(a), yy - .1, max(-.8, l * math.sin(a))), r, f, .012)
+        kugel(0, -.42, 0, .32, "#ffe98a", (1, .6, 1))
+        for a, d, r, f in ((-.62, 1.0, .33, "#565262"), (-.2, 1.18, .4, "#6b6778"), (.28, 1.12, .38, "#565262"), (.68, .98, .3, "#6b6778"), (-.42, 1.52, .3, "#74707f"), (.05, 1.62, .36, "#5f5b6c"), (.45, 1.5, .28, "#74707f")): kugel(a, .1, d, r, f)
 @w("恐怖片", 14, 8, 1)
 def _(): plakat("#3a2f5c", lambda: (geist(0, -.25, -.1, .8), zyl(.45, -.01, .72, .22, .04, "gelb", "y")))
 def geist(x, y, z, s=1): 
@@ -55,7 +63,7 @@ def foto(x, y, z, s=1, ry=0, fn=None):
 @w("照片", 14, 10)
 def _(): foto(-.3, .2, .1, .95, -12); foto(.35, -.15, -.1, .95, 9, lambda: (box(0, -.02, .15, 1.28, .03, 1.2, "#ffd98a", .005), kopf(0, -.35, .05, .42, mund="froh", **FRAU)))
 @w("拍照", 14, 10)
-def _(): mensch(0, 0, 0, hemd=R, li=(-.3, -.6, 1.55), re=(.3, -.6, 1.55), **MANN); kamera(0, -.62, 1.6, .32); funkel(.35, -.95, 1.9, .28)
+def _(): mensch(0, 0, 0, hemd=R, li=(-.3, -.6, 1.55), re=(.3, -.6, 1.55), **MANN); kamera(0, -.62, 1.6, .32); funkel(.62, -.95, 2.12, .5)
 @w("镜头", 28, 14)
 def _(): zyl(0, .2, 0, .62, .9, "schwarz", "y"); [zyl(0, .45 - .28 * i, 0, .66, .12, f, "y") for i, f in enumerate(("dgrau", R, "dgrau"))]; zyl(0, -.35, 0, .78, .32, "schwarz", "y"); zyl(0, -.52, 0, .66, .04, "#2b5f9e", "y"); zyl(0, -.55, 0, .42, .04, "#5fa8e0", "y"); kugel(-.2, -.6, .22, .1, "weiss", (1, .3, 1)); [stab((.655 * math.sin(a), .5 - .1, .655 * math.cos(a)), (.655 * math.sin(a), .72 - .1, .655 * math.cos(a)), .015, "grau") for a in [2 * math.pi * i / 24 for i in range(24)]]
 @w("闪光灯", 16, 12)

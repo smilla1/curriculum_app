@@ -6,8 +6,8 @@ from w_t2kino import foto, bild_berg
 from w_t4spiele import koffer_, kalender_, sonne_
 from mehr import *
 def sandboden(z=-.9, wasser=True, b=3.0): box(0, 0, z, b, 1.7, .14, "#f5d690", .06); wasser and box(0, .75, z + .03, b, .6, .14, "#3fb4e8", .05)
-def strandschirm(x, y, z, s=1, f=R, g="weiss", ry=-14):
-    with T(x, y, z, s=s, ry=ry): stab((0, 0, 0), (0, 0, 1.95), .045, "weiss"); haut_kegel(f, g); kugel(0, 0, 2.02, .07, f)
+def strandschirm(x, y, z, s=1, f=R, g="weiss", ry=-14, stiel="weiss"):
+    with T(x, y, z, s=s, ry=ry): stab((0, 0, 0), (0, 0, 1.95), .045, stiel); haut_kegel(f, g); kugel(0, 0, 2.02, .07, f)
 def haut_kegel(f, g):
     for i in range(8):
         a0, a1 = 2 * math.pi * i / 8, 2 * math.pi * (i + 1) / 8
@@ -18,8 +18,10 @@ def liege(x, y, z, s=1, f=R, rz=0):
 def _():
     koffer_(-.55, -.3, -.75, .9); from_flug(-.55, .2, 1.05); palme(1.05, .2, -.95, 1.05)
 def from_flug(x, y, z): from verkehr import flugzeug; flugzeug(x, y, z, .42)
-@w("导游", 14, 10)
-def _(): mensch(.0, 0, 0, hemd=R, re=(.6, -.2, 1.85), li=(-.5, -.4, 1.1), mund="froh", **FRAU); flagge_k(.6, -.22, 1.8); [mensch(x, .75, 0, 0, s=.72, haut_="hgrau", hemd="grau", hose="grau", haar="dgrau", schuh="dgrau", stil="kurz") for x in (-1.1, -.55, 1.15)]
+@w("导游", 14, 12)
+def _():
+    [mensch(x, 1.0, 0, 0, s=.88, haut_="hgrau", hemd="grau", hose="grau", haar="dgrau", schuh="dgrau", stil="kurz") for x in (-1.65, -.85, .95, 1.75)]
+    mensch(.0, -.5, 0, 180, hemd=R, li=(-.55, -.15, 1.85), re=(.42, -.15, .68), **FRAU); flagge_k(.55, -.35, 1.8)
 def flagge_k(x, y, z): stab((x, y, z - .3), (x, y, z + .85), .03, "holz"); platte([(0, 0), (.65, .22), (0, .45)], .04, "gelb", x, y, z + .38, r=.005)
 @w("风景", 14, 14)
 def _(): from_berg(-.55, .5, -.75, 1.0); from_berg(.65, .6, -.75, .75); box(0, 0, -.82, 3.0, 1.8, .16, "gruen", .06); platte(weichform([(-.5, -.35), (.4, -.4), (.7, 0), (.2, .3), (-.6, .2)]), .05, "#3fb4e8", .35, -.35, -.73, rx=0, r=.01); [baum(x, y, -.75, s) for x, y, s in ((-1.05, -.3, .5), (-.65, -.45, .42), (1.2, -.1, .5))]; sonne_(1.05, .7, 1.0, .25)
@@ -31,7 +33,7 @@ def _():
     with T(.35, .6, -.9, s=.72): tempelbau()
     mensch(-.75, -.4, -.9, 150, s=.75, hemd=R, re=(.45, -.4, 1.5), **MANN); mensch(-1.3, -.2, -.9, 160, s=.72, hemd="blau", **FRAU)
 @w("假期", 14, 10, 1)
-def _(): kalender_([(i, j) for i in range(7) for j in (1, 2)], "grau"); strandschirm(.75, -.4, -1.0, .62)
+def _(): kalender_([(i, j) for i in range(7) for j in (1, 2)], "grau"); strandschirm(.75, -.4, -1.0, .62, "gruen", "gelb", stiel="#8d90a3")
 @w("旅行社", 14, 12)
 def _(): theke_()
 def theke_(): 
@@ -46,7 +48,9 @@ def magnet_(x, y, z): box(x, y, z, .85, .1, .62, "weiss", .04); bild_berg(x, y -
 @w("度假", 14, 14)
 def _(): sandboden(); palme(1.0, .25, -.85, 1.0); liege(-.35, -.25, -.83, .85, R)
 @w("国外", 14, 10, 1)
-def _(): globus_r(); from_flug(.7, -.75, .75)
+def _():
+    from runde3 import globus3
+    globus3(0, .2, -1.0, 1.35); from_flug(.7, -.75, .75)
 def globus_r(): kont()
 def kont(): from w_b1schule import globus as g; g(0, .2, -1.0, 1.35)
 @w("自助游", 14, 8, 1)
@@ -66,7 +70,7 @@ def bogen_e(): rohr([(.58 * math.cos(math.radians(a)), -.1 - .35 * math.sin(math
 def schaufel_(x, y, z, s=1): 
     with T(x, y, z, s=s, ry=-20): stab((0, 0, 0), (0, 0, .75), .05, "blau"); box(0, 0, .8, .3, .1, .09, "blau", .03); platte(weichform([(-.2, .05), (.2, .05), (.2, -.3), (0, -.48), (-.2, -.3)]), .06, "blau", r=.02)
 @w("太阳伞", 14, 10)
-def _(): strandschirm(.0, 0, -1.0, 1.05)
+def _(): strandschirm(.0, 0, -1.0, 1.05, "gruen", "gelb", stiel="#8d90a3")
 @w("晒太阳", 14, 14)
 def _(): liege(0, 0, -.7, 1.0, "blau"); liegt(0, 0, -.7); sonne_(.85, .2, 1.05, .38)
 def liegt(x, y, z): 
@@ -120,6 +124,6 @@ def _():
     kugel(0, 0, .1, .3, "dgrau", (1.1, .8, .85)); kugel(-.5, 0, .15, .2, "dgrau"); [kugel(-.6, k * .12, .23, .1, R) for k in (-1, 1)]; stab((-.65, 0, .08), (-1.15, 0, -.4), .035, "schwarz", .008); kugel(.62, 0, -.05, .22, R, (2.2, .75, .8), ry=15); [ring(.45 + .25 * i, 0, -.02 - .06 * i, .16 - .01 * i, .02, "dgrau", "x") for i in range(3)]
     [haut(lambda u, v, k=k: (.05 + 1.0 * u, k * (.1 + .35 * u) + .0, .35 + .75 * u + (.32 * (2 * v - 1)) * math.sin(math.pi * min(1, u * .9 + .08))), "#cfe8ff", 14, 8, .02) for k in (-1, 1)]; [rohr([(-.15 + .2 * i, k * .15, -.05), (-.35 + .4 * i, k * .55, .1), (-.5 + .55 * i, k * .75, -.75)], .028, "schwarz") for i in range(3) for k in (-1, 1)]
 @w("瑞士军刀", 14, 10)
-def _(): 
-    platte(weichform([(-.85, -.2), (.85, -.2), (1.0, 0), (.85, .2), (-.85, .2), (-1.0, 0)], 4), .35, R, 0, 0, -.5, r=.08); plus(.0, -.2, -.5, .5, "weiss")
-    [platte(p, .05, "stahl", x, y, -.35, ry=r, r=.008) for p, x, y, r in (([(-.1, 0), (.12, 0), (.12, 1.0), (0, 1.25), (-.1, 1.1)], -.8, -.08, -35), ([(-.09, 0), (.09, 0), (.09, .75), (.17, .75), (.17, .88), (-.02, .95), (-.09, .85)], 0, 0, 0), ([(-.08, 0), (.08, 0), (.05, .85), (-.05, .85)], .8, .08, 35))]
+def _():
+    platte(weichform([(-.85, -.2), (.85, -.2), (1.0, 0), (.85, .2), (-.85, .2), (-1.0, 0)], 4), .35, R, 0, 0, -.5, r=.08); plus(.0, -.18, -.5, .26, "weiss")
+    [platte(p, .05, "#8a90a6", x, y, -.35, ry=r, r=.008) for p, x, y, r in (([(-.1, 0), (.12, 0), (.12, 1.0), (0, 1.25), (-.1, 1.1)], -.8, -.08, -35), ([(-.09, 0), (.09, 0), (.09, .75), (.17, .75), (.17, .88), (-.02, .95), (-.09, .85)], 0, 0, 0), ([(-.08, 0), (.08, 0), (.05, .85), (-.05, .85)], .8, .08, 35))]

@@ -22,18 +22,32 @@ def retter(x=0, y=0, z=0, s=1, rz=0, **k):
 def bauhelm_(x, y, z): from w_s5sehenswertes import bauhelm; bauhelm(x, y, z, .41, "gelb")
 @w("救援队", 14, 12)
 def _(): [retter(x, .1, 0, 1, li=(-.42, -.05, .55), re=(.42, -.05, .55)) for x in (-1.1, 1.1)]; box(0, .1, .55, 1.5, .55, .1, "orange", .04); liegt_(.0, .05, .8, .62, hemd="hblau", augen="zu")
-@w("登山鞋", 24, 16)
+@w("登山鞋", 24, 18)
 def _():
-    stiefel(-.1, -.45, 0, 1, 8); stiefel(.35, .55, 0, 1, 2)
+    for x, y in ((-.15, -.5), (.3, .55)):
+        with T(x, y, 0, rz=8): bergschuh()
+def bergschuh(f="#a5673f"):
+    """Runder Bergstiefel aus einem Guss, Spitze links."""
+    from modell import Schuh, guss
+    with T(rz=180):
+        st = Schuh([(-.8, 0, .22), (-.785, .16, .38), (-.68, .3, .56), (-.4, .33, .66), (-.05, .32, .6), (.3, .35, .5), (.62, .37, .45), (.88, .3, .38), (1.02, .14, .24), (1.05, 0, .1)], -.45)
+        guss(lambda: (st.huelle(f), rot([(0, -.42), (.34, -.42), (.34, -.05), (.335, .35), (.36, .78), (0, .78)], f, -.36, 0, 0), stab((-.28, 0, .05), (.14, 0, -.12), .27, f, .22)), f, .025, 14)
+        st.sohle("#2b2a35", .16, auf=.045); rohr([(-.36 + .35 * math.cos(t), .35 * math.sin(t), .8) for t in [6.2832 * i / 36 for i in range(36)]], .085, "#4a4754", True); zyl(-.36, 0, .8, .3, .06, "#2b2430")
+        for (x, z), w_ in zip(((.3, .06), (.17, .14), (.06, .24), (.0, .39), (-.01, .55)), (62, 55, 38, 14, 4)):
+            n = (math.cos(math.radians(w_)), math.sin(math.radians(w_))); rohr([(x + n[0] * d, y, z + n[1] * d) for y, d in ((-.23, -.12), (-.12, .0), (0, .03), (.12, .0), (.23, -.12))], .036, R, weich=True)
 def schuhe(f="#a5673f"):
     p = weichform([(-1.1, -.45), (-1.1, -.1), (-.8, .1), (-.2, .25), (.05, .85), (.7, .85), (.75, .1), (.8, -.45)], 6); platte(p, .75, f, r=.2); platte(weichform([(-1.2, -.7), (.88, -.7), (.88, -.42), (-1.2, -.42)], 4), .85, "schwarz", r=.05); [box(-1.0 + .3 * i, 0, -.74, .16, .86, .12, "schwarz", .03) for i in range(7)]; zyl(.38, 0, .88, .36, .16, "dgrau"); [stab((-.6 + .15 * i, -.2, .2 + .15 * i), (-.6 + .15 * i, .2, .24 + .15 * i), .04, R) for i in range(5)]
 @w("冻伤", 14, 8)
-def _(): handd(grund="#ffd98a"); [kugel(-.36 + (0, .2, .42, .7)[i] * 1.0 - .02, -.02, (1.02, 1.2, 1.14, .92)[i], .13, "#4a7fd6", (1, 1, 1.4)) for i in range(4)]; flocke(.95, -.1, .5, .42)
+def _(): handd(grund="#ffd98a"); [kugel(-.36 + (0, .2, .42, .7)[i] * 1.0 - .02, -.02, (1.02, 1.2, 1.14, .92)[i], .13, "#1fc4ea", (1, 1, 1.4)) for i in range(4)]; flocke(.95, -.1, .5, .42)
 def flocke(x, y, z, r, f="hblau"): [(stab((x - r * math.cos(a), y, z - r * math.sin(a)), (x + r * math.cos(a), y, z + r * math.sin(a)), r * .09, f), [stab((x + k * r * .6 * math.cos(a), y, z + k * r * .6 * math.sin(a)), (x + k * r * .88 * math.cos(a + m * .35), y, z + k * r * .88 * math.sin(a + m * .35)), r * .07, f) for k in (-1, 1) for m in (-1, 1)]) for a in (math.pi / 2, math.pi / 6, -math.pi / 6)]
 def fels(x, y, z, r, f="grau", seed=1): q = random.Random(seed); platte([(r * k * math.cos(a), r * k * math.sin(a)) for a, k in [(2 * math.pi * i / 8, q.uniform(.78, 1.08)) for i in range(8)]], r * 1.2, f, x, y, z, r=r * .25)
 @w("落石", 14, 10, 1)
 def _():
-    platte([(-1.5, -1.0), (-.2, -1.0), (-.5, -.2), (-.75, .1), (-.9, 1.3), (-1.5, 1.3)], .9, "#a07f5c", 0, .2, 0, r=.08); [fels(x, -.1, z, r, "grau", i) for i, (x, z, r) in enumerate(((-.3, .85, .26), (.25, .2, .36), (.6, -.7, .3)))]; pfeil((.75, -.1, 1.15), (1.25, -.1, -.1), R, .07, .22)
+    from runde3 import brocken
+    platte(kurve_([(-1.55, -1.0), (-.05, -1.0), (-.12, -.82), (-.4, -.45), (-.55, .0), (-.72, .5), (-.82, .95), (-1.05, 1.25), (-1.35, 1.3), (-1.55, 1.15)]), .9, "#a07f5c", 0, .2, 0, r=.16); [brocken(x, -.1, z, r, seed=i + 1) for i, (x, z, r) in enumerate(((-.3, .95, .27), (.25, .25, .37), (.62, -.68, .31)))]; pfeil((.8, -.1, 1.15), (1.3, -.1, -.1), R, .07, .22)
+def kurve_(p):
+    from modell import kurve
+    return kurve(p + [p[0]], 6)[:-1]
 @w("山路", 14, 16)
 def _(): schneeberg(0, .4, -.9, 1.25); rohr([(.5, -1.15, -.82), (-.55, -.85, -.55), (.35, -.62, -.18), (-.25, -.35, .15), (.1, -.15, .42)], .075, R, weich=True)
 @w("溺水", 14, 10)
@@ -48,8 +62,8 @@ def _(): fl(3.2, 1.7); haut(lambda u, v: ((1.15 + .24 * math.cos(6.283 * v)) * m
 @w("沉船", 12, 10)
 def _():
     from w_u6schiff import dampfer
-    with T(-.15, .1, .1, ry=-38, s=.78): dampfer(R)
-    box(0, 0, -.75, 3.8, 1.9, 1.3, "#2f86d8", .06); [rohr([(-.55 + r * math.cos(t), .0 + .6 * r * math.sin(t), -.09) for t in [2 * math.pi * i / 30 for i in range(30)]], .025, "#bfe0f7", zu=True) for r in (.95, 1.25)]
+    with T(.45, .1, .1, ry=-38, s=.78): dampfer(R)
+    box(0, 0, -.75, 3.8, 1.9, 1.3, "#2f86d8", .06); [rohr([(.15 + r * math.cos(t), .0 + .6 * r * math.sin(t), -.09) for t in [2 * math.pi * i / 30 for i in range(30)]], .025, "#bfe0f7", zu=True) for r in (1.1, 1.4)]
 @w("求救", 12, 12, 1)
 def _():
     box(0, 0, -.35, 3.2, 1.7, .7, "#2f86d8", .06); mensch(-.45, 0, -.85, hemd="gelb", mund="schrei", brauen="sorge", li=(-.62, -.1, 2.0), re=(.62, -.1, 2.0), **MANN); ring(-.45, 0, .01, .45, .025, "#bfe0f7", "z")

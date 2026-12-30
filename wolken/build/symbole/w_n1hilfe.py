@@ -60,9 +60,14 @@ def _(): dieb()
 def _(): mensch(-.75, .1, 0, rz=-70, **{**FRAU, **GRAU}); tasche_(-.35, -.35, .7); dieb(.75, .0, 0, rz=0, sack=False, li=(-.85, -.3, .95), re=(.42, -.15, .68), augen="seite")
 def tasche_(x, y, z, s=1): box(x, y, z - .1, .42 * s, .2, .34 * s, R, .06); rohr([(x - .13, y, z + .07), (x - .1, y, z + .28), (x + .1, y, z + .28), (x + .13, y, z + .07)], .025, R, weich=True)
 @w("抢劫", 14, 10, 1)
-def _(): dieb(-.7, 0, 0, rz=35, sack=False, re=(.35, -.75, 1.2)); mensch(.8, .1, 0, rz=-30, hemd="gelb", augen="weit", mund="o", li=(-.6, -.1, 1.75), re=(.6, -.1, 1.75), **FRAU); tasche_(-.0, -.62, 1.05)
+def _():
+    from runde3 import pistole, zu
+    dieb(-1.0, 0, 0, rz=62, sack=False, re=(.35, -.1, .72), li=zu(-1.0, 0, 62, (-.42, -.3, 1.2)))
+    with T(-.36, -.31, 1.32, rz=180): pistole(0, 0, 0, .52)
+    mensch(1.0, .05, 0, rz=-42, hemd="gelb", augen="weit", mund="o", brauen="sorge", re=zu(1.0, .05, -42, (.66, -.4, 1.0)), li=zu(1.0, .05, -42, (.72, -.42, .92)), **FRAU); tasche_(.66, -.5, .72, 1.15)
 @w("证人", 14, 10, 1)
-def _(): mensch(-.5, 0, 0, hemd=R, re=(.65, -.35, 1.2), augen="weit", **MANN); dieb(1.05, .5, 0, .72, rz=40)
+def _():
+    mensch(-.75, 0, 0, rz=48, hemd=R, li=(-.5, -.3, 1.15), re=(.5, -.3, 1.15), augen="weit", mund="o", brauen="hoch", **MANN); dieb(1.0, .15, 0, .92, rz=-38, mund="o", brauen="sorge")
 @w("手铐", 14, 10)
 def _(): [ring(k * .62, 0, 0, .45, .09, "metall", "y") for k in (-1, 1)]; [box(k * .62, 0, -.48, .34, .22, .24, "metall", .05) for k in (-1, 1)]; [ring(-.16 + .16 * i, 0, .02, .1, .03, "metall", "y" if i % 2 else "z") for i in range(3)]; [zyl(k * .62, -.12, -.46, .04, .03, "schwarz", "y") for k in (-1, 1)]
 @w("证件", 14, 10)
@@ -71,7 +76,12 @@ def _():
 @w("罚款", 14, 10)
 def _(): box(-.3, .05, 0, 1.4, .06, 2.0, "weiss", .03); text("STRAFE", .24, R, -.3, 0, .7, d=.02); [stab((-.75, 0, .35 - .22 * i), (.15 - .2 * (i % 2), 0, .35 - .22 * i), .025, "grau") for i in range(3)]; text("50 €", .36, R, -.3, 0, -.6, d=.02); [muenze(.75 + a, -.3, b, .3) for a, b in ((0, -.65), (.3, -.25))]
 @w("犯罪", 14, 10, 1)
-def _(): gitter()
+def _():
+    from runde3 import zu
+    box(.95, .35, 1.1, 1.25, .16, 2.2, "hgrau", .03); box(.95, .26, 1.05, 1.0, .1, 1.95, "braun", .03); kugel(1.3, .17, 1.0, .06, "gold"); [box(.95, .2, z, .7, .04, .6, "#7a4a2c", .02) for z in (.62, 1.45)]
+    g = lambda p: zu(-.55, -.25, 68, p)
+    dieb(-.55, -.25, 0, rz=68, sack=False, li=g((.05, -.35, .95)), re=g((.28, -.05, 1.12))); stab((-.25, -.42, .78), (.42, .14, 1.27), .045, R); stab((.42, .14, 1.27), (.52, .24, 1.27), .045, R, .03)
+    [stab((.36 + .12 * a, .12, 1.3 + .12 * b), (.36 + .28 * a, .1, 1.3 + .28 * b), .025, "leucht:gelb") for a, b in ((-.5, .87), (.3, .95), (-1, .2))]
 def gitter(): 
     with T(0, .3, -1.0): dieb(0, 0, 0, 1.0, sack=False, li=(-.35, -.4, 1.2), re=(.35, -.4, 1.2), mund="traurig")
     [stab((-.9 + .45 * i, -.25, -1.0), (-.9 + .45 * i, -.25, 1.15), .05, "dgrau") for i in range(5)]; [box(0, -.25, z, 2.1, .16, .12, "dgrau", .03) for z in (-1.0, 1.15)]

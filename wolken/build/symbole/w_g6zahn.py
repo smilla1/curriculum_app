@@ -35,17 +35,17 @@ def augek(x, y, z):
 def sehen():
     kopf(-.85, 0, 0, .8, rz=50, augen="strich", mund="klein", brille="schwarz")
 @w("近视", 14, 8, 1)
-def _(): sehen(); buch(.4, -.3, -.3, s=.55, f=R); baum_blass(1.35, .5, -.8)
+def _(): from runde3 import kaefer; sehen(); kaefer(.78, -.3, -.6, .6); baum_blass(2.15, .5, -.8)
 def baum_blass(x, y, z): 
     with blass(): baum(x, y, z, 1.35)
 @w("远视", 14, 8, 1)
-def _(): 
-    sehen(); baum(1.35, .5, -.8, 1.35)
-    with blass(): buch(.4, -.3, -.3, s=.55, f="grau")
+def _():
+    from runde3 import kaefer
+    sehen(); baum(2.15, .5, -.8, 1.35); kaefer(.78, -.3, -.6, .6, "hgrau", "dgrau", "dgrau")
 def linse(x, y, z, s=1, rx=0, f="#8fd0ff"):
     with T(x, y, z, s=s, rx=rx): haut(lambda u, v: (lambda a: (.75 * math.sin(a) * math.cos(6.283 * u), .75 * math.sin(a) * math.sin(6.283 * u), .75 - .75 * math.cos(a)))(v * 1.25 + .001), f, 48, 16, .03)
 @w("隐形眼镜", 14, 10)
-def _(): hand(.1, .1, -.55, zeig=True, s=1.15, aermel=R) ; linse(-.03, .1, .33, .55, 0)
+def _(): from handmodell import hand3, ZEIG; hand3(h=ZEIG, x=0, y=0, z=-.4, rz=180, s=1.5, dick=.02, arm=.35, aermel=R); linse(.18, -.06, .74, .5, 0)
 @w("镜片", 14, 8)
 def _(): 
     brille(R, G)
@@ -53,7 +53,10 @@ def _():
 def _(): rahmen_()
 def rahmen_(f=R, d=.08): [(ring(k * .52, 0, 0, .41, d, f, "y"), rohr([(k * .93, 0, .1), (k * 1.02, .15, .1), (k * 1.02, 1.0, .1), (k * 1.02, 1.25, -.12)], d * .85, f, weich=True)) for k in (-1, 1)]; rohr([(-.13, 0, .08), (0, -.02, .16), (.13, 0, .08)], d, f, weich=True)
 @w("老花镜", 14, 8)
-def _(): kopf(mund="lach", brille=R, **{k: v for k, v in OPA.items()}); buch_v()
+def _():
+    kopf(mund="lach", brille=R, **{**OPA, "augen": "unten"})
+    from mehr import buch_v as b_
+    with T(0, -1.3, -1.0, rx=18): b_(0, 0, 0, .72, "blau")
 def buch_v(): offenbuch(0, -1.2, -1.1, .6, "blau", 60)
 @w("度数", 14, 8, 1)
 def _(): 

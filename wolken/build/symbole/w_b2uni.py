@@ -75,7 +75,7 @@ def kreispfeil(x, y, z, r, f="gelb"): bogenpfeil(x, y, z, r, 20, 165, f, .06, .1
 @w("预习", 14, 14, 1)
 def _(): lern(lambda: (uhr(-.35, -.2, .85, .42, 7, 0, "blau"), pfeil((.25, -.2, .85), (1.05, -.2, .85), "gelb", .06, .19)))
 @w("练习", 14, 12, 1)
-def _(): box(-.15, 0, 0, 1.55, .08, 1.9, "weiss", .03); [text("Aa", .42, R if i == 2 else "grau", -.45, -.06, .6 - .52 * i, d=.02) for i in range(3)]; [text("Aa", .42, "blau" if i < 2 else "hgrau", .3, -.06, .6 - .52 * i, d=.02) for i in range(2)]; stift((1.15, -.6, .45), (.2, -.15, -.5), .08, R)
+def _(): box(-.15, 0, 0, 1.55, .08, 1.9, "weiss", .03); [text("Aa", .42, "grau", -.45, -.06, .6 - .52 * i, d=.02) for i in range(3)]; [text("Aa", .42, "blau" if i < 2 else "hgrau", .3, -.06, .6 - .52 * i, d=.02) for i in range(2)]; stift((1.15, -.6, .45), (.2, -.15, -.5), .08, R)
 @w("考试", 14, 12, 1)
 def _(): box(-.1, 0, 0, 1.5, .08, 1.95, "weiss", .03); text("TEST", .36, R, -.1, -.06, .72, d=.02); [(text("ABC"[i], .24, "dgrau", -.62, -.06, .3 - .4 * i, d=.01), [ring(-.25 + .33 * j, -.05, .3 - .4 * i, .11, .025, "dgrau", "y") for j in range(3)], zyl(-.25 + .33 * (1, 2, 0)[i], -.06, .3 - .4 * i, .09, .04, "blau", "y")) for i in range(3)]; uhr(.85, -.35, .75, .38, 10, 12); stift((1.2, -.6, .1), (.5, -.2, -.6), .06)
 @w("成绩", 14, 12, 1)
@@ -94,11 +94,11 @@ def gehirn(x, y, z, s=1, f="rosa", f2="#f7a0c4"):
         kugel(.42, .02, -.5, .26, f, (1.25, .9, .75)); [rohr([(.42 + .3 * t, -.24, -.42 - .09 * j + .04 * t * t) for t in (-.8, -.3, .3, .8)], .03, "#d9608f", weich=True) for j in range(3)]; stab((.12, 0, -.45), (.2, 0, -.88), .11, f2)
 @w("记住", 12, 8, 1)
 def _():
-    gehirn2(0, 0, .1, 1.1); haken(.78, -1.0, -.6, 1.05)
+    from runde3 import gehirn3; gehirn3(0, 0, .1, 1.1); haken(.78, -1.0, -.75, .95)
 def birne(x, y, z, s=1): 
     with T(x, y, z, s=s): kugel(0, 0, .15, .55, "leucht:gelb"); rot(rund([(0, -.65), (.22, -.65), (.24, -.4), (.42, -.1), (0, -.1)]), "leucht:gelb"); zyl(0, 0, -.7, .22, .3, "metall"); kugel(0, 0, -.88, .1, "dgrau"); [stab((.78 * math.cos(a), 0, .15 + .78 * math.sin(a)), (1.0 * math.cos(a), 0, .15 + 1.0 * math.sin(a)), .05, "gelb") for a in [math.radians(q) for q in (0, 45, 90, 135, 180)]]
 @w("忘记", 14, 10, 1)
-def _(): kopf(0, 0, 0, 1, mund="schief", brauen="sorge", augen="seite"); [text("?", g, R, x, -.2, z, ry=r, d=.05) for x, z, g, r in ((-.95, 1.05, .8, -15), (.0, 1.55, 1.0, 0), (.95, 1.05, .8, 15))]
+def _(): kopf(0, 0, 0, 1, mund="schief", brauen="sorge", augen="oben"); [text("?", g, R, x, -.2, z, ry=r, d=.05) for x, z, g, r in ((-.95, 1.05, .8, -15), (.0, 1.55, 1.0, 0), (.95, 1.05, .8, 15))]
 @w("理解", 14, 10, 1)
 def _(): kopf(0, 0, 0, 1, mund="froh", augen="auf", brauen="hoch"); birne(0, 0, 1.95, .72)
 @w("答案", 14, 10, 1)

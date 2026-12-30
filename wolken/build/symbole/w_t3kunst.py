@@ -118,7 +118,9 @@ def _(): cover("grau", lambda: (stab((-.4, -.18, .55), (.4, -.18, .55), .05, "hg
 def _(): box(-.1, 0, 0, 1.6, .06, 2.0, "creme", .02); [stab((-.1 - l, -.05, .65 - .2 * i - .12 * (i // 4)), (-.1 + l, -.05, .65 - .2 * i - .12 * (i // 4)), .025, "dgrau") for i, l in enumerate((.35, .5, .3, .45, .4, .5, .28))]; feder((.65, -.3, .15), (.3, -.2, -.5)); herz(-.6, -.1, -.75, .16)
 def lesen(**k): mensch(0, .2, .05, sitzt=True, hemd=R, li=(-.42, -.52, 1.0), re=(.42, -.52, 1.0), neig=8, **{**dict(augen="unten"), **MANN, **k}); buch_v(0, -.62, 1.08, .5, "blau"); box(0, .35, .3, 1.15, .75, .4, "gelb", .14); box(0, .72, .75, 1.15, .25, 1.2, "gelb", .14); [box(k * .55, .3, .5, .22, .75, .6, "gelb", .1) for k in (-1, 1)]
 @w("阅读", 14, 10)
-def _(): lesen()
+def _(): mensch(0, .2, .05, sitzt=True, hemd=R, li=(-.4, -.6, .98), re=(.4, -.6, .98), neig=8, augen="unten", **MANN); box(0, .35, .3, 1.15, .75, .4, "gelb", .14); box(0, .72, .75, 1.15, .25, 1.2, "gelb", .14); [box(k * .55, .3, .5, .22, .75, .6, "gelb", .1) for k in (-1, 1)]; buch_gekippt()
+def buch_gekippt():
+    with T(0, -.72, .98, rx=25): buch_v(0, 0, 0, .5, "blau")
 @w("看书", 12, 10)
 def _():
     kopf(0, .1, .5, .95, augen="unten", **FRAU); buch_v(0, -1.15, -.85, .95, R); [kugel(k * .98, -1.05, -.95, .19, "haut", (.8, 1, 1.2)) for k in (-1, 1)]

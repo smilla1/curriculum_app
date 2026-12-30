@@ -9,7 +9,7 @@ def sonne_uhr(x, y, z, s=.5):
     """Tageszeit: Sonne klein in der Ecke."""
     kugel(x, y, z, s * .6, "leucht:gelb"); [stab((x + s * .75 * math.cos(a), y, z + s * .75 * math.sin(a)), (x + s * math.cos(a), y, z + s * math.sin(a)), .05, "leucht:orange") for a in [math.pi / 4 * i for i in range(8)]]
 @w("早饭", 14, 26)
-def _(): platter(-.3, .1, -.3, 1.05, "#5b8fd8", "weiss"); spiegelei(-.55, .1, -.13, .5); [rohr([(-.05, y, -.1), (.2, y - .03, -.08), (.45, y, -.1)], .09, "#c9472f", weich=True) for y in (.2, 0, -.2)]; tasse(1.15, -.55, -.35, .55, "blau", "#4a2513", False); dampfen(1.15, -.55, .15, 2, .35); sonne_uhr(1.1, .8, .9, .5)
+def _(): platter(-.3, .1, -.3, 1.05, "#5b8fd8", "weiss"); spiegelei(-.55, .1, -.13, .5); [rohr([(-.05, y, -.1), (.2, y - .03, -.08), (.45, y, -.1)], .09, "#c9472f", weich=True) for y in (.2, 0, -.2)]; tasse(1.5, -.1, -.28, .72, "blau", "#4a2513", False); dampfen(1.5, -.1, .36, 2, .35); sonne_uhr(.55, .3, 1.15, .55)
 @w("包子", 14, 18)
 def _(): baozi(-.55, .2, 0, .8); baozi(.75, -.3, -.05, .7)
 @w("油条", 14, 20)

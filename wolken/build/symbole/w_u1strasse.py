@@ -1,9 +1,15 @@
 from verkehr import *
 from w_e5kochen import haken
 @w("路", 14, 22)
-def _(): p = lambda u, v: ((-.1 + .9 * math.sin(u * 4.2) * (1 - u * .4)) + (v - .5) * (1.15 - .75 * u), -1.0 + 2.6 * u, -.4 + .9 * u * u); haut(p, "#5d5a68", 40, 6, .08); [haut(lambda u, v, i=i: (lambda q: (q[0], q[1] - .01, q[2] + .06))(p(.03 + .16 * i + u * .08, .46 + .08 * v)), "weiss", 6, 3, .02) for i in range(6)]; haut(lambda u, v: (lambda q: (q[0], q[1], q[2] - .05))(p(u, -.35 + 1.7 * v)), "#7fc25a", 40, 6, .08)
+def _():
+    m = lambda u: Vector((-.42 * math.cos(math.pi * 1.3 * u), -1.15 + 2.7 * u, -.4 + .8 * u * u))
+    def p(u, v, h=0): a = m(u); d = m(u + .01) - m(u - .01); q = Vector((d.y, -d.x, 0)).normalized(); b = 1.15 - .72 * u; a = a + q * (v - .5) * b; return (a.x, a.y, a.z + h)
+    haut(lambda u, v: p(u, v), "#5d5a68", 50, 6, .08); [haut(lambda u, v, i=i: p(.03 + .16 * i + u * .08, .46 + .08 * v, .06), "weiss", 6, 3, .02) for i in range(6)]; haut(lambda u, v: p(u, -.3 + 1.6 * v, -.05), "#7fc25a", 50, 6, .08)
 @w("堵车", 24, 26)
-def _(): strasse(5.2, 2.6); [auto(x, y, 0, .72, f=f) for x, y, f in ((-1.65, -.6, R), (.0, -.6, "grau"), (1.65, -.6, "blau"), (-1.65, .6, "gelb"), (0, .6, "gruen"), (1.65, .6, "grau"))]
+def _():
+    strasse(5.2, 2.6); [auto(x, y, 0, .72, f=f) for x, y, f in ((-1.65, -.6, R), (.0, -.6, "grau"), (1.65, -.6, "blau"), (-1.65, .6, "gelb"), (0, .6, "gruen"), (1.65, .6, "grau"))]
+    for x, y in ((-1.65, -.6), (0, -.6), (1.65, -.6), (-1.65, .6), (0, .6), (1.65, .6)):
+        for k in (-1, 1): rohr([(x + k * .2 + .07 * math.sin(i * 1.25), y, 1.25 + .075 * i) for i in range(11)], .05, "#c3c1cf", weich=True)
 @w("开车", 12, 12)
 def _(): 
     mensch(0, .35, 0, hemd=R, li=(-.42, -.52, 1.02), re=(.42, -.52, 1.02), **MANN)
@@ -41,8 +47,14 @@ def _(): box(0, 0, -.05, 3.4, 2.2, .1, "#5d5a68", .02); [box(0, -.88 + .35 * i, 
 def _():
     bogen_ = lambda r, h, y0, y1: (lambda u, v: (lambda t: ((-r, y0 + (y1 - y0) * v, h * t / .22) if t < .22 else (r, y0 + (y1 - y0) * v, h * (1 - t) / .22) if t > .78 else (-r * math.cos((t - .22) / .56 * math.pi), y0 + (y1 - y0) * v, h + r * math.sin((t - .22) / .56 * math.pi))))(u))
     form = lambda r, h: [(-r, -.3)] + [(-r * math.cos(math.pi * i / 24), h + r * math.sin(math.pi * i / 24)) for i in range(25)] + [(r, -.3)]
-    berg = rot(rund([(0, 2.15), (.55, 2.05), (1.1, 1.6), (1.6, .85), (1.95, .2), (2.05, 0)]) + [(0, 0)], "#5f9f48", 0, .75, 0)
+    U = rund([(0, 2.55), (.4, 2.4), (.95, 1.75), (1.5, .9), (1.9, .25), (2.05, 0)], 10)
+    berg = rot(U + [(0, 0)], "#8b8fa1", 0, .75, 0)
     loch(berg, platte(form(.78, .5), 4.0, "schwarz", 0, -.4, 0, r=0))
+    def schnee(u, v):  # Schneehaube mit welligem Rand
+        a = 6.28318 * u; tief = 1.72 + .16 * math.sin(5 * a + .6) + .09 * math.sin(9 * a + 2); h = 2.56 - (2.56 - tief) * v
+        r = next((p[0] + (q[0] - p[0]) * (p[1] - h) / max(1e-6, p[1] - q[1]) for p, q in zip(U, U[1:]) if q[1] <= h), 0) if h < U[0][1] else 0
+        return ((r + .025) * math.sin(a) if v else 0, .75 - (r + .025) * math.cos(a) if v else .75, h + .02)
+    haut(schnee, "weiss", 120, 24, .07)
     haut(bogen_(.72, .5, -1.25, 1.4), "#4a4753", 40, 8, .03); haut(bogen_(.8, .5, -1.35, -.75), "beton", 40, 6, .2); platte(form(.75, .5), .05, "#0d0c10", 0, 1.35, 0, r=0)
     box(0, -.75, -.04, 1.35, 4.0, .1, "#5d5a68", .02); [box(0, -2.5 + .5 * i, .015, .07, .28, .02, "weiss", .004) for i in range(8)]
     auto(0, -1.35, .01, .5, 90, R)
@@ -85,8 +97,13 @@ def _(): tuer_pfeil(False)
 def _(): schild(lambda: text("STOP", .46, "weiss", 0, -.09, 1.75, d=.03), "acht", R, r=.72)
 @w("施工", 14, 10)
 def _():
-    schild(lambda: None, "dreieck", z=1.55, r=.75); rohr([(-.05, -.13, 1.55), (.02, -.13, 1.72)], .1, "schwarz"); kugel(.07, -.13, 1.9, .1, "schwarz", (1, .5, 1)); [stab((-.05, -.13, 1.55), (x, -.13, 1.2), .05, "schwarz") for x in (-.2, .05)]; stab((.02, -.13, 1.72), (.25, -.13, 1.5), .04, "schwarz"); stab((.12, -.13, 1.65), (.38, -.13, 1.25), .025, "schwarz")
-    for x, y in ((-.95, -.4), (.95, -.4)): rot([(0, 0), (.36, 0), (.36, .06), (.26, .06), (.07, .85), (0, .85)], "orange", x, y, 0); rot([(.215, .28), (.16, .5), (.155, .5)], "weiss", x, y, 0); rot([(.22, .28), (.165, .5)], "weiss", x, y, 0)
+    schild(lambda: None, "dreieck", z=1.75, r=1.25); S_ = "schwarz"; y = -.13
+    fl = lambda p, d=.05, r=.012: platte(p, d, S_, 0, y, 1.75, r=r); st = lambda a, b, r, r2=None: stab((a[0], y, 1.75 + a[1]), (b[0], y, 1.75 + b[1]), r, S_, r2)
+    zyl(-.03, y, 1.75 + .31, .105, .06, S_, "y"); st((-.08, .12), (-.27, -.16), .085, .08)  # Kopf, gebeugter Rücken
+    st((-.27, -.18), (-.1, -.34), .062, .055); st((-.1, -.34), (-.15, -.56), .055, .045); st((-.29, -.18), (-.36, -.38), .062, .055); st((-.36, -.38), (-.52, -.56), .055, .045)
+    st((-.06, .1), (.08, -.08), .045, .04); st((.08, -.08), (.19, -.17), .04, .035); st((-.12, .04), (-.02, -.13), .045, .04)
+    st((-.1, .02), (.36, -.38), .024); fl([(.3, -.3), (.44, -.36), (.5, -.5), (.38, -.48), (.28, -.4)]); fl([(.2, -.6), (.34, -.46), (.47, -.38), (.6, -.48), (.72, -.6)])  # Schaufel, Haufen
+    for x, yy in ((-1.15, -.45), (1.15, -.45)): rot([(0, 0), (.3, 0), (.3, .05), (.215, .05), (.06, .7), (0, .7)], "orange", x, yy, 0); rot([(.182, .23), (.137, .41), (.13, .41)], "weiss", x, yy, 0)
 @w("小心", 12, 6, 1)
 def _(): schild(lambda: text("!", 1.0, "schwarz", 0, -.1, 1.7, d=.03), "dreieck", "gelb", R, z=1.8, r=.8)
 def wuerfel(x=0, y=0, z=0, s=1): 

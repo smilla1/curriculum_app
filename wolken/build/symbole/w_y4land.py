@@ -51,7 +51,7 @@ def _():
 @w("田野", 14, 22)
 def _(): [(box(x, y, -.08, .95, .95, .14, f, .03), [stab((x - .4, y - .35 + .175 * i, .0), (x + .4, y - .35 + .175 * i, .0), .045, g) for i in range(5)]) for x, y, f, g in ((-1.0, .5, "#d9b04a", "gelb"), (0, .5, GR, "gruen"), (1.0, .5, "#8a5a3a", "erde"), (-1.0, -.5, GR, "dgruen"), (0, -.5, "#8a5a3a", "erde"), (1.0, -.5, "#d9b04a", "gelb"))]
 @w("空气", 14, 8, 1)
-def _(): box(0, .4, 0, 2.6, .1, 2.0, "#6bbcf5", .06); from_wind()
+def _(): from runde3 import windlinien; box(0, .4, 0, 2.6, .1, 2.0, "#6bbcf5", .06); windlinien(.06, 0, .0, .82, "weiss", .07)
 def from_wind(): from w_y3wetter import wind; wind(-.05, 0, .85, "weiss")
 @w("环境", 14, 6, 1)
 def _(): erde_(0, 0, 0, .85); ringblatt()
