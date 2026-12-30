@@ -225,15 +225,16 @@ def felswand(f="#8f7f76"):
 
 
 def fluchtdieb(x, y, s=.86, **kw):
-    """Dieb läuft nach rechts weg und schaut nach links zurück. Liefert die Kopfmitte."""
+    """Dieb mit dickem Bauch läuft nach rechts weg, Geldsack auf dem Rücken, Blick zurück nach links. Liefert die Kopfmitte."""
     from w_n1hilfe import maskeband, sack_
-    p = ath(x, y, 0, s, **{**LAUFEN, "arme": ((-48, 48), (62, 118))}, hemd="weiss", hose="schwarz", lang=True, aermel=True, schuh="dgrau", blick=-52, **{"haar": "schwarz", **kw}); K, H, B, S = p["kopf"], p["hand_h"], p["brust"], p["hals"]
+    p = ath(x, y, 0, s, **{**LAUFEN, "arme": ((52, 206, .2, -.08), (58, 112, .18, .1))}, hemd="weiss", hose="schwarz", lang=True, aermel=True, schuh="dgrau", blick=-52, **{"haar": "schwarz", **kw}); K, H, B, S = p["kopf"], p["hand_v"], p["brust"], p["hals"]
     with T(K.x, K.y, K.z, rz=-52, s=.33 * s / .37): maskeband(0, 0, 0)
-    d = (S - B).normalized()
-    for h, r in ((-.26, .262), (-.1, .272), (.06, .275)):
-        q = B + d * h * s
-        with T(q.x, q.y, q.z, ry=13, s=(.69 * s, s, s)): ring(0, 0, 0, r, .036, "schwarz", "z")
-    sack_(H.x + .1, H.y - .02, H.z - .3 * s, .82); return K
+    c = B + Vector((.03, 0, -.12)) * s; a, b, h = .375, .37, .4
+    with T(c.x, c.y, c.z, ry=13, s=s):
+        kugel(0, 0, 0, 1, "weiss", (a, b, h))
+        for q in (-.17, 0, .17): k = math.sqrt(1 - (q / h) ** 2); ring(0, 0, q, a * k, .036, "schwarz", "z")
+    with T(S.x - .56 * s, S.y - .04, S.z - .3 * s, ry=42, s=s): sack_(0, 0, 0, 1.0)
+    stab((S.x - .38 * s, S.y - .06, S.z - .1 * s), tuple(H), .055 * s, "#a07848"); return K
 
 
 def strichpfeil(p, q, f="rot", r=.05, k=.17, n=4):

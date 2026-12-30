@@ -124,7 +124,7 @@ def _():
     from w_e1fleisch import steak
     platter(0, 0, -.2, 1.35, "#5b8fd8", "weiss"); from modell import messer3; from runde3 import gabel4
     with T(-.2, .2, .05, s=.6): steak("#8a4519", "#c98a4e", False, .32); [stab((-.65 + .32 * i, -.3, .19), (-.35 + .32 * i, .38, .19), .035, "#4a2410") for i in range(4)]
-    [box(.65 + .0 * i, -.35 + .16 * i, .0 + .02 * i, .5, .11, .11, "gelb", .02, rz=20 - 12 * i) for i in range(4)]; [kugel(-.6 + .2 * i, -.7 + .03 * i, .0, .12, "gruen") for i in range(4)]; gabel4(-1.87, 0, -.15, .75, f="#7d8396"); messer3(1.75, 0, -.15, .75)
+    [box(.65 + .0 * i, -.35 + .16 * i, .0 + .02 * i, .5, .11, .11, "gelb", .02, rz=20 - 12 * i) for i in range(4)]; [kugel(-.6 + .2 * i, -.7 + .03 * i, .0, .12, "gruen") for i in range(4)]; gabel4(-1.87, 0, -.15, .75); messer3(1.75, 0, -.15, .75)
 @w("汤", 14, 26)
 def _(): schale(0, 0, -.85, 1.0, "weiss", R); zyl(0, 0, -.16, .86, .08, "#f08a24"); [kugel(x, y, -.1, r, f, (1, 1, .5)) for x, y, r, f in ((-.3, -.2, .15, "#ff5a2a"), (.2, -.35, .12, "gruen"), (.35, .2, .15, "#ff5a2a"), (-.1, .3, .12, "gruen"), (0, -.05, .1, "gelb"))]; loeffel(.45, .15, .02, None, .9, 25); dampfen(-.15, .3, .15)
 @w("沙拉", 14, 28)
