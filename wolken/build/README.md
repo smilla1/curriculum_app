@@ -57,7 +57,7 @@ Lernstand `we-vok`, getrennt von `ww-vok`; Schlüssel ist das Paar Wort|Lautschr
 `en.html` ist eigenständig und nur über den eigenen Link erreichbar.
 
 Ton: `a/t-…-en.mp3` (Englisch) und `a/t-…-zh.mp3` (Chinesisch, normales Tempo). Nach neuen Inhalten mit `--neues-audio` bauen, erzeugt nur fehlende Tondateien. Wurde ein Text geändert, die betroffene MP3 vorher löschen.
-Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird („ich“ → „me“: `symbole/englisch_ich.py`, alle anderen rendert `symbole/englisch_text.py` neu).
+Bilder mit deutscher Beschriftung brauchen eine Fassung `b/en-….webp`, die dann von selbst genommen wird (`symbole/englisch_text.py` rendert sie neu, auch „ich“ → „me“).
 Hat ein englisches Wort mehrere Bedeutungen (orange: Farbe, Frucht), bekommt die zweite `#2` hinter dem Bild und damit einen eigenen Lernstand.
 
 ## Bilder (Abfrage „Bild“, Ansicht „Mosaik“)

@@ -1,11 +1,11 @@
 """Beschriftungen der Symbole für en.html: python3 englisch_text.py PNG-ORDNER [--nur 门票,票] [--teil I/N]
 Rendert jedes Symbol mit deutscher Beschriftung noch einmal auf Englisch und schreibt ../../b/en-s-*.webp; englisch.py nimmt diese Fassung von selbst.
-„ich“ in den Stammbäumen übernimmt englisch_ich.py."""
+„ich“ in den Stammbäumen wird zu „me“."""
 import argparse, glob, importlib, os, sys
 hier = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, hier)
 import werkzeug
 
-TEXT = {"FIRMA": "COMPANY", "CHEF": "BOSS", "ICH": "I", "KÜNDIGE": "QUIT", "NOTFALL": "EMERGENCY", "ANMELDUNG": "REGISTRATION", "Rezept": "Rx", "BIO": "ORGANIC",
+TEXT = {"ich": "me", "FIRMA": "COMPANY", "CHEF": "BOSS", "ICH": "I", "KÜNDIGE": "QUIT", "NOTFALL": "EMERGENCY", "ANMELDUNG": "REGISTRATION", "Rezept": "Rx", "BIO": "ORGANIC",
         "NEU": "NEW", "NEU!": "NEW!", "Hallo!": "Hello!", "TITEL": "TITLE", "BUM": "BOOM", "Hilfe!": "Help!", "STRAFE": "FINE", "AUSWEIS": "ID CARD", "VERMISST": "MISSING",
         "ZIEL": "FINISH", "KINO": "CINEMA", "RECHNUNG": "INVOICE", "ANGEBOT": "SALE", "SUPERMARKT": "SUPERMARKET", "AUTOR": "AUTHOR", "ROMAN": "NOVEL", "REGELN": "RULES",
         "Komm": "Come to", "zur Party!": "my party!", "REISEN": "TRAVEL", "ZOLL": "CUSTOMS", "2. HAND": "USED", "JAHRE": "YEARS", "Di": "Tu", "Mi": "We", "Do": "Th", "So": "Su",
