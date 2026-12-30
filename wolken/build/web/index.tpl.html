@@ -115,7 +115,7 @@
 ]]  </div>
 </div>
 <script>window.AUDIO = {{AUDIO}}; window.HELL = {{HELL}};[[
-window.BRAUCHT = z => z in window.AUDIO || z.startsWith("b/") && !z.startsWith("b/en-"); // ohne die Dateien von en.html¦
+window.BRAUCHT = z => z in window.AUDIO || z.startsWith("b/") && !/^b\/(en|zh)-/.test(z); // ohne die Dateien von en.html¦
 { const bilder = new Set([...document.querySelectorAll("[data-i]")].map(e => "b/" + e.dataset.i)); window.BRAUCHT = z => z in window.AUDIO || bilder.has(z); }¦
 { const bilder = new Set([...document.querySelectorAll("[data-i]")].map(e => "b/" + e.dataset.i)); window.BRAUCHT = z => z in window.AUDIO || bilder.has(z); }]]</script>
 <script src="offline.js"></script>

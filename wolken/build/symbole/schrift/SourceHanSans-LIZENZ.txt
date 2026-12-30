@@ -1,0 +1,3 @@
+SourceHanSans-Auswahl.otf ist eine Teilmenge von Source Han Sans CN Bold.
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+SIL Open Font License 1.1, Wortlaut in OFL.txt. Dient nur zum Rendern der Icons, wird nicht mit der App ausgeliefert.
