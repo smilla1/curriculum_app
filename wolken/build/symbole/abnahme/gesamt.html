@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Icons überarbeiten</title>
+<meta name="claude:search" content="Durchsicht aller 2253 Icons der Wortwolken-App nach Bereichen. Jedes Icon lässt sich groß ansehen, zur Korrektur markieren und mit einer Anmerkung versehen. Kacheln wie im Mosaik der App, mit Suche und Filter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#17130f;--fl:#241f1a;--tx:#f5ecdf;--t2:#b8a994;--li:#42382d;--rot:#ff6b6e;--gr:#5fd08c;--ak:#ffc928;--auf:#17130f;color-scheme:dark}
+:root[data-theme=light]{--bg:#f4ede2;--fl:#fffaf1;--tx:#2b241c;--t2:#6f6252;--li:#dccfbb;--rot:#c4262e;--gr:#1f7a44;--ak:#8a4b12;--auf:#fff;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#f4ede2;--fl:#fffaf1;--tx:#2b241c;--t2:#6f6252;--li:#dccfbb;--rot:#c4262e;--gr:#1f7a44;--ak:#8a4b12;--auf:#fff;color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-text-size-adjust:100%}
+.r{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:calc(20px + env(safe-area-inset-top))}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px}
+header p{margin:0 0 10px;max-width:66ch;color:var(--t2)}
+#sp:not(:empty){color:var(--rot)}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ak);outline-offset:2px}
+.leiste{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--li);padding:8px 0}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.knopf,select,input[type=search]{min-height:44px;padding:8px 12px;border:1px solid var(--li);border-radius:12px;background:var(--fl)}
+.knopf{font-weight:600}
+select{flex:1 1 220px;max-width:420px;font-weight:600}
+input[type=search]{flex:1 1 150px;max-width:260px;font-size:16px}
+.knopf[aria-pressed=true]{border-color:var(--ak);color:var(--ak)}
+#st{color:var(--t2);font-size:15px;font-variant-numeric:tabular-nums;margin-left:auto}
+section{padding-top:26px;scroll-margin-top:120px}
+h2{font-size:21px;margin:0}
+h2 span{font-weight:400;color:var(--t2);font-size:16px}
+h3{font-size:15px;font-weight:600;color:var(--t2);margin:16px 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.klein .g{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.k{background:var(--fl);border:1px solid var(--li);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.b{display:block;width:100%;aspect-ratio:1;padding:10px;background:radial-gradient(circle at 50% 42%,#3d352b,#241f1a 75%)}
+.klein .b{padding:19%}
+.b img,.gr img{width:100%;height:100%;object-fit:contain;display:block}
+.t{padding:8px 10px 6px;flex:1}
+.t b{display:block;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.t span{font-size:15px;color:var(--t2)}
+.klein .t{padding:6px 8px}.klein .t b{font-size:15px}
+.t em{display:block;font-style:normal;font-size:14px;color:var(--rot);overflow-wrap:anywhere}
+.t i{display:block;font-style:normal;font-size:14px;color:var(--gr);overflow-wrap:anywhere}
+.m{min-height:44px;border-top:1px solid var(--li);font-size:15px;font-weight:600;color:var(--t2);width:100%}
+.k.x{border-color:var(--rot);box-shadow:0 0 0 1px var(--rot)}
+.k.x .m{background:var(--rot);color:var(--auf)}
+.k.f{border-color:var(--gr);box-shadow:0 0 0 1px var(--gr)}
+.ab{margin-top:14px;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--gr);color:var(--gr);font-weight:600;padding:8px 14px}
+.ab[aria-pressed=true]{background:var(--gr);color:var(--auf)}
+#leer{padding:40px 0;color:var(--t2)}
+.fuss{padding:28px 0 calc(40px + env(safe-area-inset-bottom))}
+dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:min(900px,100vw);max-width:100vw;max-height:100dvh;margin:auto;border-radius:18px}
+dialog::backdrop{background:#000b}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gr{aspect-ratio:1;min-height:100%;width:100%;background:radial-gradient(circle at 50% 42%,#3d352b,#241f1a 75%);padding:20px}
+.di{padding:16px;display:flex;flex-direction:column;gap:10px}
+.di h2 small{display:block;font-weight:400;color:var(--t2);font-size:17px}
+.di label{font-size:15px;color:var(--t2)}
+textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.4;padding:10px;border:1px solid var(--li);border-radius:10px;background:var(--fl);color:var(--tx);min-height:96px;resize:vertical}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{min-height:44px;padding:4px 12px;border:1px solid var(--li);border-radius:22px;font-size:15px}
+.z{display:flex;gap:8px}.z .knopf{flex:1}
+#dm[aria-pressed=true]{background:var(--rot);color:var(--auf);border-color:var(--rot)}
+.di .unten{margin-top:auto}
+#kopie{margin-top:10px;min-height:140px}
+@media(max-width:640px){select{flex-basis:100%;max-width:none}input[type=search]{flex:1 1 80px}.leiste .knopf{padding:8px 9px;font-size:15px}.gr{min-height:0}.zwei{grid-template-columns:minmax(0,1fr)}.gr{max-height:42dvh;aspect-ratio:auto;height:42dvh;padding:12px}.klein .g{grid-template-columns:repeat(3,minmax(0,1fr))}.klein .t b{font-size:14px}.klein .t span{font-size:13px}#st{margin-left:0}.g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+</head>
+<body>
+<header class="r">
+<h1>Icons überarbeiten</h1>
+<p>Tippe auf „Korrigieren“, wenn ein Icon überarbeitet werden soll. Ein Tipp aufs Bild zeigt es groß, dort schreibst du dazu, was sich ändern soll. Ist eine Wolke durch, hake sie unten ab.</p>
+<p id="sp" role="status"></p>
+</header>
+<div class="leiste"><div class="r zeile">
+<select id="ber" aria-label="Bereich"></select>
+<input type="search" id="su" placeholder="Suchen" aria-label="Icons suchen">
+<button class="knopf" id="gross" aria-pressed="false">Größer</button>
+<button class="knopf" id="nur" aria-pressed="false">Nur markierte</button>
+<span id="st"></span>
+</div></div>
+<main class="r" id="main"></main>
+<p class="r" id="leer" hidden>Hier passt kein Icon zur Auswahl.</p>
+<div class="r fuss"><button class="knopf" id="kop">Alle Anmerkungen kopieren</button><textarea id="kopie" hidden readonly aria-label="Alle Anmerkungen"></textarea></div>
+<dialog id="d" aria-labelledby="dt"><div class="zwei"><div class="gr"><img id="di" alt=""></div><div class="di">
+<h2 id="dt"></h2><div id="da" hidden></div>
+<div><label for="no">Was soll sich ändern?</label><textarea id="no"></textarea></div>
+<div class="ch" id="ch"></div>
+<button class="knopf" id="dm">Korrigieren</button>
+<div class="z unten"><button class="knopf" id="vor">Zurück</button><button class="knopf" id="wei">Weiter</button><button class="knopf" id="zu">Schließen</button></div>
+</div></div></dialog>
+<script src="daten.js"></script>
+<script>
+// D = [{id, de, w: [{id, de, g: [{de, w: [[Kennung, 汉字, Pinyin, Deutsch], …]}]}]}]  (Bereich > Wolke > Untergruppe > Icon)
+// Datenbank: marken-<Bereich>/<Kennung> {wort, deutsch, wolke, korrigieren, text, fertig, antwort, zeit}; wolken/<Wolke> {durch}
+// fertig: Icon wurde überarbeitet und soll noch einmal angesehen werden, antwort: was geändert wurde.
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LS='icons-gesamt';let S={m:{},w:{}},db=null,B={},geladen={},ber,i=-1,liste=[],K={},A={};
+try{const a=JSON.parse(localStorage.getItem(LS));if(a&&a.m&&a.w)S=a}catch(e){}
+const alle=[];for(const b of D)for(const c of b.w)for(const g of c.g)for(const w of g.w)alle.push({id:w[0],zh:w[1],py:w[2],de:w[3],b,c,g});
+const merk=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const lokal=()=>merk(LS,JSON.stringify(S)),meld=t=>$('sp').textContent=t,M=o=>S.m[o.id]||{};
+/* Speichern: je Eintrag immer nur ein Schreibvorgang, bei Fehler erneut versuchen */
+const warten={},laeuft={};
+function sichern(p,d){lokal();warten[p]={...d,zeit:Date.now()};los(p)}
+async function los(p){if(!db||laeuft[p]||!warten[p])return;laeuft[p]=1;const d=warten[p];delete warten[p];let ok=1;
+ try{await db.doc(p).set(d);meld('')}catch(e){ok=0;if(!warten[p])warten[p]=d;meld('Speichern hat gerade nicht geklappt, ich versuche es weiter. Deine Anmerkungen bleiben solange auf diesem Gerät.');setTimeout(()=>los(p),8000)}
+ laeuft[p]=0;if(ok&&warten[p])los(p)}
+function setz(o,x,t){S.m[o.id]={x,t,f:false,a:''};sichern('marken-'+o.b.id+'/'+o.id,{wort:o.zh,deutsch:o.de,wolke:o.c.id,korrigieren:x,text:t,fertig:false,antwort:''});karte(o);zahlen()}
+/* Bilder liegen je Wolke gebündelt in b-<Wolke>.js */
+function bilder(b){for(const k in b){B[k]=b[k];if(K[k])K[k].im.src=b[k]}if(i>=0&&B[liste[i].id])$('di').src=B[liste[i].id]}
+function hol(c){if(geladen[c.id])return;geladen[c.id]=1;const s=el('script');s.src='b-'+c.id+'.js';s.onerror=()=>{geladen[c.id]=0;s.remove();meld('Einige Bilder fehlen noch. Bitte die Seite neu laden.')};document.head.append(s)}
+function karte(o){const q=K[o.id];if(!q)return;const a=M(o);q.k.classList.toggle('x',!!a.x);q.k.classList.toggle('f',!!a.f&&!a.x);q.m.textContent=a.x?'Markiert ✕':'Korrigieren';q.m.setAttribute('aria-pressed',!!a.x);q.n.textContent=a.t||'';q.n.hidden=!a.t;q.a.textContent=a.f?'Überarbeitet'+(a.a?': '+a.a:''):'';q.a.hidden=!a.f}
+function bau(){
+ const s=$('su').value.trim().toLowerCase(),nur=$('nur').getAttribute('aria-pressed')==='true',glatt=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const q=glatt(s);liste=alle.filter(o=>(s||nur||o.b===ber)&&(!nur||M(o).x||M(o).f)&&(!s||o.zh.includes(s)||glatt(o.de).includes(q)||glatt(o.py).replace(/\s/g,'').includes(q.replace(/\s/g,'')))).slice(0,400);
+ K={};A={};const F=document.createDocumentFragment();let c,g,G,S_;
+ for(const o of liste){
+  if(o.c!==c){c=o.c;g=null;S_=el('section');S_.id=c.id;const h=el('h2','',c.de+' ');h.append(el('span','',(s||nur?o.b.de:c.g.reduce((n,g)=>n+g.w.length,0)+' Icons')));S_.append(h);F.append(S_);hol(c);
+   if(!s&&!nur){const C=c,a=el('button','ab');a.onclick=()=>{S.w[C.id]=!S.w[C.id];sichern('wolken/'+C.id,{name:C.de,durch:S.w[C.id]});zahlen()};A[c.id]={a,c}}}
+  if(o.g!==g){g=o.g;S_.append(el('h3','',g.de));G=el('div','g');S_.append(G);if(A[c.id])S_.append(A[c.id].a)}
+  const k=el('div','k'),b=el('button','b'),im=el('img'),t=el('div','t'),z=el('span'),n=el('em'),a=el('i'),m=el('button','m');
+  im.alt='';if(B[o.id])im.src=B[o.id];b.setAttribute('aria-label',o.de+' groß zeigen');b.append(im);b.onclick=()=>auf(liste.indexOf(o));
+  z.append(Object.assign(el('span','',o.zh),{lang:'zh-CN'}),' '+o.py);t.append(el('b','',o.de),z,n,a);m.onclick=()=>{const a=M(o);setz(o,!a.x,a.t||'')};
+  k.append(b,t,m);G.append(k);K[o.id]={k,im,m,n,a};karte(o)}
+ $('main').replaceChildren(F);$('leer').hidden=liste.length>0;zahlen()}
+function zahlen(){
+ let n=0;for(const o of alle)if(M(o).x)n++;const W=D.flatMap(b=>b.w),f=W.filter(c=>S.w[c.id]).length;
+ $('st').textContent=`${n} zu korrigieren, ${f} von ${W.length} Wolken durch`;
+ for(const k in A){const {a,c}=A[k],ok=!!S.w[c.id],m=c.g.flatMap(g=>g.w).filter(w=>(S.m[w[0]]||{}).x).length;a.setAttribute('aria-pressed',ok);a.textContent=ok?`„${c.de}“ ist durch ✓`:`„${c.de}“ ist durch`+(m?`, ${m} zu korrigieren`:', alles gut')}
+ [...$('ber').options].forEach((p,j)=>{const b=D[j],z=b.w.filter(c=>S.w[c.id]).length;p.textContent=`${b.de} (${z===b.w.length?'fertig ✓':z+' von '+b.w.length+' Wolken'})`});
+ if(i>=0)knopf()}
+/* Großansicht */
+function knopf(){const a=M(liste[i]);$('dm').setAttribute('aria-pressed',!!a.x);$('dm').textContent=a.x?'Markiert ✕':'Korrigieren'}
+function auf(n){i=n;const o=liste[i],a=M(o);$('di').src=B[o.id]||'data:,';$('di').alt='Icon für '+o.de;$('dt').replaceChildren(o.de,el('small','',o.zh+' '+o.py));$('no').value=a.t||'';$('da').hidden=!a.f;$('da').textContent=a.f?'Überarbeitet'+(a.a?': '+a.a:''):'';$('vor').disabled=i===0;$('wei').disabled=i===liste.length-1;knopf();if(!$('d').open)$('d').showModal()}
+let tm;function notiz(){clearTimeout(tm);if(i<0)return;const o=liste[i],t=$('no').value.trim(),a=M(o);if(t!==(a.t||''))setz(o,t?true:!!a.x,t)}
+$('no').oninput=()=>{clearTimeout(tm);tm=setTimeout(notiz,800)};$('no').onblur=notiz;
+for(const t of ['Motiv unklar','Falsches Motiv','Zu klein','Zu viele Details','Farbe ändern','Zu ähnlich zu …'])$('ch').append(Object.assign(el('button','',t),{onclick(){const n=$('no'),s=n.value.trim();n.value=(s?s+', ':'')+t.replace(' …',' ');if(t.endsWith('…')){n.focus();n.setSelectionRange(n.value.length,n.value.length)}notiz()}}));
+$('dm').onclick=()=>{notiz();const o=liste[i],a=M(o);setz(o,!a.x,a.t||'')};
+$('vor').onclick=()=>{notiz();if(i>0)auf(i-1)};$('wei').onclick=()=>{notiz();if(i<liste.length-1)auf(i+1)};$('zu').onclick=()=>$('d').close();
+$('d').onclose=()=>{notiz();i=-1};$('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
+$('d').onkeydown=e=>{if(e.target===$('no'))return;if(e.key==='ArrowRight')$('wei').click();if(e.key==='ArrowLeft')$('vor').click()};
+/* Leiste */
+for(const b of D)$('ber').append(Object.assign(el('option','',b.de),{value:b.id}));
+function wahl(id){ber=D.find(b=>b.id===id)||D[0];$('ber').value=ber.id;merk(LS+'-bereich',ber.id)}
+$('ber').onchange=()=>{$('su').value='';$('nur').setAttribute('aria-pressed',false);wahl($('ber').value);bau();scrollTo(0,0)};
+let ts;$('su').oninput=()=>{clearTimeout(ts);ts=setTimeout(bau,250)};
+$('nur').onclick=()=>{$('nur').setAttribute('aria-pressed',$('nur').getAttribute('aria-pressed')!=='true');bau();scrollTo(0,0)};
+function groesse(g){$('gross').setAttribute('aria-pressed',g);document.body.classList.toggle('klein',!g);merk(LS+'-gross',g?1:0)}
+$('gross').onclick=()=>groesse($('gross').getAttribute('aria-pressed')!=='true');
+$('kop').onclick=async()=>{const t=alle.filter(o=>M(o).x).map(o=>`${o.zh} ${o.de}${M(o).t?': '+M(o).t:''}`).join('\n')||'Nichts markiert.';$('kopie').value=t;$('kopie').hidden=false;try{await navigator.clipboard.writeText(t);$('kop').textContent='Kopiert ✓'}catch(e){$('kopie').select()}setTimeout(()=>$('kop').textContent='Alle Anmerkungen kopieren',2500)};
+groesse(merk(LS+'-gross')==='1');wahl(merk(LS+'-bereich'));bau();
+(async()=>{try{db=await claude.use('db')}catch(e){}
+ if(!db){meld('Hier kann gerade nicht online gespeichert werden. Bitte kopiere am Ende unten deine Anmerkungen.');return}
+ const hoer=(k,f)=>db.collection(k).limit(1000).onSnapshot(s=>{for(const d of s.docs){const p=k+'/'+d.id;if(!warten[p]&&!laeuft[p])f(d.id,d.data())}lokal();zahlen()},()=>meld('Der gespeicherte Stand lässt sich gerade nicht laden.'));
+ const O=Object.fromEntries(alle.map(o=>[o.id,o]));
+ for(const b of D)hoer('marken-'+b.id,(id,x)=>{S.m[id]={x:!!x.korrigieren,t:x.text||'',f:!!x.fertig,a:x.antwort||''};if(O[id])karte(O[id])});
+ hoer('wolken',(id,x)=>{S.w[id]=!!x.durch});
+ Object.keys(warten).forEach(los)})();
+</script>
+</body>
+</html>
