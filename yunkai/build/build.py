@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""云开 · Yúnkāi: Daten, Einzelclips, Sternbilder und Schriften erzeugen.
+
+    python3 build.py --schriften ORDNER --medians ORDNER   # alles (braucht ffmpeg, fonttools, brotli)
+    python3 build.py                                        # nur daten.js und sw.js
+
+Quelle der Wörter ist die fertige Wortwolken-App (../../wolken/index.html, english.html, a/). Die Clips werden
+einzeln kopiert, damit ein neuer Wolken-Build diese App nicht stört. Bilder kommen direkt aus ../wolken/b/.
+--medians: entpacktes npm-Paket hanzi-writer-data (Strichmittellinien, Arphic Public License), nur bei neuen Sternbild-Zeichen nötig.
+"""
+import argparse, hashlib, html, json, os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); WOLKEN = os.path.join(APP, "..", "wolken")
+
+# Sternbild je Wolke: ein Zeichen, dessen Striche die Sterne (= Wörter) tragen
+ZEICHEN = dict(z.split("=") for z in """familie=家 beziehungen=友 feste=喜 aussehen=美 gefuehle=心 persoenlichkeit=性 kleidung=衣 accessoires=鞋
+koerperpflege=洗 wohnung=房 wohnzimmer=厅 kueche=厨 zimmer=床 bad=浴 putzen=净 werkstatt=工 garten=园 fleisch=鱼 gemuese=菜 vorraete=米
+getraenke=茶 kochen=火 mahlzeiten=饭 restaurant=吃 strasse=路 auto=车 fahrzeuge=骑 zug=站 flugzeug=飞 schiff=船 innenstadt=城 hotel=住
+bank=钱 einkaufen=买 sehenswertes=塔 schule=校 uni=学 berufe=业 bewerbung=职 buero=办 computer=电 internet=网 medien=报 post=信 sprechen=说
+ballsport=球 schlaeger=拍 wassersport=水 wintersport=雪 fitness=力 musik=音 kino=影 kunst=书 spiele=玩 ferien=海 koerper=身 koerperinnen=骨
+schwangerschaft=生 krankheiten=病 arzt=医 zahnarzt=牙 hilfe=急 gefahr=险 weltraum=星 weltkarte=国 wetter=云 landschaft=山 tiere=马 pflanzen=花
+zahl=数 uhrzeit=时 kalender=日 masse=尺""".split())
+
+# In der Wolken-App ohne trennbare Silben (Apostroph fehlt) oder mit lateinischem Buchstaben
+PINYIN = {"可爱": [["kě", 3], ["ài", 4]], "骄傲": [["jiāo", 1], ["ào", 4]], "T恤": [["T-xù", 4]]}
+
+txt = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+silben = lambda s: [[m[2], int(m[1])] for m in re.finditer(r'<span class="t([1-5])">([^<]*)</span>', s)]
+
+
+def lies(datei):
+    s = open(os.path.join(WOLKEN, datei), encoding="utf-8").read()
+    audio = json.JSONDecoder().raw_decode(s, s.index("window.AUDIO = ") + 15)[0]
+    themen = []
+    for t in re.split(r'(?=<section class="view zk")', s)[1:]:
+        a = lambda n: html.unescape(re.search(rf'data-{n}="([^"]*)"', t)[1])
+        o = {"id": re.search(r'id="v-t-([^"]+)"', t)[1], "zh": a("z"), "name": a("de"), "b": a("bn"), "bz": a("bz"), "w": [], "s": {}}
+        o["py"] = txt(re.search(r'<h1>.*?class="pyi">(.*?)</span>', t)[1])
+        for li in re.findall(r'<li data-a=.*?(?=<li|</ul>)', t, re.S):
+            g = lambda n: (re.search(rf'^<li[^>]* data-{n}="([^"]*)"', li) or [None, None])[1]
+            st = txt(re.search(r'<span class="hsk[^>]*>(.*?)</span>', li)[1])
+            o["w"].append({"z": txt(re.search(r"<(?:button|span) class=\"vz[^>]*>(.*?)</(?:button|span)>", li)[1]), "p": silben(re.search(r'<span class="py">(.*?)</span><span class="aus"', li)[1]),
+                           "d": txt(re.search(r'<span class="vd">(.*?)</span>', li)[1]), "h": int(st[-1]) if st[-1].isdigit() else 0, "i": g("i"), "a": g("a"), "b": g("b")})
+        for li in re.findall(r'<li class="dz" data-a=.*?</li>', t, re.S):
+            m = re.search(r'data-a="([^"]*)".*?<span class="zh">(.*?)</span><span class="py dpy">(.*)</span><span class="de">(.*?)</span></div>', li, re.S)
+            if m: o["s"].setdefault(m[1], [txt(m[2]), txt(m[3]), txt(m[4])])
+        for w in o["w"]: w["p"] = PINYIN.get(w["z"], w["p"])
+        themen.append(o)
+    return themen, audio
+
+
+def kennung(z, p): return hashlib.sha1((z + "|" + p).encode()).hexdigest()[:8]
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--schriften"); ap.add_argument("--medians"); arg = ap.parse_args()
+    de, audio = lies("index.html"); en, _ = lies("english.html")
+    alt = {}
+    sb = os.path.join(HIER, "sternbilder.json")
+    if os.path.exists(sb): alt = json.load(open(sb, encoding="utf-8"))
+    for z in ZEICHEN.values():
+        if z in alt: continue
+        if not arg.medians: sys.exit(f"Strichdaten für {z} fehlen, bitte --medians angeben")
+        alt[z] = json.load(open(os.path.join(arg.medians, z + ".json"), encoding="utf-8"))["medians"]
+    json.dump(alt, open(sb, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+    themen, saetze, clips, schluessel = [], {}, {}, set()
+    alle_s = {k: v for t in de for k, v in t["s"].items()}; alle_e = {k: v for t in en for k, v in t["s"].items()}
+    for t, u in zip(de, en):
+        assert t["id"] == u["id"] and len(t["w"]) == len(u["w"]), t["id"]
+        ws = []
+        for w, x in zip(t["w"], u["w"]):
+            assert w["z"] == x["z"] and w["p"], w
+            k = kennung(w["z"], "".join(p for p, _ in w["p"])); assert k not in schluessel, w; schluessel.add(k)
+            clips[k] = w["a"]; sk = 0
+            if w["b"] and w["b"] in alle_s:
+                s = alle_s[w["b"]]; sk = "s" + kennung(s[0], ""); clips[sk] = w["b"]; saetze[sk] = [*s, alle_e[w["b"]][2]]
+            ws.append([k, w["z"], " ".join(p for p, _ in w["p"]), "".join(str(n) for _, n in w["p"]), w["d"], x["d"], w["h"], w["i"], x["i"] if x["i"] != w["i"] else 0, sk])
+        themen.append({"id": t["id"], "zh": t["zh"], "py": t["py"], "de": t["name"], "en": u["name"], "b": t["b"], "be": u["b"], "bz": t["bz"], "c": ZEICHEN[t["id"]],
+                       "m": [[[x, 900 - y] for x, y in s] for s in alt[ZEICHEN[t["id"]]]], "w": ws})
+    fehlt = {n for t in themen for w in t["w"] for n in (w[7], w[8]) if n and not os.path.exists(os.path.join(WOLKEN, "b", n + ".webp"))}
+    if fehlt: sys.exit(f"Bilder fehlen: {fehlt}")
+    js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    open(os.path.join(APP, "daten.js"), "w", encoding="utf-8").write(f"// Erzeugt von build/build.py aus der Wortwolken-App\nwindow.THEMEN={js(themen)};\nwindow.SAETZE={js(saetze)};\n")
+    print(len(themen), "Wolken,", len(schluessel), "Wörter,", len(saetze), "Sätze")
+
+    neu = [k for k in clips if not os.path.exists(os.path.join(APP, "a", k + ".mp3"))]
+    if neu:
+        with tempfile.TemporaryDirectory() as tmp:
+            for z in {clips[k].split(":")[0] for k in neu}:
+                subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(WOLKEN, "a", z + ".mp3"), os.path.join(tmp, z + ".wav")], check=True)
+            def schneide(k):
+                z, n = clips[k].split(":"); start, dauer = audio[z][int(n)]
+                subprocess.run(["ffmpeg", "-v", "error", "-ss", str(max(0, start - .06)), "-t", str(dauer + .2), "-i", os.path.join(tmp, z + ".wav"),
+                                "-ac", "1", "-ar", "24000", "-b:a", "48k", "-map_metadata", "-1", "-write_xing", "0", os.path.join(APP, "a", k + ".mp3")], check=True)
+            list(ThreadPoolExecutor(os.cpu_count()).map(schneide, neu))
+        print(len(neu), "Clips neu")
+
+    if arg.schriften:
+        roh = "".join(open(os.path.join(APP, f), encoding="utf-8").read() for f in ("daten.js", "app.js", "index.html"))
+        cps = {ord(c) for c in roh if ord(c) > 0x2000} | set(range(0x20, 0x7f)) | set(range(0xa0, 0x180)) | set(range(0x1cd, 0x1dd)) | {0x2013, 0x2014, 0x201c, 0x201d, 0x201e, 0x2026}
+        for g, n in ((300, "Light"), (400, "Normal"), (700, "Bold")):
+            subprocess.run(["pyftsubset", os.path.join(arg.schriften, f"SourceHanSansCN-{n}.otf"), "--unicodes=" + ",".join(f"{c:x}" for c in cps), "--flavor=woff2",
+                            "--layout-features=kern,palt,halt", "--no-hinting", "--desubroutinize", f"--output-file={APP}/fonts/shs-{g}.woff2"], check=True)
+
+    dateien = ["index.html", "app.css", "app.js", "himmel.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/shs-{g}.woff2" for g in (300, 400, 700)]
+    if all(os.path.exists(os.path.join(APP, d)) for d in dateien):
+        stand = hashlib.sha1(b"".join(open(os.path.join(APP, d), "rb").read() for d in dateien) + open(os.path.join(HIER, "sw.tpl.js"), "rb").read()).hexdigest()[:8]
+        sw = open(os.path.join(HIER, "sw.tpl.js"), encoding="utf-8").read().replace("{{STAND}}", stand).replace("{{DATEIEN}}", js(["./"] + dateien))
+        open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(sw); print("sw.js", stand)
+
+
+main()
