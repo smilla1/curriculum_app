@@ -224,6 +224,18 @@ def felswand(f="#8f7f76"):
     gipfel(-.95, .35, 1.4, 1.35, 3); gipfel(-1.75, .15, .55, 1.0, 8); gipfel(-.62, -.05, .25, .85, 5)
 
 
+def fluchtdieb(x, y, s=.86, **kw):
+    """Dieb läuft nach rechts weg und schaut nach links zurück. Liefert die Kopfmitte."""
+    from w_n1hilfe import maskeband, sack_
+    p = ath(x, y, 0, s, **{**LAUFEN, "arme": ((-48, 48), (62, 118))}, hemd="weiss", hose="schwarz", lang=True, aermel=True, schuh="dgrau", blick=-52, **{"haar": "schwarz", **kw}); K, H, B, S = p["kopf"], p["hand_h"], p["brust"], p["hals"]
+    with T(K.x, K.y, K.z, rz=-52, s=.33 * s / .37): maskeband(0, 0, 0)
+    d = (S - B).normalized()
+    for h, r in ((-.26, .262), (-.1, .272), (.06, .275)):
+        q = B + d * h * s
+        with T(q.x, q.y, q.z, ry=13, s=(.69 * s, s, s)): ring(0, 0, 0, r, .036, "schwarz", "z")
+    sack_(H.x + .1, H.y - .02, H.z - .3 * s, .82); return K
+
+
 def strichpfeil(p, q, f="rot", r=.05, k=.17, n=4):
     """Gestrichelter Pfeil von p nach q."""
     p, q = Vector(p), Vector(q); d = q - p; l = d.length; d = d / l; e = l - k * 1.5; t = e / (n - .4)

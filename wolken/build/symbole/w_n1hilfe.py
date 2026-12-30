@@ -68,7 +68,7 @@ def _():
 @w("证人", 14, 10, 1)
 def _():
     from runde3 import strichpfeil
-    mensch(-.95, 0, 0, rz=48, hemd=R, li=(-.5, -.3, 1.15), re=(.5, -.3, 1.15), augen="weit", mund="o", brauen="hoch", **MANN); dieb(1.25, .15, 0, .92, rz=-38, mund="o", brauen="sorge"); strichpfeil((-.42, -.05, 1.62), (.76, .05, 1.55), R, .05, .17, 4)
+    mensch(-.95, 0, 0, rz=48, hemd=R, li=(-.5, -.3, 1.15), re=(.5, -.3, 1.15), augen="weit", mund="o", brauen="hoch", **MANN); k = __import__("runde3").fluchtdieb(1.2, .1, 1.0, mund="o", brauen="sorge"); strichpfeil((-.42, -.05, 1.62), (k.x - .54, .05, k.z), R, .05, .17, 4)
 @w("手铐", 14, 10)
 def _(): [ring(k * .62, 0, 0, .45, .09, "metall", "y") for k in (-1, 1)]; [box(k * .62, 0, -.48, .34, .22, .24, "metall", .05) for k in (-1, 1)]; [ring(-.16 + .16 * i, 0, .02, .1, .03, "metall", "y" if i % 2 else "z") for i in range(3)]; [zyl(k * .62, -.12, -.46, .04, .03, "schwarz", "y") for k in (-1, 1)]
 @w("证件", 14, 10)

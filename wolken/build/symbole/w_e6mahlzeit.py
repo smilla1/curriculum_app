@@ -112,7 +112,7 @@ def _():
     platte([(-.55, -.75), (.55, -.75), (.78, .5), (-.78, .5)], 1.0, "weiss", 0, 0, 0, r=.03); [platte([(-.5, 0), (.5, 0), (.35, .42), (-.35, .42)], .05, "weiss", 0, k * .5, .5, rx=90 + k * -20, r=.01) for k in (-1, 1)]; rohr([(-.68, 0, .4), (-.6, 0, 1.15), (0, 0, 1.35), (.6, 0, 1.15), (.68, 0, .4)], .03, "metall", weich=True); zyl(0, -.52, -.1, .34, .06, R, "y"); nudeln("#ffd76a", 0, 0, .5, .5, .3, 14, .05)
     [stab((.15 + .12 * k, .1, .6), (.75 + .1 * k, .3, 1.6), .035, "dbraun") for k in (0, 1)]
 @w("午饭", 14, 26)
-def _(): platter(-.25, 0, -.3, 1.05, "#5b8fd8", "weiss"); from modell import gabel3; haufen("weiss", -.6, .15, -.15, .38, .3, 60, .06, (1, 1, 1.6)); keule_(.1, .15, .05, .42); [kugel(-.2 + .16 * i, -.5 + .03 * i, -.1, .12, "gruen") for i in range(4)]; gabel3(1.1, -.2, -.25, .65); sonne_uhr(.9, .9, .8, .5)
+def _(): platter(-.25, 0, -.3, 1.05, "#5b8fd8", "weiss"); from runde3 import gabel4; haufen("weiss", -.6, .15, -.15, .38, .3, 60, .06, (1, 1, 1.6)); keule_(.1, .15, .05, .42); [kugel(-.2 + .16 * i, -.5 + .03 * i, -.1, .12, "gruen") for i in range(4)]; gabel4(1.1, -.2, -.22, .65, f="#7d8396"); sonne_uhr(.9, .9, .8, .5)
 def keule_(x, y, z, s):
     with T(x, y, z, ry=60, rz=20, s=s): rot(rund([(0, -.62), (.4, -.5), (.56, -.1), (.42, .3), (.2, .62), (.14, .72), (0, .74)]), BRATEN); stab((0, 0, .6), (0, 0, 1.25), .085, "creme"); [kugel(k * .09, 0, 1.32, .12, "creme") for k in (-1, 1)]
 @w("晚饭", 14, 26)
@@ -122,9 +122,9 @@ def mond(x, y, z, s=.42): platte([(s * math.cos(math.radians(a)), s * math.sin(m
 @w("主菜", 14, 30, 1)
 def _():
     from w_e1fleisch import steak
-    platter(0, 0, -.2, 1.35, "#5b8fd8", "weiss"); from modell import gabel3, messer3
+    platter(0, 0, -.2, 1.35, "#5b8fd8", "weiss"); from modell import messer3; from runde3 import gabel4
     with T(-.2, .2, .05, s=.6): steak("#8a4519", "#c98a4e", False, .32); [stab((-.65 + .32 * i, -.3, .19), (-.35 + .32 * i, .38, .19), .035, "#4a2410") for i in range(4)]
-    [box(.65 + .0 * i, -.35 + .16 * i, .0 + .02 * i, .5, .11, .11, "gelb", .02, rz=20 - 12 * i) for i in range(4)]; [kugel(-.6 + .2 * i, -.7 + .03 * i, .0, .12, "gruen") for i in range(4)]; gabel3(-1.75, 0, -.15, .75); messer3(1.75, 0, -.15, .75)
+    [box(.65 + .0 * i, -.35 + .16 * i, .0 + .02 * i, .5, .11, .11, "gelb", .02, rz=20 - 12 * i) for i in range(4)]; [kugel(-.6 + .2 * i, -.7 + .03 * i, .0, .12, "gruen") for i in range(4)]; gabel4(-1.87, 0, -.15, .75, f="#7d8396"); messer3(1.75, 0, -.15, .75)
 @w("汤", 14, 26)
 def _(): schale(0, 0, -.85, 1.0, "weiss", R); zyl(0, 0, -.16, .86, .08, "#f08a24"); [kugel(x, y, -.1, r, f, (1, 1, .5)) for x, y, r, f in ((-.3, -.2, .15, "#ff5a2a"), (.2, -.35, .12, "gruen"), (.35, .2, .15, "#ff5a2a"), (-.1, .3, .12, "gruen"), (0, -.05, .1, "gelb"))]; loeffel(.45, .15, .02, None, .9, 25); dampfen(-.15, .3, .15)
 @w("沙拉", 14, 28)
