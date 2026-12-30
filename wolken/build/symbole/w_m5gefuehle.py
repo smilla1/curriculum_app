@@ -18,8 +18,8 @@ def daumen(x=0, y=0, z=0, s=1, f="haut", runter=False):
     with T(x, y, z, ry=180 if runter else 0, s=s): box(0, 0, 0, .6, .4, .6, f, .12); [stab((.1, -.18, .2 - .14 * i), (-.22, -.24, .2 - .14 * i), .085, f) for i in range(4)]; stab((-.1, 0, .2), (-.12, 0, .68), .12, f); zyl(.48, 0, -.02, .28, .35, "blau", "x")
 @w("满意", 12, 6, 1)
 def _():
-    from modell import daumenhoch
-    kopf(mund="lach", augen="zu", wangen=True); daumenhoch(1.12, -1.15, -.66, s=1.0, k=-1)
+    from handmodell import hand3, HOCH
+    kopf(mund="lach", augen="zu", wangen=True); hand3(h=HOCH, spiegel=True, x=1.32, y=-1.2, z=-.72, rz=180, ry=-90, s=1.05, dick=.03, arm=.3)
 @w("感动", 12, 6, 1)
 def _(): kopf(mund="lach", brauen="sorge", traenen=1, stil="lang"); herz(1.15, -.85, -.65, .42)
 @w("激动", 12, 6, 1)

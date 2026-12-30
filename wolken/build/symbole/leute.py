@@ -84,7 +84,7 @@ def kopf(x=0, y=0, z=0, s=1, rz=0, rx=0, ry=0, haar="dbraun", stil="kurz", mund=
         if stil == "flaum": rohr([(0, -.35, .95), (.1, -.5, 1.12), (.22, -.4, 1.18)], .05, haar, weich=True)
 
 
-def mensch(x=0, y=0, z=0, rz=0, s=1, hemd="blau", hose="dblau", li=(-.42, -.15, .68), re=(.42, -.15, .68), rock=None, kind=False, sitzt=False, schuh="dgrau", bein=None, k=.37, kz=1.63, haut_="haut", neig=0, ueber=None, **kw):
+def mensch(x=0, y=0, z=0, rz=0, s=1, hemd="blau", hose="dblau", li=(-.42, -.15, .68), re=(.42, -.15, .68), rock=None, kind=False, sitzt=False, schuh="dgrau", bein=None, k=.37, kz=1.63, haut_="haut", neig=0, ueber=None, faeuste=(True, True), **kw):
     """Figur wie person(), Kopf über kopf(). kind: kleiner Körper, großer Kopf. rock: Farbe."""
     if kind: s *= .72; k = .46; kz = 1.68
     with T(x, y, z, rz=rz, s=s):
@@ -95,8 +95,8 @@ def mensch(x=0, y=0, z=0, rz=0, s=1, hemd="blau", hose="dblau", li=(-.42, -.15, 
             z0 = -.5
             rot([(0, .48 + z0), (.26, .5 + z0), (.31, .66 + z0), (.3, .95 + z0), (.24, 1.18 + z0), (.12, 1.29 + z0), (0, 1.31 + z0)], hemd)
             if rock: rot([(.27, .85 + z0), (.33, .7 + z0), (.52, .3 + z0), (.48, .3 + z0), (0, .5 + z0)], rock)
-            for i, h in ((-.25, li), (.25, re)):
-                if h: stab((i, 0, 1.12 + z0), (h[0], h[1], h[2] + z0), .085, hemd); kugel(h[0], h[1], h[2] + z0, .115, haut_)
+            for i, h, fa in ((-.25, li, faeuste[0]), (.25, re, faeuste[1])):
+                if h: stab((i, 0, 1.12 + z0), (h[0], h[1], h[2] + z0), .085, hemd); fa and kugel(h[0], h[1], h[2] + z0, .115, haut_)
             kopf(0, 0, kz + z0, k, haut_=haut_, **kw)
 
 # Typen

@@ -58,9 +58,9 @@ def _():
 @w("冲水", 28, 30)
 def _():
     with blass(): klo(s=1.2)
-    zyl(0, .43, 1.42, .16, .08, "rot"); hand(.12, .1, 2.3, rx=195, ry=0, s=.6, zeig=True)
+    zyl(0, .43, 1.42, .16, .08, "rot")
     for k in range(3): a = 120 * k; ring(0, -.14, .81 + .02 * k, .33 - .07 * k, .05, "wasser", "z", a, a + 260)
-    pfeil((.95, -.35, 1.35), (.95, -.35, .55), "wasser", .07, .2)
+    pfeil((1.45, -.35, 1.35), (1.45, -.35, .55), "wasser", .07, .2)
 @w("漏水", 20, 10)
 def _():
     with blass(): stab((-1.3, 0, .6), (1.3, 0, .6), .24, "metall"); [zyl(k, 0, .6, .32, .18, "metall", "x") for k in (-.8, .8)]
@@ -72,4 +72,4 @@ def _():
     rot([(.1, .35), (.3, .35), (.95, 1.0), (1.05, 1.0), (1.0, .95), (.36, .28), (.36, .0)], "weiss"); rot([(0, .42), (.3, .42), (.82, .9), (0, .9)], "wasser"); [stab((k * .38, 0, .25), (k * .38, 0, -1.1), .045, "stahl") for k in (-1, 1)]; [ring(0, 0, z, .39, .05, "stahl") for z in (.28, -1.1)]
     import random; R = random.Random(7); [kugel(R.uniform(-.24, .24), R.uniform(-.24, .24), R.uniform(-.38, .12), R.uniform(.07, .13), R.choice(["dbraun", "#5c6b2e", "#7d8a3c", "erde"])) for _ in range(70)]
     rot([(0, .12), (.34, .12), (.34, .3), (0, .3)], "wasser")
-    kreuz(.95, -.4, -.25, .42); tropfen(0, 0, -.95, .3)
+    kreuz(.95, -.4, -.25, .42); tropfen(0, 0, -.9, .55)

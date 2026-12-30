@@ -30,8 +30,8 @@ def _():
     mensch(-.55, 0, 0, rz=50, hemd=R, neig=25, li=(-.12, -.32, .85), re=(.12, -.32, .85), augen="zu", **MANN); grau(.85, .1, 0, rz=-50, **OMA)
 @w("诚实", 12, 6, 1)
 def _():
-    from modell import schwurhand
-    mensch(0, 0, 0, hemd=R, li=(-.42, -.15, .68), re=(.66, -.2, 1.42), **MANN); schwurhand(.7, -.22, 1.62, s=.62, k=-1, ry=6)
+    from handmodell import hand3, SCHWUR
+    mensch(0, 0, 0, hemd=R, li=(-.42, -.15, .68), re=(.66, -.2, 1.42), faeuste=(True, False), **MANN); kugel(.67, -.2, 1.43, .125, R); hand3(h=SCHWUR, spiegel=True, x=.755, y=-.2, z=1.65, rz=180, ry=-22, s=.5, dick=.03, aermel=None)
 @w("勇敢", 14, 6, 1)
 def _():
     tuch(lambda u, v: ((u - .5) * (.6 + 1.1 * v), .25 + .35 * v + .06 * math.sin(u * 14) * v, 1.25 - 1.1 * v), "gelb", 40, 16, .05); mensch(0, 0, 0, hemd=R, li=(-.42, -.1, .78), re=(.42, -.1, .78), bein=((-.12, 0), (.12, 0)), mund="schief", brauen="wut", **MANN); platte([((.2 if i % 2 == 0 else .085) * math.sin(math.pi * i / 5), (.2 if i % 2 == 0 else .085) * math.cos(math.pi * i / 5)) for i in range(10)], .06, "gelb", 0, -.33, .95)

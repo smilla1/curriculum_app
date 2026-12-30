@@ -169,7 +169,7 @@ def _():
     with T(.86, .02, .82, rz=0, ry=-86): wickelbaby(s=.68, rz=42, kz=8, kx=-4, augen="zu")
     herz(.55, -.62, .56, .17)
 @w("订婚", 14, 8)
-def _(): mensch(-.95, 0, 0, rz=65, hemd="blau", re=(.12, -.85, 1.12), **MANN); mensch(.95, 0, 0, rz=-55, hemd=R, rock=R, li=(-.12, -.32, 1.2), re=(.12, -.32, 1.2), mund="froh", **FRAU); ring(-.06, -.3, 1.5, .25, .05, "gold", "y"); kugel(-.06, -.3, 1.83, .12, "#8fd8f5")
+def _(): mensch(-.95, 0, 0, rz=65, hemd="blau", re=(.2, -.6, .95), **MANN); mensch(.95, 0, 0, rz=-55, hemd=R, rock=R, li=(-.12, -.32, 1.2), re=(.12, -.32, 1.2), mund="froh", **FRAU); ring(.0, -.1, 1.52, .18, .04, "gold", "y"); kugel(.0, -.1, 1.765, .09, "#8fd8f5")
 @w("婚礼", 14, 10, 1)
 def _():
     [zyl(k * 1.2, .4, 1.25, .07, 2.5, "weiss") for k in (-1, 1)]; ring(0, .4, 2.5, 1.2, .1, "gruen", "y", 0, 180); [bluete(1.2 * math.cos(a), .25, 2.5 + 1.2 * math.sin(a), .75, f, rx=85) for a, f in zip([math.pi / 7 * i for i in range(8)], ("rosa", "weiss", "rot", "rosa") * 2)]; paar()

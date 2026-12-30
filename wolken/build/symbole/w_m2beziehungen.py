@@ -24,9 +24,10 @@ def _():
         if i == 4: kopf(x, 0, z, .5); rot([(0, 0), (.42, 0), (.4, .2), (.2, .36), (0, .38)], R, x, .05, z - .85)
         else:
             with blass(): kopf(x, 0, z, .4, **(FRAU if i % 2 else MANN))
-from modell import handschlag, wickelbaby
+from modell import wickelbaby
+from handmodell import handschlag
 @w("友谊", 10, 10, 1)
-def _(): handschlag(); herz(0, -.1, 1.15, .42)
+def _(): handschlag(); herz(0, -.1, .93, .4)
 @w("见面", 12, 10, 1)
 def _():
     mensch(-1.0, 0, 0, rz=60, hemd="blau", re=(.35, -.35, 1.35), mund="froh", **MANN); mensch(1.0, 0, 0, rz=-60, hemd=R, rock=R, li=(-.35, -.35, 1.35), mund="froh", **FRAU)

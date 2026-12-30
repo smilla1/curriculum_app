@@ -1,4 +1,4 @@
-"""Weich modellierte Formen: verschmolzene Körper (Hände, Socken), Schuhe aus Querschnitten, gewickeltes Baby."""
+"""Weich modellierte Formen: verschmolzene Körper (Socken, Stiefel), Schuhe aus Querschnitten, gewickeltes Baby."""
 from leute import *
 import werkzeug
 HAUT2 = "#f0a53a"  # zweite Hautfarbe, damit sich zwei Hände voneinander abheben
@@ -39,54 +39,6 @@ def kurve(p, n=10):
 def kette(p, r, f="haut"):
     """Finger: Glieder durch die Punkte, Radius je Punkt."""
     for i in range(len(p) - 1): stab(p[i], p[i + 1], r[i], f, r[i + 1])
-
-
-# ---------- Hände: Finger nach +z, Handrücken nach -y, Daumen bei -x; k=-1 spiegelt ----------
-def _balg(f, oben=.24):
-    kugel(-.02, 0, 0, 1, f, (.27, .13, .3)); stab((-.17, 0, .14), (.17, 0, .1), .115, f); stab((-.02, 0, -.12), (0, 0, -.36), .16, f, .145)
-def offene(x=0, y=0, z=0, rx=0, ry=0, rz=0, s=1, k=1, f="haut", aermel="blau"):
-    """Offene Hand mit leicht gespreizten Fingern."""
-    with T(x, y, z, rx, ry, rz, (k * s, s, s)):
-        def form():
-            _balg(f); stab((-.14, -.01, -.14), (-.3, -.02, .06), .1, f, .085); stab((-.3, -.02, .06), (-.41, -.03, .25), .083, f, .066)
-            for a, l, w_ in ((-.2, .36, -11), (-.07, .44, -3), (.07, .41, 4), (.195, .31, 13)):
-                r = math.radians(w_); p = lambda d, b=0: (a + math.sin(r) * d, b, .18 + math.cos(r) * d)
-                kette([p(0), p(l * .55, -.012), p(l, .02)], (.078, .068, .056), f)
-        guss(form, f, .016, 5)
-        if aermel: zyl(0, 0, -.5, .24, .32, aermel, b=.07); zyl(0, 0, -.36, .255, .08, "weiss", b=.035)
-def schwurhand(x=0, y=0, z=0, s=1, k=1, f="haut", **kw):
-    """Zeige- und Mittelfinger gestreckt, übrige eingeklappt, Daumen darüber (Handfläche nach vorn)."""
-    with T(x, y, z, s=(k * s, s, s), **kw):
-        def form():
-            _balg(f)
-            for a, w_, l in ((-.13, -7, .5), (.03, 5, .52)):
-                r = math.radians(w_); kette([(a, 0, .16), (a + math.sin(r) * l * .55, 0, .16 + l * .55), (a + math.sin(r) * l, 0, .16 + l)], (.085, .077, .064), f)
-        guss(form, f, .016, 5)
-        for a in (.12, .25): guss(lambda: kette([(a, -.02, .17), (a, -.15, .17), (a, -.2, .04), (a, -.14, -.03)], (.08, .075, .07, .06), f), f, .016, 4)
-        guss(lambda: kette([(-.2, -.02, -.1), (-.22, -.16, .0), (-.02, -.27, .06), (.1, -.285, .08)], (.1, .085, .075, .062), f), f, .016, 4)
-def daumenhoch(x=0, y=0, z=0, s=1, k=1, f="haut", aermel="blau"):
-    """Faust mit gestrecktem Daumen; Finger zum Betrachter, Ärmel bei +x."""
-    with T(x, y, z, s=(k * s, s, s)):
-        guss(lambda: (kugel(.05, .05, -.02, 1, f, (.31, .2, .33)), stab((.2, .04, -.02), (.42, .04, -.03), .2, f, .17), kette([(.06, 0, .16), (-.07, -.02, .36), (-.08, -.02, .56), (-.13, -.02, .76)], (.17, .125, .1, .088), f)), f, .018, 6)
-        for i in range(4):
-            q = .2 - .145 * i; e = (0, .02, .01, -.03)[i]
-            guss(lambda: kette([(-.13 - e, .06, q), (-.27 - e, -.08, q), (-.17 - e, -.22, q), (.08, -.225, q - .01), (.14, -.17, q - .01)], (.078, .083, .08, .072, .06), f), f, .016, 4)
-        zyl(.66, .04, -.03, .25, .34, aermel, "x", b=.07); zyl(.5, .04, -.03, .265, .08, "weiss", "x", b=.035)
-def handschlag(f1="blau", f2="rot"):
-    """Zwei rechte Hände: die linke liegt vorn, die rechte dahinter und greift herum. Nichts durchdringt sich."""
-    a, b = "haut", HAUT2
-    for k, f, y in ((-1, f1, -.13), (1, f2, .15)):
-        stab((k * 1.45, y, -.14), (k * 1.12, y, -.07), .3, f, .28); zyl(k * .97, y, -.045, .275, .13, "weiss", "x", b=.05, ry=k * 10)
-    def vorn():
-        stab((-.95, -.13, -.04), (-.62, -.15, 0), .17, a, .19); kugel(-.3, -.17, 0, 1, a, (.4, .15, .33)); stab((-.1, -.19, .2), (-.12, -.19, -.2), .12, a)
-        for z, l, dz in ((.215, .52, -.08), (.07, .6, -.1), (-.075, .56, -.1), (-.21, .44, -.08)): kette([(-.1, -.2, z), (.18, -.25, z - .01), (-.1 + l + .08, -.2, z + dz)], (.085, .078, .062), a)
-    guss(vorn, a, .017, 5)
-    guss(lambda: kette([(-.45, -.12, .2), (-.24, -.08, .4), (.02, .02, .47), (.2, .08, .42)], (.13, .1, .085, .07), a), a, .017, 5)
-    def hinten():
-        stab((.95, .15, -.04), (.62, .15, 0), .17, b, .19); kugel(.3, .15, 0, 1, b, (.42, .13, .34)); kugel(-.15, .14, -.08, 1, b, (.4, .1, .24))
-    guss(hinten, b, .017, 5)
-    # Fingerkuppen greifen unten um die vordere Hand
-    for i in range(4): x = -.62 + .15 * i; guss(lambda: kette([(x + .1, .12, -.3), (x + .04, -.08, -.44), (x, -.3, -.4), (x - .02, -.385, -.25)], (.08, .078, .072, .062), b), b, .017, 4)
 
 
 # ---------- Gewickeltes Baby ----------

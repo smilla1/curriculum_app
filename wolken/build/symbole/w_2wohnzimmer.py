@@ -86,14 +86,13 @@ def _():
     box(0, 0, 1.15, 1.1, .1, 2.3, "stahl"); [box(k * .52, -.35, 1.15, .08, .75, 2.3, "stahl") for k in (-1, 1)]; [box(0, -.35, z, 1.1, .75, .08, "stahl") for z in (.04, 1.55, 2.26)]; box(0, -.08, .8, 1, .04, 1.45, "leucht:#d9f3ff"); box(0, -.38, 1.92, 1.02, .72, .68, "hblau")
     for z in (.55, 1.05): box(0, -.38, z, 1, .6, .04, "glas")
     flasche(-.3, -.45, 1.07, .32, "gruen"); zyl(.0, -.45, 1.2, .1, .26, "weiss"); kugel(.3, -.45, 1.18, .11, "rot"); box(-.2, -.45, .67, .4, .3, .18, "gelb"); kugel(.25, -.45, .68, .11, "orange"); box(0, -.45, .2, .9, .55, .24, "gruen")
-    with T(.55, -.75, .0, rz=62): box(.52, 0, .78, 1.08, .12, 1.5, "stahl", .05); box(.52, .1, .5, .9, .16, .12, "weiss"); flasche(.4, .13, .5, .28, "orange"); flasche(.7, .13, .5, .28, "weiss", "blau", "hblau")
-    box(0, -.77, 1.92, 1.1, .1, .72, "stahl"); box(-.4, -.86, 1.9, .06, .08, .4, "dgrau")
+    with T(-.55, -.77, .0, rz=-102): box(.52, 0, .78, 1.08, .12, 1.5, "stahl", .05); box(.52, .1, .5, .9, .16, .12, "weiss"); flasche(.4, .13, .5, .28, "orange"); flasche(.7, .13, .5, .28, "weiss", "blau", "hblau")
+    box(0, -.77, 1.92, 1.1, .1, .72, "stahl"); box(.4, -.86, 1.9, .06, .08, .4, "dgrau")
 @w("空调", 22, 6)
 def _():
     box(0, 0, .5, 2.3, .55, .75, "weiss", .16); box(0, -.27, .22, 2, .06, .14, "dgrau", .03); box(0, -.32, .3, 2, .2, .04, "hgrau", rx=25); box(.72, -.275, .6, .52, .03, .28, "schwarz", .02); text("18°", .2, "leucht:gruen", .73, -.3, .58, d=.008)
     for i in range(4): x = -.75 + .5 * i; rohr([(x, -.35, .05), (x - .08, -.45, -.2), (x + .06, -.52, -.42), (x, -.6, -.65)], .055, "leucht:hblau", weich=True); pfeil((x, -.6, -.62), (x, -.65, -.95), "leucht:hblau", .055, .15)
-    for x, z in ((-.5, -.55), (.5, -.55)):
-        for k in range(3): a = math.pi / 3 * k; stab((x - .14 * math.cos(a), -.62, z - .14 * math.sin(a)), (x + .14 * math.cos(a), -.62, z + .14 * math.sin(a)), .025, "weiss")
+    for k in range(3): a = math.pi / 3 * k; stab((1.24 - .2 * math.cos(a), -.5, -.45 - .2 * math.sin(a)), (1.24 + .2 * math.cos(a), -.5, -.45 + .2 * math.sin(a)), .035, "weiss")
 @w("洗衣机")
 def _(): maschine()
 @w("镜子", 16, 6)
