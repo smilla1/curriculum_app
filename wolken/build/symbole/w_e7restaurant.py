@@ -47,10 +47,21 @@ def _():
     platte([(-.6, -.7), (.6, -.7), (.6, .75), (-.6, .75)], .7, "#c99a62", -.2, .2, .1, r=.03); [rohr([(-.42, y, .75), (-.38, y, 1.15), (-.02, y, 1.15), (.02, y, .75)], .035, "#8a5f30", weich=True) for y in (-.05, .45)]; gabel_v(-.33, -.19, .1, .6, "weiss"); messer_v(-.07, -.19, .1, .6, "weiss"); burger(1.0, -.4, -.3, .42)
 @w("预订", 14, 12, 1)
 def _(): tisch(0, 0, -.9, 1.9, 1.1, .95, "holz"); platte([(-.55, 0), (.55, 0), (.42, .5), (-.42, .5)], .06, R, 0, -.25, .1, rx=75, r=.01); text("RESERVED", .19, "weiss", 0, -.27, .36, rx=75, d=.02); weinglas("glas", -.65, .15, .55, .45); weinglas("glas", .65, .15, .55, .45)
-@w("推荐", 14, 10, 1)
-def _(): schale(-.35, 0, -.9, .9, "blau"); nudeln("#ffd76a", -.35, 0, -.2, .75, .35, 20, .055); [platte([((.17 if i % 2 == 0 else .07) * math.sin(math.pi * i / 5), (.17 if i % 2 == 0 else .07) * math.cos(math.pi * i / 5)) for i in range(10)], .07, "gelb", -.95 + .4 * k, -.1, .75, r=.01) for k in range(4)]; from handmodell import hand3, HOCH; hand3(h=HOCH, x=1.0, y=-.4, z=-.3, rz=180, ry=90, s=.95, dick=.03, arm=.3)
+@w("推荐", 14, 16, 1)
+def _():
+    from essen2 import salatblatt
+    from w_e2gemuese import tomate
+    from handmodell import hand3, HOCH
+    schale(-.35, 0, -.9, .9, "blau")
+    with T(-.35, 0, .02, s=.86):
+        kugel(0, 0, -.25, .8, "#3f8f35", (1, 1, .45))
+        for n, L, W, k, f, z, r0, s in ((8, .75, .42, 58, "#3f9a35", -.35, .35, 0), (6, .65, .38, 38, "#6cc04a", -.15, .2, 25), (4, .5, .3, 20, "#9ed565", .0, .08, 50)):
+            for i in range(n): salatblatt(s + 360 / n * i, L, W, k, f, z, r0, seed=i * 2.1 + s)
+        for x, y, z in ((-.5, -.52, .16), (.12, -.68, .14), (.6, -.3, .2), (-.1, -.2, .48)): kugel(x, y, z, .2, R)
+    [platte([((.17 if i % 2 == 0 else .07) * math.sin(math.pi * i / 5), (.17 if i % 2 == 0 else .07) * math.cos(math.pi * i / 5)) for i in range(10)], .07, "gelb", -.95 + .4 * k, -.1, 1.08, r=.01) for k in range(4)]
+    hand3(h=HOCH, x=1.0, y=-.4, z=-.3, rz=180, ry=90, s=.95, dick=.03, arm=.3)
 @w("尝", 14, 8, 1)
-def _(): kopf(-.2, 0, 0, 1, mund="o", augen="auf"); loeffel(.35, -1.25, -.45, "#f08a24", .75, 0); text("?", 1.15, "gelb", 1.25, -.3, .55, d=.09)
+def _(): kopf(-.2, 0, 0, 1, mund="o", augen="auf"); loeffel(.35, -1.25, -.6, R, .75, 0); text("?", 1.15, "gelb", 1.25, -.3, .55, d=.09)
 @w("请客", 8, 10, 1)
 def _():
     tisch(0, 0, 0, 1.3, .8, .75, "holz"); mensch(-1.05, 0, 0, rz=68, hemd=R, re=(.3, -.45, 1.1), li=(-.4, -.15, .7), mund="froh", **MANN); muenze(0, -.1, 1.72, .3, 0, 0)
@@ -70,7 +81,7 @@ def _():
 def flach(pt, x, d=.09, f="metall"): platte(pt, d, f, x, 0, 0, rx=0, r=.03)
 @w("叉子", 0, 62)
 def _():
-    from modell import gabel3; gabel3(rz=-32)
+    from runde3 import gabel4; gabel4(rz=-32, f="#7d8396")
 @w("刀", 0, 62)
 def _():
     from modell import messer3; messer3(rz=-32)

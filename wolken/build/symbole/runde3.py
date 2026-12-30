@@ -166,3 +166,84 @@ def brocken(x, y, z, r, f="#a9adbd", seed=1):
 def liegebaby(x, y, z, s=.4, kipp=-62, kz=30, **kw):
     """Weiß gewickeltes Baby, liegt im Arm, Kopf rechts, Gesicht nach oben. x, y, z = Körpermitte."""
     with T(x, y, z, rx=kipp, rz=-90): wickelbaby(0, 0, -1.05 * s, s=s, kz=kz, **{**dict(augen="zu", mund="klein"), **kw})
+
+
+# ---------- Runde 4 ----------
+def gabel4(x=0, y=0, z=0, s=1, rz=0, f="metall"):
+    """Gabel aus einem Stück: flacher Umriss, verschmolzen, danach gebogen. Liegt in der x-y-Ebene, Zinken bei +y."""
+    zx = (-.279, -.093, .093, .279)
+    R_ = kurve([(-1.62, .15), (-1.3, .142), (-.9, .105), (-.5, .072), (-.15, .062), (.05, .085), (.2, .17), (.34, .28), (.48, .335), (.62, .342)], 8)
+    def form():
+        ende = [(.15 * math.cos(w), -1.62 + .13 * math.sin(w)) for w in [math.radians(a) for a in range(180, 361, 15)]]
+        platte(ende + [(b, a) for a, b in R_[1:]] + [(-b, a) for a, b in R_[:0:-1]], .1, f, rx=0, r=.03)
+        for m in zx: platte([(m - .063, .5), (m + .063, .5), (m * 1.0 + .058, 1.0), (m * .98 + .036, 1.5), (m * .98 + .014, 1.55), (m * .98 - .014, 1.55), (m * .98 - .036, 1.5), (m - .058, 1.0)], .1, f, rx=0, r=.03)
+    with T(0, 0, 0): o = guss(form, f, .0135, 5)
+    o = [q for q in bpy.data.objects if q.type == "MESH"][-1]
+    bpy.context.view_layer.update(); ev = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); m = ev.to_mesh(); M = STAPEL[-1].inverted() @ o.matrix_world
+    v = [M @ p.co for p in m.vertices]; fl = [tuple(p.vertices) for p in m.polygons]; ev.to_mesh_clear(); bpy.data.objects.remove(o)
+    def bieg(p):
+        a, b, c = p; k = max(0, min(1, (b + .1) / .5)); k = k * k * (3 - 2 * k); hoch = .16 * math.sin(math.pi * max(0, min(1, (b + 1.6) / 1.9))) ** 2
+        kopf_ = -.13 * math.sin(math.pi * max(0, min(1, (b + .1) / 1.6))) ** 2 + .16 * max(0, b - .7) ** 2
+        return (a, b, c * (1 - .25 * k) + hoch + kopf_ + .5 * a * a * k * math.exp(-max(0, b - .4) ** 2 * 2.2))
+    with T(x, y, z, rz=rz, s=s): o = fertig(netz([bieg(p) for p in v], fl), f)
+    for p in o.data.polygons: p.use_smooth = True
+    return o
+
+
+def huelle(punkte, f, fase=.03):
+    """Kantiger Fels: konvexe Hülle um die Punkte, Kanten leicht gebrochen."""
+    import bmesh
+    b = bmesh.new(); [b.verts.new(p) for p in punkte]; r = bmesh.ops.convex_hull(b, input=b.verts); bmesh.ops.delete(b, geom=list({g for g in r["geom_interior"] + r["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
+    bmesh.ops.dissolve_limit(b, angle_limit=math.radians(9), verts=b.verts, edges=b.edges); b.verts.index_update()
+    v = [tuple(p.co) for p in b.verts]; fl = [tuple(p.index for p in q.verts) for q in b.faces]; b.free(); return flach(fertig(netz(v, fl), f, kante=fase))
+def flach(o):
+    for p in o.data.polygons: p.use_smooth = False
+    for m in [m for m in o.modifiers if m.type in ("SUBSURF", "WEIGHTED_NORMAL", "SMOOTH")]: o.modifiers.remove(m)
+    return o
+def felsstein(x, y, z, r, seed=1, f="#9a9298"):
+    q = random.Random(seed); P = []
+    while len(P) < 13:
+        v = Vector([q.gauss(0, 1) for _ in range(3)]).normalized()
+        if all((v - w_).length > .62 for w_ in P): P.append(v)
+    huelle([(x + r * v.x * 1.12, y + r * v.y, z + r * v.z * .92) for v in P], f, r * .07)
+def felswand(f="#8f7f76"):
+    """Berg aus Haupt- und Nebengipfel mit Graten, rechts steil. Unregelmäßige Ringe, flach schattiert."""
+    def gipfel(cx, cy, h1, r1, seed, n=13, m=7):
+        q = random.Random(seed); v, fl = [], []; ph = [q.uniform(.86, 1.16) for _ in range(n)]
+        for j in range(m):
+            t = j / m; h = -1.0 + (h1 + 1.0) * t; r = r1 * (1 - t) ** .85
+            for i in range(n):
+                a = 2 * math.pi * (i + .5 * (j % 2)) / n; k = r * ph[i] * q.uniform(.9, 1.1); c = math.cos(a)
+                v.append((cx + k * c * (.72 if c > 0 else 1.0), cy + k * .7 * math.sin(a), h + (q.uniform(-.09, .09) if j else 0)))
+        v += [(cx + .04, cy, h1), (cx, cy, -1.0)]
+        for j in range(m - 1):
+            for i in range(n):
+                a, b, c, d = j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i; fl += [(a, b, d), (b, c, d)] if j % 2 == 0 else [(a, b, c), (a, c, d)]
+        e = (m - 1) * n; fl += [(e + i, e + (i + 1) % n, m * n) for i in range(n)] + [((i + 1) % n, i, m * n + 1) for i in range(n)]
+        flach(fertig(netz(v, fl), f, kante=.018))
+    gipfel(-.95, .35, 1.4, 1.35, 3); gipfel(-1.75, .15, .55, 1.0, 8); gipfel(-.62, -.05, .25, .85, 5)
+
+
+def strichpfeil(p, q, f="rot", r=.05, k=.17, n=4):
+    """Gestrichelter Pfeil von p nach q."""
+    p, q = Vector(p), Vector(q); d = q - p; l = d.length; d = d / l; e = l - k * 1.5; t = e / (n - .4)
+    for i in range(n - 1): stab(p + d * t * i, p + d * t * (i + .55), r, f)
+    pfeil(p + d * t * (n - 1), q, f, r, k)
+
+
+def wutaugen(x, y, z, s=1, rz=0):
+    """Schräge Lider über den Augen der Diebesmaske, k = innen tief."""
+    with T(x, y, z, rz=rz, s=s):
+        with T(0, 0, 1.63, s=.37): [rohr([auf_(k * a, b, 1.09) for a, b in ((.17, .17), (.36, .25), (.56, .35))], .055, "schwarz", weich=True) for k in (-1, 1)]
+def auf_(a, b, r):
+    from leute import auf
+    return auf(a, b, r)
+
+
+def stand(teile, f, g, x, y, z, luft=.1, d=.08):
+    """Zeichen nebeneinander, sichtbarer Abstand immer gleich."""
+    from werkzeug import text
+    O = [text(t, g, f, 0, y, z, d=d) for t in teile]; bpy.context.view_layer.update(); w = []
+    for o in O: c = [(o.matrix_world @ Vector(b)).x for b in o.bound_box]; w.append((min(c), max(c)))
+    X = x - (sum(b - a for a, b in w) + luft * (len(O) - 1)) / 2
+    for o, (a, b) in zip(O, w): o.matrix_world = Matrix.Translation((X - a, 0, 0)) @ o.matrix_world; X += b - a + luft

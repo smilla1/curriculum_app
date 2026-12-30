@@ -13,7 +13,7 @@ def _():
 @w("球门", 16, 14)
 def _(): tor(f=R)
 @w("进球", 16, 14, 1)
-def _(): tor(0, .2, 0, 1); fussball(.45, .55, .85, .26, rx=0); text("1:0", .85, R, 0, .2, 2.05, d=.08)
+def _(): from runde3 import stand; tor(0, .2, 0, 1); fussball(.45, .55, .85, .26, rx=0); stand("1:0", R, .85, 0, .2, 2.05, .13)
 @w("守门员", 14, 12)
 def _(): 
     with blass(): tor(0, .7, 0, 1.05)
@@ -40,7 +40,7 @@ def _():
     mensch(-1.15, 0, 0, rz=62, hemd=R, hose="weiss", li=(-.2, -.5, 1.35), re=(.2, -.5, 1.35), **MANN); mensch(1.15, 0, 0, rz=-62, hemd=R, hose="weiss", li=(-.2, -.5, 1.35), re=(.2, -.5, 1.35), **{**MANN, "stil": "igel"})
     handball_(-.1, -.3, 1.5, .24); ellpfeil(.62, .35, 155, 15, "gelb", .05, .17, -.3, 1.72)
 @w("射门", 14, 12, 1)
-def _(): from runde3 import ath; tor(1.45, .4, 0, .85); fussball(1.2, -.1, .66, .2); pfeil((-.05, -.15, .42), (.78, -.15, .58), R, .06, .2); ath(-1.0, -.1, 0, .95, lean=-14, arme=((-62, -30), (62, 100)), beine=((62, 48, -18), (-6, -14)), hemd=R)
+def _(): from runde3 import ath; tor(1.55, .7, 0, 1.2); fussball(1.45, -.1, .8, .36); pfeil((-.12, -.15, .42), (.98, -.15, .7), R, .07, .22); ath(-1.1, -.1, 0, .95, lean=-14, arme=((-62, -30), (62, 100)), beine=((62, 48, -18), (-6, -14)), hemd=R)
 @w("防守", 14, 10, 1)
 def _(): platte(weichform([(-.8, .9), (0, 1.1), (.8, .9), (.75, .0), (.45, -.6), (0, -.95), (-.45, -.6), (-.75, 0)]), .22, "blau", r=.06); platte([(a * .82, b * .82 + .02) for a, b in weichform([(-.8, .9), (0, 1.1), (.8, .9), (.75, .0), (.45, -.6), (0, -.95), (-.45, -.6), (-.75, 0)])], .1, "hblau", 0, -.1, 0, r=.02); fussball(0, -.35, .1, .45)
 @w("排球", 14, 10)
@@ -58,8 +58,8 @@ def _():
 @w("扣球", 14, 10, 1)
 def _():
     from runde3 import ath
-    with blass(): vnetz_s(.85)
-    p = ath(-.5, -.1, 1.02, frei=True, lean=8, arme=((122, 142, .12, .02), (58, 92)), beine=((-6, -62), (-24, -92)), hemd=R, blick=60); h = p["hand_v"]; volleyball(h.x + .2, h.y, h.z + .22, .23); pfeil((h.x + .5, h.y, h.z + .02), (h.x + 1.0, h.y, h.z - .55), R, .06, .2)
+    with blass(): vnetz_s(1.0)
+    p = ath(-.5, -.1, 1.12, frei=True, lean=8, arme=((122, 142, .12, .02), (58, 92)), beine=((-6, -62), (-24, -92)), hemd=R, blick=60); h = p["hand_v"]; volleyball(h.x + .2, h.y, h.z + .22, .23); pfeil((h.x + .52, h.y, h.z + .2), (1.75, h.y, 2.02), R, .06, .2)
 def vnetz_s(x): netz_(x, .95, 1.75, 1.0, 7, 6, 0, "grau", .014, "y"); [stab((x, k * .5, 0), (x, k * .5, 1.8), .045, "grau") for k in (-1, 1)]
 @w("篮球", 14, 10)
 def _(): basketball()

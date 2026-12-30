@@ -21,7 +21,7 @@ def netzq(): netz_(0, .1, .85, 1.3, 9, 5, 0, "weiss", .014, "y"); [stab((0, k * 
 @w("双打", 14, 16, 1)
 def _():
     for y, z in ((.75, 0), (-.35, 0)):
-        with T(0, y, z): spieler(-1.2 - .25 * (y < 0), R, **(FRAU if y > 0 else {})); spieler(1.45 + 1.0 * (y > 0), "blau", -1, **(FRAU if y > 0 else {}))
+        with T(0, y, z): spieler(-1.2 - .25 * (y < 0), R, **(FRAU if y > 0 else {})); spieler(1.45 + .72 * (y > 0), "blau", -1, **(FRAU if y > 0 else {}))
     netzq(); tennisball(.1, -.3, 1.95, .13)
 @w("网球", 14, 10)
 def _(): schlaeger(-.35, .1, .5, 1, ry=-22, f="blau"); tennisball(.75, -.4, -.55, .42)

@@ -33,9 +33,11 @@ def _():
     with T(ry=-14): box(0, 0, 0, 1.7, .08, 1.08, R, .04); box(0, -.03, .32, 1.7, .05, .2, "schwarz", .005); text("305", .42, "weiss", -.4, -.05, -.2, d=.02); schluessel(.45, -.06, -.2, .32, f="gold")
 @w("大堂", 20, 20)
 def _():
-    box(0, 1.1, 1.05, 3.2, .1, 2.2, "#dcd3c4", .02); box(0, 0, -.05, 3.2, 2.3, .1, "#e6cfa8", .02); platte(kreis(1.0, 40), .03, R, 0, -.1, .015, rx=0, r=.005); sofa(-.75, .35, 0, 0, .55); pflanze(1.25, .7, 0, .8); box(.55, -.2, .22, .6, .45, .06, "holz", .02); stab((.55, -.2, 0), (.55, -.2, .2), .05, "dgrau"); stab((.45, .2, 2.7), (.45, .2, 2.3), .03, "gold"); [(rohr([(.45, .2, 2.25), (.45 + .3 * math.cos(a), .2 + .3 * math.sin(a), 2.1), (.45 + .5 * math.cos(a), .2 + .5 * math.sin(a), 2.25)], .025, "gold", weich=True), kugel(.45 + .5 * math.cos(a), .2 + .5 * math.sin(a), 2.33, .08, "leucht:gelb")) for a in [2 * math.pi * i / 6 for i in range(6)]]; koffer(.95, -.65, 0, .42, "blau")
+    box(0, 1.1, 1.05, 3.2, .1, 2.2, "#dcd3c4", .02); box(0, 0, -.05, 3.2, 2.3, .1, "#e6cfa8", .02); platte(kreis(1.0, 40), .03, R, 0, -.1, .015, rx=0, r=.005); sofa(-.75, .45, 0, 0, .55); pflanze(1.25, .7, 0, .8)
+    box(-.52, -.4, .2, .8, .36, .06, "holz", .02); [stab((-.52 + a * .33, -.4 + b * .12, 0), (-.52 + a * .33, -.4 + b * .12, .18), .03, "dbraun") for a in (-1, 1) for b in (-1, 1)]
+    stab((.45, .2, 2.7), (.45, .2, 2.3), .03, "gold"); [(rohr([(.45, .2, 2.25), (.45 + .3 * math.cos(a), .2 + .3 * math.sin(a), 2.1), (.45 + .5 * math.cos(a), .2 + .5 * math.sin(a), 2.25)], .025, "gold", weich=True), kugel(.45 + .5 * math.cos(a), .2 + .5 * math.sin(a), 2.33, .08, "leucht:gelb")) for a in [2 * math.pi * i / 6 for i in range(6)]]; koffer(.8, -.55, 0, .42, "blau")
     from w_t2kino import bild_berg
-    box(-.85, 1.02, 1.25, 1.0, .07, .7, "gold", .02); bild_berg(-.85, .985, 1.25, .87, .57)
+    box(-.85, 1.02, 1.25, 1.0, .07, .7, "gold", .02); bild_berg(-.85, .96, 1.25, .87, .57)
 @w("保险箱", 20, 14)
 def _():
     k = box(0, .1, 0, 1.7, 1.2, 1.6, "dgrau", .08); loch(k, box(0, -.3, 0, 1.36, 1.5, 1.26, "schwarz", .03))

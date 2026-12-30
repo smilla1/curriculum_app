@@ -50,7 +50,7 @@ def _(): [schein(-.3 + .25 * i, .1 * -i, .5, .85, f, ry=-20 + 20 * i) for i, f i
 def _():
     from handmodell import hand3
     hand3(h=dict(zeige=(12, 16, 10, 2), mittel=(12, 16, 10, 0), ring=(13, 16, 10, -2), klein=(16, 18, 12, -5), daumen=(6, -14, 0, 4, 4)), rx=90, rz=90, dick=.03, s=1.25, arm=.45)
-    [zyl(x, y, z, .15, .05, f, b=.015) for x, y, z, f in ((-.14, .02, .24, "gold"), (.2, -.06, .24, "stahl"), (.08, .22, .25, "#c9772f"), (.06, .03, .31, "gold"))]
+    for x, y, z, f in ((-.1, .02, .285, "weiss"), (.22, -.08, .26, "#9ea3b5"), (.12, .24, .275, "weiss"), (.08, .05, .335, "#9ea3b5")): zyl(x, y, z, .15, .05, f, b=.015); ring(x, y, z + .025, .115, .01, "dgrau" if f != "weiss" else "grau", "z")
 def hand_offen(x=0, y=0, z=0, s=1, rz=0):
     with T(x, y, z, rz=rz, s=s): box(0, 0, 0, 1.0, 1.0, .28, "haut", .13); [stab((-.36 + .24 * i, .45, .02), (-.4 + .27 * i, 1.0 - .08 * abs(i - 1.5), .14), .12, "haut") for i in range(4)]; stab((.42, -.2, .02), (.82, .2, .16), .13, "haut"); stab((0, -.5, 0), (0, -1.0, -.05), .33, "haut"); zyl(0, -1.1, -.05, .42, .5, "blau", "y")
 @w("人民币", 16, 14, 1)

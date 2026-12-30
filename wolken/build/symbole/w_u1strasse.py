@@ -5,11 +5,11 @@ def _():
     m = lambda u: Vector((-.42 * math.cos(math.pi * 1.3 * u), -1.15 + 2.7 * u, -.4 + .8 * u * u))
     def p(u, v, h=0): a = m(u); d = m(u + .01) - m(u - .01); q = Vector((d.y, -d.x, 0)).normalized(); b = 1.15 - .72 * u; a = a + q * (v - .5) * b; return (a.x, a.y, a.z + h)
     haut(lambda u, v: p(u, v), "#5d5a68", 50, 6, .08); [haut(lambda u, v, i=i: p(.03 + .16 * i + u * .08, .46 + .08 * v, .06), "weiss", 6, 3, .02) for i in range(6)]; haut(lambda u, v: p(u, -.3 + 1.6 * v, -.05), "#7fc25a", 50, 6, .08)
-@w("堵车", 24, 26)
+@w("堵车", 24, 28)
 def _():
-    strasse(5.2, 2.6); [auto(x, y, 0, .72, f=f) for x, y, f in ((-1.65, -.6, R), (.0, -.6, "grau"), (1.65, -.6, "blau"), (-1.65, .6, "gelb"), (0, .6, "gruen"), (1.65, .6, "grau"))]
-    for x, y in ((-1.65, -.6), (0, -.6), (1.65, -.6), (-1.65, .6), (0, .6), (1.65, .6)):
-        for k in (-1, 1): rohr([(x + k * .2 + .07 * math.sin(i * 1.25), y, 1.25 + .075 * i) for i in range(11)], .05, "#c3c1cf", weich=True)
+    strasse(7.0, 2.9)
+    for x, y, f in ((-1.95, -.7, R), (.25, -.7, "grau"), (2.45, -.7, "blau"), (-1.95, .7, "gelb"), (.25, .7, "gruen"), (2.45, .7, "grau")):
+        auto(x, y, 0, .67, f=f); rohr([(x - 1.13 + .1 * math.sin(i * 1.05), y - .2, .3 + .1 * i) for i in range(14)], .068, "#d3d1dc", weich=True)
 @w("开车", 12, 12)
 def _(): 
     mensch(0, .35, 0, hemd=R, li=(-.42, -.52, 1.02), re=(.42, -.52, 1.02), **MANN)

@@ -41,7 +41,7 @@ def baum_blass(x, y, z):
 @w("远视", 14, 8, 1)
 def _():
     from runde3 import kaefer
-    sehen(); baum(2.15, .5, -.8, 1.35); kaefer(.78, -.3, -.6, .6, "hgrau", "dgrau", "dgrau")
+    sehen(); baum(2.15, .5, -.8, 1.35); kaefer(.78, -.3, -.6, .6, "#8b8fa3", "#4a4e63", "#4a4e63")
 def linse(x, y, z, s=1, rx=0, f="#8fd0ff"):
     with T(x, y, z, s=s, rx=rx): haut(lambda u, v: (lambda a: (.75 * math.sin(a) * math.cos(6.283 * u), .75 * math.sin(a) * math.sin(6.283 * u), .75 - .75 * math.cos(a)))(v * 1.25 + .001), f, 48, 16, .03)
 @w("隐形眼镜", 14, 10)

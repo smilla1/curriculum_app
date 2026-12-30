@@ -41,10 +41,10 @@ def schuhe(f="#a5673f"):
 def _(): handd(grund="#ffd98a"); [kugel(-.36 + (0, .2, .42, .7)[i] * 1.0 - .02, -.02, (1.02, 1.2, 1.14, .92)[i], .13, "#1fc4ea", (1, 1, 1.4)) for i in range(4)]; flocke(.95, -.1, .5, .42)
 def flocke(x, y, z, r, f="hblau"): [(stab((x - r * math.cos(a), y, z - r * math.sin(a)), (x + r * math.cos(a), y, z + r * math.sin(a)), r * .09, f), [stab((x + k * r * .6 * math.cos(a), y, z + k * r * .6 * math.sin(a)), (x + k * r * .88 * math.cos(a + m * .35), y, z + k * r * .88 * math.sin(a + m * .35)), r * .07, f) for k in (-1, 1) for m in (-1, 1)]) for a in (math.pi / 2, math.pi / 6, -math.pi / 6)]
 def fels(x, y, z, r, f="grau", seed=1): q = random.Random(seed); platte([(r * k * math.cos(a), r * k * math.sin(a)) for a, k in [(2 * math.pi * i / 8, q.uniform(.78, 1.08)) for i in range(8)]], r * 1.2, f, x, y, z, r=r * .25)
-@w("落石", 14, 10, 1)
+@w("落石", 14, 12, 1)
 def _():
-    from runde3 import brocken
-    platte(kurve_([(-1.55, -1.0), (-.05, -1.0), (-.12, -.82), (-.4, -.45), (-.55, .0), (-.72, .5), (-.82, .95), (-1.05, 1.25), (-1.35, 1.3), (-1.55, 1.15)]), .9, "#a07f5c", 0, .2, 0, r=.16); [brocken(x, -.1, z, r, seed=i + 1) for i, (x, z, r) in enumerate(((-.3, .95, .27), (.25, .25, .37), (.62, -.68, .31)))]; pfeil((.8, -.1, 1.15), (1.3, -.1, -.1), R, .07, .22)
+    from runde3 import felswand, felsstein
+    felswand(); [felsstein(x, -.25, z, r, i + 1) for i, (x, z, r) in enumerate(((.05, .95, .22), (.5, .35, .32), (.88, -.65, .32)))]; pfeil((1.0, -.25, 1.15), (1.5, -.25, -.1), R, .07, .22)
 def kurve_(p):
     from modell import kurve
     return kurve(p + [p[0]], 6)[:-1]

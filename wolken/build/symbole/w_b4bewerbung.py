@@ -58,8 +58,9 @@ def _(): box(.2, .15, .42, 2.4, .5, .1, "braun", .03); box(.2, .38, .8, 2.4, .08
 @w("解雇", 14, 10, 1)
 def _():
     from runde3 import zu
-    with blass(): mensch(-1.0, .0, 0, rz=80, hemd="grau", re=(.3, .1, .72), li=zu(-1.0, 0, 80, (-.28, -.28, 1.3)), brauen="wut", mund="gerade", **MANN); tuer_(1.45, .5)
-    mensch(.45, -.1, 0, 25, hemd=R, li=(-.3, -.45, 1.0), re=(.3, -.45, 1.0), mund="traurig", brauen="sorge", **MANN); kiste_mit(.68, -.58, 1.0); pfeil((.95, -.5, .3), (1.6, -.5, .3), R, .06, .19)
+    with blass(): mensch(-1.15, .0, 0, rz=80, hemd="grau", re=(.3, .1, .72), li=zu(-1.15, 0, 80, (-.43, -.28, 1.3)), brauen="wut", mund="gerade", **MANN); tuer_(1.85, .5)
+    g = lambda p: zu(.2, -.1, 80, p)
+    mensch(.2, -.1, 0, 80, hemd=R, li=g((.62, -.34, .92)), re=g((.62, .14, .92)), mund="traurig", brauen="sorge", **MANN); karton(.8, -.1, .92, .5, .42, .36); pflanze(.8, -.1, 1.24, .27); pfeil((.95, -.5, .3), (1.75, -.5, .3), R, .06, .19)
 def tagkreis(anteil, f=R): 
     zyl(0, .02, 0, 1.0, .12, "hgrau", "y"); n = int(48 * anteil); platte([(0, 0)] + [(.92 * math.sin(2 * math.pi * anteil * i / n), .92 * math.cos(2 * math.pi * anteil * i / n)) for i in range(n + 1)], .1, f, 0, -.06, 0, r=.01)
 @w("兼职", 14, 10, 1)

@@ -99,7 +99,7 @@ def _():
     platte([(-.3, 0), (.3, 0)] + [(.3 * math.cos(math.radians(a)), .5 + .3 * math.sin(math.radians(a))) for a in range(0, 181, 20)], .06, "dbraun", 0, -.17, 0, r=.01); [stab((x, -.21, 0), (x, -.21, .7), .015, "schwarz") for x in (-.15, 0, .15)]
 @w("游客", 16, 10)
 def _():
-    mensch(0, 0, 0, hemd="#96653a", hose="#c9a66b", li=(-.22, -.5, 1.2), re=(.22, -.5, 1.2), **MANN); kamera(0, -.62, 1.22, .27); box(0, .38, .95, .62, .3, .75, "blau", .12); sonnenhut(0, 0, 1.98)
+    mensch(0, 0, 0, hemd="#96653a", hose="#c9a66b", li=(-.22, -.5, 1.2), re=(.22, -.5, 1.2), **MANN); kamera(0, -.62, 1.22, .27); box(0, .38, .95, .62, .3, .75, "blau", .12); sonnenhut(0, 0, 1.86)
 def sonnenhut(x, y, z): zyl(x, y, z, .56, .05, "#f0d9a0", b=.02); rot(rund([(0, .3), (.25, .27), (.34, .1), (.36, 0), (0, 0)]), "#f0d9a0", x, y, z); ring(x, y, z + .06, .345, .04, "blau")
 @w("门票", 14, 12)
 def _(): ticket_e(0, .1, .25, 1.05, "orange", -12); ticket_e(.1, -.25, -.3, 1.05, R, 6)

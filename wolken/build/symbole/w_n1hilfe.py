@@ -67,7 +67,8 @@ def _():
     mensch(1.0, .05, 0, rz=-42, hemd="gelb", augen="weit", mund="o", brauen="sorge", re=zu(1.0, .05, -42, (.66, -.4, 1.0)), li=zu(1.0, .05, -42, (.72, -.42, .92)), **FRAU); tasche_(.66, -.5, .72, 1.15)
 @w("证人", 14, 10, 1)
 def _():
-    mensch(-.75, 0, 0, rz=48, hemd=R, li=(-.5, -.3, 1.15), re=(.5, -.3, 1.15), augen="weit", mund="o", brauen="hoch", **MANN); dieb(1.0, .15, 0, .92, rz=-38, mund="o", brauen="sorge")
+    from runde3 import strichpfeil
+    mensch(-.95, 0, 0, rz=48, hemd=R, li=(-.5, -.3, 1.15), re=(.5, -.3, 1.15), augen="weit", mund="o", brauen="hoch", **MANN); dieb(1.25, .15, 0, .92, rz=-38, mund="o", brauen="sorge"); strichpfeil((-.42, -.05, 1.62), (.76, .05, 1.55), R, .05, .17, 4)
 @w("手铐", 14, 10)
 def _(): [ring(k * .62, 0, 0, .45, .09, "metall", "y") for k in (-1, 1)]; [box(k * .62, 0, -.48, .34, .22, .24, "metall", .05) for k in (-1, 1)]; [ring(-.16 + .16 * i, 0, .02, .1, .03, "metall", "y" if i % 2 else "z") for i in range(3)]; [zyl(k * .62, -.12, -.46, .04, .03, "schwarz", "y") for k in (-1, 1)]
 @w("证件", 14, 10)
@@ -79,8 +80,8 @@ def _(): box(-.3, .05, 0, 1.4, .06, 2.0, "weiss", .03); text("STRAFE", .24, R, -
 def _():
     from runde3 import zu
     box(.95, .35, 1.1, 1.25, .16, 2.2, "hgrau", .03); box(.95, .26, 1.05, 1.0, .1, 1.95, "braun", .03); kugel(1.3, .17, 1.0, .06, "gold"); [box(.95, .2, z, .7, .04, .6, "#7a4a2c", .02) for z in (.62, 1.45)]
-    g = lambda p: zu(-.55, -.25, 68, p)
-    dieb(-.55, -.25, 0, rz=68, sack=False, li=g((.05, -.35, .95)), re=g((.28, -.05, 1.12))); stab((-.25, -.42, .78), (.42, .14, 1.27), .045, R); stab((.42, .14, 1.27), (.52, .24, 1.27), .045, R, .03)
+    g = lambda p: zu(-.55, -.25, 56, p)
+    dieb(-.55, -.25, 0, rz=56, sack=False, mund="traurig", brauen="wut", li=g((.05, -.35, .95)), re=g((.28, -.05, 1.12))); __import__("runde3").wutaugen(-.55, -.25, 0, rz=56); stab((-.25, -.42, .78), (.42, .14, 1.27), .045, R); stab((.42, .14, 1.27), (.52, .24, 1.27), .045, R, .03)
     [stab((.36 + .12 * a, .12, 1.3 + .12 * b), (.36 + .28 * a, .1, 1.3 + .28 * b), .025, "leucht:gelb") for a, b in ((-.5, .87), (.3, .95), (-1, .2))]
 def gitter(): 
     with T(0, .3, -1.0): dieb(0, 0, 0, 1.0, sack=False, li=(-.35, -.4, 1.2), re=(.35, -.4, 1.2), mund="traurig")
