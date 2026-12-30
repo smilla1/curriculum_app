@@ -101,12 +101,13 @@ def _(): rot(rund([(0, -.95), (.2, -.8), (.6, -.05), (.62, .38), (.4, .6), (0, .
 def _(): [(kugel(x, y, z, .42, R), rohr([(x, y, z + .36), (x * .5 + .1, y, z + .95), (.15, 0, 1.35)], .035, "#6d8b2e", weich=True)) for x, y, z in ((-.5, 0, -.35), (.5, -.1, -.5))]; blatt_(.15, 0, 1.35, .75, .22, "gruen", ry=10)
 @w("柠檬", 14, 12)
 def _():
-    with T(-.3, .3, .1, ry=70): rot(rund([(0, -1.0), (.1, -.92), (.3, -.75), (.62, -.2), (.62, .2), (.3, .75), (.1, .92), (0, 1.0)]), "gelb")
+    from modell import guss
+    with T(-.3, .3, .1, ry=72): guss(lambda: (kugel(0, 0, 0, 1, "gelb", (.66, .66, .92)), [stab((0, 0, k * .8), (0, 0, k * 1.0), .15, "gelb", .09) for k in (-1, 1)]), "gelb", .035, 14)
     zyl(.62, -.5, -.2, .5, .18, "gelb", "y"); zitrone(.62, -.58, -.2, .5)
 @w("菠萝", 14, 8)
 def _(): kugel(0, 0, -.2, .62, "#f0a41c", (1, 1, 1.35)); [kugel(r * math.cos(a), r * math.sin(a), z, .13, "#ffc23c", (1, 1, .85)) for j in range(9) for z in [-.88 + .175 * j] for r in [.62 * math.sqrt(max(0, 1 - ((z + .2) / .84) ** 2))] for a in [2 * math.pi * (i + .5 * (j % 2)) / 13 for i in range(13)] if r > .15]; [platte([(-.09, 0), (.09, 0), (.04, h * .7), (0, h)], .05, "gruen" if n % 2 else "dgruen", .1 * math.sin(a), -.1 * math.cos(a), .55, rx=90 + k * math.cos(a), ry=k * math.sin(a) * .9) for n, h, k in ((8, .75, 42), (7, .95, 24), (4, 1.1, 8)) for a in [2 * math.pi * i / n for i in range(n)]]
 @w("芒果", 14, 14)
-def _(): kugel(-.2, .2, .1, .72, "#ffab2e", (1.25, .9, .88), ry=-22); kugel(-.42, -.02, .22, .55, "#ff7a3a", (1.1, .9, .85), ry=-22); stiel(.4, .2, .55, .22, "dbraun", .05); blatt_(.42, .2, .6, .6, .18, "gruen", ry=-15); [box(.55 + .2 * i, -.7 + .02 * j, -.42 + .2 * j, .19, .3, .19, "gelb", .04, ry=0) for i in range(3) for j in range(3)]
+def _(): kugel(-.2, .2, .1, .72, "#ffab2e", (1.25, .9, .88), ry=-22); stiel(.4, .2, .55, .22, "dbraun", .05); blatt_(.42, .2, .6, .6, .18, "gruen", ry=-15); [box(.55 + .2 * i, -.7 + .02 * j, -.42 + .2 * j, .19, .3, .19, "gelb", .04, ry=0) for i in range(3) for j in range(3)]
 @w("猕猴桃", 14, 16)
 def _(): kugel(-.4, .3, 0, .62, "#8a6236", (1.2, .95, .95)); zyl(.55, -.35, -.08, .6, .25, "#8a6236", "y"); zyl(.55, -.42, -.08, .55, .2, "#8fd13c", "y"); zyl(.55, -.45, -.08, .2, .2, "#f1f7c8", "y"); [kugel(.55 + .3 * math.cos(a), -.53, -.08 + .3 * math.sin(a), .04, "schwarz", (1, .5, 1)) for a in [2 * math.pi * i / 14 for i in range(14)]]
 @w("荔枝", 14, 12)
