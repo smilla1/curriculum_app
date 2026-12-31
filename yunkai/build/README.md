@@ -7,8 +7,9 @@ Oberfläche Deutsch und Englisch, Texte in `../app.js` (`DE`, `EN`). Shader für
     python3 build.py                                        # nach jeder anderen Änderung: schreibt sw.js neu
 
 Der letzte Schritt vor jedem Commit ist immer `build.py`, sonst sehen Geräte die Änderung nicht.
-Wörter, Sätze und Ton stammen aus `../../wolken` (fertige Seiten), Bilder werden direkt aus `../../wolken/b/` geladen.
-Wurde dort ein Clip neu vertont, die gleichnamige Datei in `../a/` löschen und neu bauen.
+Wörter und Sätze stammen aus `../../wolken` (fertige Seiten), Bilder werden direkt aus `../../wolken/b/` geladen.
+
+Ton: `python3 vertonen.py` nimmt fehlende Clips über Azure auf (Xiaoxiao, 85 % Tempo, Technik in `../../build/azure_tts.py`), `--alle` nimmt alles neu auf. Danach `TON` in `build.py` erhöhen und Yúnkāi, Pèng und Dēnghǎi neu bauen, sonst spielen Geräte die gespeicherten alten Clips. Keine Clips aus `../../wolken/a` übernehmen, die stammen noch aus edge-tts (keine Rechte für den Verkauf).
 
 - Lernstand im Browser: `yk-stand`, getrennt von allen anderen Apps. Schlüssel: Hash aus Wort|Pinyin, auch in Wolkenpost-Links. Beides nicht ändern.
 - Himmel des Tages: `tagesWoerter(nr)`, Nr. 1 = 31.12.2026. Änderungen an Wortliste, Reihenfolge oder Stufen ändern künftige Tage.

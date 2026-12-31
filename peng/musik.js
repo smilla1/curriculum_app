@@ -68,7 +68,7 @@ window.Musik = (() => {
   const el = new Audio(), clips = new Map(); let wach = false, nr = 0;
   const stimme = m.stimme = {
     wecke() { if (wach) return; wach = true; el.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; el.play().catch(() => {}); },
-    hole(k) { if (!clips.has(k)) clips.set(k, fetch(`../yunkai/a/${k}.mp3`).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => { clips.delete(k); return null; })); return clips.get(k); },
+    hole(k) { if (!clips.has(k)) clips.set(k, fetch(`../yunkai/a/${k}.mp3${TONSTAND}`).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => { clips.delete(k); return null; })); return clips.get(k); },
     async sag(k) { if (!m.an) return; const n = ++nr, u = await stimme.hole(k); if (!u || n !== nr) return; el.src = u; if (da()) { bus.gain.setTargetAtTime(.38, m.ac.currentTime, .03); el.onended = () => { if (bus && da()) bus.gain.setTargetAtTime(1, m.ac.currentTime, .15); }; setTimeout(() => { if (n === nr && da()) bus.gain.setTargetAtTime(1, m.ac.currentTime, .15); }, 1600); } el.play().catch(() => {}); },
     still() { nr++; el.pause(); } };
   return m;
