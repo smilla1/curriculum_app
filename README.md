@@ -14,7 +14,7 @@ Mobile Web-App (PWA) zum Lehrbuch „Schritt für Schritt Chinesisch“: Band 1 
 Die App-Dateien liegen im Hauptverzeichnis (GitHub Pages: Branch `main`, Ordner `/`).
 `build/` enthält das Build-Skript und die Vorlagen; es erwartet daneben die Lehrbuch-Quellen (`lehrbuch/src`, `lehrbuch/audio`).
 
-Übungen zum Tippen: Die Aufgaben kommen aus den Lehrbuch-Quellen, Übersetzungen, Hinweise und weitere richtige Antworten stehen in `build/uebungen_hsk3.txt` und `build/uebungen_hsk4.txt`. Nach Änderungen an Sätzen zuerst `vertonen.py ZIEL AUFNAHMEN` (edge-tts, schreibt die MP3s nach `audio/uebungen` und die Byte-Bereiche nach `build/uebungen_ton.json`), dann `build_app.py`.
+Übungen zum Tippen: Die Aufgaben kommen aus den Lehrbuch-Quellen, Übersetzungen, Hinweise und weitere richtige Antworten stehen in `build/uebungen_hsk3.txt` und `build/uebungen_hsk4.txt`. Nach Änderungen an Sätzen zuerst `vertonen.py ZIEL AUFNAHMEN` (Azure, siehe `build/azure_tts.py`, schreibt die MP3s nach `audio/uebungen` und die Byte-Bereiche nach `build/uebungen_ton.json`), dann `build_app.py`.
 
 ## Weitere Apps im Repo
 

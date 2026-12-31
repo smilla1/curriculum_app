@@ -3,7 +3,7 @@
 Inhalte: `src/themen/*.yaml` (ein Thema pro Datei, 216 Zeichen).
 Build im Projektordner `zeichen_app/` (neben `lehrbuch/`):
 
-    python3 -I build_zeichen.py            # mit Audio (edge-tts, Xiaoxiao −15 %)
+    python3 -I build_zeichen.py            # mit Audio (Azure, Xiaoxiao −15 %)
     python3 -I build_zeichen.py --ohne-audio
 
 Ergebnis `dist/` → in diesen Ordner `zeichen/` kopieren, danach für die Offline-Nutzung im Repo:

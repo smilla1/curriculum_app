@@ -2,13 +2,14 @@
 """Zeichen & Wortfamilien: baut die Web-App aus src/themen/*.yaml.
 
 Pro Zeichen: Herkunft (bild / geschichte / heute / merke), Wortgruppen mit Pinyin, deutscher Umschrift,
-HSK-Stufe und Beispielsätzen. Audio: Microsoft Xiaoxiao (-15 %), pro Zeichen eine MP3 mit allen Clips
+HSK-Stufe und Beispielsätzen. Audio: Microsoft Xiaoxiao über Azure (-15 %), pro Zeichen eine MP3 mit allen Clips
 (Sprite, Offsets im HTML), abgespielt über Web Audio.
 
 Aufruf: python3 -I build_zeichen.py [--ohne-audio]
 Ausgabe: dist/ (index.html, app.css, app.js, fonts/, a/) und Zeichen_App.zip
 """
-import asyncio, glob, hashlib, html, json, os, re, shutil, subprocess, sys
+import asyncio, glob, hashlib, html, json, os, re, shutil, subprocess, sys, unicodedata
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
@@ -18,6 +19,8 @@ FONTS = os.path.join(HERE, "..", "lehrbuch", "src", "fonts")
 sys.path.insert(0, SRC)
 import yaml
 import pinyin_tools as P
+sys.path.insert(0, os.path.join(HERE, "..", "..", "build"))
+from azure_tts import sprich
 
 STIMME, TEMPO = "zh-CN-XiaoxiaoNeural", "-15%"
 DE_STIMME, DE_TEMPO = "de-DE-AmalaNeural", "-10%"   # wie im Lehrbuch (Wahl Thomas 19.12.2026)
@@ -27,6 +30,7 @@ EN_STIMME, EN_TEMPO = "en-US-AvaNeural", "-10%"
 ZH = "ZH|"                                          # Präfix: Chinesisch als Muttersprache, normales Tempo (en.html)
 GESCH = "GESCH|"                                    # Präfix: Geschichten der Wortwolken, 80 % des Lerntempos (Wunsch Thomas 28.12.2026)
 GESCH_EN = "GESCHEN|"                               # dasselbe auf Englisch (en.html)
+AUSSPRACHE = {}   # Text → SAPI-Pinyin („huan 2“) für Zeichen, bei denen die Stimme sonst die falsche Lesung rät
 SR = 24000
 PAUSE = 0.45
 HZ = re.compile(r"[\u3400-\u9fff\u2e80-\u2fdf]+")
@@ -97,30 +101,26 @@ def stimme(text):
 
 def cache_pfad(text):
     st, te, t = stimme(text)
-    return os.path.join(CACHE, hashlib.md5((st + te + t).encode()).hexdigest()[:12] + ".mp3")
+    return os.path.join(CACHE, hashlib.md5((st + te + t + AUSSPRACHE.get(text, "")).encode()).hexdigest()[:12] + ".wav")
 
 def de_sprech(de):
     """Deutsche Bedeutung so, wie sie vorgelesen wird: ohne Klammern und Auslassungszeichen."""
     t = re.sub(r"\s*\([^)]*\)", "", de).replace(";", ",").replace("…", "").replace("~", "")
     return re.sub(r"\s+", " ", t).strip(" ,")
 
+def lesungen(themen):
+    """Kopfzeichen mit mehreren Lesungen: der Stimme die Lesung der App vorgeben (长 cháng, nicht zhǎng)."""
+    from pypinyin import pinyin, Style
+    for z in (z for t in themen for z in t[2]):
+        p = unicodedata.normalize("NFD", z["py"]); ton = [n for c in p for n, m in enumerate("\u0304\u0301\u030c\u0300", 1) if c == m]
+        silbe = re.sub("[^a-z]", "", p)
+        if len(ton) == 1 and "\u0308" not in p and " " not in p.strip() and len(pinyin(z["z"], heteronym=True, style=Style.TONE3)[0]) > 1:
+            AUSSPRACHE[z["z"]] = f"{silbe} {ton[0]}"
+
 async def tts_alle(texte):
-    import edge_tts
-    px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    sem = asyncio.Semaphore(6)
-    async def eins(t):
-        p = cache_pfad(t)
-        if os.path.exists(p) and os.path.getsize(p) > 0: return
-        async with sem:
-            for versuch in range(5):
-                try:
-                    st, te, txt = stimme(t)
-                    await asyncio.wait_for(edge_tts.Communicate(txt, st, rate=te, proxy=px).save(p), 40)  # hängt sonst gelegentlich
-                    if os.path.getsize(p) > 0: return
-                except (Exception, asyncio.TimeoutError) as ex:
-                    print("edge-tts Fehler, neuer Versuch:", t, ex); await asyncio.sleep(2 + versuch * 2)
-            print("FEHLT:", t)
-    await asyncio.gather(*(eins(t) for t in texte))
+    offen = {cache_pfad(t): t for t in texte if not os.path.exists(cache_pfad(t))}
+    with ThreadPoolExecutor(10) as pool:   # Azure Speech, Tarif S0 (Rechte für den Verkauf), Technik in build/azure_tts.py
+        list(pool.map(lambda x: sprich(stimme(x[1])[2], x[0], *stimme(x[1])[:2], AUSSPRACHE.get(x[1])), offen.items()))
 
 def pcm(p):
     import numpy as np
@@ -321,6 +321,7 @@ def main():
     if os.path.isdir(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
     themen = lade()
+    lesungen(themen)
     h, n = seite(themen)
     if P.FEHLEND: print("PINYIN-FALLBACK:", " ".join(sorted(P.FEHLEND)))
     offs = {} if ohne_audio else sprites()
