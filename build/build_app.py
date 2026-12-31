@@ -1,7 +1,7 @@
 """Lehrbuch als mobile Web-App (PWA) bauen.
 Aufruf: python3 -I build_app.py [AUSGABE]   (Standard: ./dist neben diesem Skript)
 Liest je Band: ../<ordner>/src (buch.yaml, lektionen/lNN.yaml, pinyin_tools.py) und ../<ordner>/audio/LNN.
-Braucht: pyyaml, pypinyin, fonttools, brotli, pillow, ffmpeg.
+Braucht: pyyaml, pypinyin, fonttools, brotli, skia-pathops, pillow, ffmpeg.
 Bände und Lektionen: Liste BAENDE."""
 import os, re, sys, functools, json, html, shutil, subprocess, hashlib, yaml
 
@@ -385,6 +385,9 @@ def stempelseite(B, kurz):
 # ---------- Fonts ----------
 def fonts(text, out):
     from fontTools import subset
+    hier = os.path.dirname(os.path.abspath(__file__))   # schriften.py: im Repo zeichen/build, im Projektordner zeichen_app
+    sys.path[:0] = [os.path.join(hier, "../zeichen/build"), os.path.join(hier, "../zeichen_app")]
+    import schriften
     os.makedirs(out, exist_ok=True)
     zeichen = set(text) | set(chr(c) for c in range(0x20, 0x250)) | set("·–—…“”„‘’▶❚⏸↺↻✓✗←→·、。，！？：；（）《》「」")
     zeichen = "".join(sorted(c for c in zeichen if ord(c) >= 0x20))
@@ -397,7 +400,8 @@ def fonts(text, out):
         s = subset.Subsetter(opt)
         s.populate(text=zeichen)
         s.subset(f)
-        subset.save_font(f, os.path.join(out, f"shs-{w}.woff2"), opt)
+        subset.save_font(f, os.path.join(out, f"shs-{w}.woff2"), opt); schriften.verschmelze(os.path.join(out, f"shs-{w}.woff2"))
+    schriften.handschriften(out, os.path.join(SRC, "fonts"))
 
 
 def icons(out):

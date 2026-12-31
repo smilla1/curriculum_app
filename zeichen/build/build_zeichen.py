@@ -300,6 +300,7 @@ def seite(themen):
 
 def fonts(text):
     from fontTools import subset
+    import schriften   # liegt neben diesem Skript
     out = os.path.join(DIST, "fonts"); os.makedirs(out, exist_ok=True)
     zeichen = set(text) | set(chr(c) for c in range(0x20, 0x250)) | set("·–—…“”„‘’←→↑✓✗、。，！？：；（）")
     zeichen = "".join(sorted(c for c in zeichen if ord(c) >= 0x20))
@@ -307,7 +308,8 @@ def fonts(text):
         opt = subset.Options(); opt.flavor = "woff2"; opt.layout_features = ["*"]
         f = subset.load_font(os.path.join(FONTS, f"SourceHanSansCN-{name}.otf"), opt)
         s = subset.Subsetter(opt); s.populate(text=zeichen); s.subset(f)
-        subset.save_font(f, os.path.join(out, f"shs-{w}.woff2"), opt)
+        subset.save_font(f, os.path.join(out, f"shs-{w}.woff2"), opt); schriften.verschmelze(os.path.join(out, f"shs-{w}.woff2"))
+    schriften.handschriften(out, FONTS)
     opt = subset.Options(); opt.flavor = "woff2"
     f = subset.load_font(os.path.join(FONTS, "NotoSans.ttf"), opt)
     s = subset.Subsetter(opt); s.populate(text="‚‘’„“”–—…"); s.subset(f)

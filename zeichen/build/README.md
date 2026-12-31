@@ -14,3 +14,6 @@ Das schreibt `sw.js` und `offline.js` mit den Prüfsummen der veröffentlichten 
 auch nach Änderungen nur an `index.html`, `app.js` oder `app.css`.
 
 Pinyin im Fließtext von Hand vorgeben: `地{dì}`.
+
+Schriften: `schriften.py` verschmilzt nach dem Auszug überlappende Striche (sonst dunkle Nähte auf dem iPhone) und schreibt `hand.woff2` und `notiz.woff2` für die Wahl „Chinesische Schrift“.
+Gilt auch für Lehrbuch, Wortwolken, Pèng und Dēnghǎi. Quellen LXGWWenKaiGB-Regular.ttf und LongCang-Regular.ttf liegen bei den übrigen Schriften (Projektablage lehrbuch/src/fonts). Braucht skia-pathops.
