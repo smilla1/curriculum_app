@@ -23,6 +23,7 @@ import build_zeichen as Z
 from offline import offline
 import englisch, mandarin_en
 P, E, CLIPS = Z.P, Z.E, Z.CLIPS
+Z.AUSSPRACHE.update({"还": "huan 2", "种": "zhong 4", "炸": "zha 2", "缝": "feng 2", "切": "qie 1", "脏": "zang 1"})   # Vokabeln, siehe src/themen; auch in yunkai/build/vertonen.py
 
 
 EN = False   # welche Fassung thema_html & Co. gerade schreiben: EN = Englisch für Chinesen, US = Mandarin mit englischer Oberfläche, sonst Deutsch
