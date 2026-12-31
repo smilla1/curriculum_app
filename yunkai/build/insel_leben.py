@@ -12,7 +12,7 @@ EBENEN = dict(wohnung=dict(t="-"), innenstadt=dict(t="-tropfen", tropfen="tropfe
               spiele=dict(t="-speichen g0 g1 g2 g3", speichen="speichen", g0="g0", g1="g1", g2="g2", g3="g3", ring="ring", vorn="vorn"),
               tiere=dict(t="-kopf auge lid arm", kopf="kopf auge", kopfzu="kopf lid", arm="arm"))
 NACHT = dict(wohnung=1, innenstadt=1, schiff=36, spiele=1, tiere=1)
-LEUTE, WINKEN = tuple(EBENEN), 24
+LEUTE, WINKEN = ("mutter", "opa", "oma", "matrose", "maedchen", "junge", "mann", "aerztin", "koch", "sportlerin"), 24
 w2 = lambda n=1, v=0: math.sin(2 * math.pi * (P * n + v))
 
 
@@ -21,6 +21,17 @@ def gruppe(name):
     vor = set(bpy.data.objects); yield
     for q in set(bpy.data.objects) - vor:
         if "g" not in q: q["g"] = name
+
+
+def waehle_teile(C, M):
+    """Teile nach Lage und Material benennen, Lampen setzen."""
+    from types import SimpleNamespace as N; bpy.context.view_layer.update(); inv = M.inverted()
+    for q in list(bpy.data.objects):
+        if q.type not in ("MESH", "CURVE", "FONT") or "g" in q or q.hide_render or not q.data.materials: continue
+        e = [inv @ q.matrix_world @ Vector(b) for b in q.bound_box]; lo, hi = ([f(p[k] for p in e) for k in range(3)] for f in (min, max)); o = N(x=(lo[0] + hi[0]) / 2, y=(lo[1] + hi[1]) / 2, z=(lo[2] + hi[2]) / 2, m=q.data.materials[0].name, g=max(hi[k] - lo[k] for k in range(3)))
+        for n, f in C.get("teile", []):
+            if f(o): q["g"] = n; break
+    for x, y, z, w, f in C.get("li", []): punkt(x, y, z, w * 2.4, f)
 
 
 def pkt(name, x, y, z):
@@ -97,10 +108,12 @@ def tiere():
         kugel(0, 0, -.2, .2, "schwarz", (.9, .9, 1.7), ry=-35); stab((-.15, -.38, -.65), (.22, -.42, .3), .05, "gruen"); [blatt_(.22 + a, -.42, .3 + c, .35, .1, ry=d) for a, c, d in ((0, 0, -40), (-.05, -.1, 200))]
 
 
-def zusatz(id):
+def zusatz(id, leuchten=0):
     """Laternen auf der Scholle, in Schollenmaß."""
     def laterne(x, y, h=.78):
         zyl(x, y, .03, .07, .06, "dgrau"); stab((x, y, 0), (x, y, h), .022, "dgrau"); kugel(x, y, h + .07, .085, "leucht:#ffd98a" if LICHT else "creme"); rot([(0, .07), (.1, 0), (0, 0)], "dgrau", x, y, h + .12); punkt(x, y - .2, h - .06, 7, r=.05)
+    for x, y in ((-.95, -.83), (.95, -.83))[:leuchten]:  # niedrige Gartenlampe
+        zyl(x, y, .07, .025, .14, "dgrau"); kugel(x, y, .18, .062, "leucht:#ffd98a" if LICHT else "creme"); punkt(x, y - .12, .16, 1.6, r=.04)
     if id == "innenstadt": laterne(-1.02, -.55); laterne(1.02, -.55)
     if id == "tiere":
         stab((.98, -.42, 0), (.98, -.42, .8), .025, "braun"); stab((.98, -.42, .78), (.74, -.42, .84), .022, "braun"); kugel(.75, -.42, .64, .13, "leucht:#ff5a3a" if LICHT else "rot", (1, 1, .85)); [zyl(.75, -.42, .64 + k * .11, .055, .03, "gold") for k in (-1, 1)]; stab((.75, -.42, .75), (.75, -.42, .84), .01, "gold"); stab((.75, -.42, .53), (.75, -.42, .43), .014, "gelb"); punkt(.7, -.7, .6, 11, (1, .5, .28)); punkt(.3, -1.25, .7, 8, (1, .66, .4))
@@ -108,9 +121,14 @@ def zusatz(id):
 
 def bewohner(id):
     """Figur, die winkt und spricht."""
-    h = 1.75 + .1 * w2(); x = .62 + .16 * w2(); m = "froh" if int(P * 6) % 2 else "lach"; arm = dict(re=(x, -.12, h), li=(-.42, -.12, .72), mund=m)
-    if id == "wohnung": mensch(hemd="gelb", rock="gelb", **{**FRAU, **arm})
-    elif id == "innenstadt": mensch(hemd="gruen", hose="braun", **{**OPA, **arm}); stab((-.45, -.2, .05), (-.44, -.18, .75), .035, "dbraun")
-    elif id == "schiff": mensch(hemd="weiss", hose="dblau", **{**MANN, **arm}); [ring(0, 0, z, .315, .02, "blau") for z in (.75, .88, 1.01)]; zyl(0, .0, 1.99, .27, .13, "weiss"); zyl(0, 0, 1.93, .29, .05, "dblau"); kugel(0, -.27, 1.94, .035, "gold")
-    elif id == "spiele": mensch(hemd="rosa", rock="rosa", **{**MAED, **arm})
-    elif id == "tiere": mensch(hemd="orange", hose="gruen", **{**JUNGE, **arm})
+    h = 1.75 + .1 * w2(); x = .62 + .16 * w2(); arm = dict(re=(x, -.12, h), li=(-.42, -.12, .72), mund="froh" if int(P * 6) % 2 else "lach")
+    if id == "mutter": mensch(hemd="gelb", rock="gelb", **{**FRAU, **arm})
+    elif id == "opa": mensch(hemd="gruen", hose="braun", **{**OPA, **arm}); stab((-.45, -.2, .05), (-.44, -.18, .75), .035, "dbraun")
+    elif id == "oma": mensch(hemd="lila", rock="lila", **{**OMA, **arm})
+    elif id == "matrose": mensch(hemd="weiss", hose="dblau", **{**MANN, **arm}); [ring(0, 0, z, .315, .02, "blau") for z in (.75, .88, 1.01)]; zyl(0, .0, 1.99, .27, .13, "weiss"); zyl(0, 0, 1.93, .29, .05, "dblau"); kugel(0, -.27, 1.94, .035, "gold")
+    elif id == "maedchen": mensch(hemd="rosa", rock="rosa", **{**MAED, **arm})
+    elif id == "junge": mensch(hemd="orange", hose="gruen", **{**JUNGE, **arm})
+    elif id == "mann": mensch(hemd="blau", hose="dgrau", brille="dgrau", **{**MANN, **arm})
+    elif id == "aerztin": mensch(hemd="weiss", hose="hblau", **{**FRAU, **arm}); box(.13, -.3, .95, .13, .03, .04, "rot", .005); box(.13, -.3, .95, .04, .03, .13, "rot", .005)
+    elif id == "koch": from w_b3berufe import kochmuetze; mensch(hemd="weiss", hose="dgrau", **{**MANN, **arm}); kochmuetze(0, 0, 1.92)
+    elif id == "sportlerin": mensch(hemd="rot", hose="schwarz", **{**dict(FRAU, stil="zopf"), **arm}); ring(0, 0, 1.78, .355, .035, "weiss")

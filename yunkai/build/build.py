@@ -121,7 +121,7 @@ def main():
         list(ThreadPoolExecutor(5).map(lambda a: schrift(arg.schriften, *a), [("SourceHanSansCN-Light.otf", "shs-300", cps), ("SourceHanSansCN-Normal.otf", "shs-400", cps), ("SourceHanSansCN-Bold.otf", "shs-700", cps),
              ("LXGWWenKaiGB-Regular.ttf", "hand", han), ("LongCang-Regular.ttf", "notiz", han)]))
 
-    dateien = ["index.html", "app.css", "app.js", "himmel.js", "sicherung.js", "insel.js", "welt.js", "zeichen.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/{g}.woff2" for g in ("shs-300", "shs-400", "shs-700", "hand", "notiz")]
+    dateien = ["index.html", "app.css", "app.js", "himmel.js", "sicherung.js", "insel.js", "lebendaten.js", "leben.js", "welt.js", "zeichen.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/{g}.woff2" for g in ("shs-300", "shs-400", "shs-700", "hand", "notiz")]
     if all(os.path.exists(os.path.join(APP, d)) for d in dateien):
         stand = hashlib.sha1(b"".join(open(os.path.join(APP, d), "rb").read() for d in dateien) + open(os.path.join(HIER, "sw.tpl.js"), "rb").read()).hexdigest()[:8]
         sw = open(os.path.join(HIER, "sw.tpl.js"), encoding="utf-8").read().replace("{{STAND}}", stand).replace("{{TON}}", TON).replace("{{DATEIEN}}", js(["./"] + dateien))

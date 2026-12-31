@@ -20,7 +20,7 @@ const inselPasst = () => { const o = 70, u = 190, b = innerWidth, h = innerHeigh
 function inselSeite(neu = [], danach = null) {
   const n = geloeste().length; Himmel.farbe(); Himmel.setze(.5); regnen(0); inselStand();
   const s = seite("insel", `<div class="kopf">${danach ? '<span class="rund"></span>' : `<button class="rund" data-zurueck aria-label="${L.zurueck}">${I.zurueck}</button>`}<span>${L.inselU(n, THEMEN.length)}</span>${danach ? '<span class="rund"></span>' : `<button class="rund" id="liste" aria-label="${L.inselL}">${I.liste}</button>`}</div><div class="fuss"></div>`), f = $(".fuss", s), k = INS.kam;
-  INS.wahl = null; INS.funken = []; INS.fest = neu.length; const g = inselPasst(); Object.assign(k, { min: g.s * .8, s: g.s, x: g.x, y: g.y, zs: g.s, zx: g.x, zy: g.y });
+  INS.wahl = INS.blase = null; INS.funken = []; if (window.LEBEN) LEBEN.wer = null; INS.fest = neu.length; const g = inselPasst(); Object.assign(k, { min: g.s * .8, s: g.s, x: g.x, y: g.y, zs: g.s, zx: g.x, zy: g.y });
   INS.p.forEach(q => { q.neu = 0; q.hub = 0; }); st.insel = geloeste().map(t => t.id); sichere();
   an(s, "#liste", () => themenBlatt(id => inselWahl(INS.p.find(q => q.t.id === id))));
   if (!neu.length) {
@@ -33,7 +33,7 @@ function inselSeite(neu = [], danach = null) {
 }
 async function inselFest(neu, danach, f, nr) { // neue Schollen steigen aus den Wolken auf
   const da = () => nr === INS.lauf && !$("#inselc").hidden, k = INS.kam, l = neu.map(t => INS.p.find(q => q.t === t)); l.forEach(q => { q.neu = 1; q.hub = 0; });
-  await Promise.all(l.slice(0, 4).map(q => { const b = holeScholle(q.t.id); return b.decode ? b.decode().catch(() => {}) : 0; })); if (!da()) return;
+  if (window.LEBEN && LEBEN.gl) { l.slice(0, 4).forEach(q => LEBEN.vor(q.t.id)); await warte(250); } else await Promise.all(l.slice(0, 4).map(q => { const b = holeScholle(q.t.id); return b.decode ? b.decode().catch(() => {}) : 0; })); if (!da()) return;
   const fahre = q => { const s = Math.min(innerWidth / (INSEL.r * 5), 90); Object.assign(k, { zs: s, zx: q.x, zy: q.y + 40 / s }); };
   for (const q of l.slice(0, 3)) { // bei mehr als dreien (geladener Lernstand) kommen die übrigen zusammen
     fahre(q); f.innerHTML = ""; await warte(1900); if (!da()) return; q.neu = 0; q.start = performance.now(); q.wippt = 0; [0, 2, 4, 5, 7].forEach((g, i) => setTimeout(() => da() && glocke(g), 900 + i * 330)); setTimeout(() => { if (da()) { for (let i = 0; i < 46; i++) { const w = Math.random() * 6.28, v = 1 + Math.random() * 2.4; INS.funken.push({ x: q.x, y: q.y - .5, vx: Math.cos(w) * v, vy: Math.sin(w) * v * .7 - 1.6, t: 0, d: 1.4 + Math.random() * 1.6 }); } if (navigator.vibrate) try { navigator.vibrate(25); } catch {} } }, 2150);
@@ -44,8 +44,20 @@ async function inselFest(neu, danach, f, nr) { // neue Schollen steigen aus den 
   f.insertAdjacentHTML("beforeend", `<button class="haupt" id="weiter">${n === THEMEN.length && !st.eigen ? L.eigenWahl : L.weiter}</button>`); $("#weiter", f).onclick = () => n === THEMEN.length && !st.eigen ? gehe("#stern") : danach();
 }
 function inselWahl(q) {
-  if (!q) return; INS.wahl = q; q.wippt = performance.now(); if (q.an) glocke(Math.floor(Math.random() * 6)); const f = $(".insel .fuss"), n = q.t.w.filter(w => st.w[w.k]).length, k = INS.kam, s = Math.max(k.zs, Math.min(innerWidth / (INSEL.r * 6.5), 80)); if (!f) return; Object.assign(k, { zs: s, zx: q.x, zy: q.y + 45 / s });
+  const f = $(".insel .fuss"), k = INS.kam; if (!f) return;
+  if (!q) { if (INS.wahl) { const { s, x, y } = k; inselSeite(); Object.assign(k, { s, x, y }); still(); } return; } // daneben getippt: zurück zur Übersicht
+  const neu = INS.wahl !== q; INS.wahl = q; q.wippt = performance.now(); if (q.an) glocke(Math.floor(Math.random() * 6)); if (window.LEBEN) LEBEN.wer = null;
+  if (q.an && window.LEBEN && LEBEN.gl) return inselRede(q, neu, f, k);
+  const n = q.t.w.filter(w => st.w[w.k]).length, s = Math.max(k.zs, Math.min(innerWidth / (INSEL.r * 6.5), 80)); Object.assign(k, { zs: s, zx: q.x, zy: q.y + 45 / s });
   f.innerHTML = `<div class="fokus"><div><b>${E(tname(q.t))}</b><small lang="zh">${E(q.t.zh)}</small><small>${q.an ? L.inselDa : L.inselFehlt(q.t.w.length - n)}</small></div><button class="haupt">${L.sHin}</button></div>`; $("button", f).onclick = () => spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], q.t.id) });
+}
+function inselRede(q, neu, f, k) { // ein Bewohner sagt einen Satz aus der Wolke, abends zuerst einen, der zum Abend passt
+  if (neu) { const alle = [...new Set(q.t.w.map(w => w.s).filter(s => SAETZE[s]))], kurz = alle.filter(s => SAETZE[s][0].length < 14), nacht = LEBEN.lage().licht > .5; INS.reden = (kurz.length > 3 ? kurz : alle).map(s => [Math.random() - (nacht && /[晚灯夜睡星]|月亮/.test(SAETZE[s][0]) ? 1 : 0), s]).sort((a, b) => a[0] - b[0]).map(a => a[1]); INS.rede = 0; } else INS.rede = (INS.rede + 1) % INS.reden.length;
+  const n = INS.reden[INS.rede], s = SAETZE[n], stumm = s[4] === 0, winke = v => { LEBEN.wer = { id: q.t.id, seit: performance.now() - v, redet: () => !sprecher.paused && !sprecher.ended }; }; LEBEN.tipp(q.t.id); winke(neu ? 0 : 450);
+  f.innerHTML = `<div class="blase" role="status"><small>${E(tname(q.t))} <span lang="zh">${E(q.t.zh)}</span></small><p class="z" lang="zh">${E(s[0])}</p><p class="p">${E(s[1])}</p><p>${E(s[st.lang === "de" ? 2 : 3])}</p><div class="paar3">${stumm ? "" : `<button class="ton" aria-label="${L.hoer}">${I.laut}</button>`}<button id="ueben">${L.sHin}</button><button class="w" id="mehr">${L.inselMehr}</button></div></div>`;
+  if (!stumm) { $(".ton", f).onclick = () => { winke(450); sprich(n); }; setTimeout(() => INS.wahl === q && INS.reden[INS.rede] === n && f.isConnected && sprich(n), neu ? 450 : 120); } else still();
+  $("#ueben", f).onclick = () => spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], q.t.id) }); $("#mehr", f).onclick = () => inselWahl(q);
+  const b = $(".blase", f), r = b.getBoundingClientRect(), o = 74, platz = r.top - o - 14, z = Math.max(45, Math.min(innerWidth / 3.6, platz / 3.75, 150)); INS.blase = { b, links: r.left + (r.width - b.offsetWidth) / 2, breit: b.offsetWidth, sx: 0 }; Object.assign(k, { zs: z, zx: q.x, zy: q.y - .9 + (innerHeight / 2 - (o + platz / 2)) / z });
 }
 const ix = document.querySelector("#inselc").getContext("2d");
 function maleInsel() {
@@ -63,7 +75,7 @@ function maleInsel() {
     const w = (jetzt - q.wippt) / 600; if (q.wippt && w < 1 && !ruhig) y -= Math.sin(w * Math.PI) * .22;
     const px = X(q.x - INSEL.b / 2), py = Y(y - INSEL.mitte * INS.co - INSEL.h / 2); if (px > b || py > h || px + INSEL.b * s < 0 || py + INSEL.h * s < 0) continue; if (LE) { liste.push({ id: q.t.id, x: px, y: py, s: s * INSEL.b / 384, a }); continue; } ix.globalAlpha = a; ix.drawImage(bild, px, py, INSEL.b * s, INSEL.h * s);
   }
-  if (LE) LE.insel(liste, plaetze);
+  if (LE) { LE.insel(liste, plaetze); const B = INS.blase; if (B && LE.wer && LE.wer.x) { const x = Math.round(Math.max(34, Math.min(B.breit - 34, LE.wer.x - B.links))); if (x !== B.sx) B.b.style.setProperty("--sx", (B.sx = x) + "px"); } }
   ix.globalAlpha = 1; for (let i = INS.funken.length - 1; i >= 0; i--) { const q = INS.funken[i]; q.t += dt; if (q.t > q.d) { INS.funken.splice(i, 1); continue; } q.vy += 1.5 * dt; q.x += q.vx * dt; q.y += q.vy * dt; const a = 1 - q.t / q.d; ix.fillStyle = `rgba(255,214,120,${a * .3})`; ix.beginPath(); ix.arc(X(q.x), Y(q.y), 7 * a, 0, 7); ix.fill(); ix.fillStyle = `rgba(255,243,205,${a})`; ix.beginPath(); ix.arc(X(q.x), Y(q.y), 2.2, 0, 7); ix.fill(); }
 }
 { // ziehen, spreizen, Rad, antippen

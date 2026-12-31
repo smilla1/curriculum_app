@@ -3,8 +3,9 @@
 "use strict";
 window.LEBEN = (() => {
   const D = window.LEBENDATEN, GB = 384, GH = 535, API = { stunde: null, wer: null, daten: D, fps: 0 }, cv = document.createElement("canvas"), gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "high-performance" });
-  const FUSS = { wohnung: [222, 424], innenstadt: [192, 430], schiff: [192, 424], spiele: [112, 404], tiere: [118, 416] }, { sin, cos, PI, min, max, floor, pow, hypot } = Math;
+  const FUSS = { wohnung: [222, 424], innenstadt: [192, 430], spiele: [112, 404], tiere: [118, 416] }, { sin, cos, PI, min, max, floor, pow, hypot } = Math;
 
+  // Neue Bilder brauchen einen neuen Ordner (leben2 …), Geräte behalten die alten dauerhaft
   /* ---------- Tageszeit ---------- */
   const TAG = [[0, 44, 58, 124, 1], [5, 50, 64, 130, 1], [6.5, 168, 138, 158, .6], [8, 255, 232, 214, 0], [10, 255, 255, 255, 0], [15.5, 255, 255, 255, 0], [17.3, 255, 218, 176, .15], [18.7, 226, 146, 126, .75], [20, 124, 98, 158, 1], [21.5, 48, 62, 128, 1], [24, 44, 58, 124, 1]];
   const stunde = API.uhr = () => { if (API.stunde != null) return API.stunde; const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
@@ -14,7 +15,7 @@ window.LEBEN = (() => {
 
   /* ---------- Grafikkarte ---------- */
   cv.id = "lebenc"; cv.setAttribute("aria-hidden", "true"); cv.hidden = true; document.querySelector("#inselc").before(cv);
-  let U, bilder = {}, warte = [], b0 = 1, h0 = 1, zustand = -1, gebunden = null;
+  let U, bilder = {}, warte = [], b0 = 1, h0 = 1, zustand = -1, gebunden = null, fein = true; // fein: nah genug für volle Auflösung, in der Übersicht genügt die halbe (spart drei Viertel Grafikspeicher)
   function start() {
     const p = gl.createProgram(), s = (t, q) => { const o = gl.createShader(t); gl.shaderSource(o, q); gl.compileShader(o); gl.attachShader(p, o); };
     s(gl.VERTEX_SHADER, "#version 300 es\nin vec4 a;uniform vec2 R;out vec2 u;void main(){u=a.zw;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);}");
@@ -22,9 +23,10 @@ window.LEBEN = (() => {
     gl.linkProgram(p); gl.useProgram(p); U = { R: gl.getUniformLocation(p, "R"), F: gl.getUniformLocation(p, "F"), L: gl.getUniformLocation(p, "L") }; gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, 64, gl.DYNAMIC_DRAW); const a = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); bilder = {}; warte = []; zustand = -1; gebunden = null; gemacht();
   }
   function textur(q, b, h) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gebunden = null; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, q); gl.generateMipmap(gl.TEXTURE_2D); for (const [k, v] of [["MIN_FILTER", "LINEAR_MIPMAP_LINEAR"], ["MAG_FILTER", "LINEAR"], ["WRAP_S", "CLAMP_TO_EDGE"], ["WRAP_T", "CLAMP_TO_EDGE"]]) gl.texParameteri(gl.TEXTURE_2D, gl["TEXTURE_" + k], gl[v]); return { t, b, h, seit: performance.now() }; }
-  const quelle = n => D[n.split("_")[0]] ? (window.LEBENBILD ? LEBENBILD[n] : `insel/leben/${n}.webp`) : inselBild(n);
+  const quelle = n => window.LEBENBILD ? LEBENBILD[n] : `insel/leben1/${n}.webp`;
   function hole(n) { // lädt im Hintergrund, je Takt gehen nur so viele Bilder zur Grafikkarte, wie in 6 ms passen
-    const q = bilder[n]; if (q) return q.t ? q : null; bilder[n] = {}; const b = new Image(); b.src = quelle(n); b.decode().then(() => warte.push([n, b]), () => delete bilder[n]); return null; }
+    const q = bilder[n], jetzt = performance.now(); if (q && fein) q.nah = jetzt; if (q && (!q.t || q.laedt || q.fein === fein || !fein && jetzt - q.nah < 15000)) return q.t ? q : null;
+    const p = q || (bilder[n] = {}), gross = fein, b = new Image(); p.laedt = 1; b.src = quelle(n); b.decode().then(() => { let c = b; const w = b.naturalWidth, h = b.naturalHeight; if (!gross) { c = document.createElement("canvas"); c.width = Math.ceil(w / 2); c.height = Math.ceil(h / 2); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(b, 0, 0, c.width, c.height); } warte.push([n, c, w, h, gross]); }, () => { p.laedt = 0; if (!p.t) delete bilder[n]; }); return p.t ? p : null; }
   function gemacht() { // gerechnete Bilder: Kegel, Schein, Schatten, Ring, Sechseck
     const mache = (n, b, h, f) => { const c = document.createElement("canvas"); c.width = b; c.height = h; const x = c.getContext("2d"); f(x); bilder[n] = textur(c, b, h); };
     mache("#kegel", 256, 128, x => { const b = x.createImageData(256, 128); for (let i = 0; i < 256; i++) for (let j = 0; j < 128; j++) { const w = 5 + i * .21, q = Math.abs(j - 63.5) / w, a = q < 1 ? pow(1 - q * q, 1.6) * pow(1 - i / 255, 1.35) : 0, k = (j * 256 + i) * 4; b.data[k] = 255; b.data[k + 1] = 226; b.data[k + 2] = 150; b.data[k + 3] = 255 * a; } x.putImageData(b, 0, 0); });
@@ -32,6 +34,19 @@ window.LEBEN = (() => {
     mache("#punkt", 64, 64, x => { const g = x.createRadialGradient(26, 22, 2, 32, 32, 30); g.addColorStop(0, "#fff"); g.addColorStop(.7, "#fbf3df"); g.addColorStop(1, "#d8cbb0"); x.fillStyle = g; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.fill(); });
     mache("#schatten", 64, 64, x => { const g = x.createRadialGradient(32, 32, 8, 32, 32, 32); g.addColorStop(0, "#fff"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
     mache("#ring", 64, 64, x => { x.strokeStyle = "#fff"; x.lineWidth = 5; x.beginPath(); x.arc(32, 32, 27, 0, 7); x.stroke(); });
+    const strich = (n, b, h, f) => mache(n, b, h, x => { x.lineJoin = x.lineCap = "round"; f(x); }), herz = x => { x.beginPath(); x.moveTo(32, 56); x.bezierCurveTo(-8, 28, 10, 2, 32, 19); x.bezierCurveTo(54, 2, 72, 28, 32, 56); x.fill(); };
+    strich("#herz", 64, 64, x => { x.fillStyle = "#ff5470"; herz(x); x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(20, 22, 6, 4, -.7, 0, 7); x.fill(); });
+    strich("#note", 64, 64, x => { x.fillStyle = x.strokeStyle = "#fff"; x.lineWidth = 6; x.beginPath(); x.moveTo(24, 48); x.lineTo(24, 12); x.lineTo(52, 7); x.lineTo(52, 42); x.stroke(); x.lineWidth = 9; x.beginPath(); x.moveTo(24, 16); x.lineTo(52, 11); x.stroke(); for (const [a, b] of [[17, 49], [45, 43]]) { x.beginPath(); x.ellipse(a, b, 10, 7.5, -.35, 0, 7); x.fill(); } });
+    strich("#stern", 64, 64, x => { x.fillStyle = "#fff6d0"; x.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 6 : 30; x.lineTo(32 + r * sin(i * PI / 4), 32 - r * cos(i * PI / 4)); } x.closePath(); x.fill(); });
+    strich("#blatt", 64, 64, x => { x.fillStyle = "#fff"; x.beginPath(); x.ellipse(32, 32, 27, 17, .5, 0, 7); x.fill(); });
+    strich("#tropfen", 32, 32, x => { const g = x.createRadialGradient(12, 11, 1, 16, 16, 14); g.addColorStop(0, "#fff"); g.addColorStop(1, "#7cc8ff"); x.fillStyle = g; x.beginPath(); x.arc(16, 16, 14, 0, 7); x.fill(); });
+    strich("#strich", 16, 64, x => { const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.7, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(3, 0, 10, 64); });
+    strich("#muenze", 64, 64, x => { x.fillStyle = "#d9971c"; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.fill(); x.fillStyle = "#ffcf45"; x.beginPath(); x.arc(32, 31, 26, 0, 7); x.fill(); x.strokeStyle = "#d9971c"; x.lineWidth = 3; x.beginPath(); x.arc(32, 31, 19, 0, 7); x.stroke(); x.strokeRect(27, 26, 10, 10); });
+    strich("#falter", 64, 64, x => { x.fillStyle = "#ff9a3d"; for (const k of [-1, 1]) { x.beginPath(); x.ellipse(32 + k * 15, 24, 15, 12, k * .5, 0, 7); x.fill(); x.beginPath(); x.ellipse(32 + k * 11, 42, 10, 9, -k * .5, 0, 7); x.fill(); } x.fillStyle = "#ffe08a"; for (const k of [-1, 1]) { x.beginPath(); x.arc(32 + k * 17, 23, 5, 0, 7); x.fill(); } x.strokeStyle = "#3a2a24"; x.lineWidth = 5; x.beginPath(); x.moveTo(32, 18); x.lineTo(32, 48); x.stroke(); });
+    strich("#biene", 64, 48, x => { x.fillStyle = "rgba(230,244,255,.92)"; for (const a of [-.5, .3]) { x.beginPath(); x.ellipse(30 + a * 14, 12, 8, 12, a, 0, 7); x.fill(); } x.fillStyle = "#ffc727"; x.beginPath(); x.ellipse(32, 30, 23, 15, 0, 0, 7); x.fill(); x.save(); x.clip(); x.fillStyle = "#3a2a20"; x.fillRect(19, 10, 7, 40); x.fillRect(32, 10, 7, 40); x.restore(); x.fillStyle = "#2b1f1a"; x.beginPath(); x.arc(48, 27, 3, 0, 7); x.fill(); });
+    strich("#brief", 64, 48, x => { x.fillStyle = "#fff"; x.fillRect(3, 4, 58, 40); x.strokeStyle = "#b9c3d8"; x.lineWidth = 3; x.strokeRect(3, 4, 58, 40); x.beginPath(); x.moveTo(4, 6); x.lineTo(32, 28); x.lineTo(60, 6); x.stroke(); x.fillStyle = "#ff4d5e"; x.beginPath(); x.arc(32, 27, 5, 0, 7); x.fill(); });
+    strich("#blase", 64, 64, x => { const g = x.createRadialGradient(32, 32, 14, 32, 32, 30); g.addColorStop(0, "rgba(190,230,255,.25)"); g.addColorStop(1, "rgba(205,238,255,.85)"); x.fillStyle = g; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.fill(); x.fillStyle = "#fff"; x.beginPath(); x.ellipse(22, 20, 7, 5, -.7, 0, 7); x.fill(); });
+    strich("#wolke", 96, 60, x => { const k = [[24, 38, 17], [46, 24, 21], [70, 36, 18], [46, 42, 16]], g = x.createLinearGradient(0, 6, 0, 58); g.addColorStop(0, "#fff"); g.addColorStop(1, "#d5dcec"); x.fillStyle = g; for (const [a, b, r] of k) { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); } });
     const sechs = (x, f) => { x.beginPath(); for (let i = 0; i < 6; i++) x.lineTo(128 + 124 * sin(i * PI / 3), 128 - 124 * cos(i * PI / 3)); x.closePath(); f(); }; mache("#platz", 256, 256, x => { x.fillStyle = "#fff"; sechs(x, () => x.fill()); }); mache("#rand", 256, 256, x => { x.strokeStyle = "#fff"; x.lineWidth = 5; sechs(x, () => x.stroke()); });
   }
   const V = new Float32Array(16);
@@ -47,7 +62,7 @@ window.LEBEN = (() => {
   const uhren = {}, S = id => uhren[id] || (uhren[id] = { zeit: Math.random() * 20, vor: 0, eil: 0 });
   API.tipp = id => { if (D[id]) S(id).eil = performance.now() + 2600; };
   // O: Lage des Stücks {x, y, s, a}, f: Farbe der Tageszeit. ab(px, py) bildet Bildpunkte des Stücks beliebig ab.
-  function teil(id, n, O, f, ab, a = 1) { const t = hole(id + "_e"), m = D[id].t[n]; if (!t || !m) return; const e = []; for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const p = ab ? ab(m.x + i * m.b, m.y + j * m.h) : [m.x + i * m.b, m.y + j * m.h]; e.push(O.x + p[0] * O.s, O.y + p[1] * O.s); } male(t, e, [m.u / t.b, m.v / t.h, (m.u + m.b) / t.b, (m.v + m.h) / t.h], f, a * O.a); }
+  function teil(id, n, O, f, ab, a = 1, bogen = "_e") { const licht = bogen === "_l", t = hole(id + bogen), m = D[id].t[n]; if (!t || !m) return; const e = []; for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const p = ab ? ab(m.x + i * m.b, m.y + j * m.h) : [m.x + i * m.b, m.y + j * m.h]; e.push(O.x + p[0] * O.s, O.y + p[1] * O.s); } male(t, e, [m.u / t.b, m.v / t.h, (m.u + m.b) / t.b, (m.v + m.h) / t.h], f, a * O.a, licht ? 1 : 0); }
   const dreh = ([cx, cy], w, dx = 0, dy = 0) => { const c = cos(w), s = sin(w); return (x, y) => [cx + (x - cx) * c - (y - cy) * s + dx, cy + (x - cx) * s + (y - cy) * c + dy]; };
   const hell = (f, l) => f.map(v => v + (1 - v) * l), LICHTER = (id, O, l) => { const t = l > .01 && hole(id + "_n"); if (t) male(t, kasten(O.x, O.y, GB * O.s, GH * O.s), GANZ, WEISS, l * O.a, 1); };
   const mod = x => x - floor(x), zuf = n => mod(sin(n * 127.1) * 43758.5);
@@ -67,11 +82,100 @@ window.LEBEN = (() => {
     tiere(O, f, l, t) { LICHTER("tiere", O, l); const p = D.tiere.p, g = hell(f, .12 * l), kaut = pow(max(0, sin(t * .9)), .5), nick = sin(t * 9) * kaut, zu = mod(t / 3.7) < .035 || mod(t / 3.7 + .06) < .03;
       teil("tiere", zu ? "kopfzu" : "kopf", O, g, dreh(p.kopf, .055 * sin(t * .8) + .035 * sin(t * 2.1), 1.5 * sin(t * .8), 1.1 * nick)); teil("tiere", "arm", O, g, dreh(p.arm, -.13 * kaut + .012 * nick, -3 * kaut, -5 * kaut + .8 * nick)); }
   };
+  /* ---------- Die übrigen Stücke: Tabelle statt Code ----------
+     Je Stück e: [Teil, Bewegung, ...Werte] in Zeichenreihenfolge, p: Teilchen [Art, Ort, Werte]. Ort: [x, y] im Stück oder [Teil, x, y] als Anteil des Teils. */
+  const schub = (t, T, d) => { const p = mod(t / T); return p < d ? p / d : -1; };
+  const TUN = { // liefert [dx, dy, Drehung, Breite, Höhe, Scherung] um den Fußpunkt (oder den Ort hinter den Werten)
+    ruht: () => [0, 0, 0, 1, 1, 0],
+    wieg: (t, w, T) => [0, 0, w * sin(t * 2 * PI / T), 1, 1, 0],
+    hub: (t, h, T, w = 0) => [0, -h * (.5 + .5 * sin(t * 2 * PI / T)), w * sin(t * PI / T), 1, 1, 0],
+    tanz: (t, h, T, w) => { const s = sin(t * 2 * PI / T); return [w * 40 * s, -h * Math.abs(cos(t * 2 * PI / T)), w * s, 1, 1, 0]; },
+    huepf: (t, h, T) => { const p = schub(t, T, min(.5, .75 / T)); if (p < 0) return [0, 0, 0, 1, 1, 0]; const l = min(1, max(0, (p - .2) / .6)), y = 4 * l * (1 - l), k = p < .2 ? sin(p / .2 * PI) : p > .8 ? sin((p - .8) / .2 * PI) : 0; return [0, -h * y, 0, 1 + .05 * k - .02 * y, 1 - .07 * k + .03 * y, 0]; },
+    puls: (t, k, T) => { const p = mod(t / T), s = pow(max(0, sin(p * 2 * PI * 1.5)), 2) * (p < .67 ? 1 : 0); return [0, 0, 0, 1 + k * s, 1 + k * s, 0]; },
+    weht: (t, k, T) => [0, 0, 0, 1, 1 + .02 * sin(t * 4 * PI / T), k * (sin(t * 2 * PI / T) + .4 * sin(t * 2 * PI / T * 2.3))],
+    rollt: (t, x, y, T) => { const s = sin(t * 2 * PI / T); return [x * s, y * s + .35 * sin(t * 26), 0, 1, 1, 0]; },
+    schlaegt: (t, w, T) => { const p = schub(t, T, min(.8, 1.4 / T)); if (p < 0) return [0, 0, 0, 1, 1, 0]; const q = mod(p * 3); return [0, 0, -w * (q < .7 ? sin(q / .7 * PI / 2) : cos((q - .7) / .3 * PI / 2)), 1, 1, 0]; },
+    flackert: (t, k) => [0, 0, 0, 1 + k * .4 * sin(t * 13), 1 + k * (sin(t * 11) + .6 * sin(t * 17.3)), .04 * sin(t * 7)]
+  };
+  const OBEN_ = [.5, 0], MITTE_ = [.5, .5];
+  const PLAN = {
+    weltraum: { e: [["m", "hub", 11, 3.4, .03]], p: [["wolke", ["m", .2, .97], { n: 5, T: 2.6, dx: -26, dy: 30, g: [8, 26] }], ["funke", ["m", .22, .92], { n: 4, T: .7, dx: -12, dy: 20, g: [16, 5], f: [1, .6, .2] }]] },
+    landschaft: { e: [["schaum", "hub", 3, 1.6]], p: [["strich", [188, 172], { n: 16, T: 1.1, breit: 74, dx: 0, dy: 104, g: [3, 3.5], fall: 1 }], ["dampf", [188, 288], { n: 5, T: 3, breit: 80, dx: 10, dy: -34, g: [18, 48], a: .4 }]] },
+    wetter: { e: [["w0", "wieg", .03, 5, MITTE_], ["w1", "hub", 5, 4]], p: [["tropfen", ["w0", .5, .8], { n: 7, T: .9, breit: 46, dx: -5, dy: 44, g: [4, 4], fall: 1 }], ["stern", [192, 150], { n: 5, T: 3, breit: 170, hoch: 60, g: [16, 16], blitz: 1 }]] },
+    pflanzen: { e: [["krone", "wieg", .022, 5]], p: [["blatt", ["krone", .5, .55], { n: 11, T: 7, breit: 150, hoch: 50, dx: 34, dy: 150, g: [8, 8], f: [1, .68, .82], dreht: 1 }]] },
+    gefahr: { e: [["m", "wieg", .05, 4]] }, hilfe: { e: [["m", "huepf", 7, 4.4]], p: [["tropfen", ["m", .04, .42], { n: 14, T: 1.1, dx: -72, dy: 12, wurf: 34, g: [5, 7] }]] },
+    koerper: { e: [["m", "tanz", 7, 1.5, .05]] }, koerperinnen: { e: [["m", "tanz", 8, 1.3, .07]] },
+    arzt: { p: [["herz", [192, 96], { n: 2, T: 5, breit: 60, dx: 6, dy: -48, g: [10, 17] }]] }, krankheiten: { e: [["z", "hub", 8, 3.6, .05]] },
+    schwangerschaft: { e: [["m", "wieg", .07, 3.6]], p: [["herz", ["m", .75, .1], { n: 3, T: 4.5, breit: 40, dx: 14, dy: -50, g: [8, 17] }]] }, zahnarzt: { e: [["zahn", "huepf", 12, 2.8]], p: [["stern", ["zahn", .5, .3], { n: 3, T: 1.9, breit: 50, hoch: 60, g: [18, 18], blitz: 1 }]] },
+    schule: { e: [["fahne", "weht", .28, 1.5, [0, .5], 1]] }, uni: { e: [["hut", "huepf", 34, 3.4]] },
+    berufe: { e: [["f0", "huepf", 12, 3.6, 0], ["f2", "huepf", 12, 3.6, 2.4], ["f1", "huepf", 12, 3.6, 1.2]] }, bewerbung: { e: [["m", "huepf", 8, 4]], p: [["konfetti", ["m", .5, 0], { n: 16, T: 4, breit: 190, dx: 10, dy: 190, g: [6, 6], dreht: 1 }], ["stern", ["m", .45, .3], { n: 3, T: 2.2, breit: 90, hoch: 70, g: [24, 24], blitz: 1 }]] },
+    buero: { e: [["pflanze", "wieg", .04, 3.2], ["stuhl", "rollt", 7, 3, 4]] }, computer: { e: [["maus", "rollt", 7, 4, 2.4]], p: [["stern", [165, 215], { n: 3, T: 2.4, breit: 90, hoch: 50, g: [14, 14], blitz: 1, f: [.7, .9, 1] }]] },
+    internet: { e: [0, 1, 2, 3].flatMap(j => [0, 1, 2].map(i => [`i${j}${i}`, "puls", .22, 3, -(i + j) * .22, MITTE_])), p: [["herz", [236, 190], { n: 3, T: 4, breit: 26, dx: 12, dy: -84, g: [10, 18] }]] },
+    medien: { e: [["frau", "tanz", 3, 2.2, .025]], p: [["funke", [321, 199], { n: 1, T: 1.2, dx: 0, dy: 0, g: [18, 18], blitz: 1, f: [1, .15, .1] }]] }, post: { e: [["m", "huepf", 7, 3.4]], p: [["brief", ["m", .3, .36], { n: 2, T: 5, dx: 0, dy: 0, flug: [-80, -120], g: [30, 26] }]] },
+    sprechen: { e: [["k0", "wieg", .05, 2.6], ["k1", "wieg", -.05, 2.2], ["b0", "puls", .09, 2.6, 0, MITTE_], ["b1", "puls", .09, 2.6, 1.3, MITTE_]] }, hotel: { e: [["sterne", "ruht"]], p: [["stern", ["sterne", .5, .5], { n: 4, T: 1.6, breit: 76, hoch: 16, g: [16, 16], blitz: 1 }]] },
+    bank: { p: [["muenze", [186, 300], { n: 5, T: 3.4, breit: 90, dx: 0, dy: -10, wurf: 70, g: [15, 15], dreht: 2 }]] }, einkaufen: { e: [["o0", "huepf", 7, 3.3, 0], ["o1", "huepf", 7, 3.3, 1.1], ["o2", "huepf", 7, 3.3, 2.2]] },
+    sehenswertes: { p: [["blatt", [192, 120], { n: 8, T: 8, breit: 220, hoch: 40, dx: 44, dy: 240, g: [7, 7], f: [1, .55, .62], dreht: 1 }], ["stern", [192, 64], { n: 1, T: 2.6, g: [30, 30], blitz: 1 }]] },
+    strasse: { e: [["boot", "faehrt", 118, 7]], p: [["ring", [200, 296], { n: 4, T: 3, breit: 110, hoch: 20, g: [8, 40], a: .6 }]] },
+    auto: { e: [["m", "rollt", 9, 5, 4.5]], p: [["wolke", ["m", .05, .55], { n: 4, T: 1.7, dx: -40, dy: -24, g: [5, 20] }]] }, fahrzeuge: { e: [["m", "rollt", 9, 5, 5.2]], p: [["wolke", ["m", .02, .55], { n: 4, T: 1.9, dx: -42, dy: -22, g: [5, 20] }]] },
+    zug: { e: [["m", "rollt", 17, 11, 5]] }, flugzeug: { e: [["m", "hub", 13, 3.8, .05]], p: [["wolke", [330, 130], { n: 3, T: 7, dx: -290, dy: 40, breit: 10, hoch: 90, g: [26, 38], weich: 1 }]] },
+    wohnzimmer: { e: [["m", "huepf", 5, 2.8]] }, kueche: { e: [["topf", "tanz", 2, .5, .02], ["flammen", "flackert", .05]], p: [["dampf", ["topf", .5, .1], { n: 6, T: 2.6, breit: 24, dx: 12, dy: -74, g: [12, 40], a: .8 }]] },
+    bad: { e: [["ente", "wieg", .13, 2.4]], p: [["blase", [180, 170], { n: 9, T: 4, breit: 130, dx: 12, dy: -92, g: [8, 17] }]] }, putzen: { e: [["s0", "weht", .1, 2.6, OBEN_], ["s1", "weht", .1, 2.6, OBEN_, .5], ["s2", "weht", .1, 2.6, OBEN_, 1], ["klammern", "ruht"]] },
+    werkstatt: { e: [["hammer", "schlaegt", .42, 3.2], ["schrauber", "hub", 9, 2.4], ["schluessel", "wieg", .1, 1.9], ["griff", "ruht"]], p: [["stern", ["hammer", .1, .2], { n: 2, T: 1.5, breit: 20, hoch: 20, g: [16, 16], blitz: 1 }]] },
+    garten: { p: [["falter", [192, 200], { n: 3, T: 9, kreist: [120, 50], g: [19, 19] }]] }, familie: { e: [["f0", "tanz", 3, 2.4, .025], ["f1", "tanz", 3, 2.1, -.025], ["f2", "huepf", 17, 1.8]] },
+    beziehungen: { e: [["m", "wieg", .03, 3.4]], p: [["herz", ["m", .5, .05], { n: 4, T: 4, breit: 70, dx: 5, dy: -62, g: [9, 20] }]] }, feste: { e: [["kopf", "tanz", 6, 2.4, .05, [.8, .8]]], p: [["funke", [192, 120], { n: 12, T: 2.6, breit: 260, hoch: 100, g: [13, 13], blitz: 1, bunt: 1 }]] },
+    aussehen: { e: [["m", "wieg", .035, 3.6]], p: [["stern", ["m", .5, .32], { n: 4, T: 2.4, breit: 90, hoch: 90, g: [24, 24], blitz: 1 }]] }, gefuehle: { e: [["h1", "puls", .2, 1.3, .3, MITTE_], ["h0", "puls", .09, 1.3, 0, MITTE_]], p: [["herz", ["h0", .5, .1], { n: 5, T: 4, breit: 130, dx: 0, dy: -82, g: [9, 21] }]] },
+    persoenlichkeit: { e: [["cape", "weht", .16, 1.4, OBEN_], ["m", "hub", 5, 2.8]], p: [["stern", ["m", .5, .4], { n: 4, T: 2.4, breit: 130, hoch: 120, g: [18, 18], blitz: 1 }]] }, kleidung: { e: [["m", "wieg", .06, 3]], p: [["stern", ["m", .5, .5], { n: 4, T: 2.6, breit: 70, hoch: 150, g: [17, 17], blitz: 1 }]] },
+    accessoires: { e: [["m", "hub", 13, 3, .05]] }, koerperpflege: { e: [["ball", "puls", -.2, 1.5, 0, MITTE_]], p: [["nebel", [158, 176], { n: 16, T: 1.5, dx: -94, dy: -6, streut: 44, g: [5, 11] }]] },
+    fleisch: { e: [["m", "tanz", 6, 1.1, .05]] }, gemuese: { e: [["m", "huepf", 14, 2.6]], p: [["stern", ["m", .5, .6], { n: 3, T: 2.6, breit: 80, hoch: 90, g: [15, 15], blitz: 1 }]] }, vorraete: { e: [["loeffel", "wieg", .06, 2.8]], p: [["biene", [185, 175], { n: 3, T: 6.5, kreist: [116, 44], g: [20, 20] }]] },
+    getraenke: { e: [["m", "tanz", 4, 1.8, .05]] }, kochen: { p: [["dampf", [192, 178], { n: 9, T: 3.2, breit: 104, dx: 14, dy: -104, g: [20, 56], a: .85 }]] }, mahlzeiten: { e: [["feuer", "flackert", .16], ["b", "hub", 3, 1.7]], p: [["dampf", [190, 196], { n: 7, T: 3, breit: 96, dx: 12, dy: -96, g: [18, 50], a: .8 }], ["blase", [190, 205], { n: 6, T: 1.3, breit: 118, hoch: 44, dx: 0, dy: -3, g: [3, 9] }]] },
+    restaurant: { e: [["kanne", "schlaegt", .2, 4, [.7, .9]]], p: [["dampf", ["kanne", .06, .1], { n: 5, T: 2.6, dx: -10, dy: -60, g: [8, 32], a: .8 }]] },
+    zahl: { e: [["z0", "huepf", 20, 2.7, 0], ["z1", "huepf", 20, 2.7, .35], ["z2", "huepf", 20, 2.7, .7]] }, masse: { e: [["schale", "hub", 4, 2.2], ["zeiger", "wieg", .7, 2.2, "c"]] },
+    wassersport: { e: [["schaum", "hub", 6, 1.7], ["surfer", "hub", 11, 2.6, .12]], p: [["tropfen", ["schaum", .6, .1], { n: 12, T: 1.2, breit: 40, dx: 28, dy: 40, wurf: 40, g: [5, 7] }]] }, wintersport: { e: [["ski", "tanz", 3, 1.2, .09]], p: [["schnee", [192, 70], { n: 24, T: 7, breit: 290, dx: 20, dy: 270, g: [6, 6] }]] },
+    fitness: { e: [["m", "hub", 24, 2.4, .05]] }, musik: { e: [["m", "huepf", 4, 1.6]], p: [["note", ["m", .45, .3], { n: 5, T: 3.6, breit: 100, dx: 18, dy: -94, g: [17, 26], bunt: 1 }]] },
+    kino: { e: [["m", "huepf", 5, 3.4]], p: [["funke", ["m", .62, .1], { n: 1, T: 3.4, g: [190, 190], blitz: 9 }]] }, kunst: { e: [["pinsel", "wieg", .2, 1.6]], p: [["funke", ["pinsel", 0, 1], { n: 4, T: 2, breit: 22, hoch: 14, g: [9, 9], blitz: 1, bunt: 1 }]] },
+    ferien: { e: [["m", "weht", .012, 2.6, [.5, 1]]], p: [["falter", [192, 190], { n: 2, T: 10, kreist: [128, 46], g: [18, 18] }]] }, zimmer: { e: [["k0", "ruht"], ["k1", "huepf", 13, 3]], p: [["stern", [192, 110], { n: 3, T: 3, breit: 150, hoch: 40, g: [16, 16], blitz: 1 }]] }
+  };
+  const GRUEN = new Set(["pflanzen", "tiere", "weltraum", "weltkarte", "garten", "ferien", "wetter", "landschaft", "strasse", "kleidung", "aussehen"]), BUNT = [[1, .42, .42], [1, .82, .3], [.42, .85, .55], [.45, .7, 1], [.85, .55, 1]];
+  function bewegt(id, n, art, w, O, f, l, t) { // Werte, danach wahlweise Drehpunkt ([x, y] oder Punktname) und Zeitversatz
+    const m = D[id].t[n]; if (!m) return; const zahlen = [], rest = { o: [.5, 1], v: 0 }; const fn = TUN[art]; for (const x of w) if (typeof x === "number") zahlen.push(x); else rest.o = x; const anz = { huepf: 2, puls: 2, wieg: 2, weht: 2 }[art]; if (anz && zahlen.length > anz) rest.v = zahlen.pop();
+    const c = typeof rest.o === "string" ? D[id].p[rest.o] : [m.x + m.b * rest.o[0], m.y + m.h * rest.o[1]]; let b;
+    if (art === "faehrt") { const [weg, T] = zahlen, p = mod(t / T / 2) * 2, q = p < 1 ? p : 2 - p, e = q * q * (3 - 2 * q), P = D[id].p, r = [P.ex[0] - P.c[0], P.ex[1] - P.c[1]], k = hypot(...r); b = [r[0] / k * weg * e, r[1] / k * weg * e + sin(t * 2.4), .05 * sin(t * 1.9), 1, 1, 0]; } else b = fn(t + rest.v, ...zahlen);
+    const co = cos(b[2]), si = sin(b[2]), ab = (x, y) => { x -= c[0]; y -= c[1]; const u = x * b[3] + y * b[5], v = y * b[4]; return [c[0] + u * co - v * si + b[0], c[1] + u * si + v * co + b[1]]; };
+    const hatLicht = l > .01 && D[id].l; teil(id, n, O, hatLicht ? f : hell(f, .4 * l), ab); if (hatLicht) teil(id, n, O, WEISS, ab, l, "_l");
+  }
+  const NUR = { herz: "#herz", note: "#note", stern: "#stern", blatt: "#blatt", schnee: "#schatten", tropfen: "#tropfen", strich: "#strich", muenze: "#muenze", konfetti: "#blatt", falter: "#falter", biene: "#biene", brief: "#brief", blase: "#blase", dampf: "#schatten", wolke: "#wolke", nebel: "#blase", funke: "#schein", ring: "#ring" };
+  function teilchen(id, art, ort, w, O, f, l, t) {
+    const m = typeof ort[0] === "string" ? D[id].t[ort[0]] : null, [X, Y] = m ? [m.x + m.b * ort[1], m.y + m.h * ort[2]] : ort, bild = bilder[NUR[art]], n = w.n;
+    for (let i = 0; i < n; i++) { const roh = t / w.T + i / n, p = mod(roh), nr = floor(roh) * n + i, z1 = zuf(nr + .3) - .5, z2 = zuf(nr * 1.7 + 5.1) - .5; let x = X + (w.breit || 0) * z1 + (w.dx || 0) * p, y = Y + (w.hoch || 0) * z2 + (w.dy || 0) * (w.fall ? p * p * .5 + p * .5 : p), a = (w.a || 1) * min(1, p * 7) * min(1, (1 - p) * 4), g = w.g[0] + (w.g[1] - w.g[0]) * p, dr = 0, sx = 1, add = 0, farbe = w.f || WEISS, h = hell(f, .5 * l);
+      if (w.wurf) y -= w.wurf * 4 * p * (1 - p); if (w.streut) y += w.streut * z2 * 2 * p; if (w.bunt || art === "konfetti") farbe = BUNT[((nr % 5) + 5) % 5];
+      if (w.blitz) { a = (w.a || 1) * pow(max(0, sin(p * PI)), w.blitz > 1 ? 40 : 3); g *= .5 + .5 * sin(p * PI); add = art === "funke"; }
+      if (w.dreht === 1) { x += 9 * sin(p * 9 + i); dr = p * 7 + i; sx = .45 + .55 * Math.abs(cos(p * 8 + i)); } if (w.dreht === 2) sx = .15 + .85 * Math.abs(cos(p * 9 + i));
+      if (w.kreist) { const q = roh * 2 * PI + i * 2.1; x = X + w.kreist[0] * sin(q); y = Y + w.kreist[1] * sin(q * 2 + i) - 20 * cos(q * 1.3); a = 1; sx = (cos(q) < 0 ? -1 : 1) * (art === "falter" ? .3 + .7 * Math.abs(sin(t * 9 + i)) : 1); dr = art === "biene" ? .12 * sin(t * 6 + i) : .2; }
+      if (w.flug) { const e = 1 - pow(1 - p, 2); x = X + w.flug[0] * (1 - e); y = Y + w.flug[1] * (1 - e) - 26 * sin(p * PI); a = min(1, p * 6) * min(1, (1 - p) * 7); dr = -.4 * (1 - e); }
+      if (art === "herz" || art === "note") { x += 5 * sin(p * 6 + i); dr = .18 * sin(p * 5 + i); } if (art === "schnee") x += 8 * sin(p * 8 + i); if (art === "funke") add = 1;
+      if (art === "wolke" && !w.weich) a = min(1, p * 9) * min(1, (1 - p) * 4); const hoch = art === "ring" ? .6 : art === "strich" ? 7 : art === "wolke" ? .62 : art === "biene" || art === "brief" ? .75 : 1, c = cos(dr), s = sin(dr), u = g * sx * .5 * O.s, v = g * hoch * .5 * O.s, PX = O.x + x * O.s, PY = O.y + y * O.s;
+      male(bild, [PX - u * c + v * s, PY - u * s - v * c, PX + u * c + v * s, PY + u * s - v * c, PX - u * c - v * s, PY - u * s + v * c, PX + u * c - v * s, PY + u * s + v * c], GANZ, add ? farbe : farbe.map((q, k) => q * h[k]), a * O.a, add); }
+  }
+  function allgemein(O, f, l, t, id) {
+    const P = PLAN[id]; LICHTER(id, O, l); if (EIGENES[id]) EIGENES[id](O, f, l, t); if (P) { for (const [n, art, ...w] of P.e || []) bewegt(id, n, art, w, O, f, l, t); for (const [art, ort, w] of P.p || []) teilchen(id, art, ort, w, O, f, l, t); }
+    if (l > .3 && GRUEN.has(id)) for (let i = 0; i < 6; i++) { const q = t * (.13 + .05 * zuf(i)) + i * 9, x = 192 + 150 * sin(q * 1.7 + i), y = 330 - 110 * zuf(i + 3) + 26 * sin(q * 3.1), a = pow(max(0, sin(t * .9 + i * 1.7)), 2); mitte("#schein", O.x + x * O.s, O.y + y * O.s, 20 * O.s, 20 * O.s, [.85, 1, .4], a * l * O.a, 1); } // Glühwürmchen
+  }
+  const EIGENES = {
+    weltkarte(O, f, l, t) { const b = hole("weltkarte_b"), k = D.weltkarte.b; if (b) { const p = mod(t / 14) * 60, i = floor(p) % 60, q = hell(f, .55 * l), u = n => { const X = n % 10 / 10, Y = floor(n / 10) / 6; return [X + .0004, Y + .0006, X + .0996, Y + 1 / 6 - .0006]; }, K = kasten(O.x + k[0] * O.s, O.y + k[1] * O.s, k[2] * O.s, k[3] * O.s); male(b, K, u(i), q, O.a); male(b, K, u((i + 1) % 60), q, (p - floor(p)) * O.a); } bewegt("weltkarte", "buegel", "ruht", [], O, f, l, t); },
+    uhrzeit(O, f, l) { const h = stunde(), p = D.uhrzeit.p, c = p.c, U_ = [p.ex[0] - c[0], p.ex[1] - c[1]], W = [p.ez[0] - c[0], p.ez[1] - c[1]], det = U_[0] * W[1] - U_[1] * W[0], g = hell(f, .4 * l); // zeigt die Uhrzeit der Insel
+      for (const [n, w] of [["hh", h / 12 * 2 * PI], ["mm", h * 2 * PI]]) { const cw = cos(w), sw = sin(w); teil("uhrzeit", n, O, g, (x, y) => { x -= c[0]; y -= c[1]; const a = (x * W[1] - y * W[0]) / det, b = (U_[0] * y - U_[1] * x) / det, q = a * cw + b * sw, r = b * cw - a * sw; return [c[0] + q * U_[0] + r * W[0], c[1] + q * U_[1] + r * W[1]]; }); } teil("uhrzeit", "nabe", O, g); },
+    kalender(O, f, l, t) { bewegt("kalender", "t" + new Date().getDate(), "puls", [.06, 3, MITTE_], O, f, l, t); }, // heutiges Datum
+    ballsport(O, f, l, t) { const p = D.ballsport.p, m = D.ballsport.t.ball, q = mod(t / 2.8), hoch = p.ez[1] - p.c[1], R0 = [m.x + m.b / 2, m.y + m.h / 2], g = hell(f, .55 * l); let x, y, gr = 1; // Wurf in den Korb, fällt durchs Netz und springt weg
+      if (q < .42) { const e = q / .42; x = p.vorn[0] + (p.c[0] - p.vorn[0]) * e; y = p.vorn[1] + (p.c[1] + hoch * .1 - p.vorn[1]) * e + hoch * 1.9 * 4 * e * (1 - e) * .5; gr = 1.12 - .12 * e; } else if (q < .66) { const e = (q - .42) / .24; x = p.c[0]; y = p.c[1] - hoch * 1.35 * e * e + hoch * .1; } else { const e = (q - .66) / .34, b = p.c[1] - hoch * 1.25; x = p.c[0] + (p.vorn[0] - p.c[0]) * e; y = b + (p.vorn[1] - b) * e + hoch * .5 * 4 * e * (1 - e); gr = 1 + .12 * e; }
+      const w = q * 12, a = q < .04 ? q / .04 : q > .96 ? (1 - q) / .04 : 1, ball = () => teil("ballsport", "ball", O, g, (u, v) => { u = (u - R0[0]) * gr; v = (v - R0[1]) * gr; return [x + u * cos(w) - v * sin(w), y + u * sin(w) + v * cos(w)]; }, a), wackelt = q > .42 && q < .72 ? sin((q - .42) / .3 * PI) : 0; if (q >= .36 && q < .7) ball(); bewegt("ballsport", "netz", "weht", [.05 * wackelt, .4, OBEN_], O, f, l, t); if (q < .36 || q >= .7) ball(); },
+    schlaeger(O, f, l, t) { const p = D.schlaeger.p, m = D.schlaeger.t.ball, h = p.a[1] - p.ho[1], r = mod(t / 1.7) * 2, hin = r < 1, e = hin ? r : r - 1, k = hin ? e : 1 - e, x = p.a[0] + (p.b[0] - p.a[0]) * k, y0 = p.a[1] + (p.b[1] - p.a[1]) * k, s = e < .72 ? .45 + .55 * sin(e / .72 * PI) * 1 - .45 * pow(e / .72, 3) : .42 * sin((e - .72) / .28 * PI / 2), y = y0 - h * .62 * max(0, s), R0 = [m.x + m.b / 2, m.y + m.h / 2]; mitte("#schatten", O.x + x * O.s, O.y + y0 * O.s, 13 * O.s, 7 * O.s, [.05, .1, .3], .45 * O.a); teil("schlaeger", "ball", O, hell(f, .7 * l), (u, v) => [x + (u - R0[0]) * 1.35, y + (v - R0[1]) * 1.35]); }
+  };
   const TURM = 11; // Sekunden je Umdrehung
   function strahl(O, kraft, t) { const o = D.schiff.p.lampe, X = O.x + o[0] * O.s, Y = O.y + o[1] * O.s, w0 = (18 / 180 + 2 * mod(t / TURM)) * PI, R = 600 * O.s, si = sin(40 * PI / 180);
     for (const k of [0, PI]) { const w = w0 + k, vorn = -sin(w), ex = cos(w), ey = -sin(w) * si + .08, l = hypot(ex, ey), nx = -ey / l * R * .2, ny = ex / l * R * .2; male(bilder["#kegel"], [X - nx, Y - ny, X + ex * R - nx, Y + ey * R - ny, X + nx, Y + ny, X + ex * R + nx, Y + ey * R + ny], GANZ, WEISS, kraft * (.72 + .2 * vorn), 1); const f = pow(max(0, vorn), 10) * kraft; mitte("#schein", X, Y, 190 * O.s, 190 * O.s, [1, .92, .7], f, 1); } }
+  const WER = {}; for (const [w, l] of Object.entries({ mutter: "wohnung familie bad kleidung accessoires zimmer putzen gefuehle schwangerschaft koerperpflege", opa: "innenstadt uhrzeit strasse bank garten vorraete kalender schlaeger post", oma: "wohnzimmer pflanzen gemuese einkaufen beziehungen feste restaurant", matrose: "schiff wassersport gefahr flugzeug zug landschaft fleisch ferien weltkarte", maedchen: "spiele schule getraenke musik kunst zahl aussehen", junge: "tiere weltraum computer wetter persoenlichkeit internet wintersport", mann: "buero bewerbung berufe uni auto fahrzeuge werkstatt hotel sehenswertes kino medien sprechen", aerztin: "arzt krankheiten zahnarzt koerper koerperinnen hilfe", koch: "kueche kochen mahlzeiten masse", sportlerin: "ballsport fitness" })) for (const id of l.split(" ")) WER[id] = "wer_" + w;
   function figur(id, O, l) { // steigt hoch, winkt, solange gesprochen wird
-    const b = hole(id + "_wer"); if (!b) return; const t = (performance.now() - API.wer.seit) / 1000, e = Himmel.ruhig.matches ? 1 : min(1, t / .45), g = e < 1 ? 1 + 1.7 * pow(e - 1, 3) + .7 * pow(e - 1, 2) : 1, winkt = !Himmel.ruhig.matches && (t < 3.2 || API.wer.redet && API.wer.redet()), n = winkt ? floor(t * 25) % 24 : 0, [u, v] = FUSS[id], h = 142 * g * O.s, w = h * 200 / 231, x = O.x + u * O.s, y = O.y + v * O.s;
+    const b = hole(WER[id] || "wer_mann"); if (!b) return; const t = (performance.now() - API.wer.seit) / 1000, e = Himmel.ruhig.matches ? 1 : min(1, t / .45), g = e < 1 ? 1 + 1.7 * pow(e - 1, 3) + .7 * pow(e - 1, 2) : 1, winkt = !Himmel.ruhig.matches && (t < 3.2 || API.wer.redet && API.wer.redet()), n = winkt ? floor(t * 25) % 24 : 0, [u, v] = FUSS[id] || [192, 424], h = 142 * g * O.s, w = h * 200 / 231, x = O.x + u * O.s, y = O.y + v * O.s;
     mitte("#schatten", x, y - O.s, 62 * g * O.s, 25 * g * O.s, [.06, .09, .19], .4); male(b, kasten(x - w / 2, y - h * .865, w, h), [n % 6 / 6 + .001, floor(n / 6) / 4 + .001, (n % 6 + 1) / 6 - .001, (floor(n / 6) + 1) / 4 - .001], [1 - .34 * l, 1 - .33 * l, 1 - .24 * l]); API.wer.x = x; }
 
   /* ---------- Ein Bild ---------- */
@@ -79,14 +183,16 @@ window.LEBEN = (() => {
   API.insel = (liste, plaetze) => { // liste: [{id, x, y, s, a}] von hinten nach vorn, plaetze: leere Sechsecke [x, y, breite, höhe, Füllung, Rand]
     const jetzt = performance.now(), dt = jetzt - letzte; letzte = jetzt; if (dt < 250) { mittel += (dt - mittel) * .05; API.fps = Math.round(1000 / mittel); if (++zaehler > 90) { zaehler = 0; if (mittel > 21 && dichte > 1.25 && !document.hidden) dichte = max(1.25, dichte - .25); } } // zu langsam: etwas gröber zeichnen
     if (cv.hidden) cv.hidden = false; const b = innerWidth, h = innerHeight, B = Math.round(b * dichte), H = Math.round(h * dichte); if (cv.width !== B || cv.height !== H) { cv.width = B; cv.height = H; } gl.viewport(0, 0, B, H); gl.uniform2f(U.R, b, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    while (warte.length && performance.now() - jetzt < 6) { const [n, q] = warte.shift(); bilder[n] = textur(q, q.naturalWidth, q.naturalHeight); }
+    while (warte.length && performance.now() - jetzt < 6) { const [n, q, w, k, gross] = warte.shift(), alt = bilder[n], neu = textur(q, w, k); neu.fein = gross; neu.nah = jetzt; if (alt && alt.t) { gl.deleteTexture(alt.t); neu.seit = alt.seit; } bilder[n] = neu; }
+    fein = !liste.length || liste[0].s * dichte > .5;
     const l = API.lage(), ruhig = Himmel.ruhig.matches; let turm = null, wer = null;
     for (const [x, y, w, k, fu, ra] of plaetze) { mitte("#platz", x, y, w, k, l.f, fu); mitte("#rand", x, y, w, k, WEISS, ra); }
-    for (const O of liste) { const id = O.id, q = hole(id), D_ = D[id]; if (!q) continue; O.a *= min(1, (jetzt - q.seit) / 300); male(q, kasten(O.x, O.y, GB * O.s, GH * O.s), GANZ, l.f, O.a); if (!D_) continue;
-      const u = S(id), d = min(.1, (jetzt - u.vor) / 1000); u.vor = jetzt; if (!ruhig) u.zeit += d * (1 + 2.2 * min(1, max(0, (u.eil - jetzt) / 1300))); STUECK[id](O, l.f, l.licht, u.zeit); if (id === "schiff" && O.a > .9) turm = O; if (API.wer && API.wer.id === id) wer = O; }
+    for (const O of liste) { const id = O.id, q = hole(id), D_ = D[id]; if (!q || D_.t && Object.keys(D_.t).length && !hole(id + "_e")) continue; O.a *= min(1, (jetzt - q.seit) / 300); male(q, kasten(O.x, O.y, GB * O.s, GH * O.s), GANZ, l.f, O.a); if (!D_) continue;
+      const u = S(id), d = min(.1, (jetzt - u.vor) / 1000); u.vor = jetzt; if (!ruhig) u.zeit += d * (1 + 2.2 * min(1, max(0, (u.eil - jetzt) / 1300))); (STUECK[id] || allgemein)(O, l.f, l.licht, u.zeit, id); if (id === "schiff" && O.a > .9) turm = O; if (API.wer && API.wer.id === id) wer = O; }
     if (turm) strahl(turm, max(.1, l.licht), S("schiff").zeit); if (wer) figur(wer.id, wer, l.licht);
   };
   API.aus = () => { cv.hidden = true; };
-  API.lade = () => { for (const id in D) { hole(id); hole(id + "_n"); if (Object.keys(D[id].t).length) hole(id + "_e"); hole(id + "_wer"); } hole("schiff_nt"); };
+  API.vor = id => { fein = true; hole(id); if (D[id] && Object.keys(D[id].t).length) hole(id + "_e"); if (API.lage().licht > .01) { hole(id + "_n"); if (D[id] && D[id].l) hole(id + "_l"); } };
+  API.dateien = () => LEBENLISTE.map(quelle);
   cv.addEventListener("webglcontextlost", e => e.preventDefault()); cv.addEventListener("webglcontextrestored", start); start(); return API;
 })();

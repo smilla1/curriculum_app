@@ -60,13 +60,3 @@ def briefkasten():
     """Briefkasten wie im Symbol 信箱, der Brief steckt sauber im Schlitz."""
     box(0, 0, 0, 1.4, .6, 1.5, "blau", .12); box(0, -.31, .42, 1.05, .05, .2, "schwarz", .03); box(0, -.31, -.25, 1.05, .06, .75, "#5aa6ff"); zyl(.35, -.36, -.25, .07, .05, "gold", "y")
     with T(0, -.3, .42, rx=62): box(0, 0, .27, .85, .035, .54, "weiss", .015); platte([(-.4, .0), (0, -.26), (.4, 0)], .02, "hgrau", 0, .022, .5, r=.008); kugel(0, .035, .25, .065, "rot", (1, .4, 1))
-
-
-def etagenbett():
-    """Etagenbett, oben liegt der Teddy auf der glatten Decke."""
-    from teile import WORT
-    from w_4zimmer import baer
-    WORT["双层床"][0]()
-    with T(.2, 0, 2.14, ry=-90):
-        with T(rz=90): baer(0, 0, 0, .54)
-    for k in (-1, 1): stab((-.36, k * .2, 2.16), (-.1, k * .37, 1.99), .085, "braun", .08); kugel(-.07, k * .385, 1.98, .1, "braun")

@@ -27,7 +27,9 @@ Lernstand sichern und laden: `../sicherung.js`, gemeinsam für Yúnkāi, Pèng u
 ## Insel und eigenes Sternbild (welt.js)
 
 - Gelöst ist eine Wolke, wenn jedes ihrer Wörter in `st.w` steht. Jede gelöste Wolke wird eine Scholle auf der Insel (`#insel`), der Auftritt kommt am Rundenende. `st.insel` merkt sich gezeigte Schollen.
-- `insel.py`: rendert die 73 Schollen mit Blender aus den Symbolmodellen der Wortwolken. `python3 insel.py ORDNER [--nur ids] --proben 40`, danach `python3 insel.py ORDNER --webp` (schreibt `insel/3/*.webp` und `insel.js`). Bilder liegen dauerhaft im Gerätespeicher: bei geänderten Bildern `VER` erhöhen.
+- `insel.py`: rendert die 73 Schollen mit Blender aus den Symbolmodellen der Wortwolken. `python3 insel.py ORDNER [--nur ids] --proben 40`, danach `python3 insel.py ORDNER --webp` (schreibt `insel/4/*.webp` und `insel.js`; diese Standbilder sieht nur, wer kein WebGL 2 hat). Bilder liegen dauerhaft im Gerätespeicher: bei geänderten Bildern `VER` erhöhen.
+- Leben auf der Insel: `../leben.js` zeichnet alle Schollen mit WebGL 2 (Bewegung, Tag und Nacht nach Uhrzeit, Bewohner). Die beweglichen Teile, Lampen und Ankerpunkte stehen in `insel_leben.py` (5 Stücke, 10 Bewohner) und `insel_stuecke.py` (68 Stücke), die Bewegungen in `../leben.js` (`STUECK`, `PLAN`, `EIGENES`).
+- Ablauf: `python3 insel.py ORDNER --leben [--nur ids,leute] --proben 40` (vorhandene Dateien werden übersprungen, geänderte vorher löschen), dann `python3 leben_packen.py ORDNER ../insel/leben1` und `mv ../insel/leben1/leben.js ../lebendaten.js`. Geänderte Bilder brauchen einen neuen Ordnernamen (`leben2`), dazu `quelle` in `../leben.js` und den Pfad in `LEBEN.dateien` anpassen.
 - `zeichen.py`: Strichdaten von 3790 Zeichen für das eigene Sternbild (`#stern`, `st.eigen`), aus dem npm-Paket hanzi-writer-data.
 - Vorschau ohne Lernen: `?vorschau` an die Adresse hängen. Es wird nichts gespeichert.
 

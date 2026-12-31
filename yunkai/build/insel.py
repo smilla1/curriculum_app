@@ -8,7 +8,7 @@ Die Motive stammen aus den Symbolen der Wortwolken (../../wolken/build/symbole).
 Unterordner (VER), weil Geräte die alten dauerhaft speichern.
 """
 import sys, os, math, random, subprocess, argparse, json, glob, importlib, traceback
-HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); sys.path.insert(0, os.path.join(APP, "..", "wolken", "build", "symbole")); VER = "3"
+HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); sys.path.insert(0, os.path.join(APP, "..", "wolken", "build", "symbole")); VER = "4"
 a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--nur"); a.add_argument("--proben", type=int, default=48); a.add_argument("--teil", type=int); a.add_argument("--webp", action="store_true"); a.add_argument("--px", type=int, default=384); a.add_argument("--leben", action="store_true", help="bewegte Stücke aus insel_leben.py"); a.add_argument("--probe", help="Entwürfe statt der Liste: 'boden id=motiv,größe id2=…'"); o = a.parse_args()
 
 # Bereiche von hinten nach vorn: (Boden, Wolken). Je Wolke: Wort im Symbolordner, dazu wahlweise Größe, Drehung, Höhe
@@ -20,7 +20,7 @@ BEREICHE = [
     ("platten", "computer=电脑,.95 internet=手机,.9 medien=*reporter post=*briefkasten,.95,28 sprechen=聊天,.95"),
     ("platz", "innenstadt=喷泉 hotel=宾馆 bank=银行 einkaufen=市场 sehenswertes=塔,1.15"),
     ("strasse", "strasse=桥 auto=敞篷车 fahrzeuge=公共汽车 zug=高铁 flugzeug=飞机,1.1,0,.35 schiff=灯塔,1.1"),
-    ("rasen", "wohnung=房子 wohnzimmer=沙发 kueche=炉子,.9 zimmer=*etagenbett,1.05 bad=浴缸 putzen=晾衣服 werkstatt=工具 garten=温室"),
+    ("rasen", "wohnung=房子 wohnzimmer=沙发 kueche=炉子,.9 zimmer=双层床,1.05 bad=浴缸 putzen=晾衣服 werkstatt=工具 garten=温室"),
     ("blumen", "familie=*familie beziehungen=拥抱 feste=龙 aussehen=镜子 gefuehle=爱情,.95 persoenlichkeit=勇敢 kleidung=旗袍 accessoires=*sonnenhut,.95 koerperpflege=香水,.95"),
     ("feld", "fleisch=螃蟹 gemuese=菠萝 vorraete=蜂蜜,.95 getraenke=奶茶,.95 kochen=蒸 mahlzeiten=火锅 restaurant=茶馆"),
     ("lavendel", "zahl=*zahlen uhrzeit=时间,.92 kalender=*kalender masse=秤,.92"),
@@ -71,11 +71,15 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
     def zahlen():
         for i, (z, f) in enumerate((("1", "rot"), ("2", "gelb"), ("3", "blau"))): text(z, 1.5, f, -.72 + .72 * i, -.1 * i, .55, rz=(-10, 0, 10)[i], d=.16)
     eigen = dict(zahlen=zahlen, familie=familie, kirsch=kirsch, kalender=kalender)
-    if leben: f, az = getattr(leben, id), (teile.WORT[wort][1] if wort in teile.WORT else 24)
+    C = {}
+    if leben and not hasattr(leben, id): import insel_stuecke as St; C = St.STUECKE[id]
+    if leben and (C == {} or hasattr(St, id)): f, az = getattr(St if C else leben, id), (teile.WORT[wort][1] if wort in teile.WORT else 24)
     elif wort[0] == "*":
         import insel_motive; f, az = eigen.get(wort[1:]) or getattr(insel_motive, wort[1:]), 24
     else: f, az, _, _ = teile.WORT[wort]
-    with T(rz=-(float(dreh) if dreh else az)): f()
+    with T(rz=-(float(dreh) if dreh else az)):
+        f(); C.get("pk", lambda: 0)()
+        if C: leben.waehle_teile(C, teile.STAPEL[-1])
     # Motiv auf den Boden stellen und einpassen
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pk = []
     for q in sz.objects:
@@ -84,7 +88,7 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
     s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
     for q in list(sz.objects): q.matrix_world = M @ q.matrix_world
     breit = (hi[0] - lo[0]) * s / 2
-    if leben: leben.zusatz(id)
+    if leben: leben.zusatz(id, C.get("leuchte", 0))
     # Scholle
     sechs = lambda r: [(r * math.sin(math.radians(60 * i)), r * math.cos(math.radians(60 * i))) for i in range(6)]
     def scheibe(r, z0, z1, f, kante=.05):
@@ -136,11 +140,18 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
     elif boden == "sport": streue(4, .3, halme("#3da455"))
     elif boden == "sand": streue(5, .3, stein("#f2efe6")); streue(1, .5, lambda x, y: (ring(x, y, .03, .07, .03, "#ff8a5c")), True)
     kamera_licht(sz, (0, 0, MITTE), H)
-    if leben and leben.LICHT: nur_lampen(sz)
+    if leben and leben.LICHT: nur_lampen(sz, C)
     if leben: # nur die Gruppen dieser Ebene, der Rest fehlt ganz, sonst blieben an Schnittstellen schwarze Flecken
-        w = set(sicht.strip("-").split())
+        w = set(sicht.strip("-").split()); schatten, frei = set(C.get("S", "").split()), set(C.get("H", "").split())
         for q in sz.objects:
-            if q.type in ("MESH", "CURVE", "FONT") and (q.get("g") in w) == (sicht[0] == "-"): q.hide_render = True
+            if q.type not in ("MESH", "CURVE", "FONT"): continue
+            g = q.get("g")
+            if g == "weg": q.hide_render = True
+            elif (g in w) == (sicht[0] == "-"):
+                if sicht[0] == "-" and g not in schatten or sicht[0] != "-" and not w & (schatten | frei): q.hide_render = True
+                elif sicht[0] != "-" and w & frei: q.is_holdout = True
+                elif sicht[0] != "-" and g is not None: q.hide_render = True
+                else: q.visible_camera = False
         if ziel.endswith("_t.png"): punkte_(sz, ziel[:-6] + ".json")
     r = sz.render; r.filepath = ziel; r.resolution_x = o.px; r.resolution_y = round(o.px * H / B); sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
 
@@ -163,13 +174,16 @@ def punkte_(sz, datei):
     json.dump(aus, open(datei, "w"))
 
 
-def nur_lampen(sz):
+def nur_lampen(sz, C={}):
     """Nachtbild: Himmel und feste Lichter aus, nur Lampen und Leuchtendes."""
     import bpy
     sz.world.node_tree.nodes["Background"].inputs[1].default_value = 0
     for q in list(sz.objects):
         if q.type == "LIGHT" and q.data.type == "AREA": bpy.data.objects.remove(q)
-    for m in bpy.data.materials: m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.6 if m.name.startswith("leucht:") else .13 if m.name == "wasser" else .3 if m.name.startswith("#c9ecff") else 0
+    from werkzeug import lin
+    for m in bpy.data.materials:
+        b = m.node_tree.nodes["Principled BSDF"].inputs; b["Emission Strength"].default_value = 1.6 if m.name.startswith("leucht:") else .13 if m.name == "wasser" else .3 if m.name.startswith("#c9ecff") else 0
+        if m.name in C.get("glueh", {}): b["Emission Strength"].default_value = C.get("staerke", 1.1); b["Emission Color"].default_value = lin(C["glueh"][m.name]) if C["glueh"][m.name] else b["Base Color"].default_value
 
 
 PUFF = [[(0, 0, .42), (.42, -.08, .32), (-.42, -.06, .34), (.16, .3, .32), (-.2, .24, .28)], [(0, 0, .4), (.4, .02, .34), (-.36, -.1, .28), (-.08, .28, .34)], [(0, -.02, .38), (.36, -.1, .28), (-.4, 0, .33), (.1, .26, .33), (.62, -.16, .2)]]  # drei Wölkchen
@@ -180,7 +194,7 @@ def figur_(id, ziel, leben):
     import teile, bpy
     from mathutils import Vector
     teile.leer(); sz = bpy.context.scene; sz.render.threads_mode = "FIXED"; sz.render.threads = 1
-    with teile.T(s=.52): leben.bewohner(id) if id[:4] != "puff" else [teile.kugel(x, 0, z + 1.2, g, "leucht:#ffffff") for x, z, g in PUFF[int(id[4])]]
+    with teile.T(s=.52): leben.bewohner(id[4:]) if id[:4] != "puff" else [teile.kugel(x, 0, z + 1.2, g, "leucht:#ffffff") for x, z, g in PUFF[int(id[4])]]
     if id[:4] == "puff": bpy.data.materials["leucht:#ffffff"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .14
     kamera_licht(sz, (0, 0, .6), 1.5); r = sz.render; r.filepath = ziel; r.resolution_x, r.resolution_y = 300, 346; sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
 
@@ -202,15 +216,22 @@ else:
     for boden, id, motiv in W[o.teil::4]:
         if o.leben: break
         try: sprite(id, boden, motiv, f"{o.ziel}/{id}.png")
-        except Exception as e: print("!", id, repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
+        except Exception as e: print("!", id, n if o.leben else "", repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
     if o.leben:
         import insel_leben as L_
-        nur = o.nur.split(",") if o.nur else list(L_.EBENEN) + ["leute"]; auf = []; ORT_ = {id: (boden, motiv) for boden, id, motiv in LISTE}
-        for id, e in L_.EBENEN.items():
-            if id in nur: auf += [(id, n, w, 0, 0) for n, w in e.items()] + [(id, f"n{i:02d}", e["t"], i / L_.NACHT[id], 1) for i in range(L_.NACHT[id])]
-        if "leute" in nur: auf += [(id, f"wer{i:02d}", "", i / L_.WINKEN, 2) for id in L_.LEUTE for i in range(L_.WINKEN)] + [(f"puff{i}", "", "", 0, 2) for i in range(3)]
+        nur = o.nur.split(",") if o.nur else ["leute"]; auf = []; ORT_ = {id: (boden, motiv) for boden, id, motiv in LISTE}
+        import insel_stuecke as St
+        def ebenen(id): # Grundbild plus ein Bild je Teil
+            if id in L_.EBENEN: return L_.EBENEN[id]
+            C = St.STUECKE[id]; n = [t for t, _ in C.get("teile", []) if t != "weg"] + St.EIGEN.get(id, []); return dict(t="-" + " ".join(n), **{t: t for t in n if t != "erde"})
+        for id in dict.fromkeys(list(L_.EBENEN) + list(St.STUECKE)):
+            if o.nur and id not in nur: continue
+            e = ebenen(id); auf += [(id, n, w, 0, 0) for n, w in e.items()] + [(id, f"n{i:02d}", e["t"], i / L_.NACHT.get(id, 1), 1) for i in range(L_.NACHT.get(id, 1))]
+            if id not in L_.EBENEN: auf += [(id, "l_" + n, n, 0, 1) for n in St.STUECKE[id].get("S", "").split()]
+            if id == "weltkarte": auf += [(id, f"erde{i:02d}", "erde", i / 60, 0) for i in range(60)]
+        if "leute" in nur: auf += [("wer_" + id, f"{i:02d}", "", i / L_.WINKEN, 2) for id in L_.LEUTE for i in range(L_.WINKEN)] + [(f"puff{i}", "", "", 0, 2) for i in range(3)]
         for id, n, sicht, L_.P, art in auf[o.teil::4]:
             ziel = f"{o.ziel}/{id}_{n}.png"; L_.LICHT = art == 1
             if os.path.exists(ziel): continue
             try: figur_(id, ziel, L_) if art == 2 else sprite(id, *ORT_[id], ziel, L_, sicht)
-            except Exception as e: print("!", id, repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
+            except Exception as e: print("!", id, n if o.leben else "", repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
