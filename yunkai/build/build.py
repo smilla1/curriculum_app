@@ -94,6 +94,17 @@ def main():
             ws.append([k, w["z"], " ".join(p for p, _ in w["p"]), "".join(str(n) for _, n in w["p"]), w["d"], x["d"], w["h"], w["i"], x["i"] if x["i"] != w["i"] else 0, sk])
         themen.append({"id": t["id"], "zh": t["zh"], "py": t["py"], "de": t["name"], "en": u["name"], "b": t["b"], "be": u["b"], "bz": t["bz"], "c": ZEICHEN[t["id"]],
                        "m": [[[x, 900 - y] for x, y in s] for s in alt[ZEICHEN[t["id"]]]], "w": ws})
+    # eigene Sätze (saetze/*.txt) für Wörter, die in der Wortwolken-App keinen haben
+    import saetze as eigene
+    zu, ohne, uebrig = eigene.zuordnen([(t["id"], [(w[1], bool(w[9])) for w in t["w"]]) for t in themen]); py = eigene.pinyin([(w[1], w[2].split()) for t in themen for w in t["w"] if len(w[1]) > 1])
+    if ohne: print("ohne Satz:", ohne)
+    if uebrig: print("Satz ohne Wort:", uebrig)
+    for t in themen:
+        for w in t["w"]:
+            if (t["id"], w[1]) in zu: s = zu[t["id"], w[1]]; w[9] = "s" + kennung(s[0], ""); saetze[w[9]] = [s[0], py(s[0]), s[1], s[2]]
+    stumm = [k for k in saetze if not os.path.exists(os.path.join(APP, "a", k + ".mp3"))]  # noch nicht aufgenommen: App zeigt keinen Lautsprecher
+    for k in stumm: saetze[k] = [*saetze[k][:4], 0]
+    if stumm: print(len(stumm), "Sätze ohne Aufnahme, bitte vertonen.py und danach build.py laufen lassen")
     fehlt = {n for t in themen for w in t["w"] for n in (w[7], w[8]) if n and not os.path.exists(os.path.join(WOLKEN, "b", n + ".webp"))}
     if fehlt: sys.exit(f"Bilder fehlen: {fehlt}")
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))

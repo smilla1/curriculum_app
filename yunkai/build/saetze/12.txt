@@ -1,0 +1,137 @@
+# weltraum
+晚上能看见很多星星。|Nachts sieht man viele Sterne.|You can see lots of stars at night.
+今天的天空特别蓝。|Der Himmel ist heute besonders blau.|The sky is especially blue today.
+宇航员在太空里种了菜。|Astronauten haben im Weltraum Gemüse angebaut.|Astronauts have grown vegetables in space.
+宇宙有多大，没有人知道。|Niemand weiß, wie groß das Universum ist.|No one knows how big the universe is.
+火星是一颗红色的行星。|Der Mars ist ein roter Planet.|Mars is a red planet.
+在山上能看见银河。|Auf dem Berg sieht man die Milchstraße.|You can see the Milky Way from the mountain.
+火箭飞上天了！|Die Rakete ist in den Himmel gestartet!|The rocket has lifted off!
+卫星帮我们预报天气。|Satelliten helfen uns bei der Wettervorhersage.|Satellites help us forecast the weather.
+他们在空间站住了六个月。|Sie haben sechs Monate auf der Raumstation gelebt.|They lived on the space station for six months.
+用望远镜看月亮很清楚。|Mit dem Fernrohr sieht man den Mond ganz deutlich.|You can see the moon clearly through a telescope.
+光也逃不出黑洞。|Nicht einmal Licht entkommt einem schwarzen Loch.|Not even light can escape a black hole.
+日本常常有地震。|In Japan gibt es oft Erdbeben.|Japan often has earthquakes.
+这座火山还在冒烟。|Dieser Vulkan raucht noch.|This volcano is still smoking.
+赤道附近一年四季都很热。|Am Äquator ist es das ganze Jahr heiß.|It's hot all year round near the equator.
+北极有熊，南极有企鹅。|Am Nordpol gibt es Bären, am Südpol Pinguine.|There are bears at the North Pole and penguins at the South Pole.
+没有大气层，我们就不能呼吸。|Ohne Atmosphäre könnten wir nicht atmen.|Without the atmosphere we couldn't breathe.
+这种岩石很硬。|Dieses Gestein ist sehr hart.|This rock is very hard.
+# weltkarte
+你去过几个国家？|In wie vielen Ländern warst du schon?|How many countries have you been to?
+亚洲是世界上最大的大陆。|Asien ist der größte Kontinent der Welt.|Asia is the largest continent in the world.
+很多欧洲人喜欢骑自行车。|Viele Europäer fahren gern Rad.|Many Europeans like cycling.
+我想去非洲看狮子。|Ich möchte in Afrika Löwen sehen.|I want to go to Africa to see lions.
+大西洋在欧洲和北美洲之间。|Der Atlantik liegt zwischen Europa und Nordamerika.|The Atlantic lies between Europe and North America.
+他骑摩托车穿过了南美洲。|Er ist mit dem Motorrad durch Südamerika gefahren.|He crossed South America by motorcycle.
+澳大利亚在大洋洲。|Australien gehört zu Ozeanien.|Australia is in Oceania.
+印度洋的水很暖和。|Das Wasser im Indischen Ozean ist warm.|The water in the Indian Ocean is warm.
+中国的首都是北京。|Die Hauptstadt von China ist Peking.|The capital of China is Beijing.
+过边境的时候要看护照。|An der Grenze wird der Pass kontrolliert.|They check your passport at the border.
+奥地利和瑞士都有很高的山。|Österreich und die Schweiz haben beide hohe Berge.|Austria and Switzerland both have high mountains.
+法国的面包很好吃。|Das Brot in Frankreich ist lecker.|The bread in France is delicious.
+英国常常下雨。|In Großbritannien regnet es oft.|It often rains in Britain.
+意大利的形状像一只靴子。|Italien hat die Form eines Stiefels.|Italy is shaped like a boot.
+西班牙人晚饭吃得很晚。|Spanier essen sehr spät zu Abend.|Spanish people eat dinner very late.
+荷兰的自行车比人还多。|In den Niederlanden gibt es mehr Fahrräder als Menschen.|There are more bikes than people in the Netherlands.
+波兰在德国的东边。|Polen liegt östlich von Deutschland.|Poland is to the east of Germany.
+希腊有很多漂亮的小岛。|Griechenland hat viele schöne Inseln.|Greece has many beautiful islands.
+俄罗斯的冬天非常冷。|Die Winter in Russland sind sehr kalt.|Winters in Russia are very cold.
+瑞典的夏天晚上也很亮。|In Schweden ist es im Sommer auch abends hell.|In Sweden it's light even on summer nights.
+从韩国坐飞机到日本只要两个小时。|Von Südkorea nach Japan fliegt man nur zwei Stunden.|It's only a two-hour flight from South Korea to Japan.
+印度菜里有很多香料。|In der indischen Küche gibt es viele Gewürze.|Indian food uses a lot of spices.
+越南的咖啡很甜。|Vietnamesischer Kaffee ist sehr süß.|Vietnamese coffee is very sweet.
+新加坡很小，但是很干净。|Singapur ist klein, aber sehr sauber.|Singapore is small but very clean.
+印度尼西亚有一万多个岛。|Indonesien hat über zehntausend Inseln.|Indonesia has more than ten thousand islands.
+我们在土耳其坐了热气球。|In der Türkei sind wir Heißluftballon gefahren.|We went on a hot air balloon in Turkey.
+台湾的夜市很热闹。|Auf den Nachtmärkten in Taiwan ist viel los.|The night markets in Taiwan are lively.
+香港的晚上特别漂亮。|Hongkong ist abends besonders schön.|Hong Kong is especially beautiful at night.
+# wetter
+天上一朵云也没有。|Am Himmel ist keine einzige Wolke.|There isn't a cloud in the sky.
+下雪了，我们去堆雪人吧！|Es schneit, bauen wir einen Schneemann!|It's snowing, let's build a snowman!
+春天北京常常刮风。|Im Frühling ist es in Peking oft windig.|It's often windy in Beijing in spring.
+昨天是阴天，今天天晴了。|Gestern war es bedeckt, heute ist es klar.|It was overcast yesterday, but today it's clear.
+雾太大，看不见前面的车。|Der Nebel ist so dicht, dass man das Auto vorn nicht sieht.|The fog is so thick you can't see the car ahead.
+先看见闪电，然后听见打雷。|Erst sieht man den Blitz, dann hört man den Donner.|First you see the lightning, then you hear the thunder.
+冰雹把车打坏了。|Der Hagel hat das Auto beschädigt.|The hail damaged the car.
+今天三十五度，热死了！|Heute sind es 35 Grad, ich sterbe vor Hitze!|It's 35 degrees today, I'm dying of heat!
+南方的空气比北方湿润。|Die Luft im Süden ist feuchter als im Norden.|The air in the south is more humid than in the north.
+洪水和地震都是自然灾害。|Hochwasser und Erdbeben sind Naturkatastrophen.|Floods and earthquakes are natural disasters.
+因为干旱，河里没有水了。|Wegen der Dürre ist kein Wasser mehr im Fluss.|The river has dried up because of the drought.
+龙卷风把屋顶吹走了。|Der Tornado hat das Dach weggerissen.|The tornado blew the roof off.
+因为暴雨，学校今天放假。|Wegen Starkregen fällt heute die Schule aus.|School is closed today because of the heavy rain.
+地震以后可能会有海啸。|Nach einem Erdbeben kann ein Tsunami kommen.|A tsunami can follow an earthquake.
+森林火灾烧了三天。|Der Waldbrand dauerte drei Tage.|The forest fire burned for three days.
+山体滑坡把路堵住了。|Der Erdrutsch hat die Straße versperrt.|The landslide blocked the road.
+# landschaft
+我喜欢在大自然里散步。|Ich gehe gern in der Natur spazieren.|I like walking in nature.
+山上有雪，山下有花。|Oben auf dem Berg liegt Schnee, unten blühen Blumen.|There's snow on the mountain and flowers below.
+我第一次看到海的时候十岁。|Als ich zum ersten Mal das Meer sah, war ich zehn.|I was ten when I first saw the sea.
+湖里的水很清。|Das Wasser im See ist sehr klar.|The water in the lake is very clear.
+山谷里有一个小村子。|Im Tal liegt ein kleines Dorf.|There's a small village in the valley.
+这个岛上没有汽车。|Auf dieser Insel gibt es keine Autos.|There are no cars on this island.
+沙漠里白天热，晚上冷。|In der Wüste ist es tags heiß und nachts kalt.|The desert is hot by day and cold at night.
+很远就能听见瀑布的声音。|Den Wasserfall hört man schon von weitem.|You can hear the waterfall from far away.
+我们沿着海岸开车。|Wir fahren die Küste entlang.|We're driving along the coast.
+别站在悬崖旁边，太危险了。|Stell dich nicht an die Klippe, das ist zu gefährlich.|Don't stand near the cliff, it's too dangerous.
+山洞里又黑又冷。|In der Höhle ist es dunkel und kalt.|It's dark and cold in the cave.
+小溪里有小鱼。|Im Bach sind kleine Fische.|There are little fish in the stream.
+农民在田野里工作。|Die Bauern arbeiten auf den Feldern.|The farmers are working in the fields.
+保护环境是每个人的事。|Umweltschutz geht jeden an.|Protecting the environment is everyone's job.
+工厂污染了这条河。|Die Fabrik hat diesen Fluss verschmutzt.|The factory polluted this river.
+骑车上班很环保。|Mit dem Rad zur Arbeit zu fahren ist umweltfreundlich.|Cycling to work is good for the environment.
+气候变化让冬天越来越暖。|Durch den Klimawandel werden die Winter immer wärmer.|Climate change is making winters warmer.
+塑料瓶可以回收。|Plastikflaschen kann man recyceln.|Plastic bottles can be recycled.
+太阳和风都是干净的能源。|Sonne und Wind sind saubere Energie.|Sun and wind are clean energy.
+上海人很早就开始垃圾分类了。|In Shanghai trennt man schon lange den Müll.|People in Shanghai started sorting their waste early on.
+# tiere
+窗外有一只鸟在唱歌。|Vor dem Fenster singt ein Vogel.|A bird is singing outside the window.
+草原上有很多牛和羊。|In der Steppe gibt es viele Rinder und Schafe.|There are many cattle and sheep on the grassland.
+猪其实很聪明。|Schweine sind eigentlich sehr klug.|Pigs are actually very smart.
+鸡每天早上叫我起床。|Das Huhn weckt mich jeden Morgen.|The chicken wakes me up every morning.
+兔子跑得比乌龟快。|Hasen laufen schneller als Schildkröten.|Rabbits run faster than turtles.
+鸭子在河里游。|Die Ente schwimmt im Fluss.|The duck is swimming in the river.
+金鱼需要干净的水。|Goldfische brauchen sauberes Wasser.|Goldfish need clean water.
+仓鼠晚上不睡觉。|Hamster schlafen nachts nicht.|Hamsters don't sleep at night.
+驴比马小一点儿。|Ein Esel ist etwas kleiner als ein Pferd.|A donkey is a little smaller than a horse.
+狮子一天睡二十个小时。|Löwen schlafen zwanzig Stunden am Tag.|Lions sleep twenty hours a day.
+小心，猴子会抢你的东西。|Vorsicht, die Affen klauen dir deine Sachen.|Careful, the monkeys will snatch your things.
+草里有一条蛇！|Im Gras ist eine Schlange!|There's a snake in the grass!
+猫抓到了一只老鼠。|Die Katze hat eine Maus gefangen.|The cat caught a mouse.
+熊冬天要睡觉。|Bären halten Winterschlaf.|Bears sleep through the winter.
+狼和狗是亲戚。|Wolf und Hund sind verwandt.|Wolves and dogs are related.
+狐狸的尾巴又长又软。|Der Schwanz des Fuchses ist lang und weich.|A fox's tail is long and soft.
+我在森林里看见了一只鹿。|Ich habe im Wald einen Hirsch gesehen.|I saw a deer in the forest.
+长颈鹿能吃到很高的树叶。|Giraffen kommen an ganz hohe Blätter heran.|Giraffes can reach very high leaves.
+斑马身上有黑色和白色的条纹。|Zebras haben schwarze und weiße Streifen.|Zebras have black and white stripes.
+这个海边有鲨鱼吗？|Gibt es an diesem Strand Haie?|Are there sharks at this beach?
+鲸鱼不是鱼。|Wale sind keine Fische.|Whales are not fish.
+企鹅不会飞，但是会游泳。|Pinguine können nicht fliegen, aber schwimmen.|Penguins can't fly, but they can swim.
+鳄鱼一动不动地躺在河边。|Das Krokodil liegt reglos am Ufer.|The crocodile lies motionless on the riverbank.
+下雨以后青蛙叫个不停。|Nach dem Regen quaken die Frösche ununterbrochen.|The frogs won't stop croaking after the rain.
+蝴蝶停在花上。|Der Schmetterling sitzt auf der Blume.|The butterfly is resting on the flower.
+蜜蜂忙着采花蜜。|Die Biene sammelt fleißig Nektar.|The bee is busy collecting nectar.
+我姐姐最怕蜘蛛。|Meine Schwester hat am meisten Angst vor Spinnen.|My sister is most afraid of spiders.
+蚂蚁很小，但是力气很大。|Ameisen sind klein, aber sehr stark.|Ants are small but very strong.
+我们家养了两只猫。|Wir haben zwei Katzen.|We have two cats.
+别忘了喂狗。|Vergiss nicht, den Hund zu füttern.|Don't forget to feed the dog.
+秋天，很多鸟飞到南方去。|Im Herbst fliegen viele Vögel in den Süden.|Many birds fly south in autumn.
+狗跑过来了。|Der Hund kommt angerannt.|The dog came running over.
+小猫爬到树上去了。|Das Kätzchen ist auf den Baum geklettert.|The kitten climbed up the tree.
+# pflanzen
+这种植物不需要很多水。|Diese Pflanze braucht nicht viel Wasser.|This plant doesn't need much water.
+这棵树的根很深。|Die Wurzeln dieses Baumes gehen tief.|This tree's roots go deep.
+树枝上有两只小鸟。|Auf dem Ast sitzen zwei kleine Vögel.|There are two little birds on the branch.
+老树的树皮很厚。|Die Rinde alter Bäume ist dick.|Old trees have thick bark.
+秋天树上长满了果实。|Im Herbst hängen die Bäume voller Früchte.|In autumn the trees are full of fruit.
+仙人掌一个月浇一次水就够了。|Einen Kaktus gießt man nur einmal im Monat.|A cactus only needs watering once a month.
+石头上长了苔藓，很滑。|Auf den Steinen wächst Moos, es ist rutschig.|There's moss on the rocks and it's slippery.
+松树冬天也是绿的。|Kiefern sind auch im Winter grün.|Pine trees stay green in winter.
+这棵橡树有三百年了。|Diese Eiche ist dreihundert Jahre alt.|This oak is three hundred years old.
+河边种着很多柳树。|Am Fluss stehen viele Weiden.|There are many willows along the river.
+秋天银杏的叶子变黄了。|Im Herbst werden die Ginkgoblätter gelb.|Ginkgo leaves turn yellow in autumn.
+四月我们去看樱花。|Im April schauen wir uns die Kirschblüte an.|We're going to see the cherry blossoms in April.
+梅花在冬天开。|Pflaumenblüten blühen im Winter.|Plum blossoms bloom in winter.
+菊花可以用来泡茶。|Aus Chrysanthemen kann man Tee machen.|You can make tea from chrysanthemums.
+洛阳的牡丹最有名。|Die Pfingstrosen aus Luoyang sind am berühmtesten.|Luoyang's peonies are the most famous.
+向日葵总是朝着太阳。|Sonnenblumen drehen sich immer zur Sonne.|Sunflowers always face the sun.
+这盆兰花很难养。|Diese Orchidee ist schwer zu pflegen.|This orchid is hard to look after.

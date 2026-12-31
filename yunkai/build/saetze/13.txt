@@ -1,0 +1,82 @@
+# zahl
+这件衣服三百块。|Dieses Kleidungsstück kostet dreihundert Yuan.|This piece of clothing is three hundred yuan.
+学校里有两千个学生。|An der Schule sind zweitausend Schüler.|There are two thousand students at the school.
+这台电脑要一万块。|Dieser Computer kostet zehntausend Yuan.|This computer costs ten thousand yuan.
+中国有十四亿人。|China hat 1,4 Milliarden Einwohner.|China has 1.4 billion people.
+外面零下五度。|Draußen sind es fünf Grad unter null.|It's five degrees below zero outside.
+一加一等于二。|Eins plus eins ist zwei.|One plus one is two.
+我有两个妹妹。|Ich habe zwei jüngere Schwestern.|I have two younger sisters.
+中国人不喜欢数字四。|Chinesen mögen die Zahl Vier nicht.|Chinese people don't like the number four.
+他女儿九岁了。|Seine Tochter ist neun Jahre alt.|His daughter is nine years old.
+这是我第一次来中国。|Ich bin zum ersten Mal in China.|This is my first time in China.
+第二个问题比较难。|Die zweite Frage ist ziemlich schwer.|The second question is rather difficult.
+第三天，天气终于好了。|Am dritten Tag wurde das Wetter endlich gut.|On the third day the weather finally cleared up.
+最后，他还是来了。|Am Ende ist er doch noch gekommen.|In the end he came after all.
+请按顺序排队。|Bitte stellen Sie sich der Reihe nach an.|Please line up in order.
+首先要安全，其次才是快。|Zuerst kommt die Sicherheit, dann erst das Tempo.|Safety comes first, speed second.
+苹果给你一半，给我一半。|Die Hälfte vom Apfel für dich, die Hälfte für mich.|Half the apple for you and half for me.
+我吃了四分之一的蛋糕。|Ich habe ein Viertel vom Kuchen gegessen.|I ate a quarter of the cake.
+我等了半个小时。|Ich habe eine halbe Stunde gewartet.|I waited for half an hour.
+零点五是一个小数。|Null Komma fünf ist eine Dezimalzahl.|Zero point five is a decimal.
+我买了一双新鞋。|Ich habe ein Paar neue Schuhe gekauft.|I bought a new pair of shoes.
+今年的价格是去年的两倍。|Dieses Jahr ist der Preis doppelt so hoch wie letztes Jahr.|This year's price is twice last year's.
+你家有几口人？|Wie viele Personen seid ihr in der Familie?|How many people are there in your family?
+一、三、五都是单数。|Eins, drei und fünf sind ungerade Zahlen.|One, three and five are odd numbers.
+十减三等于七。|Zehn minus drei ist sieben.|Ten minus three is seven.
+十二除以四等于三。|Zwölf geteilt durch vier ist drei.|Twelve divided by four is three.
+# uhrzeit
+现在八点钟了，快起床！|Es ist acht Uhr, steh schnell auf!|It's eight o'clock, get up!
+他一百米跑了十二秒。|Er ist die hundert Meter in zwölf Sekunden gelaufen.|He ran a hundred metres in twelve seconds.
+电影七点一刻开始。|Der Film fängt um Viertel nach sieben an.|The movie starts at a quarter past seven.
+中午太热，别出门。|Mittags ist es zu heiß, geh nicht raus.|It's too hot at noon, don't go out.
+半夜有人敲门。|Mitten in der Nacht klopfte jemand an die Tür.|Someone knocked at the door in the middle of the night.
+我们五点起床看日出。|Wir stehen um fünf auf, um den Sonnenaufgang zu sehen.|We're getting up at five to watch the sunrise.
+海边的日落真美。|Der Sonnenuntergang am Meer ist wunderschön.|The sunset by the sea is beautiful.
+傍晚很多人出来散步。|Am frühen Abend gehen viele Leute spazieren.|Many people go for a walk in the early evening.
+刚才谁来了？|Wer war gerade eben da?|Who was here just now?
+将来我想住在海边。|In Zukunft möchte ich am Meer wohnen.|In the future I'd like to live by the sea.
+别总是想过去的事。|Denk nicht immer an die Vergangenheit.|Don't always think about the past.
+后来他们成了好朋友。|Später wurden sie gute Freunde.|Later they became good friends.
+她经常加班。|Sie macht oft Überstunden.|She often works overtime.
+有时候我一个人去看电影。|Manchmal gehe ich allein ins Kino.|Sometimes I go to the movies alone.
+我从来没坐过飞机。|Ich bin noch nie geflogen.|I've never been on a plane.
+请提前十分钟到。|Bitte seien Sie zehn Minuten früher da.|Please arrive ten minutes early.
+# kalender
+我前天到的，后天回国。|Ich bin vorgestern angekommen und fliege übermorgen nach Hause.|I arrived the day before yesterday and fly home the day after tomorrow.
+星期三下午我没有课。|Mittwochnachmittag habe ich keinen Unterricht.|I have no classes on Wednesday afternoon.
+会议改到星期四了。|Die Besprechung wurde auf Donnerstag verschoben.|The meeting has been moved to Thursday.
+终于到星期五了！|Endlich ist Freitag!|It's finally Friday!
+星期六和星期天我不上班。|Samstag und Sonntag arbeite ich nicht.|I don't work on Saturdays and Sundays.
+一年有十二个月。|Ein Jahr hat zwölf Monate.|There are twelve months in a year.
+这座桥是上个世纪建的。|Diese Brücke wurde im letzten Jahrhundert gebaut.|This bridge was built in the last century.
+哈尔滨的一月特别冷。|Im Januar ist es in Harbin besonders kalt.|January in Harbin is especially cold.
+春节常常在二月。|Das Frühlingsfest ist oft im Februar.|Spring Festival is often in February.
+三月天气慢慢变暖。|Im März wird es langsam wärmer.|It slowly gets warmer in March.
+四月常常下雨。|Im April regnet es oft.|It often rains in April.
+五月一号是劳动节。|Der erste Mai ist der Tag der Arbeit.|The first of May is Labour Day.
+学生们六月考试。|Die Schüler haben im Juni Prüfungen.|Students have exams in June.
+七月和八月放暑假。|Im Juli und August sind Sommerferien.|The summer holidays are in July and August.
+新学期九月开始。|Das neue Schuljahr beginnt im September.|The new school term starts in September.
+十一月天黑得很早。|Im November wird es früh dunkel.|It gets dark early in November.
+圣诞节在十二月。|Weihnachten ist im Dezember.|Christmas is in December.
+# masse
+他有一米八高。|Er ist eins achtzig groß.|He's one metre eighty tall.
+这张桌子的长度是一百二十厘米。|Der Tisch ist einhundertzwanzig Zentimeter lang.|The table is one hundred and twenty centimetres long.
+从这儿到机场有三十公里。|Von hier zum Flughafen sind es dreißig Kilometer.|It's thirty kilometres from here to the airport.
+我每天喝两升水。|Ich trinke jeden Tag zwei Liter Wasser.|I drink two litres of water a day.
+先量一下门的宽度和高度。|Miss erst mal die Breite und Höhe der Tür.|First measure the width and height of the door.
+这个湖有多深？|Wie tief ist dieser See?|How deep is this lake?
+这本词典真厚。|Dieses Wörterbuch ist wirklich dick.|This dictionary is really thick.
+我们家的面积是八十平方米。|Unsere Wohnung hat eine Fläche von achtzig Quadratmetern.|Our apartment is eighty square metres.
+两个城市的距离是一百公里。|Die Entfernung zwischen den beiden Städten beträgt hundert Kilometer.|The distance between the two cities is a hundred kilometres.
+行李的重量不能超过二十公斤。|Das Gepäck darf höchstens zwanzig Kilo wiegen.|Your luggage can't weigh more than twenty kilos.
+箱子很重，我拿不动。|Der Koffer ist schwer, ich kann ihn nicht tragen.|The suitcase is heavy, I can't lift it.
+新电脑比旧的轻。|Der neue Computer ist leichter als der alte.|The new computer is lighter than the old one.
+请给我五百克牛肉。|Fünfhundert Gramm Rindfleisch, bitte.|Five hundred grams of beef, please.
+一头大象大概有五吨。|Ein Elefant wiegt fünf Tonnen.|An elephant weighs five tonnes.
+把鱼放在秤上。|Leg den Fisch auf die Waage.|Put the fish on the scale.
+今天人很多。|Heute sind viele Leute da.|There are a lot of people today.
+来的人很少。|Es sind nur wenige gekommen.|Very few people came.
+学生的人数每年增加。|Die Zahl der Studenten steigt jedes Jahr.|The number of students increases every year.
+我们要减少垃圾。|Wir müssen weniger Müll machen.|We need to reduce waste.
+钱够不够？|Reicht das Geld?|Is there enough money?

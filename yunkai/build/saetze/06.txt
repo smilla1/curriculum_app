@@ -1,0 +1,117 @@
+# schule
+教室里没有人。|Im Klassenzimmer ist niemand.|There's no one in the classroom.
+老师用粉笔在黑板上写字。|Der Lehrer schreibt mit Kreide an die Tafel.|The teacher writes on the blackboard with chalk.
+校长认识每一个学生。|Die Schulleiterin kennt jeden Schüler.|The principal knows every student.
+我们班有三十个学生。|In unserer Klasse sind dreißig Schüler.|There are thirty students in our class.
+你弟弟上几年级？|In welche Klasse geht dein kleiner Bruder?|What grade is your younger brother in?
+课桌上不要乱画。|Kritzel nicht auf den Schulbank herum.|Don't draw on the desks.
+下课以后我们去踢球吧。|Gehen wir nach der Schule Fußball spielen.|Let's play soccer after class.
+她小学在北京上，中学在上海上。|Sie war in Peking auf der Grundschule und in Shanghai auf der Mittelschule.|She went to primary school in Beijing and secondary school in Shanghai.
+课程表贴在墙上。|Der Stundenplan hängt an der Wand.|The class schedule is on the wall.
+我数学不好，但是体育很好。|In Mathe bin ich schlecht, aber in Sport gut.|I'm bad at maths but good at sports.
+科学让我们了解世界。|Die Wissenschaft hilft uns, die Welt zu verstehen.|Science helps us understand the world.
+语文老师让我们背古诗。|Unser Chinesischlehrer lässt uns alte Gedichte auswendig lernen.|Our Chinese teacher has us memorise classical poems.
+她英语说得很流利。|Sie spricht fließend Englisch.|She speaks fluent English.
+生物课上我们看了植物的叶子。|In Biologie haben wir uns Pflanzenblätter angesehen.|We looked at plant leaves in biology class.
+物理和化学哪个更难？|Was ist schwerer, Physik oder Chemie?|Which is harder, physics or chemistry?
+美术课我们画了一只猫。|Im Kunstunterricht haben wir eine Katze gemalt.|We painted a cat in art class.
+用显微镜可以看见很小的东西。|Mit dem Mikroskop sieht man winzige Dinge.|You can see very tiny things with a microscope.
+试管里的水变红了。|Das Wasser im Reagenzglas ist rot geworden.|The water in the test tube turned red.
+爷爷看报纸要用放大镜。|Opa braucht zum Zeitunglesen eine Lupe.|Grandpa needs a magnifying glass to read the newspaper.
+温度计上是三十度。|Das Thermometer zeigt dreißig Grad.|The thermometer says thirty degrees.
+做实验必须戴护目镜。|Bei Experimenten muss man eine Schutzbrille tragen.|You must wear safety goggles during experiments.
+中午我在食堂吃饭。|Mittags esse ich in der Mensa.|I eat lunch in the cafeteria.
+妈妈在饭盒里放了水果。|Mama hat Obst in die Brotdose getan.|Mom put some fruit in the lunch box.
+在中国，学生都要穿校服。|In China tragen Schüler eine Schuluniform.|Students in China have to wear school uniforms.
+孩子们在玩滑梯和秋千。|Die Kinder spielen auf der Rutsche und der Schaukel.|The children are playing on the slide and the swings.
+# uni
+这位教授的课很有意思。|Die Vorlesungen dieses Professors sind interessant.|This professor's classes are very interesting.
+很多大学生住在宿舍里。|Viele Studenten wohnen im Wohnheim.|Many students live in dormitories.
+他是研究生，正在写论文。|Er ist im Masterstudium und schreibt gerade an seiner Arbeit.|He's a graduate student and is writing his thesis.
+拿到学位以后你想做什么？|Was willst du nach dem Abschluss machen?|What do you want to do after you get your degree?
+今天下午有一个关于历史的讲座。|Heute Nachmittag gibt es einen Vortrag über Geschichte.|There's a lecture on history this afternoon.
+这个学期我选了五门课。|Dieses Semester habe ich fünf Kurse gewählt.|I'm taking five courses this semester.
+这本书我看了两遍。|Dieses Buch habe ich zweimal gelesen.|I've read this book twice.
+请用铅笔写，不要用圆珠笔。|Bitte mit Bleistift schreiben, nicht mit Kugelschreiber.|Please write in pencil, not in pen.
+把这些字写在本子上。|Schreib diese Schriftzeichen in dein Heft.|Write these characters in your notebook.
+可以借我一块橡皮吗？|Kannst du mir einen Radiergummi leihen?|Can I borrow an eraser?
+书包太重了。|Die Schultasche ist zu schwer.|The schoolbag is too heavy.
+我忘了做笔记。|Ich habe vergessen, mir Notizen zu machen.|I forgot to take notes.
+我每天记住十个生词。|Ich lerne jeden Tag zehn neue Vokabeln.|I memorise ten new words every day.
+我学习中文两年了。|Ich lerne seit zwei Jahren Chinesisch.|I've been studying Chinese for two years.
+上课以前要预习，下课以后要复习。|Vor dem Unterricht bereitet man sich vor, danach wiederholt man.|Preview before class and review afterwards.
+这次考试的成绩怎么样？|Wie ist die Prüfung ausgefallen?|How did you do on the exam?
+我不太理解这句话。|Diesen Satz verstehe ich nicht ganz.|I don't quite understand this sentence.
+这道题的答案是什么？|Was ist die Lösung dieser Aufgabe?|What's the answer to this question?
+太好了，我考试及格了！|Super, ich habe die Prüfung bestanden!|Great, I passed the exam!
+从错误中可以学到很多。|Aus Fehlern kann man viel lernen.|You can learn a lot from mistakes.
+分数不是最重要的。|Noten sind nicht das Wichtigste.|Grades aren't the most important thing.
+# berufe
+您的职业是什么？|Was sind Sie von Beruf?|What is your occupation?
+售货员帮我找到了合适的鞋。|Die Verkäuferin hat mir passende Schuhe gefunden.|The shop assistant helped me find the right shoes.
+这家饭馆的厨师是四川人。|Der Koch in diesem Restaurant kommt aus Sichuan.|The chef at this restaurant is from Sichuan.
+理发师，请剪短一点儿。|Bitte etwas kürzer schneiden.|A bit shorter, please.
+导购给我介绍了几种手机。|Der Verkaufsberater hat mir einige Handys gezeigt.|The sales assistant showed me several phones.
+晚上有保安在门口。|Nachts steht ein Wachmann am Eingang.|There's a security guard at the door at night.
+清洁工每天五点开始工作。|Die Reinigungskraft fängt jeden Tag um fünf an.|The cleaner starts work at five every day.
+请跟我的秘书约时间。|Machen Sie bitte einen Termin mit meiner Sekretärin.|Please make an appointment with my secretary.
+会计每天跟数字打交道。|Buchhalter haben täglich mit Zahlen zu tun.|Accountants deal with numbers every day.
+工人们正在修路。|Die Arbeiter reparieren gerade die Straße.|The workers are repairing the road.
+她是一位很有经验的工程师。|Sie ist eine sehr erfahrene Ingenieurin.|She's a very experienced engineer.
+这张桌子是木匠做的。|Diesen Tisch hat ein Tischler gemacht.|A carpenter made this table.
+水管漏水了，快叫水管工。|Das Rohr leckt, ruf schnell den Klempner.|The pipe is leaking, call a plumber quickly.
+机械师说车明天能修好。|Der Mechaniker sagt, das Auto ist morgen fertig.|The mechanic says the car will be ready tomorrow.
+农民起得很早。|Bauern stehen sehr früh auf.|Farmers get up very early.
+裤子太长了，要找裁缝改一下。|Die Hose ist zu lang, ein Schneider muss sie kürzen.|These pants are too long, I need a tailor to shorten them.
+程序员常常工作到很晚。|Programmierer arbeiten oft bis spät.|Programmers often work late.
+这件衣服是一位年轻设计师的作品。|Dieses Kleidungsstück ist von einer jungen Designerin.|This piece is the work of a young designer.
+她是演员，也是歌手。|Sie ist Schauspielerin und auch Sängerin.|She's an actress and also a singer.
+法官相信了他的话。|Der Richter glaubte ihm.|The judge believed him.
+心理学家听他说了一个小时。|Die Psychologin hörte ihm eine Stunde lang zu.|The psychologist listened to him for an hour.
+这位摄影师喜欢拍动物。|Dieser Fotograf fotografiert gern Tiere.|This photographer likes taking pictures of animals.
+政治家说得多，做得少。|Politiker reden viel und tun wenig.|Politicians talk a lot and do little.
+研究员发现了一种新的植物。|Der Forscher hat eine neue Pflanze entdeckt.|The researcher discovered a new plant.
+# bewerbung
+他的能力很强。|Er ist sehr fähig.|He's very capable.
+这是一个很好的机会。|Das ist eine gute Gelegenheit.|This is a great opportunity.
+我们公司正在招聘设计师。|Unsere Firma sucht gerade Designer.|Our company is hiring designers.
+我对这个职位很感兴趣。|Ich interessiere mich sehr für diese Stelle.|I'm very interested in this position.
+面试的时候请带上证书。|Bringen Sie bitte Ihre Zeugnisse zum Vorstellungsgespräch mit.|Please bring your certificates to the interview.
+毕业以后他一直在找工作。|Seit dem Abschluss sucht er Arbeit.|He's been looking for a job since he graduated.
+暑假我在一家银行实习。|In den Sommerferien mache ich ein Praktikum bei einer Bank.|I'm doing an internship at a bank this summer.
+工资不高，但是有奖金。|Das Gehalt ist nicht hoch, aber es gibt einen Bonus.|The pay isn't high, but there's a bonus.
+努力才能成功。|Ohne Fleiß kein Erfolg.|You have to work hard to succeed.
+她又升职了，真厉害。|Sie ist schon wieder befördert worden, toll.|She got promoted again, impressive.
+工厂关了，很多人失业了。|Die Fabrik hat zugemacht, viele sind arbeitslos.|The factory closed and many people lost their jobs.
+公司解雇了五个人。|Die Firma hat fünf Leute entlassen.|The company laid off five people.
+这是全职工作，不是兼职。|Das ist eine Vollzeitstelle, kein Nebenjob.|This is a full-time job, not part-time.
+爷爷每个月领退休金。|Opa bekommt jeden Monat Rente.|Grandpa receives a pension every month.
+老板今天心情不错。|Der Chef hat heute gute Laune.|The boss is in a good mood today.
+总经理下周去上海出差。|Der Geschäftsführer ist nächste Woche dienstlich in Shanghai.|The general manager is going to Shanghai on business next week.
+请把简历发给人事部。|Schicken Sie Ihren Lebenslauf bitte an die Personalabteilung.|Please send your résumé to HR.
+她以前在销售部，现在在市场部。|Früher war sie im Vertrieb, jetzt ist sie im Marketing.|She used to work in sales, now she's in marketing.
+发票要交给财务部。|Rechnungen gehen an die Finanzabteilung.|Invoices go to the finance department.
+股东们明天开会。|Die Aktionäre treffen sich morgen.|The shareholders are meeting tomorrow.
+# buero
+我的办公桌靠着窗户。|Mein Schreibtisch steht am Fenster.|My desk is by the window.
+这把办公椅坐着很舒服。|Dieser Bürostuhl ist sehr bequem.|This office chair is very comfortable.
+合同在文件柜里。|Der Vertrag ist im Aktenschrank.|The contract is in the filing cabinet.
+这些旧文件放进碎纸机吧。|Steck die alten Unterlagen in den Aktenvernichter.|Put these old documents in the shredder.
+饮水机没水了。|Der Wasserspender ist leer.|The water dispenser is empty.
+请帮我复印两份。|Kopieren Sie mir das bitte zweimal.|Please make two copies for me.
+有订书机吗？我只有回形针。|Hast du einen Hefter? Ich habe nur Büroklammern.|Do you have a stapler? I only have paper clips.
+信封上没写地址。|Auf dem Umschlag steht keine Adresse.|There's no address on the envelope.
+她在便利贴上写了一个电话号码。|Sie hat eine Telefonnummer auf eine Haftnotiz geschrieben.|She wrote a phone number on a sticky note.
+这么简单，不用计算器吧？|Das ist so einfach, brauchst du da einen Taschenrechner?|It's so easy, do you really need a calculator?
+没有公司的印章不行。|Ohne Firmenstempel geht es nicht.|It's not valid without the company seal.
+谁有笔？借我用一下。|Wer hat einen Stift? Leih ihn mir kurz.|Who has a pen I can borrow?
+我的同事都很年轻。|Meine Kollegen sind alle jung.|My colleagues are all young.
+投影仪怎么打不开？|Warum geht der Beamer nicht an?|Why won't the projector turn on?
+他把计划写在白板上。|Er schreibt den Plan ans Whiteboard.|He writes the plan on the whiteboard.
+报告明天必须完成。|Der Bericht muss morgen fertig sein.|The report has to be finished tomorrow.
+我看一下我的日程。|Ich schaue kurz in meinen Terminplan.|Let me check my schedule.
+我生病了，想请假。|Ich bin krank und möchte mir freinehmen.|I'm sick and would like to take time off.
+最近忙吗？|Hast du zurzeit viel zu tun?|Have you been busy lately?
+谁负责这个任务？|Wer ist für diese Aufgabe zuständig?|Who is responsible for this task?
+午休的时候我出去走走。|In der Mittagspause gehe ich etwas spazieren.|I go for a walk during my lunch break.
+下午有重要的客户要来。|Am Nachmittag kommt ein wichtiger Kunde.|An important client is coming this afternoon.

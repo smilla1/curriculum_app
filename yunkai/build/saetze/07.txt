@@ -1,0 +1,95 @@
+# computer
+我的键盘上没有德语字母。|Auf meiner Tastatur fehlen die deutschen Buchstaben.|My keyboard doesn't have German letters.
+鼠标没电了。|Die Maus hat keinen Akku mehr.|The mouse is out of battery.
+主机放在桌子下面。|Der Rechner steht unter dem Tisch.|The computer tower is under the desk.
+别忘了关机。|Vergiss nicht, den Computer auszuschalten.|Don't forget to shut down the computer.
+用扫描仪把照片存到电脑里。|Speichere die Fotos mit dem Scanner auf dem Computer.|Use the scanner to save the photos to the computer.
+硬盘满了，得删除一些东西。|Die Festplatte ist voll, ich muss etwas löschen.|The hard drive is full, I have to delete some things.
+这台电脑内存太小，很慢。|Dieser Computer hat zu wenig Arbeitsspeicher und ist langsam.|This computer has too little memory and is slow.
+玩游戏需要好的显卡和处理器。|Zum Spielen braucht man eine gute Grafikkarte und einen guten Prozessor.|You need a good graphics card and processor for gaming.
+文件在优盘里。|Die Datei ist auf dem USB-Stick.|The file is on the USB stick.
+你带数据线了吗？|Hast du ein Datenkabel dabei?|Did you bring a data cable?
+开会的时候请打开摄像头。|Schalten Sie in der Besprechung bitte die Kamera ein.|Please turn on your camera during the meeting.
+没有网，看看路由器吧。|Kein Internet, schau mal nach dem Router.|There's no internet, check the router.
+这个程序我不会用。|Mit diesem Programm kann ich nicht umgehen.|I don't know how to use this program.
+先复制，再粘贴到这里。|Erst kopieren, dann hier einfügen.|Copy it first, then paste it here.
+她打字很快。|Sie tippt sehr schnell.|She types very fast.
+点击这里就可以安装。|Klick hier, um es zu installieren.|Click here to install.
+电脑又死机了！|Der Computer ist schon wieder abgestürzt!|The computer froze again!
+不要打开这个文件，可能有病毒。|Öffne die Datei nicht, vielleicht ist ein Virus drin.|Don't open this file, it might have a virus.
+# internet
+有了互联网，生活方便多了。|Mit dem Internet ist das Leben viel bequemer.|The internet has made life much easier.
+这里可以上网吗？|Kommt man hier ins Internet?|Can I get online here?
+这个网站有很多中文视频。|Auf dieser Website gibt es viele chinesische Videos.|This website has lots of Chinese videos.
+不知道就搜索一下。|Wenn du es nicht weißt, such online.|If you don't know, look it up online.
+照片已经上传了，我把链接发给你。|Die Fotos sind hochgeladen, ich schicke dir den Link.|The photos are uploaded, I'll send you the link.
+先注册，然后登录。|Erst registrieren, dann einloggen.|Register first, then log in.
+年轻人花很多时间在社交媒体上。|Junge Leute verbringen viel Zeit in sozialen Medien.|Young people spend a lot of time on social media.
+他和网友见面了。|Er hat sich mit einer Internetbekanntschaft getroffen.|He met up with an online friend.
+坐地铁的时候我戴耳机听歌。|In der U-Bahn höre ich mit Kopfhörern Musik.|I listen to music with headphones on the subway.
+她在平板电脑上画画。|Sie zeichnet auf dem Tablet.|She draws on her tablet.
+智能手表告诉我走了多少步。|Die Smartwatch zeigt mir, wie viele Schritte ich gegangen bin.|My smartwatch tells me how many steps I've taken.
+手机快没电了，你有充电宝吗？|Mein Handy ist fast leer, hast du eine Powerbank?|My phone is almost dead, do you have a power bank?
+这个手机壳真好看。|Diese Handyhülle ist wirklich schön.|This phone case is really pretty.
+旧手机的电池不行了。|Der Akku vom alten Handy taugt nichts mehr.|The old phone's battery is worn out.
+手湿的时候触摸屏不好用。|Mit nassen Händen geht der Touchscreen schlecht.|Touchscreens don't work well with wet hands.
+我用这个应用学中文。|Mit dieser App lerne ich Chinesisch.|I use this app to learn Chinese.
+你的电话号码是多少？|Wie ist deine Telefonnummer?|What's your phone number?
+他不接电话，可能在开会。|Er geht nicht ans Telefon, vielleicht ist er in einer Besprechung.|He isn't answering, maybe he's in a meeting.
+他没说再见就挂电话了。|Er hat aufgelegt, ohne sich zu verabschieden.|He hung up without saying goodbye.
+一直占线，等会儿再打。|Es ist dauernd besetzt, ruf später noch mal an.|The line is still busy, call again later.
+我不在的时候，请给我留言。|Wenn ich nicht da bin, hinterlass mir bitte eine Nachricht.|If I'm not there, please leave me a message.
+这个铃声太响了。|Dieser Klingelton ist zu laut.|This ringtone is too loud.
+# medien
+网上的信息不一定都对。|Informationen im Internet stimmen nicht immer.|Information online isn't always correct.
+媒体都在报道这件事。|Alle Medien berichten darüber.|The media are all reporting on this.
+这是今天报纸的头条。|Das ist die Schlagzeile der heutigen Zeitung.|This is today's headline.
+爷爷一边看电视一边睡着了。|Opa ist vor dem Fernseher eingeschlafen.|Grandpa fell asleep watching TV.
+换个频道吧，这个没意思。|Schalte um, das hier ist langweilig.|Change the channel, this one is boring.
+这位主持人很幽默。|Dieser Moderator ist sehr witzig.|This host is very funny.
+昨天我看了一部关于大熊猫的纪录片。|Gestern habe ich einen Dokumentarfilm über Pandas gesehen.|Yesterday I watched a documentary about pandas.
+孩子们都爱看动画片。|Kinder lieben Zeichentrickfilme.|Kids love cartoons.
+今晚的比赛有直播。|Das Spiel heute Abend wird live übertragen.|Tonight's match will be broadcast live.
+天气预报说明天有雨。|Laut Wetterbericht regnet es morgen.|The forecast says it will rain tomorrow.
+广播里说火车晚点了。|In der Durchsage hieß es, der Zug hat Verspätung.|The announcement said the train is delayed.
+奶奶每天听收音机。|Oma hört jeden Tag Radio.|Grandma listens to the radio every day.
+这个电台只放老歌。|Dieser Radiosender spielt nur alte Lieder.|This station only plays old songs.
+听众可以打电话进来。|Die Zuhörer können anrufen.|Listeners can call in.
+屋顶上的天线坏了。|Die Antenne auf dem Dach ist kaputt.|The antenna on the roof is broken.
+医院里有很多旧杂志。|Im Krankenhaus liegen viele alte Zeitschriften.|There are lots of old magazines at the hospital.
+这家出版社专门出儿童书。|Dieser Verlag macht nur Kinderbücher.|This publisher specialises in children's books.
+这本书印刷得很漂亮。|Dieses Buch ist schön gedruckt.|This book is beautifully printed.
+作家给读者写了一封信。|Der Schriftsteller schrieb seinen Lesern einen Brief.|The author wrote a letter to the readers.
+我订阅了一份中文报纸。|Ich habe eine chinesische Zeitung abonniert.|I subscribed to a Chinese newspaper.
+哥哥有一百多本漫画。|Mein Bruder hat über hundert Comics.|My older brother has over a hundred comic books.
+# post
+这封信是用中文写的。|Dieser Brief ist auf Chinesisch geschrieben.|This letter is written in Chinese.
+邮递员每天上午来。|Der Briefträger kommt jeden Vormittag.|The mail carrier comes every morning.
+你的快递到了。|Dein Paket ist da.|Your package has arrived.
+红色的邮筒在银行门口。|Der rote Briefkasten steht vor der Bank.|The red mailbox is in front of the bank.
+上面写收件人，下面写寄件人。|Oben steht der Empfänger, unten der Absender.|Write the recipient at the top and the sender at the bottom.
+地址后面别忘了写邮编。|Vergiss die Postleitzahl hinter der Adresse nicht.|Don't forget the postal code after the address.
+我把照片发给你了。|Ich habe dir die Fotos geschickt.|I've sent you the photos.
+我们一直保持联系。|Wir sind immer in Kontakt geblieben.|We've always kept in touch.
+请回答我的问题。|Bitte beantworten Sie meine Frage.|Please answer my question.
+附件太大了，发不出去。|Der Anhang ist zu groß, er lässt sich nicht senden.|The attachment is too big to send.
+她一直没给我回信。|Sie hat mir immer noch nicht zurückgeschrieben.|She still hasn't written back to me.
+# sprechen
+请告诉我怎么走。|Sagen Sie mir bitte, wie ich dorthin komme.|Please tell me how to get there.
+我可以问一个问题吗？|Darf ich eine Frage stellen?|May I ask a question?
+我们明天再讨论吧。|Lass uns das morgen besprechen.|Let's discuss it tomorrow.
+你的普通话说得真好！|Du sprichst wirklich gut Hochchinesisch!|Your Mandarin is really good!
+学一门语言需要时间。|Eine Sprache zu lernen braucht Zeit.|Learning a language takes time.
+让我想一想。|Lass mich mal nachdenken.|Let me think about it.
+我认为你是对的。|Ich finde, du hast recht.|I think you're right.
+我明白你的意思。|Ich verstehe, was du meinst.|I understand what you mean.
+我相信你能做到。|Ich glaube, dass du es schaffst.|I believe you can do it.
+我怀疑他没说真话。|Ich bezweifle, dass er die Wahrheit sagt.|I doubt he's telling the truth.
+爸爸支持我，妈妈反对。|Papa unterstützt mich, Mama ist dagegen.|Dad supports me, but Mom is against it.
+他拒绝了我的邀请。|Er hat meine Einladung abgelehnt.|He turned down my invitation.
+我决定去中国留学。|Ich habe beschlossen, in China zu studieren.|I've decided to study in China.
+你知道他迟到的原因吗？|Weißt du, warum er zu spät kommt?|Do you know why he's late?
+没关系，我等你。|Macht nichts, ich warte auf dich.|It's okay, I'll wait for you.
+麻烦你帮我拿一下。|Könntest du mir das bitte kurz halten?|Could you hold this for me, please?
+别客气，多吃点儿！|Greif ruhig zu, iss noch etwas!|Don't be shy, have some more!
+老师批评了他，表扬了我。|Der Lehrer hat ihn kritisiert und mich gelobt.|The teacher criticised him and praised me.

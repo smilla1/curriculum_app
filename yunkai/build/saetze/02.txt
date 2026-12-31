@@ -1,0 +1,157 @@
+# wohnung
+客厅很大，厨房很小。|Das Wohnzimmer ist groß, die Küche ist klein.|The living room is big, the kitchen is small.
+请问，卫生间在哪儿？|Entschuldigung, wo ist die Toilette?|Excuse me, where is the bathroom?
+妈妈在阳台上种了很多花。|Mama hat auf dem Balkon viele Blumen gepflanzt.|Mom has planted lots of flowers on the balcony.
+自行车在地下室里。|Das Fahrrad steht im Keller.|The bike is in the basement.
+屋顶上有一只猫。|Auf dem Dach sitzt eine Katze.|There's a cat on the roof.
+墙上有一张照片。|An der Wand hängt ein Foto.|There's a photo on the wall.
+地板很滑，小心点儿。|Der Boden ist rutschig, pass auf.|The floor is slippery, be careful.
+电梯坏了，我们走楼梯吧。|Der Aufzug ist kaputt, nehmen wir die Treppe.|The elevator is broken, let's take the stairs.
+请把门关上。|Mach bitte die Tür zu.|Please close the door.
+我在门口等你。|Ich warte am Eingang auf dich.|I'll wait for you at the entrance.
+门锁坏了，打不开。|Das Türschloss ist kaputt, es geht nicht auf.|The lock is broken, the door won't open.
+信箱里有一封信。|Im Briefkasten liegt ein Brief.|There's a letter in the mailbox.
+他的房间在走廊的左边。|Sein Zimmer liegt links im Flur.|His room is on the left side of the hallway.
+钥匙在地垫下面。|Der Schlüssel liegt unter der Fußmatte.|The key is under the doormat.
+把大衣挂在衣架上吧。|Häng den Mantel auf den Kleiderbügel.|Hang your coat on the hanger.
+我想租一个小一点儿的房子。|Ich möchte eine etwas kleinere Wohnung mieten.|I'd like to rent a smaller apartment.
+房东人很好。|Der Vermieter ist sehr nett.|The landlord is very nice.
+请在合同上签字。|Bitte unterschreiben Sie den Vertrag.|Please sign the contract.
+押金是一个月的房租。|Die Kaution beträgt eine Monatsmiete.|The deposit is one month's rent.
+这些家具都是新的。|Diese Möbel sind alle neu.|All this furniture is new.
+昨天晚上突然没电了。|Gestern Abend war plötzlich der Strom weg.|The power suddenly went out last night.
+插座在桌子后面。|Die Steckdose ist hinter dem Tisch.|The outlet is behind the table.
+这个插头在中国不能用。|Diesen Stecker kann man in China nicht benutzen.|This plug doesn't work in China.
+灯的开关在门旁边。|Der Lichtschalter ist neben der Tür.|The light switch is next to the door.
+小心，别碰那根电线。|Vorsicht, fass das Stromkabel nicht an.|Careful, don't touch that wire.
+灯泡坏了，要换一个新的。|Die Glühbirne ist kaputt, wir brauchen eine neue.|The light bulb is dead, we need a new one.
+出门以前请关上煤气。|Dreh bitte das Gas ab, bevor du gehst.|Please turn off the gas before you leave.
+他们家用太阳能烧热水。|Bei ihnen wird das Wasser mit Solarenergie warm.|They heat their water with solar energy.
+# wohnzimmer
+房间太黑了，开灯吧。|Das Zimmer ist zu dunkel, mach das Licht an.|The room is too dark, turn on the light.
+茶几上有几本杂志。|Auf dem Couchtisch liegen ein paar Zeitschriften.|There are some magazines on the coffee table.
+书架上放满了书。|Das Bücherregal ist voll mit Büchern.|The bookshelf is full of books.
+猫在地毯上睡觉。|Die Katze schläft auf dem Teppich.|The cat is sleeping on the rug.
+早上我先拉开窗帘。|Morgens ziehe ich zuerst die Vorhänge auf.|In the morning I open the curtains first.
+椅子太硬，放个垫子吧。|Der Stuhl ist zu hart, leg ein Kissen drauf.|The chair is too hard, put a cushion on it.
+冬天坐在壁炉前面很舒服。|Im Winter sitzt es sich gemütlich vor dem Kamin.|It's cosy to sit by the fireplace in winter.
+花瓶里的花是谁送的？|Von wem sind die Blumen in der Vase?|Who gave you the flowers in the vase?
+餐桌旁边有四把椅子。|Am Esstisch stehen vier Stühle.|There are four chairs around the dining table.
+这块桌布脏了，要洗一洗。|Diese Tischdecke ist schmutzig, sie muss gewaschen werden.|This tablecloth is dirty, it needs a wash.
+停电了，点几根蜡烛吧。|Der Strom ist weg, zünden wir ein paar Kerzen an.|The power's out, let's light some candles.
+请给我一张餐巾。|Geben Sie mir bitte eine Serviette.|Please give me a napkin.
+太热了，可以开空调吗？|Es ist zu heiß, können wir die Klimaanlage anmachen?|It's too hot, can we turn on the air conditioning?
+洗衣机在卫生间里。|Die Waschmaschine steht im Bad.|The washing machine is in the bathroom.
+她每天出门以前都要照镜子。|Bevor sie rausgeht, schaut sie immer in den Spiegel.|She looks in the mirror every day before going out.
+盘子在柜子里。|Die Teller sind im Schrank.|The plates are in the cupboard.
+没有空调，只有风扇。|Es gibt keine Klimaanlage, nur einen Ventilator.|There's no air conditioning, just a fan.
+墙上的钟停了。|Die Uhr an der Wand ist stehen geblieben.|The clock on the wall has stopped.
+这个吸尘器声音很大。|Dieser Staubsauger ist sehr laut.|This vacuum cleaner is very loud.
+# kueche
+请把水龙头关好。|Dreh bitte den Wasserhahn richtig zu.|Please turn the tap off properly.
+水槽里都是没洗的碗。|Die Spüle ist voll mit schmutzigem Geschirr.|The sink is full of dirty dishes.
+汤还在炉子上。|Die Suppe steht noch auf dem Herd.|The soup is still on the stove.
+杯子在上面的橱柜里。|Die Tassen sind oben im Küchenschrank.|The cups are in the upper cabinet.
+做饭的时候我穿围裙。|Beim Kochen trage ich eine Schürze.|I wear an apron when I cook.
+炒菜的时候要开抽油烟机。|Beim Braten muss man den Dunstabzug anschalten.|Turn on the range hood when you stir-fry.
+蛋糕还在烤箱里。|Der Kuchen ist noch im Backofen.|The cake is still in the oven.
+有了洗碗机就方便多了。|Mit einer Spülmaschine ist alles viel praktischer.|Life is much easier with a dishwasher.
+用电饭锅做米饭很简单。|Mit dem Reiskocher ist Reis ganz einfach.|Making rice with a rice cooker is easy.
+水壶里还有热水。|Im Wasserkocher ist noch heißes Wasser.|There's still hot water in the kettle.
+办公室的咖啡机坏了。|Die Kaffeemaschine im Büro ist kaputt.|The coffee machine in the office is broken.
+烤面包机在冰箱旁边。|Der Toaster steht neben dem Kühlschrank.|The toaster is next to the fridge.
+用搅拌机可以做果汁。|Mit dem Mixer kann man Saft machen.|You can make juice with a blender.
+中国人做菜常用炒锅。|Chinesen kochen oft mit dem Wok.|Chinese people often cook with a wok.
+我用平底锅煎鸡蛋。|Ich brate Eier in der Pfanne.|I fry eggs in a pan.
+小心，菜刀很快。|Vorsicht, das Küchenmesser ist scharf.|Careful, the kitchen knife is sharp.
+先把菜放在菜板上切好。|Schneide zuerst das Gemüse auf dem Schneidebrett.|First cut the vegetables on the cutting board.
+用铲子把鱼翻过来。|Dreh den Fisch mit dem Pfannenwender um.|Turn the fish over with a spatula.
+有红酒，可是没有开瓶器。|Rotwein ist da, aber kein Flaschenöffner.|There's red wine, but no bottle opener.
+用量杯量两百毫升水。|Miss mit dem Messbecher 200 Milliliter Wasser ab.|Measure 200 millilitres of water with a measuring cup.
+奶奶用擀面杖做饺子皮。|Oma macht mit dem Nudelholz Teigblätter für Jiaozi.|Grandma makes dumpling wrappers with a rolling pin.
+# zimmer
+我累了，想上床睡觉。|Ich bin müde und will ins Bett.|I'm tired and want to go to bed.
+这个枕头太高了。|Dieses Kissen ist zu hoch.|This pillow is too high.
+晚上冷，多盖一床被子。|Nachts ist es kalt, nimm noch eine Decke.|It's cold at night, take an extra quilt.
+今天要换床单。|Heute muss das Bettlaken gewechselt werden.|The sheets need changing today.
+床垫太软，我睡不好。|Die Matratze ist zu weich, ich schlafe schlecht.|The mattress is too soft, I don't sleep well.
+衣柜里挂满了衣服。|Der Kleiderschrank hängt voller Kleidung.|The wardrobe is full of clothes.
+书桌上有一个台灯。|Auf dem Schreibtisch steht eine Tischlampe.|There's a lamp on the desk.
+飞机上可以要毯子吗？|Kann man im Flugzeug eine Decke bekommen?|Can you ask for a blanket on the plane?
+她抱着娃娃睡觉。|Sie schläft mit ihrer Puppe im Arm.|She sleeps with her doll in her arms.
+孩子用积木搭了一座桥。|Das Kind hat aus Bauklötzen eine Brücke gebaut.|The child built a bridge out of blocks.
+婴儿床放在妈妈的床旁边。|Das Babybett steht neben Mamas Bett.|The crib is next to Mom's bed.
+气球飞走了，孩子哭了。|Der Luftballon ist weggeflogen, und das Kind weint.|The balloon flew away and the child cried.
+睡觉前妈妈读故事书。|Vor dem Schlafen liest Mama aus dem Geschichtenbuch vor.|Mom reads from a storybook at bedtime.
+他房间里贴着电影海报。|In seinem Zimmer hängen Filmposter.|There are movie posters in his room.
+音箱的声音太大了。|Der Lautsprecher ist zu laut.|The speaker is too loud.
+他想买一台新的游戏机。|Er möchte eine neue Spielkonsole kaufen.|He wants to buy a new game console.
+这只熊猫是运动会的吉祥物。|Dieser Panda ist das Maskottchen der Sportspiele.|This panda is the mascot of the games.
+哥哥睡在双层床的上面。|Mein großer Bruder schläft oben im Etagenbett.|My older brother sleeps on the top bunk.
+爸爸在书房工作。|Papa arbeitet im Arbeitszimmer.|Dad is working in the study.
+# bad
+下班以后我想在浴缸里泡一泡。|Nach der Arbeit möchte ich in der Badewanne liegen.|After work I want to soak in the bathtub.
+这个房间只有淋浴。|Dieses Zimmer hat nur eine Dusche.|This room only has a shower.
+我不想站到体重秤上。|Ich will mich nicht auf die Waage stellen.|I don't want to step on the scale.
+浴巾在门后面挂着。|Das Badetuch hängt hinter der Tür.|The bath towel is hanging behind the door.
+厕所里没有卫生纸了。|Auf der Toilette ist kein Toilettenpapier mehr.|There's no toilet paper left in the bathroom.
+你有纸巾吗？|Hast du ein Taschentuch?|Do you have a tissue?
+马桶堵了，水下不去。|Das Klo ist verstopft, das Wasser läuft nicht ab.|The toilet is clogged and won't drain.
+洗手池旁边有香皂。|Neben dem Waschbecken liegt Seife.|There's soap next to the sink.
+上完厕所要冲水。|Nach der Toilette bitte spülen.|Flush after using the toilet.
+# putzen
+我每个星期天洗衣服。|Ich wasche jeden Sonntag Wäsche.|I do laundry every Sunday.
+洗衣粉放在洗衣机上面。|Das Waschpulver steht auf der Waschmaschine.|The laundry detergent is on top of the washing machine.
+这件毛衣不能放进烘干机。|Dieser Pullover darf nicht in den Trockner.|This sweater can't go in the dryer.
+熨斗很烫，别碰。|Das Bügeleisen ist heiß, nicht anfassen.|The iron is hot, don't touch it.
+他自己熨衣服。|Er bügelt seine Kleidung selbst.|He irons his own clothes.
+把脏衣服放进洗衣篮里。|Tu die schmutzige Wäsche in den Wäschekorb.|Put the dirty clothes in the laundry basket.
+扫帚和拖把都在门后面。|Besen und Wischmopp sind hinter der Tür.|The broom and the mop are behind the door.
+请帮我把水桶装满。|Füll mir bitte den Eimer.|Please fill the bucket for me.
+用海绵洗杯子吧。|Spül die Tassen mit dem Schwamm.|Use the sponge to wash the cups.
+这把刷子是刷鞋的。|Diese Bürste ist zum Schuheputzen.|This brush is for cleaning shoes.
+洗洁精不要放太多。|Nimm nicht zu viel Spülmittel.|Don't use too much dish soap.
+垃圾袋满了，要换一个。|Der Müllbeutel ist voll und muss gewechselt werden.|The garbage bag is full and needs changing.
+洗碗时我戴橡胶手套。|Beim Abwaschen trage ich Gummihandschuhe.|I wear rubber gloves when I do the dishes.
+周末我要整理房间。|Am Wochenende muss ich mein Zimmer aufräumen.|I have to tidy my room this weekend.
+房间打扫得很干净。|Das Zimmer ist sehr sauber geputzt.|The room has been cleaned very well.
+你的手太脏了，快去洗洗。|Deine Hände sind zu schmutzig, geh sie waschen.|Your hands are so dirty, go wash them.
+谁去倒垃圾？|Wer bringt den Müll raus?|Who's taking out the trash?
+你扫地，我拖地，好吗？|Du fegst und ich wische, okay?|You sweep and I'll mop, okay?
+家里有猫，得天天吸尘。|Mit einer Katze muss man jeden Tag staubsaugen.|With a cat at home, you have to vacuum every day.
+# werkstatt
+没有工具，我修不了。|Ohne Werkzeug kann ich das nicht reparieren.|I can't fix it without tools.
+这里少了一个螺丝。|Hier fehlt eine Schraube.|There's a screw missing here.
+你能把螺丝刀递给我吗？|Kannst du mir den Schraubenzieher geben?|Can you hand me the screwdriver?
+用钳子把钉子拔出来。|Zieh den Nagel mit der Zange heraus.|Pull the nail out with the pliers.
+爷爷用锯子锯木头。|Opa sägt Holz mit der Säge.|Grandpa is cutting wood with a saw.
+电钻的声音太吵了。|Die Bohrmaschine ist zu laut.|The drill is too noisy.
+你爬梯子的时候，我扶着。|Ich halte die Leiter, während du hochsteigst.|I'll hold the ladder while you climb.
+用胶带把盒子封好。|Kleb die Kiste mit Klebeband zu.|Tape the box shut.
+胶水干了就不会掉了。|Wenn der Klebstoff trocken ist, fällt es nicht mehr ab.|Once the glue is dry, it won't fall off.
+用尺子画一条直线。|Zieh mit dem Lineal eine gerade Linie.|Draw a straight line with a ruler.
+爸爸会修理自行车。|Papa kann Fahrräder reparieren.|Dad knows how to repair bikes.
+油漆还没干，别碰门。|Die Farbe ist noch nicht trocken, fass die Tür nicht an.|The paint is still wet, don't touch the door.
+我们打算自己刷墙。|Wir wollen die Wände selbst streichen.|We're going to paint the walls ourselves.
+她选了带花的壁纸。|Sie hat eine Tapete mit Blumen ausgesucht.|She chose a floral wallpaper.
+浴室的瓷砖是蓝色的。|Die Fliesen im Bad sind blau.|The bathroom tiles are blue.
+这块木板可以做书架。|Aus diesem Holzbrett kann man ein Regal machen.|You can make a shelf out of this board.
+盖房子需要砖和水泥。|Zum Hausbau braucht man Ziegel und Zement.|You need bricks and cement to build a house.
+# garten
+牛在吃草。|Die Kuh frisst Gras.|The cow is eating grass.
+孩子们在草地上踢球。|Die Kinder spielen auf der Wiese Fußball.|The children are playing soccer on the grass.
+狗从篱笆下面跑出去了。|Der Hund ist unter dem Zaun hindurch weggelaufen.|The dog got out under the fence.
+我们在长椅上坐一会儿吧。|Setzen wir uns kurz auf die Bank.|Let's sit on the bench for a while.
+冬天可以在温室里种菜。|Im Winter kann man im Gewächshaus Gemüse anbauen.|You can grow vegetables in a greenhouse in winter.
+他送给她一朵红玫瑰。|Er schenkte ihr eine rote Rose.|He gave her a red rose.
+荷兰的郁金香很有名。|Die Tulpen aus Holland sind berühmt.|Dutch tulips are famous.
+他用铁锹挖了一个坑。|Er hat mit dem Spaten ein Loch gegraben.|He dug a hole with a spade.
+用耙子把树叶收起来。|Harke die Blätter zusammen.|Rake up the leaves.
+割草机坏了，今天不能割草。|Der Rasenmäher ist kaputt, heute können wir nicht mähen.|The lawnmower is broken, so we can't mow today.
+喷壶里没有水了。|In der Gießkanne ist kein Wasser mehr.|There's no water left in the watering can.
+他用手推车运土。|Er fährt die Erde mit der Schubkarre.|He's moving soil with a wheelbarrow.
+春天我们在院子里种花。|Im Frühling pflanzen wir im Hof Blumen.|In spring we plant flowers in the yard.
+狗喜欢在花园里挖洞。|Der Hund buddelt gern Löcher im Garten.|The dog likes digging holes in the garden.
+给花施肥，它们会长得更好。|Wenn man die Blumen düngt, wachsen sie besser.|If you fertilize the flowers, they'll grow better.
+这些是向日葵的种子。|Das sind Sonnenblumensamen.|These are sunflower seeds.
+花园里长满了杂草。|Der Garten ist voller Unkraut.|The garden is full of weeds.
