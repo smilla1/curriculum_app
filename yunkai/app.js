@@ -15,7 +15,9 @@ const ALLE = [...WORT.values()], SPEICHER = "yk-stand";
 let st = { lang: (navigator.language || "de").startsWith("de") ? "de" : "en", ton: true, musik: true, klang: "schalen", schrift: "hand", tippen: false, stufe: 1, dauer: 1, thema: "", w: {}, daily: {}, runden: 0, wische: 0, klar: 0 };
 try { Object.assign(st, JSON.parse(localStorage.getItem(SPEICHER)) || {}); } catch {}
 if (!st.schalen) { st.schalen = 1; if (st.klang === "saiten") st.klang = "schalen"; } // 31.12.2026: Klangschalen sind der neue Standard, einmalig auch für gespeicherte Stände
-const sichere = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch {} };
+const VORSCHAU = new URLSearchParams(location.search).has("vorschau"); // ?vorschau zeigt Insel und Sternbild, als wäre alles gelernt; gespeichert wird dabei nichts
+if (VORSCHAU) { ALLE.forEach(w => { st.w[w.k] = [3, 99999]; }); st.eigen = ""; }
+const sichere = () => { if (!VORSCHAU) try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch {} };
 const heute = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
 const TAG1 = Date.UTC(2026, 11, 31) / 864e5, tagNr = () => Math.max(1, heute() - TAG1 + 1);
 const PAUSE = [1, 1, 2, 4, 8, 16, 35, 90];
@@ -43,6 +45,8 @@ const DE = {
   pH: "Versteck eine Nachricht unter Wolken", pU: "Wer sie lesen will, muss den Himmel frei wischen und lernt dabei fünf Wörter. Ganz ohne Konto.", pText: "Deine Nachricht", pBsp: "Prüfung vorbei! Um acht Hotpot bei mir?", pName: "Dein Name (freiwillig)", pW: "Diese fünf Wörter liegen darüber", pNeu: "Andere Wörter", pLos: "Link teilen", pProbe: "Selbst ausprobieren", pLeer: "Schreib erst eine Nachricht.", pPriv: "Die Nachricht steckt nur im Link selbst. Wer den Link hat, kann sie lesen.", pTeil: "Ich habe dir etwas unter die Wolken gelegt:",
   bH: n => n ? `${n} hat dir etwas unter die Wolken gelegt.` : "Jemand hat dir etwas unter die Wolken gelegt.", bU: "Wisch den Himmel frei, dann kannst du es lesen. Fünf chinesische Wörter, etwa zwei Minuten, keine Vorkenntnisse.", bLos: "Wolken wegwischen", bVon: n => n ? `Von ${n}` : "Deine Nachricht", bAnt: "Mit einer Wolke antworten", bMehr: "Meinen Himmel ansehen", bKaputt: "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.",
   sU: "Jedes Wort ist ein Stern, jedes Thema ein Zeichen.", sLeer: "Mach deinen ersten Himmel frei, dann gehen hier Sterne auf.", sListe: "Alle Sternbilder", sHin: "Hier üben", einst: "Einstellungen", sprache: "Sprache", ton: "Ton und Klang", an: "an", aus2: "aus", musik: "Klang im Hintergrund", klaenge: { schalen: "Klangschalen", saiten: "Gezupfte Saiten", natur: "Bach und Vögel", "": "Aus" }, schrift: "Chinesische Schrift", schriften: { hand: "Handschrift", notiz: "Schnell notiert", klar: "Druckschrift" }, leicht: "Kurz und leicht. Tipp irgendwo unter das Bild.", hoerB: w => `${w}, noch einmal anhören`, tippen: "Töne mit Tasten statt Wischen", offline: "Für unterwegs laden", offU: "alle Wörter und Bilder, etwa 40 MB", offL: (a, b) => `${a} von ${b} geladen`, offF: "Alles geladen, läuft jetzt ohne Netz.", offX: "Nicht alles geladen. Später noch einmal antippen.",
+  insel: "Deine Insel", inselK: (a, b) => `${a} von ${b} Teilen`, inselU: (a, b) => `${a} von ${b} Inselteilen`, inselL: "Alle Wolken", inselLeer: "Lerne alle Wörter einer Wolke, dann steigt hier dein erstes Stück Insel auf.", inselHin: "Jede gelöste Wolke wird ein Stück Insel.", inselVoll: "Deine Insel ist vollständig.", inselNah: (t, n) => `${t}: noch ${n} ${n === 1 ? "Wort" : "Wörter"}`, inselNeu: t => `${t} gelöst!`, inselNeuU: "Ein neues Stück deiner Insel.", inselDa: "gelöst", inselFehlt: n => `noch ${n} ${n === 1 ? "Wort" : "Wörter"}`,
+  eigenWahl: "Dein Sternbild wählen", eigenZeig: "Dein Sternbild ansehen", eigenH: "Alle Wolken sind gelöst. Der Himmel gehört dir.", eigenU: n => `${n} Sterne warten. Welches Zeichen sollen sie bilden? Vielleicht dein Name oder ein Wort, das dir etwas bedeutet.`, eigenE: "Ein bis drei chinesische Zeichen", eigenOk: "Sterne losschicken", eigenLang: "Bitte ein bis drei Zeichen eingeben.", eigenFehlt: z => `Dafür kenne ich die Striche nicht: ${z}`, eigenNetz: "Dafür braucht die App einmal eine Verbindung.", eigenDa: "Dein Sternbild", eigenDaU: n => `${n} Wörter, von dir gelernt. Es bleibt für immer in der Mitte.`, eigenAnders: "Anderes Zeichen", eigenTeil: "Bild teilen", eigenText: n => `Mein Sternbild aus ${n} chinesischen Wörtern, die ich gelernt habe.`,
   recht: "Zeichenstriche der Sternbilder: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Schriften: Source Han Sans, LXGW WenKai GB, Long Cang (alle OFL). Bilder wie in der Wortwolken-App.", zu: "Schließen", zurueck: "Zurück", hoer: "Anhören", bild: "Woran denkst du bei diesem Bild?" };
 const EN = {
   neuH: "Head full?", neuU: "Swipe the clouds away. Every stroke of your hand is a Chinese tone, and in three minutes the sky is clear.",
@@ -60,6 +64,8 @@ const EN = {
   pH: "Hide a message under clouds", pU: "To read it, your friend has to swipe the sky clear and learns five words on the way. No account needed.", pText: "Your message", pBsp: "Exam's over! Hotpot at mine at eight?", pName: "Your name (optional)", pW: "These five words cover it", pNeu: "Other words", pLos: "Share link", pProbe: "Try it yourself", pLeer: "Write a message first.", pPriv: "The message lives only in the link itself. Anyone with the link can read it.", pTeil: "I left something under the clouds for you:",
   bH: n => n ? `${n} left something under the clouds for you.` : "Someone left something under the clouds for you.", bU: "Swipe the sky clear to read it. Five Chinese words, about two minutes, no experience needed.", bLos: "Swipe the clouds away", bVon: n => n ? `From ${n}` : "Your message", bAnt: "Reply with a cloud", bMehr: "See my sky", bKaputt: "This link is incomplete. Ask your friend to send it again.",
   sU: "Every word is a star, every topic a character.", sLeer: "Clear your first sky and stars will rise here.", sListe: "All constellations", sHin: "Practice here", einst: "Settings", sprache: "Language", ton: "Sound", an: "on", aus2: "off", musik: "Background sound", klaenge: { schalen: "Singing bowls", saiten: "Plucked strings", natur: "Stream and birds", "": "Off" }, schrift: "Chinese font", schriften: { hand: "Handwriting", notiz: "Quick notes", klar: "Printed" }, leicht: "Short and light. Tap anywhere below the picture.", hoerB: w => `${w}, hear it again`, tippen: "Use keys instead of swiping", offline: "Load for offline use", offU: "all words and pictures, about 40 MB", offL: (a, b) => `${a} of ${b} loaded`, offF: "All loaded, works without a connection now.", offX: "Not everything loaded. Tap again later.",
+  insel: "Your island", inselK: (a, b) => `${a} of ${b} pieces`, inselU: (a, b) => `${a} of ${b} island pieces`, inselL: "All clouds", inselLeer: "Learn every word of a cloud and your first piece of island will rise here.", inselHin: "Every solved cloud becomes a piece of island.", inselVoll: "Your island is complete.", inselNah: (t, n) => `${t}: ${n} ${n === 1 ? "word" : "words"} to go`, inselNeu: t => `${t} solved!`, inselNeuU: "A new piece of your island.", inselDa: "solved", inselFehlt: n => `${n} ${n === 1 ? "word" : "words"} to go`,
+  eigenWahl: "Choose your constellation", eigenZeig: "See your constellation", eigenH: "Every cloud is solved. The sky is yours.", eigenU: n => `${n} stars are waiting. Which character should they form? Maybe your name, or a word that means something to you.`, eigenE: "One to three Chinese characters", eigenOk: "Send the stars", eigenLang: "Please enter one to three characters.", eigenFehlt: z => `I don't know the strokes for: ${z}`, eigenNetz: "The app needs a connection once for this.", eigenDa: "Your constellation", eigenDaU: n => `${n} words, learned by you. It stays in the centre forever.`, eigenAnders: "Another character", eigenTeil: "Share picture", eigenText: n => `My constellation made of ${n} Chinese words I have learned.`,
   recht: "Strokes of the constellations: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Fonts: Source Han Sans, LXGW WenKai GB, Long Cang (all OFL). Pictures as in the Word Clouds app.", zu: "Close", zurueck: "Back", hoer: "Listen", bild: "What does this picture make you think of?" };
 let L = st.lang === "de" ? DE : EN;
 const setzeSchrift = () => { if (!L.schriften[st.schrift]) st.schrift = "hand"; document.documentElement.dataset.schrift = st.schrift; }; setzeSchrift();
@@ -70,6 +76,7 @@ const I = {
   zurueck: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   laut: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4.5 4.5 0 010 6M18 6.500a8 8 0 010 11"/></svg>', stumm: '<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.5L12 18V6L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg>',
   regler: '<svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h2M12 16h8"/><circle cx="16" cy="8" r="2.500"/><circle cx="9" cy="16" r="2.500"/></svg>', liste: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+  insel: '<svg viewBox="0 0 24 24"><path d="M3 13l9-4 9 4-9 4zM3 13l3 4 6 4 6-4 3-4M12 9V4M12 4l4 1.500-4 1.500"/></svg>',
   sonne: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg>',
   brief: '<svg viewBox="0 0 24 24"><path d="M7 17.500h10a4 4 0 00.700-7.900A6 6 0 006.300 9.300 4.200 4.200 0 007 17.500z"/><path d="M9.500 12.500l2.500 2 2.500-2"/></svg>', stern: '<svg viewBox="0 0 24 24"><path d="M5 17l5-9 5 4 4-7"/><circle cx="5" cy="17" r="1.500"/><circle cx="10" cy="8" r="1.500"/><circle cx="15" cy="12" r="1.500"/><circle cx="19" cy="5" r="1.500"/></svg>' };
 
@@ -221,7 +228,7 @@ function neueWoerter(n, id) {
 function waehle(n, id) {
   const f = misch(faellige().filter(w => !id || w.t.id === id)), alt = f.slice(0, id ? n : Math.ceil(n * .6));
   let l = [...alt, ...neueWoerter(n - alt.length, id)];
-  for (const quelle of [f, id ? THEMA.get(id).w : ALLE]) if (l.length < n) l = [...l, ...misch(quelle.filter(w => !l.includes(w)))].slice(0, n); // alles gelernt: wiederholen
+  for (const quelle of [f, (id ? THEMA.get(id).w : ALLE).filter(w => !st.w[w.k] && (id || st.stufe === 7 || (w.h && w.h <= st.stufe))), id ? THEMA.get(id).w : ALLE]) if (l.length < n) l = [...l, ...misch(quelle.filter(w => !l.includes(w)))].slice(0, n); // alles gelernt: wiederholen
   return misch(l);
 }
 function saat(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -233,7 +240,7 @@ function tagesWoerter(nr) { // jeden Tag für alle dieselben sechs: ein Thema, H
 /* ---------- Seiten ---------- */
 let lauf = 0; // jede neue Seite beendet eine laufende Runde
 function seite(klasse, html) {
-  lauf++; wischer = null; Himmel.ohneMond = klasse === "sterne"; still(); document.documentElement.lang = st.lang; $("#karte").hidden = klasse !== "sterne"; app.className = klasse === "sterne" ? "durch" : ""; app.style.pointerEvents = klasse === "sterne" ? "none" : "";
+  lauf++; wischer = null; Himmel.ohneMond = klasse.startsWith("stern"); still(); document.documentElement.lang = st.lang; $("#karte").hidden = klasse !== "sterne"; $("#inselc").hidden = klasse !== "insel"; const karte = klasse === "sterne" || klasse === "insel"; app.className = karte ? "durch" : ""; app.style.pointerEvents = karte ? "none" : "";
   app.innerHTML = `<div class="seite ${klasse}">${html}</div>`; return app.firstChild;
 }
 const zeit = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
@@ -253,13 +260,13 @@ function start() {
   <div class="wahl"><button id="thema">${L.thema}: <b>${st.thema ? E(tname(THEMA.get(st.thema))) : L.ueber}</b></button><button id="stufe">${L.stufe}: <b>${L.stufen[st.stufe]}</b></button></div>
   <div class="dauer" role="group">${L.min.map((m, i) => `<button data-d="${i}" aria-pressed="${i === st.dauer}">${m}</button>`).join("")}</div>
   <button class="haupt" id="los">${L.los}</button>
-  <div class="drei"><button id="daily">${I.sonne}${L.daily}<small>${d ? L.dailyF : L.dailyU(tagNr())}</small></button><button id="post">${I.brief}${L.post}<small>${L.postU}</small></button><button id="sterne">${I.stern}${L.sterne}<small>${L.sterneU(n, ALLE.length)}</small></button></div>`);
+  <div class="drei"><button id="insel">${I.insel}<span>${L.insel}<small>${L.inselK(geloeste().length, THEMEN.length)}</small></span></button><button id="sterne">${I.stern}<span>${L.sterne}<small>${L.sterneU(n, ALLE.length)}</small></span></button><button id="daily">${I.sonne}<span>${L.daily}<small>${d ? L.dailyF : L.dailyU(tagNr())}</small></span></button><button id="post">${I.brief}<span>${L.post}<small>${L.postU}</small></span></button></div>`);
   s.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { st.dauer = +b.dataset.d; sichere(); s.querySelectorAll("[data-d]").forEach(c => c.setAttribute("aria-pressed", c === b)); });
   an(s, "#ton", () => { st.ton = !st.ton; sichere(); if (!st.ton) { still(); klangZu(); } else klangAn(); const b = $("#ton", s); b.innerHTML = st.ton ? I.laut : I.stumm; b.setAttribute("aria-pressed", st.ton); });
   an(s, "#einst", einstellungen); an(s, "#thema", () => themenBlatt(id => { st.thema = id; sichere(); start(); }, st.thema)); an(s, "#stufe", stufenBlatt);
   an(s, "#los", () => spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], st.thema) }));
   an(s, "#daily", () => d ? ende({ art: "daily", woerter: tagesWoerter(tagNr()), neu: 0, alt: true, ...st.daily }) : spiele({ art: "daily", nr: tagNr(), woerter: tagesWoerter(tagNr()) }));
-  an(s, "#post", () => gehe("#post")); an(s, "#sterne", () => gehe("#sterne"));
+  an(s, "#post", () => gehe("#post")); an(s, "#sterne", () => gehe("#sterne")); an(s, "#insel", () => gehe("#insel"));
 }
 
 /* ---------- Eine Runde ---------- */
@@ -294,7 +301,8 @@ async function spielSeite() {
     st.runden++; st.klar = heute();
     if (r.art === "daily" && st.daily.nr !== r.nr) st.daily = { nr: r.nr, sek: r.sek, reihe: r.woerter.map(w => ["☀️", "🌤️", "⛅"][r.fehler[w.k]] || "🌧️").join("") };
     if (r.art === "daily") Object.assign(r, st.daily);
-    sichere(); runde = null; history.replaceState(null, "", location.pathname + location.search); ende(r);
+    sichere(); runde = null; history.replaceState(null, "", location.pathname + location.search);
+    const teile = geloeste().filter(t => !(st.insel || []).includes(t.id)); if (teile.length) inselSeite(teile, () => ende(r)); else ende(r);
   } catch (e) { if (!(e instanceof Abbruch)) throw e; }
 }
 async function atmen({ s, b, pause }) {
@@ -465,10 +473,10 @@ const kam = { x: 0, y: 0, s: .3, zx: 0, zy: 0, zs: .3 }; let fokus = null, stern
 function sternSeite() {
   const n = Object.keys(st.w).length; Himmel.farbe("nacht"); Himmel.setze(.12); regnen(0);
   const s = seite("sterne", `${kopfZurueck(L.sterneU(n, ALLE.length), `<button class="rund" id="liste" aria-label="${L.sListe}">${I.liste}</button>`)}<div class="fuss"><p>${n ? L.sU : L.sLeer}</p></div>`);
-  const klein = Math.min(innerWidth, innerHeight) / 3900 * 1.02; Object.assign(kam, { x: 0, y: 0, s: klein * 1.6, zx: 0, zy: 0, zs: klein * 1.15 }); fokus = null;
+  if (!EIG.flug) eigenBereit(); const klein = Math.min(innerWidth, innerHeight) / (st.eigen ? 4700 : 3900) * 1.02; Object.assign(kam, { x: 0, y: 0, s: klein * 1.6, zx: 0, zy: 0, zs: klein * 1.15 }); fokus = null;
   kam.min = klein * .8; ALLE.forEach(w => { w.deck = 0; w.platz = -1; }); ORT.forEach(o => { o.deck = 0; });
   an(s, "#liste", () => themenBlatt(id => fokussiere(ORT.find(o => o.t.id === id))));
-  const best = THEMEN.map(t => t.w.filter(w => st.w[w.k]).length), m = Math.max(...best); if (m) setTimeout(() => { if ($(".sterne") && !fokus) fokussiere(ORT[best.indexOf(m)]); }, 1300);
+  const best = THEMEN.map(t => t.w.filter(w => st.w[w.k]).length), m = Math.max(...best); if (st.eigen) { if (!EIG.flug) { const k = Math.min(innerWidth, innerHeight * .6) / (EIG.gr * 1.12); setTimeout(() => { if ($(".sterne") && !fokus) { Object.assign(kam, { zx: 0, zy: 30 / k, zs: k }); eigenBereit().then(() => EIG.text && eigenFuss()); } }, 900); } } else if (m) setTimeout(() => { if ($(".sterne") && !fokus) fokussiere(ORT[best.indexOf(m)]); }, 1300);
   const nr = ++sternLauf; const takt = () => { if (nr !== sternLauf || $("#karte").hidden) return; maleSterne(); requestAnimationFrame(takt); }; requestAnimationFrame(takt);
 }
 function fokussiere(o) {
@@ -509,13 +517,14 @@ function maleSterne() {
     o.deck = (o.deck || 0) + ((fokus === o ? 0 : sanft(gr, 48, 100)) - (o.deck || 0)) * zug1;
     if (o.deck > .01) { kx.globalAlpha = o.deck; kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; kx.font = `400 ${Math.min(16, 9 + gr / 30)}px SHS`; kx.fillText(tname(o.t), X, Y + gr * .62); kx.globalAlpha = 1; }
   }
+  maleEigen(kx, x => b / 2 + (x - kam.x) * s, y => h / 2 + (y - kam.y) * s, s, jetzt);
 }
 { // ziehen, spreizen, Rad, antippen
   const c = $("#karte"), f = new Map(); let weg = 0, abstand = 0;
   const zoom = (z, x, y) => { const s = Math.max(kam.min, Math.min(6, kam.s * z)), wx = kam.x + (x - innerWidth / 2) / kam.s, wy = kam.y + (y - innerHeight / 2) / kam.s; kam.s = kam.zs = s; kam.x = kam.zx = wx - (x - innerWidth / 2) / s; kam.y = kam.zy = wy - (y - innerHeight / 2) / s; };
   c.addEventListener("pointerdown", e => { c.setPointerCapture(e.pointerId); f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) weg = 0; abstand = 0; });
   c.addEventListener("pointermove", e => { const a = f.get(e.pointerId); if (!a) return; const n = [e.clientX, e.clientY]; f.set(e.pointerId, n); weg += Math.hypot(n[0] - a[0], n[1] - a[1]);
-    if (f.size === 1) { if (weg > 6) { kam.x = kam.zx = Math.max(-2100, Math.min(2100, kam.x - (n[0] - a[0]) / kam.s)); kam.y = kam.zy = Math.max(-2200, Math.min(2200, kam.y - (n[1] - a[1]) / kam.s)); kam.zs = kam.s; } }
+    if (f.size === 1) { if (weg > 6) { kam.x = kam.zx = Math.max(-2500, Math.min(2500, kam.x - (n[0] - a[0]) / kam.s)); kam.y = kam.zy = Math.max(-2600, Math.min(2600, kam.y - (n[1] - a[1]) / kam.s)); kam.zs = kam.s; } }
     else { const [p, q] = [...f.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoom(d / abstand, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); abstand = d; weg = 99; } });
   const los = e => { if (!f.delete(e.pointerId) || e.type !== "pointerup" || weg > 8 || f.size) return; const wx = kam.x + (e.clientX - innerWidth / 2) / kam.s, wy = kam.y + (e.clientY - innerHeight / 2) / kam.s;
     const o = ORT.reduce((a, b) => Math.hypot(b.x - wx, b.y - wy) < Math.hypot(a.x - wx, a.y - wy) ? b : a);
@@ -598,13 +607,13 @@ function einstellungen() {
     b.querySelectorAll("[data-m]").forEach(q => q.setAttribute("aria-checked", q === k)); });
   b.querySelectorAll("[data-f]").forEach(k => k.onclick = () => { st.schrift = k.dataset.f; sichere(); setzeSchrift(); b.querySelectorAll("[data-f]").forEach(q => q.setAttribute("aria-checked", q === k)); });
 }
-const SICHER = Sicherung("yunkai", "Yúnkāi", st, WORT, sichere, ["daily", "runden", "wische", "klar"]);
+const SICHER = Sicherung("yunkai", "Yúnkāi", st, WORT, sichere, ["daily", "runden", "wische", "klar", "eigen"]);
 let laedt = false;
 async function offline() {
   if (laedt) return; laedt = true; const melde = t => { const s = $("#off small"); if (s) s.textContent = t; };
   try {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3`, bildUrl(w)]), ...Object.keys(SAETZE).map(k => `a/${k}.mp3`)])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
+    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3`, bildUrl(w)]), ...Object.keys(SAETZE).map(k => `a/${k}.mp3`), ...THEMEN.map(t => inselBild(t.id))])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
     await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = rest.pop()); ) { try { const r = await fetch(u); if (!r.ok) throw 0; await c.put(u, r); n++; } catch { fehl++; } if (n % 20 === 0) melde(L.offL(n, alle.length)); } }));
     melde(fehl ? L.offX : L.offF);
   } catch { melde(L.offX); } laedt = false;
@@ -615,7 +624,7 @@ document.addEventListener("click", e => { if (e.target.closest("[data-zurueck]")
 function zeige() {
   if (!blatt.hidden) blattZu(); const h = location.hash;
   if (h === "#himmel") return runde ? spielSeite() : (history.replaceState(null, "", location.pathname), start());
-  runde = null; if (h === "#sterne") sternSeite(); else if (h === "#post") post(); else if (h.startsWith("#p=")) brief(h.slice(3)); else start();
+  runde = null; if (h === "#sterne") sternSeite(); else if (h === "#insel") inselSeite(); else if (h === "#stern") eigenSeite(); else if (h === "#post") post(); else if (h.startsWith("#p=")) brief(h.slice(3)); else start();
 }
-addEventListener("hashchange", zeige); zeige();
+addEventListener("hashchange", zeige); if (VORSCHAU) inselSeite([...THEMEN].filter(t => ["wohnung", "tiere", "sehenswertes"].includes(t.id)), () => gehe("#stern")); else zeige();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -22,3 +22,10 @@ Neue Zeichen brauchen einen neuen Auszug, sonst fällt nur dieses Zeichen auf ei
 Einstellungen in `yk-stand`: `schrift` (hand, notiz, klar), `musik` (an, aus), `klang` (saiten, schalen, natur), `ton` (Hauptschalter für alles).
 
 Lernstand sichern und laden: `../sicherung.js`, gemeinsam für Yúnkāi, Pèng und Dēnghǎi. Nach einer Änderung daran alle drei Apps neu bauen.
+
+## Insel und eigenes Sternbild (welt.js)
+
+- Gelöst ist eine Wolke, wenn jedes ihrer Wörter in `st.w` steht. Jede gelöste Wolke wird eine Scholle auf der Insel (`#insel`), der Auftritt kommt am Rundenende. `st.insel` merkt sich gezeigte Schollen.
+- `insel.py`: rendert die 73 Schollen mit Blender aus den Symbolmodellen der Wortwolken. `python3 insel.py ORDNER [--nur ids] --proben 40`, danach `python3 insel.py ORDNER --webp` (schreibt `insel/1/*.webp` und `insel.js`). Bilder liegen dauerhaft im Gerätespeicher: bei geänderten Bildern `VER` erhöhen.
+- `zeichen.py`: Strichdaten von 3790 Zeichen für das eigene Sternbild (`#stern`, `st.eigen`), aus dem npm-Paket hanzi-writer-data.
+- Vorschau ohne Lernen: `?vorschau` an die Adresse hängen. Es wird nichts gespeichert.

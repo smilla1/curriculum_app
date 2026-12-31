@@ -110,13 +110,13 @@ def main():
         print(len(neu), "Clips neu")
 
     if arg.schriften:
-        roh = "".join(open(os.path.join(APP, f), encoding="utf-8").read() for f in ("daten.js", "app.js", "index.html"))
+        roh = "".join(open(os.path.join(APP, f), encoding="utf-8").read() for f in ("daten.js", "app.js", "welt.js", "index.html"))
         cps = {ord(c) for c in roh if ord(c) > 0x2000} | set(range(0x20, 0x7f)) | set(range(0xa0, 0x180)) | set(range(0x1cd, 0x1dd)) | {0x2013, 0x2014, 0x201c, 0x201d, 0x201e, 0x2026}
         han = {c for c in cps if 0x3400 <= c < 0xa000 or c in (0x3001, 0x3002, 0xff0c, 0xff01, 0xff1f, 0xff1a, 0xff1b)}
         list(ThreadPoolExecutor(5).map(lambda a: schrift(arg.schriften, *a), [("SourceHanSansCN-Light.otf", "shs-300", cps), ("SourceHanSansCN-Normal.otf", "shs-400", cps), ("SourceHanSansCN-Bold.otf", "shs-700", cps),
              ("LXGWWenKaiGB-Regular.ttf", "hand", han), ("LongCang-Regular.ttf", "notiz", han)]))
 
-    dateien = ["index.html", "app.css", "app.js", "himmel.js", "sicherung.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/{g}.woff2" for g in ("shs-300", "shs-400", "shs-700", "hand", "notiz")]
+    dateien = ["index.html", "app.css", "app.js", "himmel.js", "sicherung.js", "insel.js", "welt.js", "zeichen.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/{g}.woff2" for g in ("shs-300", "shs-400", "shs-700", "hand", "notiz")]
     if all(os.path.exists(os.path.join(APP, d)) for d in dateien):
         stand = hashlib.sha1(b"".join(open(os.path.join(APP, d), "rb").read() for d in dateien) + open(os.path.join(HIER, "sw.tpl.js"), "rb").read()).hexdigest()[:8]
         sw = open(os.path.join(HIER, "sw.tpl.js"), encoding="utf-8").read().replace("{{STAND}}", stand).replace("{{DATEIEN}}", js(["./"] + dateien))

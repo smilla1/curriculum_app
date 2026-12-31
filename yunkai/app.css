@@ -34,8 +34,8 @@ h2 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.01e
 .dauer button { flex: 1; min-height: 44px; border-radius: 22px; color: var(--leise); } .dauer [aria-pressed=true] { background: rgba(255,255,255,.2); color: #fff; font-weight: 700; }
 .wahl { display: flex; justify-content: space-between; gap: 14px; margin: 6px 2px 10px; }
 .wahl button { min-height: 44px; text-align: left; text-shadow: 0 1px 10px rgba(10,16,36,.7); } .wahl b { font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.5); }
-.drei { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; background: var(--glas); border-radius: 22px; overflow: hidden; flex: none; }
-.drei button { padding: 14px 6px 12px; display: grid; justify-items: center; gap: 4px; font-size: 15px; line-height: 1.25; align-content: start; } .drei small { font-size: 13px; color: var(--leise); }
+.drei { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 18px; background: var(--glas); border-radius: 22px; overflow: hidden; flex: none; }
+.drei button { padding: 10px 8px 10px 14px; min-height: 58px; display: grid; grid-template-columns: 24px 1fr; align-items: center; column-gap: 11px; font-size: 15px; line-height: 1.25; text-align: left; } .drei small { display: block; font-size: 13px; color: var(--leise); }
 /* Spiel */
 .spiel { touch-action: none; overflow: hidden; cursor: crosshair; }
 .bahn { flex: 1; height: 2px; margin: 0 14px; background: rgba(255,255,255,.28); position: relative; border-radius: 1px; }
@@ -85,7 +85,11 @@ textarea, input[type=text] { width: 100%; background: var(--glas); border: 1px s
 .zeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; }
 .fuenf { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 24px; font-weight: 300; }
 /* Sterne */
-.sterne { pointer-events: none; animation: none; overflow: hidden; } .sterne > * { pointer-events: auto; } .sterne .fuss { margin-top: auto; } .sterne .fuss p { text-align: center; color: var(--leise); }
+.melodie:has(> :nth-child(5)) { gap: 5px; } .melodie:has(> :nth-child(5)) .silbe { width: min(84px, 16vw); }
+#inselc { z-index: 1; touch-action: none; }
+.insel, .sterne { pointer-events: none; animation: none; overflow: hidden; } .insel > .kopf > button, .insel .fuss button, .sterne > .kopf, .sterne .fuss { pointer-events: auto; } .insel .fuss, .sterne .fuss { margin-top: auto; } .insel .fuss > p, .sterne .fuss > p { text-align: center; color: #fff; text-shadow: 0 1px 10px rgba(10,16,36,.9); text-wrap: balance; } .insel .fuss button.neben, .insel .fuss > .haupt { margin-top: 12px; } .insel .kopf { text-shadow: 0 1px 10px rgba(10,16,36,.8); }
+.fest { text-align: center; margin-bottom: 14px; text-shadow: 0 2px 16px rgba(10,16,36,.95); animation: auf 1.2s both; } .fest h2 { font-size: 30px; font-weight: 400; } .fest p { font-size: 17px; margin-top: 4px; } .fest p[lang] { font-size: 26px; color: var(--sonne); }
+.eigen .mitte { margin: auto 0; padding: 20px 0; } #ez { font-size: 40px; text-align: center; padding: 8px; } #emeld { min-height: 1.6em; margin-top: 8px; color: var(--sonne); } .wahlz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .wahlz button { min-height: 58px; font-size: 32px; border-radius: 14px; white-space: nowrap; }
 .fokus { display: flex; align-items: center; gap: 14px; background: rgba(14,22,48,.86); border: 1px solid var(--linie); border-radius: 22px; padding: 14px 16px; } .fokus > div { flex: 1; min-width: 0; } .fokus .haupt { width: auto; min-height: 48px; font-size: 16px; padding: 0 18px; } .fokus small { color: var(--leise); display: block; }
 /* Blatt */
 #blatt { position: fixed; inset: 0; z-index: 10; background: rgba(6,10,24,.5); display: flex; align-items: flex-end; justify-content: center; }
@@ -102,3 +106,5 @@ textarea, input[type=text] { width: 100%; background: var(--glas); border: 1px s
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 @media (max-width: 350px) { .wahl { font-size: 15px; } .drei button { font-size: 13px; } .drei small { font-size: 12px; } }
 .sicherung p { font-size: 16px; margin-bottom: 16px; text-wrap: pretty; } .sicherung button { margin-bottom: 10px; } .sicherung [data-si=meld] { min-height: 3em; margin: 6px 0 0; overflow-wrap: anywhere; }
+.insel::before, .insel::after, .sterne:has(.fest)::after { content: ""; position: fixed; left: 0; right: 0; z-index: -1; pointer-events: none; }
+.insel::before { top: 0; height: 110px; background: linear-gradient(rgba(12,22,52,.7), transparent); } .insel::after, .sterne:has(.fest)::after { bottom: 0; height: 190px; background: linear-gradient(transparent, rgba(12,22,52,.6)); } .insel:has(.fest)::after, .sterne:has(.fest)::after { height: 330px; background: linear-gradient(transparent, rgba(12,22,52,.88) 45%); }
