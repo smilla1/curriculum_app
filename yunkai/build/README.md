@@ -19,4 +19,4 @@ Wurde dort ein Clip neu vertont, die gleichnamige Datei in `../a/` löschen und 
 Schriften: `ORDNER` enthält SourceHanSansCN-Light/Normal/Bold.otf (Projektablage lehrbuch/src/fonts), LXGWWenKaiGB-Regular.ttf (github.com/lxgw/LxgwWenkaiGB) und LongCang-Regular.ttf (Google Fonts). Was fehlt, bleibt unverändert.
 Der Build verschmilzt überlappende Striche (skia-pathops), sonst zeigt das iPhone an Kreuzungen dunkle Nähte.
 Neue Zeichen brauchen einen neuen Auszug, sonst fällt nur dieses Zeichen auf eine andere Schrift zurück.
-Einstellungen in `yk-stand`: `schrift` (hand, notiz, klar), `musik`, `ton` (Hauptschalter für alles).
+Einstellungen in `yk-stand`: `schrift` (hand, notiz, klar), `musik` (an, aus), `klang` (saiten, schalen, natur), `ton` (Hauptschalter für alles).
