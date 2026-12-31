@@ -9,7 +9,7 @@ Unterordner (VER), weil Geräte die alten dauerhaft speichern.
 """
 import sys, os, math, random, subprocess, argparse, json, glob, importlib, traceback
 HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); sys.path.insert(0, os.path.join(APP, "..", "wolken", "build", "symbole")); VER = "3"
-a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--nur"); a.add_argument("--proben", type=int, default=48); a.add_argument("--teil", type=int); a.add_argument("--webp", action="store_true"); a.add_argument("--px", type=int, default=384); a.add_argument("--probe", help="Entwürfe statt der Liste: 'boden id=motiv,größe id2=…'"); o = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--nur"); a.add_argument("--proben", type=int, default=48); a.add_argument("--teil", type=int); a.add_argument("--webp", action="store_true"); a.add_argument("--px", type=int, default=384); a.add_argument("--leben", action="store_true", help="bewegte Stücke aus insel_leben.py"); a.add_argument("--probe", help="Entwürfe statt der Liste: 'boden id=motiv,größe id2=…'"); o = a.parse_args()
 
 # Bereiche von hinten nach vorn: (Boden, Wolken). Je Wolke: Wort im Symbolordner, dazu wahlweise Größe, Drehung, Höhe
 BEREICHE = [
@@ -42,7 +42,21 @@ def raster():
     return [(round(x, 3), round(y, 3)) for x, y, _, _ in aus]
 
 
-def sprite(id, boden, motiv, ziel):
+def kamera_licht(sz, mitte, hoehe):
+    """Feste Kamera, festes Licht."""
+    import bpy
+    from mathutils import Vector
+    e = math.radians(EL); hin = Vector((0, -math.cos(e), math.sin(e))); q = hin.to_track_quat("Z", "Y"); ziel_ = Vector(mitte); w = 3.4
+    cam = bpy.data.objects.new("k", bpy.data.cameras.new("k")); sz.collection.objects.link(cam); sz.camera = cam; cam.data.type = "ORTHO"; cam.data.ortho_scale = hoehe; cam.location = ziel_ + hin * 30; cam.rotation_euler = q.to_euler()
+    def licht(ri, st, g, farbe):
+        l = bpy.data.lights.new("l", "AREA"); l.energy = st * w ** 2; l.size = g * w; l.color = farbe; b_ = bpy.data.objects.new("l", l); sz.collection.objects.link(b_); v = q @ Vector(ri).normalized(); b_.location = ziel_ + v * w * 2.2; b_.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+    licht((-1, 1.2, 1.3), 84, .8, (1, .95, .87)); licht((1.6, .2, 1.2), 20, 1.6, (.84, .88, 1)); licht((.6, 1, -1.4), 26, 1, (1, .8, .95))
+
+
+FIX = {}  # Einpassung der bewegten Stücke, für alle Bilder gleich
+
+
+def sprite(id, boden, motiv, ziel, leben=None):
     import teile, leute, bpy
     from teile import T, box, kugel, zyl, rot, platte, stab, person, bluete, blume, gras, baum, text, ring, netz, fertig, kreis
     from mathutils import Matrix, Vector
@@ -60,7 +74,8 @@ def sprite(id, boden, motiv, ziel):
     def zahlen():
         for i, (z, f) in enumerate((("1", "rot"), ("2", "gelb"), ("3", "blau"))): text(z, 1.5, f, -.72 + .72 * i, -.1 * i, .55, rz=(-10, 0, 10)[i], d=.16)
     eigen = dict(zahlen=zahlen, familie=familie, kirsch=kirsch, kalender=kalender)
-    if wort[0] == "*":
+    if leben: f, az = getattr(leben, id), (teile.WORT[wort][1] if wort in teile.WORT else 24)
+    elif wort[0] == "*":
         import insel_motive; f, az = eigen.get(wort[1:]) or getattr(insel_motive, wort[1:]), 24
     else: f, az, _, _ = teile.WORT[wort]
     with T(rz=-(float(dreh) if dreh else az)): f()
@@ -69,9 +84,11 @@ def sprite(id, boden, motiv, ziel):
     for q in sz.objects:
         if q.type in ("MESH", "CURVE", "FONT") and not q.hide_render: ev = q.evaluated_get(dg); m = ev.to_mesh(); pk += [q.matrix_world @ v.co for v in m.vertices]; ev.to_mesh_clear()
     lo = [min(p[i] for p in pk) for i in range(3)]; hi = [max(p[i] for p in pk) for i in range(3)]
-    s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
+    if id in FIX and leben: lo, hi = FIX[id]
+    FIX[id] = lo, hi; s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
     for q in list(sz.objects): q.matrix_world = M @ q.matrix_world
     breit = (hi[0] - lo[0]) * s / 2
+    if leben: leben.zusatz(id)
     # Scholle
     sechs = lambda r: [(r * math.sin(math.radians(60 * i)), r * math.cos(math.radians(60 * i))) for i in range(6)]
     def scheibe(r, z0, z1, f, kante=.05):
@@ -122,16 +139,30 @@ def sprite(id, boden, motiv, ziel):
     elif boden == "lavendel": streue(9, .2, lambda x, y: [(stab((x + .05 * i, y, 0), (x + .07 * i, y, .12), .011, "gruen"), kugel(x + .075 * i, y, .19, .035, "#8f5bea", (1, 1, 2.1))) for i in (-1, 0, 1)])
     elif boden == "sport": streue(4, .3, halme("#3da455"))
     elif boden == "sand": streue(5, .3, stein("#f2efe6")); streue(1, .5, lambda x, y: (ring(x, y, .03, .07, .03, "#ff8a5c")), True)
-    # feste Kamera, festes Licht
-    e = math.radians(EL); hin = Vector((0, -math.cos(e), math.sin(e))); q = hin.to_track_quat("Z", "Y"); ziel_ = Vector((0, 0, MITTE)); w = 3.4
-    cam = bpy.data.objects.new("k", bpy.data.cameras.new("k")); sz.collection.objects.link(cam); sz.camera = cam; cam.data.type = "ORTHO"; cam.data.ortho_scale = H; cam.location = ziel_ + hin * 30; cam.rotation_euler = q.to_euler()
-    def licht(ri, st, g, farbe):
-        l = bpy.data.lights.new("l", "AREA"); l.energy = st * w ** 2; l.size = g * w; l.color = farbe; b_ = bpy.data.objects.new("l", l); sz.collection.objects.link(b_); v = q @ Vector(ri).normalized(); b_.location = ziel_ + v * w * 2.2; b_.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
-    licht((-1, 1.2, 1.3), 84, .8, (1, .95, .87)); licht((1.6, .2, 1.2), 20, 1.6, (.84, .88, 1)); licht((.6, 1, -1.4), 26, 1, (1, .8, .95))
+    kamera_licht(sz, (0, 0, MITTE), H)
+    if leben and leben.LICHT: nur_lampen(sz)
     r = sz.render; r.filepath = ziel; r.resolution_x = o.px; r.resolution_y = round(o.px * H / B); sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
 
 
 if o.probe: b_, *l_ = o.probe.split(); LISTE = [(b_, *e.split("=")) for e in l_]
+def nur_lampen(sz):
+    """Nachtbild: Himmel und feste Lichter aus, nur Lampen und Leuchtendes."""
+    import bpy
+    sz.world.node_tree.nodes["Background"].inputs[1].default_value = 0
+    for q in list(sz.objects):
+        if q.type == "LIGHT" and q.data.type == "AREA": bpy.data.objects.remove(q)
+    for m in bpy.data.materials: m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.6 if m.name.startswith("leucht:") else .13 if m.name == "wasser" else .3 if m.name.startswith("#c9ecff") else 0
+
+
+def figur_(id, ziel, leben):
+    """Bewohner, doppelt so fein wie die Schollen, 1,3 x 1,5 Einheiten, Füße 0,12 über dem unteren Rand."""
+    import teile, bpy
+    from mathutils import Vector
+    teile.leer(); sz = bpy.context.scene; sz.render.threads_mode = "FIXED"; sz.render.threads = 1
+    with teile.T(s=.52): leben.bewohner(id) if id != "puff" else [teile.kugel(x, 0, z + 1.2, g, "#ffffff") for x, z, g in ((0, 0, .4), (.35, .1, .3), (-.34, .05, .32), (.1, .32, .3), (-.1, -.2, .28))]
+    kamera_licht(sz, (0, 0, .6), 1.5); r = sz.render; r.filepath = ziel; r.resolution_x, r.resolution_y = 300, 346; sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
+
+
 W = [l for l in LISTE if not o.nur or l[1] in o.nur.split(",")]
 if o.webp:
     from PIL import Image
@@ -147,5 +178,22 @@ else:
     import teile, leute, essen, verkehr
     for f in sorted(glob.glob(os.path.dirname(teile.__file__) + "/w_*.py")): importlib.import_module(os.path.basename(f)[:-3])
     for boden, id, motiv in W[o.teil::4]:
+        if o.leben: break
         try: sprite(id, boden, motiv, f"{o.ziel}/{id}.png")
         except Exception as e: print("!", id, repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
+    if o.leben:
+        import insel_leben as L_
+        nur = o.nur.split(",") if o.nur else list(L_.LEBEN) + ["leute"]; auf = []
+        for id, (n, _, m) in L_.LEBEN.items():
+            if id in nur: auf += [(id, 0, i, n) for i in range(n)] + [(id, 1, i, m) for i in range(m)]
+        if "leute" in nur: auf += [(id, 2, i, L_.WINKEN) for id in L_.LEUTE for i in range(L_.WINKEN)] + [("puff", 2, 0, 1)]
+        ORT_ = {id: (boden, motiv) for boden, id, motiv in LISTE}
+        for id, art, i, n in auf[o.teil::4]:
+            ziel = f"{o.ziel}/{id}_{'tln'[art]}{i:02d}.png"
+            if os.path.exists(ziel): continue
+            L_.LICHT = False; L_.P = 0
+            try:
+                if art == 2: L_.P = i / n; figur_(id, ziel, L_); continue
+                if id not in FIX: px_, o.px, pr_, o.proben = o.px, 8, o.proben, 1; sprite(id, *ORT_[id], f"/tmp/fix{o.teil}.png", L_); o.px, o.proben = px_, pr_
+                L_.LICHT, L_.P = art == 1, i / n; sprite(id, *ORT_[id], ziel, L_)
+            except Exception as e: print("!", id, repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)

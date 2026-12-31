@@ -63,13 +63,10 @@ def briefkasten():
 
 
 def etagenbett():
-    """Etagenbett, oben liegt der Teddy unter der Decke, die Arme darauf."""
+    """Etagenbett, oben liegt der Teddy auf der glatten Decke."""
     from teile import WORT
     from w_4zimmer import baer
-    WORT["双层床"][0](); X, S_ = .22, .54
-    with T(X, 0, 2.0, ry=-90):
-        with T(rz=90): baer(0, 0, 0, S_)
-    def decke(u, v):
-        x, y = -.22 + 1.2 * u, (v - .5) * 1.0; b = math.cos(math.pi / 2 * min(1, abs(y) / .46)) ** .5; return (x, y, 1.885 + .43 * b * (1 - max(0, u - .4) / .6) ** .8)
-    tuch(decke, "blau", 40, 40, .05); tuch(lambda u, v: (lambda p: (p[0], p[1], p[2] + .03))(decke(u * .13, v)), "weiss", 10, 40, .05)
-    for k in (-1, 1): stab((-.3, k * .2, 2.14), (-.06, k * .33, 2.3), .085, "braun", .08); kugel(-.03, k * .34, 2.31, .1, "braun")
+    WORT["双层床"][0]()
+    with T(.2, 0, 2.14, ry=-90):
+        with T(rz=90): baer(0, 0, 0, .54)
+    for k in (-1, 1): stab((-.36, k * .2, 2.16), (-.1, k * .37, 1.99), .085, "braun", .08); kugel(-.07, k * .385, 1.98, .1, "braun")
