@@ -20,7 +20,7 @@ const inselPasst = () => { const o = 70, u = 190, b = innerWidth, h = innerHeigh
 function inselSeite(neu = [], danach = null) {
   const n = geloeste().length; Himmel.farbe(); Himmel.setze(.5); regnen(0); inselStand();
   const s = seite("insel", `<div class="kopf">${danach ? '<span class="rund"></span>' : `<button class="rund" data-zurueck aria-label="${L.zurueck}">${I.zurueck}</button>`}<span>${L.inselU(n, THEMEN.length)}</span>${danach ? '<span class="rund"></span>' : `<button class="rund" id="liste" aria-label="${L.inselL}">${I.liste}</button>`}</div><div class="fuss"></div>`), f = $(".fuss", s), k = INS.kam;
-  INS.wahl = null; INS.funken = []; const g = inselPasst(); Object.assign(k, { min: g.s * .8, s: g.s, x: g.x, y: g.y, zs: g.s, zx: g.x, zy: g.y });
+  INS.wahl = null; INS.funken = []; INS.fest = neu.length; const g = inselPasst(); Object.assign(k, { min: g.s * .8, s: g.s, x: g.x, y: g.y, zs: g.s, zx: g.x, zy: g.y });
   INS.p.forEach(q => { q.neu = 0; q.hub = 0; }); st.insel = geloeste().map(t => t.id); sichere();
   an(s, "#liste", () => themenBlatt(id => inselWahl(INS.p.find(q => q.t.id === id))));
   if (!neu.length) {
@@ -36,8 +36,8 @@ async function inselFest(neu, danach, f, nr) { // neue Schollen steigen aus den 
   await Promise.all(l.slice(0, 4).map(q => { const b = holeScholle(q.t.id); return b.decode ? b.decode().catch(() => {}) : 0; })); if (!da()) return;
   const fahre = q => { const s = Math.min(innerWidth / (INSEL.r * 5), 90); Object.assign(k, { zs: s, zx: q.x, zy: q.y + 40 / s }); };
   for (const q of l.slice(0, 3)) { // bei mehr als dreien (geladener Lernstand) kommen die übrigen zusammen
-    fahre(q); f.innerHTML = ""; await warte(1100); if (!da()) return; q.neu = 0; q.start = performance.now(); q.wippt = 0; [0, 2, 4, 5, 7].forEach((g, i) => setTimeout(() => da() && glocke(g), 500 + i * 170)); setTimeout(() => { if (da()) { for (let i = 0; i < 46; i++) { const w = Math.random() * 6.28, v = 1 + Math.random() * 2.4; INS.funken.push({ x: q.x, y: q.y - .5, vx: Math.cos(w) * v, vy: Math.sin(w) * v * .7 - 1.6, t: 0, d: 1 + Math.random() * 1.1 }); } if (navigator.vibrate) try { navigator.vibrate(25); } catch {} } }, 1000);
-    f.innerHTML = `<div class="fest"><h2>${L.inselNeu(E(tname(q.t)))}</h2><p lang="zh">${E(q.t.zh)}</p><p>${L.inselNeuU}</p></div>`; await warte(3300); if (!da()) return;
+    fahre(q); f.innerHTML = ""; await warte(1900); if (!da()) return; q.neu = 0; q.start = performance.now(); q.wippt = 0; [0, 2, 4, 5, 7].forEach((g, i) => setTimeout(() => da() && glocke(g), 900 + i * 330)); setTimeout(() => { if (da()) { for (let i = 0; i < 46; i++) { const w = Math.random() * 6.28, v = 1 + Math.random() * 2.4; INS.funken.push({ x: q.x, y: q.y - .5, vx: Math.cos(w) * v, vy: Math.sin(w) * v * .7 - 1.6, t: 0, d: 1.4 + Math.random() * 1.6 }); } if (navigator.vibrate) try { navigator.vibrate(25); } catch {} } }, 2150);
+    f.innerHTML = `<div class="fest"><h2>${L.inselNeu(E(tname(q.t)))}</h2><p lang="zh">${E(q.t.zh)}</p><p>${L.inselNeuU}</p></div>`; await warte(5400); if (!da()) return;
   }
   l.slice(3).forEach(q => { q.neu = 0; q.start = performance.now() + Math.random() * 900; });
   const g = inselPasst(); Object.assign(k, { zs: g.s, zx: g.x, zy: g.y }); const n = geloeste().length;
@@ -50,13 +50,13 @@ function inselWahl(q) {
 const ix = document.querySelector("#inselc").getContext("2d");
 function maleInsel() {
   const c = ix.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight, k = INS.kam, jetzt = performance.now(), ruhig = Himmel.ruhig.matches, t = jetzt / 1000, dt = Math.min(.05, t - (INS.zeit || t)); INS.zeit = t; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
-  const f = ruhig ? 1 : 1 - Math.pow(.02, dt); k.x += (k.zx - k.x) * f; k.y += (k.zy - k.y) * f; k.s *= Math.pow(k.zs / k.s, f); const s = k.s, X = x => b / 2 + (x - k.x) * s, Y = y => h / 2 + (y - k.y) * s;
+  const f = ruhig ? 1 : 1 - Math.pow(INS.fest ? .15 : .02, dt); k.x += (k.zx - k.x) * f; k.y += (k.zy - k.y) * f; k.s *= Math.pow(k.zs / k.s, f); const s = k.s, X = x => b / 2 + (x - k.x) * s, Y = y => h / 2 + (y - k.y) * s;
   ix.setTransform(d, 0, 0, d, 0, 0); ix.clearRect(0, 0, b, h); ix.imageSmoothingQuality = "high"; const r = INSEL.r * .95, ecke = (q, i) => [X(q.x + r * Math.sin(i * Math.PI / 3)), Y(q.y - r * Math.cos(i * Math.PI / 3) * INS.si)];
   for (const q of INS.p) if (!q.an || q.neu || jetzt < q.start) { // leerer Platz: zarter Umriss, füllt sich mit gelernten Wörtern
     ix.beginPath(); for (let i = 0; i < 6; i++) ix[i ? "lineTo" : "moveTo"](...ecke(q, i)); ix.closePath(); ix.fillStyle = `rgba(255,255,255,${.05 + .3 * q.da + (INS.wahl === q ? .12 : 0)})`; ix.fill(); ix.strokeStyle = `rgba(255,255,255,${INS.wahl === q ? .9 : .28})`; ix.lineWidth = INS.wahl === q ? 1.6 : 1; ix.stroke(); }
   for (const q of INS.p) { // hinten zuerst
     if (!q.an || q.neu || jetzt < q.start) continue; const bild = holeScholle(q.t.id); if (!bild.complete || !bild.naturalWidth) continue;
-    let y = q.y + (ruhig ? 0 : .07 * Math.sin(t * .7 + (q.gruppe || 0) * 1.9)), a = 1; const auf = q.start ? (jetzt - q.start) / 1300 : 2;
+    let y = q.y + (ruhig ? 0 : .07 * Math.sin(t * .7 + (q.gruppe || 0) * 1.9)), a = 1; const auf = q.start ? (jetzt - q.start) / 2800 : 2;
     if (auf < 1 && !ruhig) { const e = 1 - Math.pow(1 - auf, 3); y += 4.5 * (1 - e) - Math.sin(auf * Math.PI) * .5; a = Math.min(1, auf * 2.2); }
     const w = (jetzt - q.wippt) / 600; if (q.wippt && w < 1 && !ruhig) y -= Math.sin(w * Math.PI) * .22;
     const px = X(q.x - INSEL.b / 2), py = Y(y - INSEL.mitte * INS.co - INSEL.h / 2); if (px > b || py > h || px + INSEL.b * s < 0 || py + INSEL.h * s < 0) continue; ix.globalAlpha = a; ix.drawImage(bild, px, py, INSEL.b * s, INSEL.h * s);
