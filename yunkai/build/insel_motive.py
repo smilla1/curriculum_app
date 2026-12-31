@@ -60,16 +60,3 @@ def briefkasten():
     """Briefkasten wie im Symbol 信箱, der Brief steckt sauber im Schlitz."""
     box(0, 0, 0, 1.4, .6, 1.5, "blau", .12); box(0, -.31, .42, 1.05, .05, .2, "schwarz", .03); box(0, -.31, -.25, 1.05, .06, .75, "#5aa6ff"); zyl(.35, -.36, -.25, .07, .05, "gold", "y")
     with T(0, -.3, .42, rx=62): box(0, 0, .27, .85, .035, .54, "weiss", .015); platte([(-.4, .0), (0, -.26), (.4, 0)], .02, "hgrau", 0, .022, .5, r=.008); kugel(0, .035, .25, .065, "rot", (1, .4, 1))
-
-
-def etagenbett():
-    """Etagenbett, oben liegt der Teddy unter der Decke, die Arme darauf."""
-    from teile import WORT
-    from w_4zimmer import baer
-    WORT["双层床"][0](); X, S_ = .22, .54
-    with T(X, 0, 2.0, ry=-90):
-        with T(rz=90): baer(0, 0, 0, S_)
-    def decke(u, v):
-        x, y = -.22 + 1.2 * u, (v - .5) * 1.0; b = math.cos(math.pi / 2 * min(1, abs(y) / .46)) ** .5; return (x, y, 1.885 + .43 * b * (1 - max(0, u - .4) / .6) ** .8)
-    tuch(decke, "blau", 40, 40, .05); tuch(lambda u, v: (lambda p: (p[0], p[1], p[2] + .03))(decke(u * .13, v)), "weiss", 10, 40, .05)
-    for k in (-1, 1): stab((-.3, k * .2, 2.14), (-.06, k * .33, 2.3), .085, "braun", .08); kugel(-.03, k * .34, 2.31, .1, "braun")
