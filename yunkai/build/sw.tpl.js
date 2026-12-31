@@ -2,7 +2,8 @@
 const APP = "yunkai-", CACHE = APP + "{{STAND}}", MEDIEN = "medien-yunkai";
 const DATEIEN = {{DATEIEN}};
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))) // Clips mit alter Aufnahmenummer räumen
+  .then(() => caches.open(MEDIEN)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => r.url.startsWith(self.registration.scope + "a/") && !r.url.endsWith("{{TON}}")).map(r => c.delete(r))))).catch(() => {}).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url), hier = self.registration.scope, bilder = new URL("../wolken/b/", hier).href;
   if (e.request.method !== "GET") return;

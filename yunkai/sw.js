@@ -1,8 +1,9 @@
 // Offline-Speicher. Erzeugt von build/build.py. App-Dateien fest, Ton und Bilder beim ersten Gebrauch (oder per „Offline laden“).
-const APP = "yunkai-", CACHE = APP + "351f948f", MEDIEN = "medien-yunkai";
+const APP = "yunkai-", CACHE = APP + "0e44464b", MEDIEN = "medien-yunkai";
 const DATEIEN = ["./","index.html","app.css","app.js","himmel.js","sicherung.js","insel.js","welt.js","zeichen.js","daten.js","manifest.json","icon-180.png","icon-192.png","icon-512.png","fonts/shs-300.woff2","fonts/shs-400.woff2","fonts/shs-700.woff2","fonts/hand.woff2","fonts/notiz.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))) // Clips mit alter Aufnahmenummer räumen
+  .then(() => caches.open(MEDIEN)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => r.url.startsWith(self.registration.scope + "a/") && !r.url.endsWith("?v=2")).map(r => c.delete(r))))).catch(() => {}).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url), hier = self.registration.scope, bilder = new URL("../wolken/b/", hier).href;
   if (e.request.method !== "GET") return;

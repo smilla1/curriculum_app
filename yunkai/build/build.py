@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""云开 · Yúnkāi: Daten, Einzelclips, Sternbilder und Schriften erzeugen.
+"""云开 · Yúnkāi: Daten, Sternbilder und Schriften erzeugen.
 
-    python3 build.py --schriften ORDNER --medians ORDNER   # alles (braucht ffmpeg, fonttools, brotli, skia-pathops)
+    python3 build.py --schriften ORDNER --medians ORDNER   # alles (braucht fonttools, brotli, skia-pathops)
     python3 build.py                                        # nur daten.js und sw.js
 
-Quelle der Wörter ist die fertige Wortwolken-App (../../wolken/index.html, english.html, a/). Die Clips werden
-einzeln kopiert, damit ein neuer Wolken-Build diese App nicht stört. Bilder kommen direkt aus ../wolken/b/.
+Quelle der Wörter ist die fertige Wortwolken-App (../../wolken/index.html, english.html).
+Die Clips nimmt vertonen.py über Azure auf. Bilder kommen direkt aus ../wolken/b/.
 --medians: entpacktes npm-Paket hanzi-writer-data (Strichmittellinien, Arphic Public License), nur bei neuen Sternbild-Zeichen nötig.
 """
 import argparse, hashlib, html, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); WOLKEN = os.path.join(APP, "..", "wolken")
+
+# Hängt an jeder Clip-Adresse. Nach dem Neuaufnehmen vorhandener Clips erhöhen, sonst spielen Geräte die gespeicherten alten.
+TON = "?v=2"
 
 # Sternbild je Wolke: ein Zeichen, dessen Striche die Sterne (= Wörter) tragen
 ZEICHEN = dict(z.split("=") for z in """familie=家 beziehungen=友 feste=喜 aussehen=美 gefuehle=心 persoenlichkeit=性 kleidung=衣 accessoires=鞋
@@ -94,20 +97,11 @@ def main():
     fehlt = {n for t in themen for w in t["w"] for n in (w[7], w[8]) if n and not os.path.exists(os.path.join(WOLKEN, "b", n + ".webp"))}
     if fehlt: sys.exit(f"Bilder fehlen: {fehlt}")
     js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-    open(os.path.join(APP, "daten.js"), "w", encoding="utf-8").write(f"// Erzeugt von build/build.py aus der Wortwolken-App\nwindow.THEMEN={js(themen)};\nwindow.SAETZE={js(saetze)};\n")
+    open(os.path.join(APP, "daten.js"), "w", encoding="utf-8").write(f"// Erzeugt von build/build.py aus der Wortwolken-App\nwindow.THEMEN={js(themen)};\nwindow.SAETZE={js(saetze)};\nwindow.TONSTAND={js(TON)};\n")
     print(len(themen), "Wolken,", len(schluessel), "Wörter,", len(saetze), "Sätze")
 
-    neu = [k for k in clips if not os.path.exists(os.path.join(APP, "a", k + ".mp3"))]
-    if neu:
-        with tempfile.TemporaryDirectory() as tmp:
-            for z in {clips[k].split(":")[0] for k in neu}:
-                subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(WOLKEN, "a", z + ".mp3"), os.path.join(tmp, z + ".wav")], check=True)
-            def schneide(k):
-                z, n = clips[k].split(":"); start, dauer = audio[z][int(n)]
-                subprocess.run(["ffmpeg", "-v", "error", "-ss", str(max(0, start - .06)), "-t", str(dauer + .2), "-i", os.path.join(tmp, z + ".wav"),
-                                "-ac", "1", "-ar", "24000", "-b:a", "48k", "-map_metadata", "-1", "-write_xing", "0", os.path.join(APP, "a", k + ".mp3")], check=True)
-            list(ThreadPoolExecutor(os.cpu_count()).map(schneide, neu))
-        print(len(neu), "Clips neu")
+    fehlt = [k for k in clips if not os.path.exists(os.path.join(APP, "a", k + ".mp3"))]
+    if fehlt: print(len(fehlt), "Clips fehlen, bitte aufnehmen: python3 vertonen.py")
 
     if arg.schriften:
         roh = "".join(open(os.path.join(APP, f), encoding="utf-8").read() for f in ("daten.js", "app.js", "welt.js", "index.html"))
@@ -119,7 +113,7 @@ def main():
     dateien = ["index.html", "app.css", "app.js", "himmel.js", "sicherung.js", "insel.js", "welt.js", "zeichen.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/{g}.woff2" for g in ("shs-300", "shs-400", "shs-700", "hand", "notiz")]
     if all(os.path.exists(os.path.join(APP, d)) for d in dateien):
         stand = hashlib.sha1(b"".join(open(os.path.join(APP, d), "rb").read() for d in dateien) + open(os.path.join(HIER, "sw.tpl.js"), "rb").read()).hexdigest()[:8]
-        sw = open(os.path.join(HIER, "sw.tpl.js"), encoding="utf-8").read().replace("{{STAND}}", stand).replace("{{DATEIEN}}", js(["./"] + dateien))
+        sw = open(os.path.join(HIER, "sw.tpl.js"), encoding="utf-8").read().replace("{{STAND}}", stand).replace("{{TON}}", TON).replace("{{DATEIEN}}", js(["./"] + dateien))
         open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(sw); print("sw.js", stand)
 
 
