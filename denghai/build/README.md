@@ -17,3 +17,5 @@ Gelernte Wörter bleiben als Lichter am Himmel. „Einfach hier bleiben“ flüs
 
 Letzter Schritt vor jedem Commit: `python3 denghai/build/build.py`. Mit `--schrift NotoSerifSC.ttf` entsteht der Schriftauszug neu (nötig nach neuen Zeichen).
 Schrift: Noto Serif SC, SIL Open Font License 1.1.
+
+Lernstand sichern und laden: `../yunkai/sicherung.js`, gemeinsam für Yúnkāi, Pèng und Dēnghǎi. Nach einer Änderung daran alle drei Apps neu bauen.

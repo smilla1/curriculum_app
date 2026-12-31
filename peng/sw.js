@@ -1,6 +1,6 @@
 // Offline-Speicher. Erzeugt von build/build.py. Wortliste und Ton gehören der Yúnkāi-App (../yunkai), Ton wird beim ersten Gebrauch behalten.
-const APP = "peng-", CACHE = APP + "c841aef5", MEDIEN = "medien-yunkai";
-const DATEIEN = ["./", "index.html", "app.css", "app.js", "tropfen.js", "musik.js", "../yunkai/daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "../yunkai/fonts/hand.woff2", "../yunkai/fonts/notiz.woff2"];
+const APP = "peng-", CACHE = APP + "003fd05e", MEDIEN = "medien-yunkai";
+const DATEIEN = ["./", "index.html", "app.css", "app.js", "tropfen.js", "musik.js", "../yunkai/daten.js", "../yunkai/sicherung.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "../yunkai/fonts/hand.woff2", "../yunkai/fonts/notiz.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

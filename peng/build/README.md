@@ -8,3 +8,5 @@ Spiel mit den Wörtern der Wortwolken (1967 Wörter mit zwei oder drei Zeichen):
 - Lernstand im Browser: `pg-stand`. Schlüssel der Wörter wie in yunkai.
 - `?q=0.6` in der Adresse legt die Auflösung des Shaders fest (zum Testen), sonst passt sie sich dem Gerät an.
 - Farbe = Ton: 1 rot, 2 gelb, 3 grün, 4 blau, neutral violett.
+
+Lernstand sichern und laden: `../yunkai/sicherung.js`, gemeinsam für Yúnkāi, Pèng und Dēnghǎi. Nach einer Änderung daran alle drei Apps neu bauen.

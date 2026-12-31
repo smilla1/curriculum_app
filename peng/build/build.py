@@ -11,6 +11,6 @@ if a.schriften:
         subprocess.run(["pyftsubset", os.path.join(a.schriften, f"SourceHanSansCN-{n}.otf"), "--unicodes=" + ",".join(f"{c:x}" for c in cps), "--flavor=woff2", "--layout-features=kern", "--no-hinting", "--desubroutinize", f"--output-file={APP}/fonts/shs-{g}.woff2"], check=True)
     sys.path.insert(0, os.path.join(APP, "../zeichen/build")); from schriften import verschmelze   # sonst dunkle Nähte auf dem iPhone
     for g in (400, 700): verschmelze(f"{APP}/fonts/shs-{g}.woff2")
-d = ["index.html", "app.css", "app.js", "tropfen.js", "musik.js", "../yunkai/daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "../yunkai/fonts/hand.woff2", "../yunkai/fonts/notiz.woff2"]
+d = ["index.html", "app.css", "app.js", "tropfen.js", "musik.js", "../yunkai/daten.js", "../yunkai/sicherung.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "../yunkai/fonts/hand.woff2", "../yunkai/fonts/notiz.woff2"]
 tpl = lies("build/sw.tpl.js"); stand = hashlib.sha1(b"".join(lies(x, "rb") for x in d) + tpl.encode()).hexdigest()[:8]
 open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(tpl.replace("{{STAND}}", stand).replace("{{DATEIEN}}", json.dumps(["./"] + d))); print("sw.js", stand)

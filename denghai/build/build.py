@@ -13,7 +13,7 @@ if a.schrift:
         for g in (400, 700):   # zwei feste Schnitte: in einer variablen Schrift lassen sich die Striche nicht verschmelzen
             subprocess.run(["fonttools", "varLib.instancer", f"{t}/a.ttf", f"wght={g}", "-o", f"{t}/b.ttf"], check=True)
             subprocess.run(["fonttools", "ttLib.woff2", "compress", "-o", f"{APP}/fonts/serif-{g}.woff2", f"{t}/b.ttf"], check=True); verschmelze(f"{APP}/fonts/serif-{g}.woff2")
-d = ["index.html", "app.css", "app.js", "see.js", "klang.js", "../yunkai/daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/serif-400.woff2", "fonts/serif-700.woff2", "../yunkai/fonts/hand.woff2", "../yunkai/fonts/notiz.woff2"]
+d = ["index.html", "app.css", "app.js", "see.js", "klang.js", "../yunkai/daten.js", "../yunkai/sicherung.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/serif-400.woff2", "fonts/serif-700.woff2", "../yunkai/fonts/hand.woff2", "../yunkai/fonts/notiz.woff2"]
 if all(os.path.exists(os.path.join(APP, x)) for x in d):
     tpl = lies("build/sw.tpl.js"); stand = hashlib.sha1(b"".join(lies(x, "rb") for x in d) + tpl.encode()).hexdigest()[:8]
     open(os.path.join(APP, "sw.js"), "w", encoding="utf-8").write(tpl.replace("{{STAND}}", stand).replace("{{DATEIEN}}", json.dumps(["./"] + d))); print("sw.js", stand)

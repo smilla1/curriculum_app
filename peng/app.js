@@ -214,11 +214,13 @@ const blatt = (k, h) => { ui.innerHTML = `<div class="${k}">${h}</div>`; return 
 
 function start() {
   netz = null; document.documentElement.lang = st.lang; hud.hidden = true; if (!g || !g.demo) { g = neuesSpiel(true); Tropfen.wellen = []; } Musik.rausch = false; Musik.stufe = 0; Musik.laeuft = true;
-  blatt("start", `<div class="name"><b lang="zh">碰</b><span>Pèng</span></div><h1>${L.h}</h1><p>${L.u}</p><button class="haupt" id="los">${L.los}</button><div class="leiste"><button id="stufe">${L.stufe}: <b>${L.stufen[st.stufe]}</b></button><button id="ruhe"><b>${st.ruhe ? L.ruhe : L.eil}</b></button></div><div class="leiste vier"><button id="schrift">${st.lang === "de" ? "Schrift" : "Font"}: <span lang="zh">学</span></button><button id="netz">${L.netz}</button><button id="ton">${L.ton}: ${st.ton ? L.an : L.aus}</button><button id="spr">${st.lang === "de" ? "English" : "Deutsch"}</button></div>`);
+  blatt("start", `<div class="name"><b lang="zh">碰</b><span>Pèng</span></div><h1>${L.h}</h1><p>${L.u}</p><button class="haupt" id="los">${L.los}</button><div class="leiste"><button id="stufe">${L.stufe}: <b>${L.stufen[st.stufe]}</b></button><button id="ruhe"><b>${st.ruhe ? L.ruhe : L.eil}</b></button></div><div class="leiste vier"><button id="schrift">${st.lang === "de" ? "Schrift" : "Font"}: <span lang="zh">学</span></button><button id="netz">${L.netz}</button><button id="sich">${SICHER.titel}</button><button id="ton">${L.ton}: ${st.ton ? L.an : L.aus}</button><button id="spr">${st.lang === "de" ? "English" : "Deutsch"}</button></div>`);
   demoBoden = Math.max(150, ui.firstChild.offsetTop - 14); klick("#los", spiele); klick("#netz", netzSeite); klick("#stufe", stufen); klick("#schrift", schriften);
-  klick("#ruhe", () => { st.ruhe = !st.ruhe; sichere(); start(); sagt(st.ruhe ? L.ruheU : L.eilU); }); klick("#spr", () => { st.lang = st.lang === "de" ? "en" : "de"; L = st.lang === "de" ? DE : EN; sichere(); start(); });
+  klick("#sich", sichern); klick("#ruhe", () => { st.ruhe = !st.ruhe; sichere(); start(); sagt(st.ruhe ? L.ruheU : L.eilU); }); klick("#spr", () => { st.lang = st.lang === "de" ? "en" : "de"; L = st.lang === "de" ? DE : EN; sichere(); start(); });
   klick("#ton", () => { st.ton = Musik.an = !st.ton; sichere(); if (st.ton) Musik.wecke(); else Musik.zu(); start(); });
 }
+const SICHER = Sicherung("peng", "Pèng", st, WORT, sichere, ["best", "spiele"]);
+function sichern() { blatt("blatt", `<h2>${SICHER.titel}</h2><div style="margin-top:14px"></div><div class="leiste" style="grid-template-columns:1fr"><button id="zurueck">${L.zu}</button></div>`); SICHER.zeige(ui.querySelector("h2 + div"), "haupt", "neben"); klick("#zurueck", start); }
 function schriften() {
   blatt("blatt", `<h2>${st.lang === "de" ? "Chinesische Schrift" : "Chinese font"}</h2><div class="liste">${Object.entries(SCHRIFT[st.lang]).map(([k, n]) => `<button data-f="${k}" aria-pressed="${st.schrift === k}"><b class="probe" lang="zh" data-schrift="${k}">学中文</b><span>${n}</span></button>`).join("")}</div>`);
   ui.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { st.schrift = b.dataset.f; sichere(); ladeSchrift(); start(); });
