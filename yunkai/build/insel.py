@@ -2,33 +2,34 @@
 """Schwebende Insel: je Wolke eine Sechseck-Scholle mit 3D-Motiv, alle mit derselben Kamera gerendert (pip install bpy pillow).
 
     python3 insel.py ORDNER [--nur familie,auto] [--proben 48]    # PNG rendern
-    python3 insel.py ORDNER --webp                                # PNG nach ../insel/1/*.webp wandeln, ../insel.js schreiben
+    python3 insel.py ORDNER --webp                                # PNG nach ../insel/<VER>/*.webp wandeln, ../insel.js schreiben
 
 Die Motive stammen aus den Symbolen der Wortwolken (../../wolken/build/symbole). Neue Bilder brauchen einen neuen
 Unterordner (VER), weil Geräte die alten dauerhaft speichern.
 """
 import sys, os, math, random, subprocess, argparse, json, glob, importlib, traceback
-HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); sys.path.insert(0, os.path.join(APP, "..", "wolken", "build", "symbole")); VER = "1"
-a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--nur"); a.add_argument("--proben", type=int, default=48); a.add_argument("--teil", type=int); a.add_argument("--webp", action="store_true"); a.add_argument("--px", type=int, default=384); o = a.parse_args()
+HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); sys.path.insert(0, os.path.join(APP, "..", "wolken", "build", "symbole")); VER = "2"
+a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--nur"); a.add_argument("--proben", type=int, default=48); a.add_argument("--teil", type=int); a.add_argument("--webp", action="store_true"); a.add_argument("--px", type=int, default=384); a.add_argument("--probe", help="Entwürfe statt der Liste: 'boden id=motiv,größe id2=…'"); o = a.parse_args()
 
 # Bereiche von hinten nach vorn: (Boden, Wolken). Je Wolke: Wort im Symbolordner, dazu wahlweise Größe, Drehung, Höhe
 BEREICHE = [
     ("wald", "weltraum=火箭,1.12 landschaft=瀑布 wetter=彩虹,1.1 tiere=熊猫 pflanzen=*kirsch weltkarte=世界"),
     ("fels", "gefahr=救生圈,.9 hilfe=消防栓,.9"),
-    ("minze", "koerper=*koerper koerperinnen=骨骼 arzt=医院 krankheiten=睡觉 schwangerschaft=婴儿,.9 zahnarzt=牙医"),
+    ("minze", "koerper=*koerper koerperinnen=骨骼 arzt=医院 krankheiten=*krankenbett,1.1 schwangerschaft=婴儿,.9 zahnarzt=牙医"),
     ("wiese", "schule=学校 uni=大学 berufe=职业 bewerbung=成功,.92 buero=办公室"),
-    ("platten", "computer=电脑,.95 internet=手机,.9 medien=电视,.92 post=信箱,.95 sprechen=聊天,.95"),
+    ("platten", "computer=电脑,.95 internet=手机,.9 medien=*reporter post=信箱,.95 sprechen=聊天,.95"),
     ("platz", "innenstadt=喷泉 hotel=宾馆 bank=银行 einkaufen=市场 sehenswertes=塔,1.15"),
     ("strasse", "strasse=桥 auto=敞篷车 fahrzeuge=公共汽车 zug=高铁 flugzeug=飞机,1.1,0,.35 schiff=灯塔,1.1"),
-    ("rasen", "wohnung=房子 wohnzimmer=沙发 kueche=炉子,.9 zimmer=玩具 bad=浴缸 putzen=晾衣服 werkstatt=工具 garten=温室"),
-    ("blumen", "familie=*familie beziehungen=拥抱 feste=龙 aussehen=镜子 gefuehle=爱情,.95 persoenlichkeit=勇敢 kleidung=旗袍 accessoires=背包,.95 koerperpflege=香水,.95"),
+    ("rasen", "wohnung=房子 wohnzimmer=沙发 kueche=炉子,.9 zimmer=*etagenbett,1.05 bad=浴缸 putzen=晾衣服 werkstatt=工具 garten=温室"),
+    ("blumen", "familie=*familie beziehungen=拥抱 feste=龙 aussehen=镜子 gefuehle=爱情,.95 persoenlichkeit=勇敢 kleidung=旗袍 accessoires=*hutschuh koerperpflege=香水,.95"),
     ("feld", "fleisch=螃蟹 gemuese=菠萝 vorraete=蜂蜜,.95 getraenke=奶茶,.95 kochen=蒸 mahlzeiten=火锅 restaurant=茶馆"),
     ("lavendel", "zahl=*zahlen uhrzeit=时间,.92 kalender=*kalender masse=秤,.92"),
-    ("sport", "ballsport=篮筐,.8,0,.62 schlaeger=乒乓球台 wassersport=冲浪 wintersport=滑雪场 fitness=哑铃,.92"),
+    ("sport", "ballsport=篮筐,.8,0,.62 schlaeger=乒乓球台 wassersport=*welle,1.25,0,-.045 wintersport=滑雪场 fitness=哑铃,.92"),
     ("sand", "musik=钢琴 kino=照相机,.92 kunst=画 spiele=游乐园,1.12 ferien=帐篷"),
 ]
 R, EL, B, H, MITTE = 1.5, 40, 3.3, 4.6, .42  # Sechseck-Radius, Kamerahöhe, Bildausschnitt in Einheiten, Höhe der Bildmitte über dem Boden
 LISTE = [(boden, *e.split("=")) for boden, l in BEREICHE for e in l.split()]
+MEER = {"wassersport"}  # Scholle aus Wasser statt Wiese
 
 
 def raster():
@@ -61,7 +62,8 @@ def sprite(id, boden, motiv, ziel):
         for i, (z, f) in enumerate((("1", "rot"), ("2", "gelb"), ("3", "blau"))): text(z, 1.5, f, -.72 + .72 * i, -.1 * i, .55, rz=(-10, 0, 10)[i], d=.16)
     def koerper(): person(0, 0, 0, 0, "gruen", "dblau", li=(-.5, -.05, 1.28), re=(.5, -.05, 1.28))
     eigen = dict(koerper=koerper, zahlen=zahlen, familie=familie, kirsch=kirsch, kalender=kalender)
-    if wort[0] == "*": f, az = eigen[wort[1:]], 24
+    if wort[0] == "*":
+        import insel_motive; f, az = eigen.get(wort[1:]) or getattr(insel_motive, wort[1:]), 24
     else: f, az, _, _ = teile.WORT[wort]
     with T(rz=-(float(dreh) if dreh else az)): f()
     # Motiv auf den Boden stellen und einpassen
@@ -79,6 +81,8 @@ def sprite(id, boden, motiv, ziel):
         p = sechs(r); v = [(x, y, z0) for x, y in p] + [(x, y, z1) for x, y in p]; return fertig(netz(v, [tuple(range(6)), tuple(range(11, 5, -1))] + [(i, (i + 1) % 6, 6 + (i + 1) % 6, 6 + i)[::-1] for i in range(6)]), f, kante=kante)
     FA = dict(wald=("#3f9d57", "#2f7d46"), fels=("#a3a0ac", "#85828f"), minze=("#a9e3cf", "#7cc7ae"), wiese=("#7fcf62", "#5fae49"), platten=("#b9cdf3", "#92a9d8"), platz=("#eadfcb", "#c9b99c"), strasse=("#8b8c9a", "#6d6e7c"),
               rasen=("#93d86a", "#6db84d"), blumen=("#a5dd72", "#7bbb52"), feld=("#f0cf74", "#cfa94b"), lavendel=("#c3b1f2", "#9d87d6"), sport=("#55c46c", "#3da455"), sand=("#f8dfa2", "#dcbb74"))
+    FA["meer"] = ("#36a4f3", "#1d78d2")
+    if id in MEER: boden = "meer"
     oben, rand = FA[boden]; scheibe(R + .012, -.16, 0, oben, .035); scheibe(R - .01, -.34, -.12, rand, .03); scheibe(R - .03, -.6, -.3, "#8a5a3c", .06)
     prof = [(1.36, -.55), (1.22, -.8), (.9, -1.08), (.5, -1.42), (.2, -1.68)]; k = 11; v = [(r_ * Z.uniform(.86, 1.06) * math.cos(2 * math.pi * (i + (t % 2) / 2) / k), r_ * Z.uniform(.86, 1.06) * math.sin(2 * math.pi * (i + (t % 2) / 2) / k), z + Z.uniform(-.07, .07)) for t, (r_, z) in enumerate(prof) for i in range(k)] + [(Z.uniform(-.1, .1), 0, -1.9)]
     fl = [d for t in range(len(prof) - 1) for i in range(k) for d in (((t * k + i, t * k + (i + 1) % k, (t + 1) * k + (i if t % 2 == 0 else (i + 1) % k)), ((t + 1) * k + i, t * k + ((i + 1) % k if t % 2 == 0 else i), (t + 1) * k + (i + 1) % k)))] + [((len(prof) - 1) * k + i, (len(prof) - 1) * k + (i + 1) % k, len(v) - 1) for i in range(k)]
@@ -132,6 +136,7 @@ def sprite(id, boden, motiv, ziel):
     r = sz.render; r.filepath = ziel; r.resolution_x = o.px; r.resolution_y = round(o.px * H / B); sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
 
 
+if o.probe: b_, *l_ = o.probe.split(); LISTE = [(b_, *e.split("=")) for e in l_]
 W = [l for l in LISTE if not o.nur or l[1] in o.nur.split(",")]
 if o.webp:
     from PIL import Image
