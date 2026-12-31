@@ -16,7 +16,7 @@ Die Schriftgröße in der Wolke ergibt sich aus der HSK-Stufe, verglichen mit de
 Kurzbedeutungen einzelner Zeichen in `src/zeichen_de.tsv`. Alles Weitere (Pinyin, HSK-Liste, Audio, Grund-CSS)
 kommt aus `../../zeichen/build`.
 
-    python3 build_wolken.py --schriften PFAD/lehrbuch/src/fonts                # mit Audio (edge-tts)
+    python3 build_wolken.py --schriften PFAD/lehrbuch/src/fonts                # mit Audio (Azure, nur Ton: ../../build/nur_ton.py)
     python3 build_wolken.py --schriften PFAD/lehrbuch/src/fonts --ohne-audio   # nur Layout und Texte
 
 Das Ergebnis landet direkt in `wolken/`, samt `sw.js` und `offline.js` (Offline-Nutzung, siehe `../../zeichen/build/offline.py`). Nach Änderungen an Wörtern oder Sätzen immer mit Audio bauen.

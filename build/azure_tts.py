@@ -37,9 +37,13 @@ def merke():
 
 
 def ssml(text, stimme, tempo="+0%", lesung=None):
-    """lesung: Aussprache von Hand als SAPI-Pinyin, z. B. "huan 2", für Zeichen mit mehreren Lesungen."""
+    """lesung: Aussprache von Hand als SAPI-Pinyin, z. B. "huan 2", für Zeichen mit mehreren Lesungen.
+    In Sätzen als Wörterbuch {Umgebung: (Zeichen, Pinyin)}, z. B. {"很干": ("干", "gan 1")}."""
     t = escape(text)
-    if lesung: t = f'<phoneme alphabet="sapi" ph="{lesung}">{t}</phoneme>'
+    if isinstance(lesung, dict):
+        for umgebung, (z, p) in lesung.items():
+            t = t.replace(umgebung, umgebung.replace(z, f'<phoneme alphabet="sapi" ph="{p}">{z}</phoneme>'))
+    elif lesung: t = f'<phoneme alphabet="sapi" ph="{lesung}">{t}</phoneme>'
     if tempo not in ("+0%", "0%"): t = f'<prosody rate="{tempo}">{t}</prosody>'
     return f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{stimme[:5]}"><voice name="{stimme}">{t}</voice></speak>'
 
