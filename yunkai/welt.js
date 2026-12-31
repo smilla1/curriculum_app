@@ -66,7 +66,7 @@ function maleInsel() {
 { // ziehen, spreizen, Rad, antippen
   const c = document.querySelector("#inselc"), f = new Map(), k = INS.kam; let weg = 0, abstand = 0; const halt = () => { k.x = k.zx = Math.max(INS.x0, Math.min(INS.x1, k.x)); k.y = k.zy = Math.max(INS.y0, Math.min(INS.y1, k.y)); };
   const zoom = (z, x, y) => { const s = Math.max(k.min, Math.min(170, k.s * z)), wx = k.x + (x - innerWidth / 2) / k.s, wy = k.y + (y - innerHeight / 2) / k.s; k.s = k.zs = s; k.x = wx - (x - innerWidth / 2) / s; k.y = wy - (y - innerHeight / 2) / s; halt(); };
-  c.addEventListener("pointerdown", e => { try { c.setPointerCapture(e.pointerId); } catch {} f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) weg = 0; abstand = 0; });
+  c.addEventListener("pointerdown", e => { if ($("#weiter")) return; try { c.setPointerCapture(e.pointerId); } catch {} f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) weg = 0; abstand = 0; });
   c.addEventListener("pointermove", e => { const a = f.get(e.pointerId); if (!a) return; const n = [e.clientX, e.clientY]; f.set(e.pointerId, n); weg += Math.hypot(n[0] - a[0], n[1] - a[1]);
     if (f.size === 1) { if (weg > 6) { k.x -= (n[0] - a[0]) / k.s; k.y -= (n[1] - a[1]) / k.s; k.zs = k.s; halt(); } } else { const [p, q] = [...f.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoom(d / abstand, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); abstand = d; weg = 99; } });
   const los = e => { if (!f.delete(e.pointerId) || e.type !== "pointerup" || weg > 8 || f.size || $(".fest")) return; const x = k.x + (e.clientX - innerWidth / 2) / k.s, y = k.y + (e.clientY - innerHeight / 2) / k.s;
