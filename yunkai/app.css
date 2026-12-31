@@ -100,3 +100,4 @@ textarea, input[type=text] { width: 100%; background: var(--glas); border: 1px s
 @media (max-height: 640px) { .bildw { width: 19vh; } .wort { margin-bottom: 0; } .wort .bildw { margin-bottom: 4vh; } .hz { font-size: 50px; } .silbe { width: min(74px, 18vw); } .sagt { min-height: 1.5em; } .unter { font-size: 16px; } h1 { font-size: 42px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 @media (max-width: 350px) { .wahl { font-size: 15px; } .drei button { font-size: 13px; } .drei small { font-size: 12px; } }
+.sicherung p { font-size: 16px; margin-bottom: 16px; text-wrap: pretty; } .sicherung button { margin-bottom: 10px; } .sicherung [data-si=meld] { min-height: 3em; margin: 6px 0 0; overflow-wrap: anywhere; }

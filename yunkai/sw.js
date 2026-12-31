@@ -1,6 +1,6 @@
 // Offline-Speicher. Erzeugt von build/build.py. App-Dateien fest, Ton und Bilder beim ersten Gebrauch (oder per „Offline laden“).
-const APP = "yunkai-", CACHE = APP + "f747d4ef", MEDIEN = "medien-yunkai";
-const DATEIEN = ["./","index.html","app.css","app.js","himmel.js","daten.js","manifest.json","icon-180.png","icon-192.png","icon-512.png","fonts/shs-300.woff2","fonts/shs-400.woff2","fonts/shs-700.woff2","fonts/hand.woff2","fonts/notiz.woff2"];
+const APP = "yunkai-", CACHE = APP + "e15e1a33", MEDIEN = "medien-yunkai";
+const DATEIEN = ["./","index.html","app.css","app.js","himmel.js","sicherung.js","daten.js","manifest.json","icon-180.png","icon-192.png","icon-512.png","fonts/shs-300.woff2","fonts/shs-400.woff2","fonts/shs-700.woff2","fonts/hand.woff2","fonts/notiz.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
