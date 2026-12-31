@@ -26,3 +26,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pausiert { background: rgba(5,8,22,.6); justify-content: center; text-align: center; pointer-events: auto; max-width: none; }
 .bleib .oben, .bleib #wort { transition: opacity 2s; } .bleib.still .oben { opacity: .25; }
 @media (max-height: 640px) { .haupt { min-height: 50px; } .neben { min-height: 46px; margin-top: 8px; } .hin { margin-top: 2px; font-size: 14px; } .reihe { margin-top: 2px; } .titel { margin-top: 2dvh; } .titel h1 { font-size: 64px; } .titel p { font-size: 17px; } .ernte { gap: 2px 14px; margin: 8px 0; } .ende h2 { font-size: 26px; } }
+.sicherung p { font-size: 16px; margin-bottom: 16px; text-wrap: pretty; } .sicherung button { margin-bottom: 10px; } .sicherung [data-si=meld] { min-height: 3em; margin: 6px 0 0; overflow-wrap: anywhere; }

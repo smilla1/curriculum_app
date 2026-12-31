@@ -20,3 +20,5 @@ Schriften: `ORDNER` enthält SourceHanSansCN-Light/Normal/Bold.otf (Projektablag
 Der Build verschmilzt überlappende Striche (skia-pathops), sonst zeigt das iPhone an Kreuzungen dunkle Nähte.
 Neue Zeichen brauchen einen neuen Auszug, sonst fällt nur dieses Zeichen auf eine andere Schrift zurück.
 Einstellungen in `yk-stand`: `schrift` (hand, notiz, klar), `musik` (an, aus), `klang` (saiten, schalen, natur), `ton` (Hauptschalter für alles).
+
+Lernstand sichern und laden: `../sicherung.js`, gemeinsam für Yúnkāi, Pèng und Dēnghǎi. Nach einer Änderung daran alle drei Apps neu bauen.
