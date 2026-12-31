@@ -1,0 +1,101 @@
+# ballsport
+放学以后他们去踢球。|Nach der Schule gehen sie Fußball spielen.|They play soccer after school.
+足球场上有二十二个人。|Auf dem Fußballplatz sind zweiundzwanzig Leute.|There are twenty-two people on the soccer field.
+守门员站在球门前面。|Der Torwart steht vor dem Tor.|The goalkeeper stands in front of the goal.
+最后一分钟他进球了！|In der letzten Minute hat er ein Tor geschossen!|He scored in the last minute!
+我们队的前锋跑得很快。|Unser Stürmer ist sehr schnell.|Our striker is very fast.
+裁判给了一个点球。|Der Schiedsrichter gab einen Elfmeter.|The referee gave a penalty.
+世界杯每四年一次。|Die Weltmeisterschaft ist alle vier Jahre.|The World Cup is held every four years.
+快传球给我！|Spiel mir schnell den Ball zu!|Pass me the ball, quick!
+他射门了，可是没进。|Er schoss aufs Tor, aber der Ball ging nicht rein.|He took a shot, but it didn't go in.
+这个队防守得很好。|Diese Mannschaft verteidigt sehr gut.|This team defends very well.
+夏天我们在海边打沙滩排球。|Im Sommer spielen wir am Meer Beachvolleyball.|In summer we play beach volleyball by the sea.
+球没有过球网。|Der Ball ist nicht über das Netz gegangen.|The ball didn't go over the net.
+现在轮到你发球了。|Jetzt hast du Aufschlag.|It's your turn to serve.
+她跳起来扣球。|Sie springt hoch und schmettert.|She jumps up and spikes the ball.
+姚明以前是打篮球的。|Yao Ming war früher Basketballspieler.|Yao Ming used to play basketball.
+他太高了，手能碰到篮筐。|Er ist so groß, dass er an den Korb kommt.|He's so tall he can touch the rim.
+他投篮投得很准。|Er trifft den Korb sehr sicher.|He's a very accurate shooter.
+教练教我们怎么运球。|Der Trainer zeigt uns, wie man dribbelt.|The coach is teaching us how to dribble.
+他抢到了篮板球。|Er hat den Rebound geholt.|He got the rebound.
+棒球在日本很流行。|Baseball ist in Japan sehr beliebt.|Baseball is very popular in Japan.
+打橄榄球容易受伤。|Beim Rugby verletzt man sich leicht.|It's easy to get hurt playing rugby.
+加拿大人喜欢看冰球。|Kanadier schauen gern Eishockey.|Canadians love watching ice hockey.
+晚上我们去打台球吧。|Gehen wir heute Abend Billard spielen.|Let's play pool tonight.
+打水球要很会游泳。|Für Wasserball muss man gut schwimmen können.|You have to be a good swimmer to play water polo.
+# schlaeger
+我的球拍断了。|Mein Schläger ist kaputt.|My racket is broken.
+羽毛球场要提前预订。|Das Badmintonfeld muss man vorher reservieren.|You have to book the badminton court in advance.
+我们先打单打，再打双打。|Wir spielen erst Einzel, dann Doppel.|Let's play singles first, then doubles.
+我每个星期打一次网球。|Ich spiele einmal in der Woche Tennis.|I play tennis once a week.
+网球场在公园后面。|Der Tennisplatz ist hinter dem Park.|The tennis court is behind the park.
+她的正手很好，反手差一点儿。|Ihre Vorhand ist gut, ihre Rückhand etwas schwächer.|Her forehand is good, but her backhand is a bit weaker.
+公园里有免费的乒乓球台。|Im Park gibt es kostenlose Tischtennisplatten.|There are free ping-pong tables in the park.
+这个乒乓球拍很轻。|Dieser Tischtennisschläger ist sehr leicht.|This ping-pong paddle is very light.
+球在空中旋转。|Der Ball dreht sich in der Luft.|The ball is spinning in the air.
+球童拿着球杆走在后面。|Der Caddie geht mit den Schlägern hinterher.|The caddie follows with the clubs.
+城市外面有一个高尔夫球场。|Vor der Stadt liegt ein Golfplatz.|There's a golf course outside the city.
+球离球洞只有一米。|Der Ball liegt nur einen Meter vom Loch entfernt.|The ball is only a metre from the hole.
+# wassersport
+游泳池的水有点儿凉。|Das Wasser im Schwimmbecken ist etwas kühl.|The water in the pool is a bit cold.
+我忘了带泳衣和泳镜。|Ich habe Badeanzug und Schwimmbrille vergessen.|I forgot my swimsuit and goggles.
+中国的跳水队非常强。|China ist im Turmspringen sehr stark.|China's diving team is very strong.
+今天浪很大，可以去冲浪。|Heute sind die Wellen hoch, wir können surfen gehen.|The waves are big today, we can go surfing.
+我们在湖上划船。|Wir rudern auf dem See.|We're rowing on the lake.
+坐皮划艇要穿救生衣。|Im Kajak muss man eine Schwimmweste tragen.|You have to wear a life jacket in a kayak.
+风来了，把帆升起来！|Der Wind kommt, setzt das Segel!|Here comes the wind, raise the sail!
+桅杆上有一面旗子。|Am Mast hängt eine Flagge.|There's a flag on the mast.
+抓紧绳子，别放手！|Halt das Seil fest, lass nicht los!|Hold on to the rope, don't let go!
+船长让我掌一会儿舵。|Der Kapitän lässt mich kurz ans Steuerruder.|The captain let me take the helm for a while.
+氧气瓶里的氧气够用一个小时。|Der Sauerstoff in der Flasche reicht für eine Stunde.|There's enough oxygen in the tank for an hour.
+水很冷，要穿潜水服。|Das Wasser ist kalt, man braucht einen Taucheranzug.|The water is cold, you need a wetsuit.
+有了呼吸管，就能一直看水下。|Mit einem Schnorchel kann man die ganze Zeit unter Wasser schauen.|With a snorkel you can keep looking underwater.
+穿上脚蹼游得更快。|Mit Schwimmflossen schwimmt man schneller.|You swim faster with flippers on.
+马术是一项很贵的运动。|Reiten ist ein teurer Sport.|Horse riding is an expensive sport.
+先把马鞍放好再上马。|Leg erst den Sattel auf, dann steig aufs Pferd.|Put the saddle on before you get on the horse.
+她每个周末都去马场。|Sie geht jedes Wochenende auf den Reitplatz.|She goes to the riding ground every weekend.
+香港人喜欢看赛马。|In Hongkong schaut man gern Pferderennen.|People in Hong Kong like watching horse races.
+鱼把鱼饵吃了，鱼钩上什么都没有。|Der Fisch hat den Köder gefressen, am Haken ist nichts.|The fish ate the bait and there's nothing on the hook.
+渔网里有很多小鱼。|Im Netz sind viele kleine Fische.|There are lots of little fish in the net.
+# wintersport
+冬天我们去山上滑雪。|Im Winter fahren wir in die Berge zum Skifahren.|In winter we go skiing in the mountains.
+湖上的冰很厚，可以滑冰。|Das Eis auf dem See ist dick, man kann Schlittschuh laufen.|The ice on the lake is thick enough for skating.
+滑雪板可以在滑雪场租。|Ski kann man im Skigebiet leihen.|You can rent skis at the ski resort.
+爸爸拉着雪橇，孩子坐在上面。|Papa zieht den Schlitten, das Kind sitzt darauf.|Dad pulls the sled with the child on it.
+她从五岁开始练花样滑冰。|Sie macht seit ihrem fünften Lebensjahr Eiskunstlauf.|She's been figure skating since she was five.
+2022年的冬奥会在北京举行。|Die Olympischen Winterspiele 2022 fanden in Peking statt.|The 2022 Winter Olympics were held in Beijing.
+我每天早上跑步。|Ich gehe jeden Morgen joggen.|I go running every morning.
+他参加了学校的田径队。|Er ist in der Leichtathletikmannschaft der Schule.|He joined the school's track and field team.
+跑完马拉松，他累坏了。|Nach dem Marathon war er völlig erschöpft.|He was exhausted after the marathon.
+练体操要从小开始。|Mit Turnen muss man früh anfangen.|You have to start gymnastics young.
+很多外国人来中国学武术。|Viele Ausländer kommen nach China, um Kampfkunst zu lernen.|Many foreigners come to China to learn martial arts.
+爷爷每天早上在公园打太极拳。|Opa macht jeden Morgen im Park Taijiquan.|Grandpa does tai chi in the park every morning.
+拳击比赛太激烈了。|Der Boxkampf war sehr hart.|The boxing match was so intense.
+柔道是从日本来的。|Judo kommt aus Japan.|Judo comes from Japan.
+射箭的时候手不能动。|Beim Bogenschießen muss die Hand ruhig bleiben.|Your hand must stay still in archery.
+攀岩需要很大的力气。|Klettern braucht viel Kraft.|Rock climbing takes a lot of strength.
+他踩着滑板去上学。|Er fährt mit dem Skateboard zur Schule.|He rides his skateboard to school.
+他跳高第一，跳远第三。|Im Hochsprung wurde er Erster, im Weitsprung Dritter.|He came first in the high jump and third in the long jump.
+# fitness
+我在减肥，不吃甜的。|Ich nehme gerade ab und esse nichts Süßes.|I'm on a diet, so no sweets.
+下班以后我去健身房。|Nach der Arbeit gehe ich ins Fitnessstudio.|I go to the gym after work.
+这个哑铃有十公斤。|Diese Hantel wiegt zehn Kilo.|This dumbbell weighs ten kilos.
+下雨的时候我用跑步机。|Bei Regen nehme ich das Laufband.|I use the treadmill when it rains.
+瑜伽让我放松。|Yoga entspannt mich.|Yoga relaxes me.
+你能做多少个俯卧撑？|Wie viele Liegestütze schaffst du?|How many push-ups can you do?
+我每天做三十个仰卧起坐和二十个深蹲。|Ich mache täglich dreißig Sit-ups und zwanzig Kniebeugen.|I do thirty sit-ups and twenty squats every day.
+运动以后要拉伸。|Nach dem Sport sollte man sich dehnen.|You should stretch after exercising.
+太热了，我一直在出汗。|Es ist so heiß, ich schwitze die ganze Zeit.|It's so hot, I keep sweating.
+女孩们在院子里跳绳。|Die Mädchen springen im Hof Seil.|The girls are jumping rope in the yard.
+裁判吹了哨子。|Der Schiedsrichter hat gepfiffen.|The referee blew the whistle.
+看台上坐满了观众。|Die Tribüne ist voller Zuschauer.|The stands are full of spectators.
+他在单杠上做动作。|Er turnt am Reck.|He's performing on the horizontal bar.
+她在平衡木上走得很稳。|Sie geht sicher über den Schwebebalken.|She walks steadily on the balance beam.
+输了也没关系，下次再来。|Macht nichts, wenn wir verlieren, beim nächsten Mal klappt es.|It's okay to lose, we'll try again next time.
+你想参加比赛吗？|Möchtest du am Wettkampf teilnehmen?|Do you want to take part in the competition?
+教练对我们很严格。|Der Trainer ist streng mit uns.|The coach is strict with us.
+她是去年的冠军。|Sie ist die Meisterin vom letzten Jahr.|She was last year's champion.
+运动员们走进了体育场。|Die Sportler liefen ins Stadion ein.|The athletes walked into the stadium.
+比赛最后是平局。|Das Spiel endete unentschieden.|The game ended in a draw.
+我们队进了决赛！|Unsere Mannschaft ist im Finale!|Our team made it to the final!
+他打破了世界纪录。|Er hat den Weltrekord gebrochen.|He broke the world record.

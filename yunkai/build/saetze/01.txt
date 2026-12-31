@@ -1,0 +1,210 @@
+# familie
+我爸爸每天坐地铁上班。|Mein Papa fährt jeden Tag mit der U-Bahn zur Arbeit.|My dad takes the subway to work every day.
+他父亲是医生。|Sein Vater ist Arzt.|His father is a doctor.
+他们的儿子今年上小学。|Ihr Sohn kommt dieses Jahr in die Grundschule.|Their son starts primary school this year.
+周末我去看父母。|Am Wochenende besuche ich meine Eltern.|I'm visiting my parents this weekend.
+他们兄弟三个都很高。|Die drei Brüder sind alle groß.|The three brothers are all tall.
+这对姐妹长得很像。|Die beiden Schwestern sehen sich sehr ähnlich.|The two sisters look very alike.
+叔叔送给我一本书。|Mein Onkel hat mir ein Buch geschenkt.|My uncle gave me a book.
+阿姨做的菜很好吃。|Das Essen meiner Tante schmeckt sehr gut.|My aunt's cooking is delicious.
+爷爷带孙子去公园。|Der Opa geht mit seinem Enkel in den Park.|Grandpa takes his grandson to the park.
+外公和外婆住在农村。|Opa und Oma wohnen auf dem Land.|My grandparents live in the countryside.
+姑姑还没有结婚。|Meine Tante ist noch nicht verheiratet.|My aunt isn't married yet.
+表弟比我小两岁。|Mein Cousin ist zwei Jahre jünger als ich.|My cousin is two years younger than me.
+奶奶给孙女讲故事。|Die Oma erzählt ihrer Enkelin eine Geschichte.|Grandma tells her granddaughter a story.
+我侄子刚满三岁。|Mein Neffe ist gerade drei geworden.|My nephew just turned three.
+墙上挂着我们家的家谱。|An der Wand hängt unser Stammbaum.|Our family tree hangs on the wall.
+他和妻子是在大学认识的。|Er und seine Frau haben sich an der Uni kennengelernt.|He and his wife met at university.
+她男朋友会说中文。|Ihr Freund spricht Chinesisch.|Her boyfriend speaks Chinese.
+我女朋友喜欢看电影。|Meine Freundin sieht gern Filme.|My girlfriend likes watching movies.
+他们去年离婚了。|Sie haben sich letztes Jahr scheiden lassen.|They got divorced last year.
+这是一个关于爱情的故事。|Das ist eine Geschichte über die Liebe.|This is a story about love.
+我今晚有个约会。|Ich habe heute Abend eine Verabredung.|I have a date tonight.
+这对夫妻结婚四十年了。|Dieses Ehepaar ist seit vierzig Jahren verheiratet.|This couple has been married for forty years.
+听说他们俩在恋爱。|Ich habe gehört, die beiden sind ein Paar.|I hear the two of them are dating.
+我现在单身，过得很好。|Ich bin gerade Single, und mir geht es gut.|I'm single right now, and I'm doing fine.
+# beziehungen
+他是我的大学同学。|Er ist ein Studienkollege von mir.|He is a classmate of mine from university.
+客人马上就到。|Die Gäste sind gleich da.|The guests will be here any minute.
+我和邻居的关系很好。|Ich habe ein gutes Verhältnis zu meinen Nachbarn.|I get along well with my neighbours.
+我们的友谊已经十年了。|Unsere Freundschaft besteht schon seit zehn Jahren.|We have been friends for ten years.
+别跟陌生人走。|Geh nicht mit Fremden mit.|Don't go off with strangers.
+我在车站遇到了一个熟人。|Ich habe am Bahnhof einen Bekannten getroffen.|I ran into someone I know at the station.
+好朋友应该互相信任。|Gute Freunde sollten einander vertrauen.|Good friends should trust each other.
+婴儿睡着了，小声点儿。|Das Baby schläft, sprich leiser.|The baby is asleep, keep your voice down.
+儿童不用买票。|Kinder brauchen keine Fahrkarte.|Children don't need a ticket.
+很多青少年喜欢这个歌手。|Viele Jugendliche mögen diesen Sänger.|Many teenagers like this singer.
+现在的年轻人压力很大。|Junge Leute stehen heute unter großem Druck.|Young people today are under a lot of pressure.
+只有成年人可以买酒。|Nur Erwachsene dürfen Alkohol kaufen.|Only adults can buy alcohol.
+请给老人让座。|Bitte bieten Sie älteren Menschen Ihren Platz an.|Please give up your seat to elderly people.
+我是在北京长大的。|Ich bin in Peking aufgewachsen.|I grew up in Beijing.
+你好，我叫小明。|Hallo, ich heiße Xiaoming.|Hello, my name is Xiaoming.
+您好，请问您找谁？|Guten Tag, wen suchen Sie bitte?|Hello, who are you looking for?
+早上好，你睡得好吗？|Guten Morgen, hast du gut geschlafen?|Good morning, did you sleep well?
+太晚了，晚安！|Es ist spät, gute Nacht!|It's late, good night!
+我得走了，再见！|Ich muss los, auf Wiedersehen!|I have to go, goodbye!
+她高兴地拥抱了妈妈。|Sie umarmte freudig ihre Mutter.|She happily hugged her mom.
+他跟朋友告别以后就上了火车。|Er verabschiedete sich von seinen Freunden und stieg in den Zug.|He said goodbye to his friends and got on the train.
+# feste
+端午节的时候大家都吃粽子。|Zum Drachenbootfest essen alle Zongzi.|Everyone eats zongzi at the Dragon Boat Festival.
+元宵节要吃汤圆。|Zum Laternenfest isst man Klebreisbällchen.|People eat glutinous rice balls at the Lantern Festival.
+国庆节我们放七天假。|Zum Nationalfeiertag haben wir sieben Tage frei.|We get seven days off for National Day.
+新年快乐！|Frohes neues Jahr!|Happy New Year!
+我们一起庆祝她的生日。|Wir feiern zusammen ihren Geburtstag.|We're celebrating her birthday together.
+祝贺你找到了新工作！|Glückwunsch zur neuen Arbeit!|Congratulations on your new job!
+为了健康，干杯！|Auf die Gesundheit, Prost!|To good health, cheers!
+星期六我家有个聚会。|Am Samstag gibt es bei mir eine Party.|There's a party at my place on Saturday.
+全家人一起吃年夜饭。|Die ganze Familie isst zusammen das Neujahrsessen.|The whole family has New Year's Eve dinner together.
+孩子不要吃太多糖。|Kinder sollten nicht zu viel Zucker essen.|Children shouldn't eat too much sugar.
+门口挂着两个红灯笼。|Am Eingang hängen zwei rote Laternen.|Two red lanterns hang at the entrance.
+城里不能放鞭炮。|In der Stadt darf man keine Böller zünden.|Firecrackers are not allowed in the city.
+龙在中国代表好运。|Der Drache steht in China für Glück.|In China the dragon stands for good luck.
+春节是家人团圆的日子。|Das Frühlingsfest ist der Tag, an dem die Familie zusammenkommt.|Spring Festival is when families reunite.
+她打扮得很漂亮。|Sie hat sich schön zurechtgemacht.|She got all dressed up.
+他们上个月订婚了。|Sie haben sich letzten Monat verlobt.|They got engaged last month.
+新郎在婚礼上哭了。|Der Bräutigam hat auf der Hochzeit geweint.|The groom cried at the wedding.
+他爷爷去年去世了。|Sein Großvater ist letztes Jahr gestorben.|His grandfather passed away last year.
+很多朋友来参加了他的葬礼。|Viele Freunde kamen zu seiner Beerdigung.|Many friends came to his funeral.
+她全家移民到了加拿大。|Ihre ganze Familie ist nach Kanada ausgewandert.|Her whole family emigrated to Canada.
+# aussehen
+她的脸红了。|Ihr Gesicht wurde rot.|Her face turned red.
+兔子的耳朵很长。|Hasen haben lange Ohren.|Rabbits have long ears.
+外面太冷，我的鼻子都红了。|Draußen ist es so kalt, dass meine Nase ganz rot ist.|It's so cold outside that my nose is all red.
+请张开嘴。|Bitte machen Sie den Mund auf.|Please open your mouth.
+她的皮肤很白。|Sie hat sehr helle Haut.|She has very fair skin.
+妈妈摸了摸孩子的额头。|Die Mutter fühlte dem Kind die Stirn.|The mother felt the child's forehead.
+他的眉毛又黑又浓。|Seine Augenbrauen sind schwarz und dicht.|His eyebrows are black and thick.
+他下巴上有一点儿胡子。|Er hat einen kleinen Bart am Kinn.|He has a bit of a beard on his chin.
+冬天我的嘴唇很干。|Im Winter sind meine Lippen sehr trocken.|My lips get very dry in winter.
+爷爷笑的时候有很多皱纹。|Wenn Opa lacht, hat er viele Falten.|Grandpa gets a lot of wrinkles when he smiles.
+她以前是长发，现在是短发。|Früher hatte sie lange Haare, jetzt hat sie kurze.|She used to have long hair, now it's short.
+我是直发，我妹妹是卷发。|Ich habe glatte Haare, meine Schwester hat Locken.|I have straight hair and my sister has curly hair.
+奶奶给她编了一条辫子。|Oma hat ihr einen Zopf geflochten.|Grandma braided her hair.
+我想剪个刘海儿。|Ich möchte mir einen Pony schneiden lassen.|I'd like to get bangs.
+那个光头的人是我老师。|Der Mann mit der Glatze ist mein Lehrer.|The bald man is my teacher.
+她每个月都染发。|Sie färbt sich jeden Monat die Haare.|She dyes her hair every month.
+弟弟比我矮一点儿。|Mein kleiner Bruder ist etwas kleiner als ich.|My younger brother is a bit shorter than me.
+我最近胖了三公斤。|Ich habe in letzter Zeit drei Kilo zugenommen.|I've put on three kilos recently.
+你今天真帅！|Du siehst heute richtig gut aus!|You look really handsome today!
+这只小狗真可爱。|Dieser kleine Hund ist wirklich niedlich.|This puppy is so cute.
+这棵树很老了。|Dieser Baum ist sehr alt.|This tree is very old.
+她身材很苗条。|Sie hat eine schlanke Figur.|She has a slim figure.
+他每天锻炼，身体很强壮。|Er trainiert jeden Tag und ist sehr kräftig.|He works out every day and is very strong.
+# gefuehle
+今天我玩得很开心。|Ich hatte heute viel Spaß.|I had a great time today.
+他们一家人很幸福。|Die ganze Familie ist sehr glücklich.|They are a very happy family.
+老师对我的作业很满意。|Der Lehrer ist mit meinen Hausaufgaben sehr zufrieden.|The teacher is very pleased with my homework.
+这部电影让我很感动。|Dieser Film hat mich sehr gerührt.|This movie really moved me.
+听到这个消息，她激动得说不出话来。|Als sie die Nachricht hörte, war sie vor Aufregung sprachlos.|She was so excited by the news that she couldn't speak.
+你放心，我会照顾它的。|Keine Sorge, ich kümmere mich darum.|Don't worry, I'll take care of it.
+考完试以后我觉得很轻松。|Nach der Prüfung fühle ich mich ganz entspannt.|I feel so relaxed now that the exam is over.
+别难过，下次会更好。|Sei nicht traurig, nächstes Mal wird es besser.|Don't be sad, it'll be better next time.
+他的话让她很伤心。|Seine Worte haben sie tief verletzt.|His words really hurt her.
+你为什么生气了？|Warum bist du wütend?|Why are you angry?
+我妹妹害怕打雷。|Meine kleine Schwester hat Angst vor Donner.|My little sister is afraid of thunder.
+别着急，我们还有时间。|Keine Eile, wir haben noch Zeit.|Don't rush, we still have time.
+他没来，我有点儿失望。|Er ist nicht gekommen, ich bin etwas enttäuscht.|He didn't come, I'm a little disappointed.
+这个节目太无聊了。|Diese Sendung ist zu langweilig.|This show is so boring.
+你有什么烦恼，可以告诉我。|Wenn du Sorgen hast, kannst du es mir sagen.|If something is troubling you, you can tell me.
+我很后悔没带伞。|Ich bereue es, keinen Schirm mitgenommen zu haben.|I really regret not bringing an umbrella.
+一个人住，有时候会很孤独。|Wenn man allein wohnt, ist man manchmal einsam.|Living alone can be lonely sometimes.
+他嫉妒我的成绩。|Er ist neidisch auf meine Noten.|He's jealous of my grades.
+你笑什么？|Worüber lachst du?|What are you laughing at?
+孩子为什么哭了？|Warum weint das Kind?|Why is the child crying?
+我爱我的家人。|Ich liebe meine Familie.|I love my family.
+我最讨厌排队。|Ich hasse es, Schlange zu stehen.|I hate standing in line more than anything.
+我真羡慕你有这么长的假期。|Ich beneide dich wirklich um so lange Ferien.|I really envy you such a long vacation.
+我很想念家乡的菜。|Ich vermisse das Essen aus meiner Heimat.|I really miss the food from home.
+我有一种奇怪的感觉。|Ich habe ein seltsames Gefühl.|I have a strange feeling.
+他们俩的感情很好。|Die beiden haben ein sehr inniges Verhältnis.|The two of them are very close.
+天突然黑了。|Plötzlich wurde es dunkel.|It suddenly got dark.
+# persoenlichkeit
+这个孩子真有礼貌。|Dieses Kind ist wirklich höflich.|This child is so polite.
+他很诚实，从来不说假话。|Er ist ehrlich und lügt nie.|He's honest and never tells lies.
+那个小女孩很勇敢，打针没哭。|Das kleine Mädchen ist mutig, es hat bei der Spritze nicht geweint.|The little girl was brave and didn't cry when she got her shot.
+这里的人对我很友好。|Die Leute hier sind sehr freundlich zu mir.|People here are very friendly to me.
+妹妹性格活泼，朋友很多。|Meine Schwester ist lebhaft und hat viele Freunde.|My little sister is lively and has lots of friends.
+说中文的时候要自信一点儿。|Sei beim Chinesischsprechen etwas selbstbewusster.|Be a bit more confident when you speak Chinese.
+奶奶是一个善良的人。|Oma ist ein gutherziger Mensch.|Grandma is a kind-hearted person.
+他虽然很有名，但是很谦虚。|Obwohl er berühmt ist, ist er bescheiden.|Although he's famous, he's very modest.
+她很大方，常常请我们吃饭。|Sie ist großzügig und lädt uns oft zum Essen ein.|She's generous and often treats us to dinner.
+今天我太懒了，不想出门。|Ich bin heute zu faul, um rauszugehen.|I'm too lazy to go out today.
+你不笨，只是练习得不够。|Du bist nicht dumm, du übst nur nicht genug.|You're not stupid, you just don't practise enough.
+我太粗心了，把手机忘在家里了。|Ich war unachtsam und habe mein Handy zu Hause vergessen.|I was careless and left my phone at home.
+爸爸为你骄傲。|Papa ist stolz auf dich.|Dad is proud of you.
+这个味道有点儿奇怪。|Dieser Geschmack ist etwas seltsam.|This tastes a little strange.
+他脾气不好，容易生气。|Er ist launisch und wird schnell wütend.|He has a bad temper and gets angry easily.
+只想着自己，太自私了。|Nur an sich zu denken ist sehr egoistisch.|Only thinking of yourself is so selfish.
+他有钱，可是很小气。|Er hat Geld, ist aber geizig.|He has money, but he's stingy.
+我和姐姐的性格完全不同。|Meine Schwester und ich haben völlig verschiedene Charaktere.|My sister and I have completely different personalities.
+那朵云像一只羊。|Die Wolke sieht aus wie ein Schaf.|That cloud looks like a sheep.
+你还是老样子，一点儿没变。|Du bist noch ganz der Alte, kein bisschen verändert.|You're still the same, you haven't changed a bit.
+这家店的服务态度很好。|In diesem Geschäft ist man sehr zuvorkommend.|The staff in this shop are very helpful.
+# kleidung
+天气热，穿T恤就行了。|Es ist warm, ein T-Shirt reicht.|It's hot, a T-shirt is enough.
+这件毛衣是奶奶织的。|Diesen Pullover hat Oma gestrickt.|Grandma knitted this sweater.
+外面下雪了，穿上大衣吧。|Draußen schneit es, zieh deinen Mantel an.|It's snowing outside, put on your coat.
+我一年四季都穿牛仔裤。|Ich trage das ganze Jahr über Jeans.|I wear jeans all year round.
+夏天他总是穿短裤。|Im Sommer trägt er immer kurze Hosen.|He always wears shorts in summer.
+孩子已经换上睡衣了。|Das Kind hat schon den Schlafanzug an.|The child is already in pyjamas.
+内衣最好用手洗。|Unterwäsche wäscht man am besten von Hand.|Underwear is best washed by hand.
+骑车的时候穿雨衣比打伞好。|Beim Radfahren ist eine Regenjacke besser als ein Schirm.|When cycling, a raincoat is better than an umbrella.
+她穿着一条红色的连衣裙。|Sie trägt ein rotes Kleid.|She's wearing a red dress.
+这件胸罩太小了。|Dieser BH ist zu klein.|This bra is too small.
+我的丝袜破了。|Meine Strumpfhose ist gerissen.|My tights are torn.
+她在海边穿着比基尼。|Am Strand trägt sie einen Bikini.|She's wearing a bikini at the beach.
+服务员都戴着黑色的领结。|Die Kellner tragen alle eine schwarze Fliege.|The waiters all wear black bow ties.
+他在衬衫外面穿了一件背心。|Er trägt eine Weste über dem Hemd.|He's wearing a vest over his shirt.
+别忘了带泳裤。|Vergiss deine Badehose nicht.|Don't forget your swim trunks.
+奶瓶里的牛奶太热了。|Die Milch in der Babyflasche ist zu heiß.|The milk in the baby bottle is too hot.
+没有奶嘴，宝宝就睡不着。|Ohne Schnuller kann das Baby nicht einschlafen.|The baby can't fall asleep without a pacifier.
+吃饭前先给宝宝戴上围嘴。|Bind dem Baby vor dem Essen erst das Lätzchen um.|Put the baby's bib on before eating.
+她推着婴儿车去公园。|Sie schiebt den Kinderwagen in den Park.|She's pushing the stroller to the park.
+# accessoires
+我的手表慢了五分钟。|Meine Armbanduhr geht fünf Minuten nach.|My watch is five minutes slow.
+你的包里有什么？|Was ist in deiner Tasche?|What's in your bag?
+天冷，戴上围巾和手套吧。|Es ist kalt, zieh Schal und Handschuhe an.|It's cold, put on your scarf and gloves.
+这条裤子太大，我需要一条腰带。|Die Hose ist zu weit, ich brauche einen Gürtel.|These pants are too big, I need a belt.
+开车的时候我戴太阳镜。|Beim Autofahren trage ich eine Sonnenbrille.|I wear sunglasses when I drive.
+这条项链是他送我的。|Diese Halskette hat er mir geschenkt.|He gave me this necklace.
+她的耳环和手链都是金色的。|Ihre Ohrringe und ihr Armband sind goldfarben.|Her earrings and bracelet are gold.
+我把水放在背包里了。|Ich habe das Wasser in den Rucksack getan.|I put the water in my backpack.
+我的一只袜子不见了。|Eine meiner Socken ist weg.|One of my socks is missing.
+这双运动鞋很舒服。|Diese Turnschuhe sind sehr bequem.|These sneakers are very comfortable.
+上班的时候他穿皮鞋。|Bei der Arbeit trägt er Lederschuhe.|He wears leather shoes to work.
+穿高跟鞋走路很累。|In hohen Schuhen zu laufen ist anstrengend.|Walking in high heels is tiring.
+下雨天穿靴子最好。|Bei Regen trägt man am besten Stiefel.|Boots are best on rainy days.
+夏天我喜欢穿凉鞋。|Im Sommer trage ich gern Sandalen.|I like wearing sandals in summer.
+你的鞋带开了。|Dein Schnürsenkel ist offen.|Your shoelace is undone.
+这个皮包是意大利的。|Diese Lederhandtasche ist aus Italien.|This leather bag is from Italy.
+香蕉是黄色的，黄瓜是绿色的。|Bananen sind gelb, Gurken sind grün.|Bananas are yellow, cucumbers are green.
+熊猫是黑色和白色的。|Pandas sind schwarz und weiß.|Pandas are black and white.
+今天的天空是灰色的。|Der Himmel ist heute grau.|The sky is grey today.
+我喜欢紫色，妹妹喜欢粉色。|Ich mag Lila, meine Schwester mag Rosa.|I like purple, my sister likes pink.
+那只棕色的狗是谁的？|Wem gehört der braune Hund?|Whose is that brown dog?
+橙色的那件好看。|Das orangefarbene sieht gut aus.|The orange one looks good.
+今天很冷，多穿一点儿。|Heute ist es kalt, zieh dich wärmer an.|It's cold today, wear something warmer.
+我可以试一下吗？|Kann ich das mal anprobieren?|Can I try it on?
+今年流行大衣服。|Dieses Jahr sind weite Sachen in Mode.|Loose clothes are in fashion this year.
+进门请脱鞋。|Bitte am Eingang die Schuhe ausziehen.|Please take off your shoes when you come in.
+# koerperpflege
+请给我一条干净的毛巾。|Bitte geben Sie mir ein sauberes Handtuch.|Please give me a clean towel.
+我忘了带牙刷和牙膏。|Ich habe Zahnbürste und Zahnpasta vergessen.|I forgot my toothbrush and toothpaste.
+起床以后先洗脸。|Nach dem Aufstehen wasche ich mir erst das Gesicht.|After getting up, I wash my face first.
+我每天晚上洗澡。|Ich dusche jeden Abend.|I take a shower every evening.
+洗发水用完了。|Das Shampoo ist alle.|We're out of shampoo.
+这瓶沐浴露很香。|Dieses Duschgel riecht gut.|This shower gel smells nice.
+用香皂把手洗干净。|Wasch dir die Hände gründlich mit Seife.|Wash your hands well with soap.
+你看见我的梳子了吗？|Hast du meinen Kamm gesehen?|Have you seen my comb?
+吹风机在浴室里。|Der Föhn ist im Badezimmer.|The hairdryer is in the bathroom.
+爸爸买了一个新的剃须刀。|Papa hat einen neuen Rasierer gekauft.|Dad bought a new razor.
+冬天我常用护手霜。|Im Winter benutze ich oft Handcreme.|I often use hand cream in winter.
+指甲太长了，指甲刀在哪儿？|Meine Nägel sind zu lang, wo ist der Nagelknipser?|My nails are too long, where are the nail clippers?
+她的化妆品很多。|Sie hat viel Kosmetik.|She has a lot of cosmetics.
+这个颜色的口红很适合你。|Diese Lippenstiftfarbe steht dir gut.|This lipstick colour really suits you.
+她今天用了蓝色的眼影。|Sie trägt heute blauen Lidschatten.|She's wearing blue eyeshadow today.
+哭的时候，睫毛膏会弄花脸。|Wenn man weint, verschmiert die Wimperntusche das Gesicht.|Mascara smears all over your face when you cry.
+粉底不要用太多。|Nimm nicht zu viel Grundierung.|Don't use too much foundation.
+指甲油还没干，别动。|Der Nagellack ist noch nicht trocken, nicht bewegen.|The nail polish isn't dry yet, don't move.
+她喜欢这种香水的味道。|Sie mag den Duft dieses Parfüms.|She likes the scent of this perfume.
+睡觉以前一定要卸妆。|Vor dem Schlafen sollte man sich unbedingt abschminken.|Always take off your makeup before going to bed.

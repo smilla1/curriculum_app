@@ -489,11 +489,16 @@ const kx = $("#karte").getContext("2d");
 // Beschriftung blendet weich ein und aus: Ziel hängt vom Zoom ab, die Deckkraft folgt mit Verzögerung
 const sanft = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let sternZeit = 0;
+function umbruch(t, breit) { // lange Namen in höchstens zwei Zeilen, damit sich Nachbarn nicht überdecken
+  if (kx.measureText(t).width <= breit || !t.includes(" ")) return [t]; const w = t.split(" "); let best = null;
+  for (let i = 1; i < w.length; i++) { const z = [w.slice(0, i).join(" "), w.slice(i).join(" ")], m = Math.max(...z.map(q => kx.measureText(q).width)); if (!best || m < best.m) best = { z, m }; } return best.z;
+}
 function maleSterne() {
   const c = kx.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
   const f = Himmel.ruhig.matches ? 1 : .09; kam.x += (kam.zx - kam.x) * f; kam.y += (kam.zy - kam.y) * f; kam.s *= Math.pow(kam.zs / kam.s, f);
   kx.setTransform(d, 0, 0, d, 0, 0); kx.clearRect(0, 0, b, h); kx.fillStyle = "rgba(5,9,26,.5)"; kx.fillRect(0, 0, b, h);
-  const s = kam.s, e = GR / 1024 * s, jetzt = performance.now() / 1000, tag = heute(); kx.lineCap = kx.lineJoin = "round"; kx.textAlign = "center"; const belegt = [], zug1 = 1 - Math.exp(-Math.min(.1, Math.max(0, jetzt - sternZeit)) / .7); sternZeit = jetzt;
+  const s = kam.s, e = GR / 1024 * s, jetzt = performance.now() / 1000, tag = heute(); kx.lineCap = kx.lineJoin = "round"; kx.textAlign = "center"; const belegt = [], zug1 = 1 - Math.exp(-Math.min(.1, Math.max(0, jetzt - sternZeit)) / .2); sternZeit = jetzt;
+  const drin = ORT.filter(o => Math.abs(o.x - kam.x) * s < b / 2 && Math.abs(o.y - kam.y) * s < h / 2).length / ORT.length, themaDa = 1 - sanft(drin, .5, .8); // sind nur noch halb so viele Zeichen im Bild, steht die Schrift voll da
   for (const o of ORT) {
     const X = b / 2 + (o.x - kam.x) * s, Y = h / 2 + (o.y - kam.y) * s, gr = GR * s; if (X < -gr || X > b + gr || Y < -gr || Y > h + gr) continue;
     const u = X - gr / 2, v = Y - gr / 2, zug = l => { kx.moveTo(u + l[0][0] * e, v + l[0][1] * e); for (let i = 1; i < l.length; i++) kx.lineTo(u + l[i][0] * e, v + l[i][1] * e); };
@@ -504,7 +509,7 @@ function maleSterne() {
       const x = u + st0[i].x * e, y = v + st0[i].y * e, m = da[i];
       if (m) { const matt = m[1] <= tag, puls = 1 + .16 * Math.sin(jetzt * 1.7 + i * 2.1), r = (1.9 + m[0] * .28) * Math.max(.42, Math.min(1.25, s)) * puls; kx.fillStyle = matt ? "rgba(214,160,110,.3)" : "rgba(255,232,170,.28)"; if (s > .5) { kx.beginPath(); kx.arc(x, y, r * 2.4, 0, 7); kx.fill(); } kx.fillStyle = matt ? "#d9a574" : "#fff6dc"; kx.beginPath(); kx.arc(x, y, r, 0, 7); kx.fill(); }
       else { kx.fillStyle = "rgba(190,208,255,.55)"; kx.beginPath(); kx.arc(x, y, Math.max(.45, Math.min(1.7, 1.15 * s)), 0, 7); kx.fill(); }
-      let ziel = m ? sanft(s, .95, 1.65) : sanft(s, 2.2, 3.4);
+      let ziel = m ? sanft(s, .7, .95) : sanft(s, 1.2, 1.7);
       if (ziel || w.deck > .01) { // Platz behalten, solange er frei ist; sonst erst ausblenden, dann an anderer Stelle wieder einblenden
         const br = [...w.z].length * (m ? 7.5 : 6.5), orte = [[0, -11], [0, 21], [br + 9, 5], [-br - 9, 5]], frei = j => { const [dx, dy] = orte[j], k = [x + dx - br, y + dy - 12, x + dx + br, y + dy + 3]; return belegt.some(q => k[0] < q[2] && k[2] > q[0] && k[1] < q[3] && k[3] > q[1]) ? null : k; };
         let k = w.platz >= 0 ? frei(w.platz) : null;
@@ -514,8 +519,8 @@ function maleSterne() {
         if (w.deck > .01 && w.platz >= 0) { const [dx, dy] = orte[w.platz]; kx.globalAlpha = w.deck; kx.fillStyle = m ? "rgba(255,255,255,.95)" : "rgba(200,215,255,.6)"; kx.font = `400 ${m ? 14 : 12}px ${zhSchrift()}`; kx.fillText(w.z, x + dx, y + dy); kx.globalAlpha = 1; }
       }
     });
-    o.deck = (o.deck || 0) + ((fokus === o ? 0 : sanft(gr, 48, 100)) - (o.deck || 0)) * zug1;
-    if (o.deck > .01) { kx.globalAlpha = o.deck; kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; kx.font = `400 ${Math.min(16, 9 + gr / 30)}px SHS`; kx.fillText(tname(o.t), X, Y + gr * .62); kx.globalAlpha = 1; }
+    o.deck = (o.deck || 0) + ((fokus === o ? 0 : themaDa) - (o.deck || 0)) * zug1;
+    if (o.deck > .01) { kx.globalAlpha = o.deck; kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; const px = Math.min(16, 9 + gr / 30); kx.font = `400 ${px}px SHS`; umbruch(tname(o.t), GR * 1.75 * s).forEach((z, i) => kx.fillText(z, X, Y + gr * .55 + px * (1.1 + i * 1.15))); kx.globalAlpha = 1; }
   }
   maleEigen(kx, x => b / 2 + (x - kam.x) * s, y => h / 2 + (y - kam.y) * s, s, jetzt);
 }
@@ -544,7 +549,7 @@ function blattZu() { blaettern = null; blatt.hidden = true; blatt.innerHTML = ""
 blatt.addEventListener("click", e => { if (e.target === blatt) blattZu(); });
 function wortBlatt(w, reihe) {
   const s = w.s && SAETZE[w.s], b = blattAuf(E(tname(w.t)), `<div class="karte"><button class="bildk" id="sagbild" aria-label="${L.hoer}"><img src="${bildUrl(w)}" alt=""></button><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="py">${E(w.p.join(""))}</p><p>${E(sinn(w))}</p><button class="ohr klein" id="sag" style="margin:12px auto 0" aria-label="${L.hoer}">${I.laut}</button>
-  ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small><button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button></div>` : ""}</div>`);
+  ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small>${s[4] === 0 ? "" : `<button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button>`}</div>` : ""}</div>`);
   an(b, "#sag", () => sprich(w.k)); an(b, "#sagbild", () => sprich(w.k)); an(b, "#sagsatz", () => sprich(w.s)); sprich(w.k);
   b.classList.add("wisch"); const i = reihe.indexOf(w), n = reihe.length, bei = d => reihe[(i + d + n) % n];
   if (n > 1) for (const d of [1, -1]) new Image().src = bildUrl(bei(d));
@@ -613,10 +618,27 @@ async function offline() {
   if (laedt) return; laedt = true; const melde = t => { const s = $("#off small"); if (s) s.textContent = t; };
   try {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3${TONSTAND}`, bildUrl(w)]), ...Object.keys(SAETZE).map(k => `a/${k}.mp3${TONSTAND}`), ...THEMEN.map(t => inselBild(t.id))])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
+    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3${TONSTAND}`, bildUrl(w)]), ...Object.keys(SAETZE).filter(k => SAETZE[k][4] !== 0).map(k => `a/${k}.mp3${TONSTAND}`), ...THEMEN.map(t => inselBild(t.id))])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
     await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = rest.pop()); ) { try { const r = await fetch(u); if (!r.ok) throw 0; await c.put(u, r); n++; } catch { fehl++; } if (n % 20 === 0) melde(L.offL(n, alle.length)); } }));
     melde(fehl ? L.offX : L.offF);
   } catch { melde(L.offX); } laedt = false;
+}
+
+/* Runde fertig: Insel-Auftritt und Ergebnis mit Wischen nach unten schließen */
+{
+  let z = null; const ziel = () => app.querySelector(".ende") ? { e: app.firstChild, knopf: "#zu" } : app.querySelector(".insel #weiter") ? { e: app.querySelector(".fuss"), knopf: "#weiter" } : null;
+  addEventListener("touchstart", e => { const q = blatt.hidden && e.touches.length === 1 && ziel(); z = q && app.firstChild.scrollTop <= 0 ? { ...q, x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp, d: 0, zieht: false } : null; }, { passive: true });
+  addEventListener("touchmove", e => {
+    if (!z) return; const x = e.touches[0].clientX - z.x, y = e.touches[0].clientY - z.y;
+    if (!z.zieht) { if (Math.hypot(x, y) < 8) return; if (y <= Math.abs(x)) return z = null; z.zieht = true; }
+    if (e.cancelable) e.preventDefault(); z.d = Math.max(0, y); z.e.style.animation = "none"; z.e.style.transform = `translateY(${z.d}px)`; z.e.style.opacity = Math.max(.2, 1 - z.d / 700);
+  }, { passive: false });
+  const los = ab => async e => {
+    const q = z; z = null; if (!q || !q.zieht) return; if (e.cancelable) e.preventDefault(); const jetzt = { transform: `translateY(${q.d}px)`, opacity: q.e.style.opacity }, ms = Himmel.ruhig.matches ? 1 : 200, weit = !ab && (q.d > 90 || q.d > 30 && q.d / (e.timeStamp - q.t) > .35);
+    await q.e.animate([jetzt, weit ? { transform: `translateY(${innerHeight}px)`, opacity: 0 } : { transform: "none", opacity: 1 }], { duration: ms, easing: "ease-out", fill: weit ? "forwards" : "none" }).finished.catch(() => {});
+    const k = $(q.knopf, app); if (weit && q.e.isConnected && k) k.click(); else q.e.style.transform = q.e.style.opacity = "";
+  };
+  addEventListener("touchend", los(false)); addEventListener("touchcancel", los(true));
 }
 
 /* ---------- Wege ---------- */

@@ -1,0 +1,113 @@
+# musik
+我工作的时候喜欢听音乐。|Ich höre bei der Arbeit gern Musik.|I like listening to music while I work.
+这首歌你会唱吗？|Kannst du dieses Lied singen?|Can you sing this song?
+她又会唱歌，又会跳舞。|Sie kann singen und tanzen.|She can both sing and dance.
+外面是什么声音？|Was ist das für ein Geräusch draußen?|What's that sound outside?
+我喜欢流行音乐，他喜欢摇滚乐。|Ich mag Popmusik, er mag Rock.|I like pop music, he likes rock.
+这首曲子的节奏很快。|Dieses Stück hat einen schnellen Rhythmus.|This piece has a fast rhythm.
+我只记得第一句歌词。|Ich weiß nur noch die erste Zeile vom Liedtext.|I only remember the first line of the lyrics.
+他在乐队里打鼓。|Er spielt in einer Band Schlagzeug.|He plays the drums in a band.
+周末去唱卡拉OK吧！|Gehen wir am Wochenende zum Karaoke!|Let's go to karaoke this weekend!
+管弦乐团今晚演奏一首交响乐。|Das Orchester spielt heute Abend eine Sinfonie.|The orchestra is playing a symphony tonight.
+我看不懂乐谱。|Ich kann keine Noten lesen.|I can't read sheet music.
+我们合唱团有四十个人。|Unser Chor hat vierzig Leute.|There are forty people in our choir.
+他弹着吉他唱歌。|Er singt und spielt dazu Gitarre.|He sings while playing the guitar.
+你会什么乐器？|Welches Instrument spielst du?|What instrument do you play?
+小提琴比大提琴小得多。|Eine Geige ist viel kleiner als ein Cello.|A violin is much smaller than a cello.
+这根笛子是竹子做的。|Diese Flöte ist aus Bambus.|This flute is made of bamboo.
+邻居每天吹小号，太吵了。|Der Nachbar spielt jeden Tag Trompete, das ist zu laut.|My neighbour plays the trumpet every day, it's too loud.
+古筝的声音像流水一样。|Die Guzheng klingt wie fließendes Wasser.|The guzheng sounds like flowing water.
+琵琶有四根弦。|Die Pipa hat vier Saiten.|The pipa has four strings.
+外国人听京剧不太容易懂。|Für Ausländer ist die Pekingoper nicht leicht zu verstehen.|Peking opera isn't easy for foreigners to understand.
+这个剧院能坐一千人。|In dieses Theater passen tausend Leute.|This theatre seats a thousand people.
+歌手走上了舞台。|Der Sänger betrat die Bühne.|The singer walked onto the stage.
+这部歌剧有三个小时。|Diese Oper dauert drei Stunden.|This opera is three hours long.
+我女儿在学芭蕾舞。|Meine Tochter lernt Ballett.|My daughter is learning ballet.
+演员戴着红色的面具。|Der Schauspieler trägt eine rote Maske.|The actor is wearing a red mask.
+幕布慢慢地打开了。|Der Vorhang ging langsam auf.|The curtain slowly opened.
+# kino
+这部电影的导演很年轻。|Der Regisseur dieses Films ist sehr jung.|The director of this film is very young.
+我在网上买了两张电影票。|Ich habe online zwei Kinokarten gekauft.|I bought two movie tickets online.
+这部喜剧让大家笑个不停。|Bei dieser Komödie lachten alle ununterbrochen.|This comedy had everyone laughing non-stop.
+他爱看动作片，她爱看爱情片。|Er mag Actionfilme, sie mag Liebesfilme.|He loves action movies, she loves romances.
+科幻片里常常有机器人。|In Science-Fiction-Filmen gibt es oft Roboter.|There are often robots in sci-fi movies.
+预告片比电影还好看。|Der Trailer ist besser als der Film.|The trailer is better than the movie.
+主角最后去了哪儿？|Wohin geht die Hauptfigur am Ende?|Where does the main character go in the end?
+我的照相机太老了。|Meine Kamera ist zu alt.|My camera is too old.
+请帮我们拍照，好吗？|Könnten Sie bitte ein Foto von uns machen?|Could you take a photo of us, please?
+看镜头，笑一个！|Schau in die Kamera und lächle!|Look at the camera and smile!
+博物馆里不能用闪光灯。|Im Museum darf man nicht blitzen.|You can't use flash in the museum.
+晚上拍星星要用三脚架。|Um nachts Sterne zu fotografieren, braucht man ein Stativ.|You need a tripod to photograph stars at night.
+她每天发一张自拍。|Sie postet jeden Tag ein Selfie.|She posts a selfie every day.
+奶奶给我看她的旧相册。|Oma zeigt mir ihr altes Fotoalbum.|Grandma is showing me her old photo album.
+毕业那天我们全班合影。|Am Abschlusstag machte die ganze Klasse ein Gruppenfoto.|Our whole class took a group photo on graduation day.
+照片的背景是长城。|Im Hintergrund des Fotos ist die Große Mauer.|The Great Wall is in the background of the photo.
+# kunst
+我对艺术很感兴趣。|Ich interessiere mich sehr für Kunst.|I'm very interested in art.
+我小时候很喜欢画画。|Als Kind habe ich sehr gern gemalt.|I loved drawing when I was little.
+墙上的画是我女儿画的。|Das Bild an der Wand hat meine Tochter gemalt.|My daughter painted the picture on the wall.
+这幅油画的画家是荷兰人。|Der Maler dieses Ölgemäldes ist Niederländer.|The painter of this oil painting is Dutch.
+水彩要用很多水。|Für Aquarell braucht man viel Wasser.|You need a lot of water for watercolours.
+广场上有一个现代雕塑。|Auf dem Platz steht eine moderne Skulptur.|There's a modern sculpture in the square.
+他先画素描，再上颜色。|Er macht erst eine Skizze, dann kommt Farbe dazu.|He sketches first, then adds colour.
+日本朋友教我折纸。|Eine japanische Freundin bringt mir Origami bei.|A Japanese friend is teaching me origami.
+我送给他一盒彩色铅笔。|Ich habe ihm eine Schachtel Buntstifte geschenkt.|I gave him a box of coloured pencils.
+这个礼物是她手工做的。|Dieses Geschenk hat sie von Hand gemacht.|She made this gift by hand.
+写毛笔字需要墨水和宣纸。|Für Kalligrafie braucht man Tinte und Xuan-Papier.|You need ink and rice paper for calligraphy.
+爷爷的砚台有一百年了。|Opas Tuschereibstein ist hundert Jahre alt.|Grandpa's inkstone is a hundred years old.
+妈妈用缝纫机做衣服。|Mama näht Kleidung mit der Nähmaschine.|Mom makes clothes on a sewing machine.
+你有针和线吗？|Hast du Nadel und Faden?|Do you have a needle and thread?
+这种布很软。|Dieser Stoff ist sehr weich.|This fabric is very soft.
+猫在玩毛线。|Die Katze spielt mit der Wolle.|The cat is playing with the yarn.
+奶奶一边看电视一边织毛衣。|Oma strickt beim Fernsehen einen Pullover.|Grandma knits a sweater while watching TV.
+大衣的拉链坏了。|Der Reißverschluss am Mantel ist kaputt.|The zipper on the coat is broken.
+这儿破了，要缝一下。|Hier ist ein Loch, das muss genäht werden.|There's a hole here, it needs sewing.
+这条裙子上的花是手工绣花。|Die Blumen auf diesem Rock sind von Hand gestickt.|The flowers on this skirt are hand-embroidered.
+这位作家写了二十本书。|Dieser Schriftsteller hat zwanzig Bücher geschrieben.|This writer has written twenty books.
+阅读可以帮助你记住生词。|Lesen hilft dir, neue Wörter zu behalten.|Reading helps you remember new words.
+这本书的内容很有意思。|Der Inhalt dieses Buches ist interessant.|The content of this book is very interesting.
+睡觉以前我喜欢看书。|Vor dem Schlafen lese ich gern.|I like to read before going to sleep.
+封面上有一只老虎。|Auf dem Umschlag ist ein Tiger.|There's a tiger on the cover.
+我用一片叶子做书签。|Ich nehme ein Blatt als Lesezeichen.|I use a leaf as a bookmark.
+旅行的时候我看电子书。|Auf Reisen lese ich E-Books.|I read e-books when I travel.
+# spiele
+这个游戏的规则很简单。|Die Regeln dieses Spiels sind ganz einfach.|The rules of this game are simple.
+两个老人在树下下象棋。|Zwei alte Männer spielen unter dem Baum Xiangqi.|Two old men are playing Chinese chess under the tree.
+围棋有几千年的历史。|Go ist mehrere tausend Jahre alt.|Go has a history of several thousand years.
+他用扑克牌变魔术。|Er zaubert mit Spielkarten.|He does magic tricks with playing cards.
+这个拼图有一千块。|Dieses Puzzle hat tausend Teile.|This puzzle has a thousand pieces.
+扔两个骰子，看谁的大。|Wirf zwei Würfel, die höhere Zahl gewinnt.|Roll two dice and see who gets the higher number.
+别整天玩电子游戏。|Spiel nicht den ganzen Tag Videospiele.|Don't play video games all day.
+孩子们在公园玩捉迷藏。|Die Kinder spielen im Park Verstecken.|The children are playing hide-and-seek in the park.
+你有什么兴趣？|Welche Interessen hast du?|What are your interests?
+爸爸退休以后爱上了园艺。|Papa hat nach der Rente das Gärtnern entdeckt.|Dad fell in love with gardening after he retired.
+下雨天孩子们在家做手工。|An Regentagen basteln die Kinder zu Hause.|The kids do crafts at home on rainy days.
+我想一个人去旅行。|Ich möchte allein verreisen.|I want to travel alone.
+奶奶喜欢在阳台上养花。|Oma züchtet gern Blumen auf dem Balkon.|Grandma likes growing flowers on the balcony.
+他花了一个月做这个飞机模型。|Er hat einen Monat an diesem Flugzeugmodell gebaut.|He spent a month building this model plane.
+我在学弹吉他。|Ich lerne Gitarre spielen.|I'm learning to play the guitar.
+有空来我家玩吧。|Komm mich mal besuchen, wenn du Zeit hast.|Come hang out at my place when you're free.
+这个地方很适合休闲。|Dieser Ort ist ideal zum Entspannen.|This place is great for relaxing.
+学校周末有很多活动。|An der Schule ist am Wochenende viel los.|The school has many activities on weekends.
+她邀请我参加她的生日聚会。|Sie hat mich zu ihrer Geburtstagsfeier eingeladen.|She invited me to her birthday party.
+游乐园的门票不便宜。|Der Eintritt in den Freizeitpark ist nicht billig.|Tickets to the amusement park aren't cheap.
+吃完饭我们去逛公园。|Nach dem Essen gehen wir im Park spazieren.|After dinner we go for a walk in the park.
+# ferien
+来中国旅游的人越来越多。|Immer mehr Leute reisen nach China.|More and more people are travelling to China.
+你假期有什么计划？|Was hast du in den Ferien vor?|What are your plans for the holidays?
+我们是在旅行社订的票。|Wir haben die Tickets im Reisebüro gebucht.|We booked the tickets at a travel agency.
+他们每年去海边度假。|Sie machen jedes Jahr Urlaub am Meer.|They go on holiday to the seaside every year.
+我还没去过国外。|Ich war noch nie im Ausland.|I've never been abroad.
+比起跟团，我更喜欢自助游。|Ich reise lieber auf eigene Faust als mit einer Gruppe.|I prefer travelling independently to going with a tour group.
+鞋里都是沙子。|Meine Schuhe sind voller Sand.|My shoes are full of sand.
+太阳伞下面凉快一点儿。|Unter dem Sonnenschirm ist es etwas kühler.|It's a bit cooler under the beach umbrella.
+海浪把沙堡冲走了。|Die Wellen haben die Sandburg weggespült.|The waves washed away the sandcastle.
+他躺在躺椅上睡着了。|Er ist auf dem Liegestuhl eingeschlafen.|He fell asleep on the deck chair.
+她还不会游泳，要用游泳圈。|Sie kann noch nicht schwimmen und braucht einen Schwimmring.|She can't swim yet, she needs a swim ring.
+周末我们带着帐篷去露营。|Am Wochenende gehen wir mit dem Zelt campen.|We're going camping with a tent this weekend.
+晚上大家坐在篝火旁边唱歌。|Abends sitzen alle am Lagerfeuer und singen.|In the evening everyone sits around the campfire singing.
+太黑了，把手电筒给我。|Es ist zu dunkel, gib mir die Taschenlampe.|It's too dark, give me the flashlight.
+天气好，我们去野餐吧。|Das Wetter ist schön, machen wir ein Picknick.|The weather's nice, let's have a picnic.
+今晚在院子里烧烤。|Heute Abend grillen wir im Hof.|We're having a barbecue in the yard tonight.
+这里蚊子太多了。|Hier gibt es zu viele Mücken.|There are too many mosquitoes here.
+露营的时候瑞士军刀很有用。|Beim Campen ist ein Schweizer Taschenmesser sehr nützlich.|A Swiss army knife is very handy when camping.

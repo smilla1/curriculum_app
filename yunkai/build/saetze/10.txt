@@ -1,0 +1,133 @@
+# koerper
+我吃太多了，肚子不舒服。|Ich habe zu viel gegessen, mein Bauch fühlt sich nicht gut an.|I ate too much and my stomach feels bad.
+他打球的时候摔断了胳膊。|Er hat sich beim Sport den Arm gebrochen.|He broke his arm playing ball.
+爬完山，我的腿都软了。|Nach der Bergtour habe ich ganz weiche Beine.|My legs are like jelly after climbing the mountain.
+坐直，别弯着背。|Sitz gerade, mach keinen krummen Rücken.|Sit up straight, don't slouch your back.
+他把孩子抱在胸前。|Er hält das Kind vor der Brust.|He holds the child against his chest.
+小鸟停在他的肩膀上。|Der kleine Vogel sitzt auf seiner Schulter.|The little bird is sitting on his shoulder.
+妹妹摔倒了，膝盖破了。|Meine Schwester ist hingefallen und hat sich das Knie aufgeschlagen.|My little sister fell and scraped her knee.
+坐太久了，屁股疼。|Ich habe zu lange gesessen, mir tut der Po weh.|I've been sitting too long, my butt hurts.
+她的肘碰到了桌子。|Sie hat sich den Ellenbogen am Tisch gestoßen.|She bumped her elbow on the table.
+骑车以后大腿和小腿都很酸。|Nach dem Radfahren habe ich Muskelkater in Ober- und Unterschenkeln.|My thighs and calves are sore after cycling.
+小心你的头！|Pass auf deinen Kopf auf!|Watch your head!
+宝宝长了第一颗牙。|Das Baby hat den ersten Zahn bekommen.|The baby has its first tooth.
+长颈鹿的脖子很长。|Giraffen haben einen langen Hals.|Giraffes have long necks.
+汤太烫，我的舌头疼。|Die Suppe war zu heiß, mir tut die Zunge weh.|The soup was too hot and my tongue hurts.
+少吃糖对牙齿好。|Wenig Zucker ist gut für die Zähne.|Eating less sugar is good for your teeth.
+她的睫毛很长。|Sie hat lange Wimpern.|She has long eyelashes.
+我今天脑子不好用。|Mein Kopf will heute nicht so recht.|My brain isn't working today.
+先洗手，再吃饭。|Erst Hände waschen, dann essen.|Wash your hands before you eat.
+我的拇指被门夹了。|Ich habe mir den Daumen in der Tür geklemmt.|I got my thumb caught in the door.
+他用食指指着地图。|Er zeigt mit dem Zeigefinger auf die Karte.|He's pointing at the map with his index finger.
+戒指戴在小指上。|Der Ring steckt am kleinen Finger.|The ring is on the little finger.
+她把指甲涂成了红色。|Sie hat sich die Fingernägel rot lackiert.|She painted her nails red.
+他手掌上写着一个号码。|Auf seiner Handfläche steht eine Nummer.|There's a number written on his palm.
+打字太多，手腕很疼。|Vom vielen Tippen tut mir das Handgelenk weh.|My wrist hurts from typing too much.
+他生气地握紧了拳头。|Er ballte wütend die Faust.|He clenched his fist in anger.
+鞋太小，脚趾很疼。|Die Schuhe sind zu klein, mir tun die Zehen weh.|My shoes are too small and my toes hurt.
+新鞋磨破了我的脚跟。|Die neuen Schuhe haben mir die Ferse aufgescheuert.|My new shoes rubbed my heel raw.
+他跑步的时候伤了脚踝。|Er hat sich beim Laufen am Knöchel verletzt.|He hurt his ankle while running.
+# koerperinnen
+运动以后肌肉很酸。|Nach dem Sport habe ich Muskelkater.|My muscles are sore after exercise.
+他练出了腹肌和二头肌。|Er hat sich Bauchmuskeln und Bizeps antrainiert.|He's built up his abs and biceps.
+医生说我的肌腱受伤了。|Der Arzt sagt, meine Sehne ist verletzt.|The doctor says I've injured a tendon.
+我没力气了，休息一下吧。|Ich habe keine Kraft mehr, machen wir eine Pause.|I have no strength left, let's take a break.
+人的骨骼有两百多块骨头。|Das menschliche Skelett hat über zweihundert Knochen.|The human skeleton has over two hundred bones.
+头骨保护大脑。|Der Schädel schützt das Gehirn.|The skull protects the brain.
+总是低头看手机对脊椎不好。|Ständig aufs Handy zu schauen ist schlecht für die Wirbelsäule.|Always looking down at your phone is bad for your spine.
+他摔断了一根肋骨。|Er hat sich eine Rippe gebrochen.|He broke a rib.
+天冷的时候，奶奶的关节会疼。|Bei Kälte tun Oma die Gelenke weh.|Grandma's joints ache when it's cold.
+女人的骨盆比男人的宽。|Das Becken von Frauen ist breiter als das von Männern.|Women's pelvises are wider than men's.
+我紧张得心脏跳得很快。|Ich bin so nervös, dass mein Herz schnell schlägt.|I'm so nervous my heart is racing.
+空着肚子喝咖啡对胃不好。|Kaffee auf leeren Bauch ist schlecht für den Magen.|Coffee on an empty stomach is bad for you.
+喝太多酒会伤肝。|Zu viel Alkohol schadet der Leber.|Drinking too much damages the liver.
+每个人有两个肾。|Jeder Mensch hat zwei Nieren.|Everyone has two kidneys.
+人的肠子有好几米长。|Der menschliche Darm ist mehrere Meter lang.|The human intestines are several metres long.
+膀胱满了就想上厕所。|Wenn die Blase voll ist, muss man auf die Toilette.|When your bladder is full, you need the toilet.
+他一看见血就头晕。|Sobald er Blut sieht, wird ihm schwindelig.|He gets dizzy at the sight of blood.
+老人手上的血管很清楚。|Bei alten Menschen sieht man die Adern an den Händen deutlich.|You can clearly see the veins on old people's hands.
+牙疼是因为碰到了神经。|Der Zahn tut weh, weil der Nerv getroffen ist.|The tooth hurts because the nerve is affected.
+慢慢呼吸，别紧张。|Atme langsam, ganz ruhig.|Breathe slowly, don't be nervous.
+睡得好，免疫系统才好。|Nur wer gut schläft, hat ein gutes Immunsystem.|You need good sleep for a good immune system.
+散步对血液循环有好处。|Spazierengehen ist gut für den Blutkreislauf.|Walking is good for your circulation.
+身体是由很多细胞组成的。|Der Körper besteht aus vielen Zellen.|The body is made up of many cells.
+# schwangerschaft
+男性和女性都可以报名。|Männer und Frauen können sich anmelden.|Both men and women can sign up.
+胎儿在子宫里慢慢长大。|Der Fötus wächst langsam in der Gebärmutter.|The fetus slowly grows in the womb.
+女人有两个卵巢。|Frauen haben zwei Eierstöcke.|Women have two ovaries.
+孩子出生的时候要经过阴道。|Bei der Geburt kommt das Kind durch die Vagina.|During birth the baby passes through the vagina.
+生物课讲到了阴茎和睾丸。|In Biologie ging es um Penis und Hoden.|The biology class covered the penis and testicles.
+女性应该定期检查乳房。|Frauen sollten regelmäßig ihre Brust untersuchen lassen.|Women should have regular breast exams.
+请给孕妇让座。|Bitte machen Sie Schwangeren Platz.|Please give up your seat for pregnant women.
+她在药店买了验孕棒。|Sie hat in der Apotheke einen Schwangerschaftstest gekauft.|She bought a pregnancy test at the pharmacy.
+她约了妇科医生。|Sie hat einen Termin beim Frauenarzt.|She has an appointment with her gynaecologist.
+做超声波可以看到宝宝的脸。|Im Ultraschall kann man das Gesicht des Babys sehen.|You can see the baby's face on the ultrasound.
+医生给他们讲了避孕的方法。|Der Arzt hat ihnen erklärt, wie man verhütet.|The doctor explained birth control methods to them.
+分娩的时候丈夫一直在旁边。|Bei der Entbindung war ihr Mann die ganze Zeit dabei.|Her husband was by her side throughout the delivery.
+他们打算明年生孩子。|Sie wollen nächstes Jahr ein Kind bekommen.|They're planning to have a baby next year.
+助产士在产房里等着。|Die Hebamme wartet im Kreißsaal.|The midwife is waiting in the delivery room.
+新生儿一天睡十六个小时。|Neugeborene schlafen sechzehn Stunden am Tag.|Newborns sleep sixteen hours a day.
+爸爸亲手剪断了脐带。|Der Vater hat die Nabelschnur selbst durchgeschnitten.|The father cut the umbilical cord himself.
+宝宝饿了，该喂奶了。|Das Baby hat Hunger, es muss gestillt werden.|The baby is hungry, it's time to nurse.
+# krankheiten
+医生，我这儿疼。|Herr Doktor, hier tut es weh.|Doctor, it hurts here.
+今天太累了，我想早点儿睡。|Ich bin heute so müde, ich will früh schlafen.|I'm so tired today, I want to go to bed early.
+我困了，眼睛都睁不开。|Ich bin schläfrig, mir fallen die Augen zu.|I'm so sleepy I can't keep my eyes open.
+我头疼，想休息一会儿。|Ich habe Kopfschmerzen und möchte mich kurz ausruhen.|I have a headache and want to rest for a while.
+冰淇淋吃多了会肚子疼。|Von zu viel Eis bekommt man Bauchschmerzen.|Too much ice cream gives you a stomach ache.
+我感冒了，一直流鼻涕。|Ich bin erkältet, mir läuft ständig die Nase.|I have a cold and my nose keeps running.
+一到春天我就打喷嚏。|Sobald der Frühling kommt, muss ich niesen.|I start sneezing as soon as spring comes.
+坐船让我觉得恶心。|Auf dem Schiff wird mir übel.|Being on a boat makes me feel sick.
+他昨天晚上呕吐了三次。|Er hat sich letzte Nacht dreimal übergeben.|He threw up three times last night.
+站起来太快会头晕。|Wenn man zu schnell aufsteht, wird einem schwindelig.|You get dizzy if you stand up too fast.
+冬天得流感的人很多。|Im Winter haben viele Leute Grippe.|Lots of people get the flu in winter.
+别靠近我，会传染的。|Komm mir nicht zu nah, das ist ansteckend.|Don't come close, it's contagious.
+他有糖尿病，不能吃甜的。|Er hat Diabetes und darf nichts Süßes essen.|He has diabetes and can't eat sweets.
+高血压的人要少吃盐。|Mit Bluthochdruck sollte man wenig Salz essen.|People with high blood pressure should eat less salt.
+比赛的时候他受伤了。|Er hat sich beim Spiel verletzt.|He got injured during the match.
+伤口还在流血。|Die Wunde blutet noch.|The wound is still bleeding.
+我下楼梯的时候扭伤了脚。|Ich habe mir auf der Treppe den Fuß verstaucht.|I sprained my ankle going down the stairs.
+小心开水，别烫伤了。|Vorsicht mit dem heißen Wasser, verbrüh dich nicht.|Careful with the hot water, don't scald yourself.
+他的眼睛肿了。|Seine Augen sind geschwollen.|His eyes are swollen.
+祝你身体健康！|Ich wünsche dir Gesundheit!|I wish you good health!
+公司每年安排一次体检。|Die Firma organisiert jedes Jahr eine Vorsorgeuntersuchung.|The company arranges a check-up every year.
+多洗手可以预防感冒。|Häufiges Händewaschen beugt Erkältungen vor.|Washing your hands often helps prevent colds.
+# arzt
+病人需要安静。|Der Patient braucht Ruhe.|The patient needs quiet.
+护士每天给他量体温。|Die Krankenschwester misst täglich sein Fieber.|The nurse takes his temperature every day.
+听诊器有点儿凉。|Das Stethoskop ist etwas kalt.|The stethoscope is a bit cold.
+您的血压有点儿高。|Ihr Blutdruck ist etwas hoch.|Your blood pressure is a little high.
+验血以前不要吃东西。|Essen Sie vor der Blutabnahme nichts.|Don't eat anything before the blood test.
+这家诊所周末也开门。|Diese Praxis hat auch am Wochenende auf.|This clinic is open on weekends too.
+孩子都怕打针。|Kinder haben Angst vor Spritzen.|Children are all afraid of shots.
+他住院一个星期，昨天出院了。|Er lag eine Woche im Krankenhaus und wurde gestern entlassen.|He was in hospital for a week and was discharged yesterday.
+手术很成功。|Die Operation ist gut verlaufen.|The operation was a success.
+快送他去急诊室！|Bringt ihn schnell in die Notaufnahme!|Get him to the emergency room, quick!
+这个病房住三个人。|In diesem Krankenzimmer liegen drei Leute.|There are three people in this ward.
+奶奶坐轮椅，爷爷用拐杖。|Oma sitzt im Rollstuhl, Opa geht am Stock.|Grandma uses a wheelchair and Grandpa uses a cane.
+她正在输液，要两个小时。|Sie bekommt gerade eine Infusion, das dauert zwei Stunden.|She's on an IV drip, it takes two hours.
+这种药片一天吃三次。|Diese Tabletten nimmt man dreimal am Tag.|Take these tablets three times a day.
+没有药方买不到这种药。|Ohne Rezept bekommt man dieses Medikament nicht.|You can't buy this medicine without a prescription.
+我头疼，你有止疼药吗？|Ich habe Kopfschmerzen, hast du ein Schmerzmittel?|I have a headache, do you have any painkillers?
+吃了感冒药会想睡觉。|Erkältungsmittel machen müde.|Cold medicine makes you sleepy.
+手指破了，贴个创可贴吧。|Dein Finger blutet, kleb ein Pflaster drauf.|You cut your finger, put a plaster on it.
+这种药膏一天涂两次。|Diese Salbe trägt man zweimal täglich auf.|Apply this ointment twice a day.
+眼睛太干了，我需要眼药水。|Meine Augen sind zu trocken, ich brauche Augentropfen.|My eyes are too dry, I need eye drops.
+普通感冒不用吃抗生素。|Bei einer normalen Erkältung braucht man kein Antibiotikum.|You don't need antibiotics for a common cold.
+医院里要戴口罩。|Im Krankenhaus muss man einen Mundschutz tragen.|You have to wear a mask in the hospital.
+中药很苦，但是很有用。|Chinesische Medizin ist bitter, aber sie hilft.|Chinese medicine is bitter, but it works.
+# zahnarzt
+糖吃多了容易有蛀牙。|Von zu viel Zucker bekommt man leicht Karies.|Eating too much sugar causes cavities.
+补牙不太疼。|Einen Zahn zu füllen tut kaum weh.|Getting a filling doesn't hurt much.
+我最怕拔牙。|Vor dem Zähneziehen habe ich am meisten Angst.|Having a tooth pulled scares me the most.
+她戴了两年牙套。|Sie hat zwei Jahre lang eine Zahnspange getragen.|She wore braces for two years.
+牙医让我每天用牙线。|Der Zahnarzt sagt, ich soll täglich Zahnseide benutzen.|The dentist told me to floss every day.
+爷爷晚上把假牙放在杯子里。|Opa legt sein Gebiss nachts in ein Glas.|Grandpa puts his dentures in a glass at night.
+我每年去洗牙一次。|Ich gehe einmal im Jahr zur Zahnreinigung.|I get my teeth cleaned once a year.
+我的视力越来越差。|Meine Augen werden immer schlechter.|My eyesight is getting worse and worse.
+远视的人看不清近的东西。|Weitsichtige sehen Nahes nicht scharf.|Farsighted people can't see close things clearly.
+游泳的时候不要戴隐形眼镜。|Trag beim Schwimmen keine Kontaktlinsen.|Don't wear contact lenses when you swim.
+镜框没坏，镜片碎了。|Das Gestell ist heil, aber das Glas ist zerbrochen.|The frame is fine, but the lens is broken.
+没有老花镜，奶奶看不了报纸。|Ohne Lesebrille kann Oma keine Zeitung lesen.|Grandma can't read the paper without her reading glasses.
+你的眼镜多少度数？|Wie viele Dioptrien hat deine Brille?|What's the prescription of your glasses?
+把眼镜放在眼镜盒里吧。|Leg die Brille ins Etui.|Put your glasses in the case.

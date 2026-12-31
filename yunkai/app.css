@@ -72,6 +72,7 @@ h2 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.01e
 .atem { flex: 1; display: grid; place-content: center; text-align: center; gap: 12px; } .atem h1 { transition: letter-spacing 3.8s ease-in-out, opacity .5s; }
 /* Ende */
 .ende { background: linear-gradient(100deg, rgba(10,18,46,.62), rgba(10,18,46,.34) 60%, rgba(10,18,46,.1)); }
+.ende .kopf::before, .insel:has(#weiter) .fest::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(255,255,255,.4); } .insel:has(#weiter) .fuss { position: relative; } .insel:has(#weiter) .fest::before { top: -16px; }
 .ende .gross { font-weight: 300; font-size: clamp(76px, 24vw, 130px); line-height: 1; letter-spacing: .04em; text-shadow: 0 4px 40px rgba(10,16,36,.4); }
 .ende .mitte { margin: auto 0; padding: 18px 0; }
 .ernte { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; } .ernte button { text-align: left; min-height: 48px; text-shadow: 0 1px 14px rgba(10,16,36,.75); } .ernte b { font-weight: 400; font-size: 25px; display: block; line-height: 1.25; } .ernte span { font-size: 14px; color: #fff; } .ernte i { font-style: normal; font-weight: 700; margin-right: 7px; }

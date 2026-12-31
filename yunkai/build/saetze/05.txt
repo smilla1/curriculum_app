@@ -1,0 +1,91 @@
+# innenstadt
+电影院在购物中心的五楼。|Das Kino ist im vierten Stock des Einkaufszentrums.|The cinema is on the fifth floor of the shopping mall.
+我的包丢了，警察局在哪儿？|Meine Tasche ist weg, wo ist die Polizeiwache?|I lost my bag, where's the police station?
+这座大楼有五十层。|Dieses Hochhaus hat fünfzig Stockwerke.|This building has fifty floors.
+市政府在广场旁边。|Die Stadtverwaltung ist neben dem Platz.|The city hall is next to the square.
+这个教堂有五百年的历史。|Diese Kirche ist fünfhundert Jahre alt.|This church is five hundred years old.
+他明天要去法院。|Er muss morgen vor Gericht.|He has to go to court tomorrow.
+女儿今天第一天上幼儿园。|Meine Tochter hat heute ihren ersten Tag im Kindergarten.|It's my daughter's first day of kindergarten.
+天黑了，路灯亮了。|Es ist dunkel, die Straßenlaternen gehen an.|It's dark and the streetlights are on.
+公园中间有一座雕像。|Mitten im Park steht eine Statue.|There's a statue in the middle of the park.
+楼上有一个很大的广告牌。|Am Haus ist eine riesige Werbetafel.|There's a huge billboard on the building.
+请问，附近有公共厕所吗？|Entschuldigung, gibt es hier eine öffentliche Toilette?|Excuse me, is there a public toilet nearby?
+老城里有很多小巷。|In der Altstadt gibt es viele Gassen.|There are many alleys in the old town.
+住在郊区比较便宜。|Am Stadtrand wohnt man günstiger.|It's cheaper to live in the suburbs.
+这里的居民大多是老人。|Die meisten Bewohner hier sind älter.|Most of the residents here are elderly.
+很多市民早上在公园锻炼。|Viele Bürger treiben morgens im Park Sport.|Many locals exercise in the park in the morning.
+楼下的噪音太大了。|Der Lärm von unten ist zu laut.|There's too much noise downstairs.
+# hotel
+我们住的宾馆在海边。|Unser Hotel liegt am Meer.|Our hotel is by the sea.
+有问题请打前台电话。|Bei Fragen rufen Sie bitte die Rezeption an.|If you have any questions, please call the front desk.
+下午两点以后可以入住。|Einchecken kann man ab vierzehn Uhr.|You can check in after 2 p.m.
+单人间没有了，只有双人间。|Es gibt keine Einzelzimmer mehr, nur Doppelzimmer.|There are no single rooms left, only doubles.
+我把房卡忘在房间里了。|Ich habe die Zimmerkarte im Zimmer vergessen.|I left my key card in the room.
+我们八点在大堂见。|Wir treffen uns um acht in der Lobby.|Let's meet in the lobby at eight.
+护照放在保险箱里了。|Der Pass liegt im Safe.|The passport is in the safe.
+请问有叫醒服务吗？|Gibt es einen Weckdienst?|Do you have a wake-up call service?
+太累了，叫客房服务吧。|Ich bin zu müde, rufen wir den Zimmerservice.|I'm too tired, let's call room service.
+门上写着“请勿打扰”。|An der Tür steht „Bitte nicht stören“.|The sign on the door says "Do not disturb".
+# bank
+附近有取款机吗？|Gibt es hier in der Nähe einen Geldautomaten?|Is there an ATM nearby?
+我每个月存钱，想买房子。|Ich spare jeden Monat, um ein Haus zu kaufen.|I save money every month to buy a house.
+我想开一个账户。|Ich möchte ein Konto eröffnen.|I'd like to open an account.
+我已经给你转账了。|Ich habe dir das Geld schon überwiesen.|I've already transferred the money to you.
+现在银行的利息很低。|Die Zinsen sind zurzeit niedrig.|Interest rates are low at the moment.
+他们贷款买了一套房子。|Sie haben mit einem Kredit eine Wohnung gekauft.|They took out a loan to buy an apartment.
+我的银行卡丢了。|Ich habe meine Bankkarte verloren.|I lost my bank card.
+这杯咖啡二十块。|Dieser Kaffee kostet zwanzig Yuan.|This coffee is twenty yuan.
+一元等于十角。|Ein Yuan sind zehn Jiao.|One yuan equals ten jiao.
+你有零钱吗？|Hast du Kleingeld?|Do you have any change?
+我想把美元换成人民币。|Ich möchte Dollar in Renminbi tauschen.|I'd like to change dollars into renminbi.
+我口袋里只有几个硬币。|Ich habe nur ein paar Münzen in der Tasche.|I only have a few coins in my pocket.
+现在用纸币的人越来越少。|Immer weniger Leute benutzen Geldscheine.|Fewer and fewer people use banknotes these days.
+出国以前我得去银行换钱。|Vor der Reise muss ich bei der Bank Geld wechseln.|I need to change money at the bank before I go abroad.
+他一个月赚一万块。|Er verdient zehntausend Yuan im Monat.|He earns ten thousand yuan a month.
+我把钱存在银行里。|Ich lege mein Geld bei der Bank an.|I keep my money in the bank.
+爷爷奶奶很节约。|Oma und Opa sind sehr sparsam.|My grandparents are very thrifty.
+她的收入比我高。|Ihr Einkommen ist höher als meins.|Her income is higher than mine.
+我这个月花钱太多了。|Ich habe diesen Monat zu viel Geld ausgegeben.|I've spent too much money this month.
+请给我开一张发票。|Bitte stellen Sie mir eine Rechnung aus.|Please give me an official receipt.
+东西坏了，可以退钱吗？|Es ist kaputt, bekomme ich mein Geld zurück?|It's broken, can I get my money back?
+# einkaufen
+周末我跟朋友去逛街。|Am Wochenende gehe ich mit Freunden bummeln.|I'm going shopping with friends this weekend.
+我在书店看了一下午书。|Ich habe den ganzen Nachmittag in der Buchhandlung gelesen.|I spent the whole afternoon reading in the bookstore.
+服装店旁边是鞋店。|Neben dem Modegeschäft ist ein Schuhgeschäft.|There's a shoe store next to the clothing store.
+理发店星期一不开门。|Der Friseursalon hat montags zu.|The hair salon is closed on Mondays.
+水果店的草莓很新鲜。|Die Erdbeeren im Obstladen sind frisch.|The strawberries at the fruit shop are very fresh.
+我的眼镜坏了，得去眼镜店。|Meine Brille ist kaputt, ich muss zum Optiker.|My glasses are broken, I have to go to the optician.
+这家百货商店什么都有。|In diesem Kaufhaus gibt es alles.|This department store has everything.
+她自己开了一家网店。|Sie hat einen eigenen Onlineshop aufgemacht.|She opened her own online shop.
+我去超市买牛奶。|Ich gehe in den Supermarkt Milch kaufen.|I'm going to the supermarket to buy milk.
+购物车里已经满了。|Der Einkaufswagen ist schon voll.|The shopping cart is already full.
+我自己带了购物袋。|Ich habe eine eigene Einkaufstüte dabei.|I brought my own shopping bag.
+饼干在那个货架上。|Die Kekse sind in dem Regal dort.|The cookies are on that shelf.
+冷冻食品要马上放进冰箱。|Tiefkühlkost muss sofort ins Gefrierfach.|Frozen food has to go in the freezer right away.
+买牛奶要看保质期。|Bei Milch sollte man auf das Haltbarkeitsdatum achten.|Check the expiry date when you buy milk.
+这里不卖香烟和打火机。|Hier werden keine Zigaretten und Feuerzeuge verkauft.|We don't sell cigarettes or lighters here.
+他买彩票从来没赢过。|Er hat im Lotto noch nie gewonnen.|He's never won the lottery.
+上课不能吃口香糖。|Im Unterricht darf man keinen Kaugummi kauen.|You can't chew gum in class.
+这个多少钱卖？|Für wie viel verkaufen Sie das?|How much are you selling this for?
+价格有点儿贵，便宜点儿吧。|Der Preis ist etwas hoch, geht es günstiger?|The price is a bit high, could you make it cheaper?
+这双鞋质量很好。|Diese Schuhe haben eine gute Qualität.|These shoes are good quality.
+今天店里顾客很多。|Heute sind viele Kunden im Laden.|There are lots of customers in the shop today.
+没有收据不能退货。|Ohne Kassenbon keine Rückgabe.|You can't return it without a receipt.
+今天鸡蛋特价。|Eier sind heute im Angebot.|Eggs are on sale today.
+# sehenswertes
+这里有什么好玩的景点？|Welche Sehenswürdigkeiten gibt es hier?|What are the sights worth seeing here?
+去西安一定要看兵马俑。|In Xi’an muss man die Terrakotta-Armee sehen.|In Xi'an you have to see the Terracotta Army.
+我们在天安门前面拍了照。|Wir haben vor dem Tor des Himmlischen Friedens Fotos gemacht.|We took photos in front of Tiananmen.
+山上有一座很老的寺庙。|Auf dem Berg steht ein sehr alter Tempel.|There's a very old temple on the mountain.
+皇帝以前住在这座宫殿里。|Früher wohnte der Kaiser in diesem Palast.|The emperor used to live in this palace.
+德国有很多漂亮的城堡。|In Deutschland gibt es viele schöne Burgen.|Germany has many beautiful castles.
+夏天游客特别多。|Im Sommer sind besonders viele Touristen da.|There are especially many tourists in summer.
+学生的门票是半价。|Studenten zahlen beim Eintritt die Hälfte.|Tickets are half price for students.
+我对中国的古代建筑很感兴趣。|Ich interessiere mich sehr für alte chinesische Architektur.|I'm very interested in ancient Chinese architecture.
+这位建筑师设计了新的图书馆。|Dieser Architekt hat die neue Bibliothek entworfen.|This architect designed the new library.
+从塔上可以看到整个城市。|Vom Turm aus sieht man die ganze Stadt.|You can see the whole city from the tower.
+这些柱子都是木头的。|Diese Säulen sind alle aus Holz.|These columns are all made of wood.
+穿过拱门就是花园。|Hinter dem Bogen liegt der Garten.|Go through the arch and you're in the garden.
+那座教堂的圆顶是金色的。|Die Kuppel der Kirche ist golden.|The church has a golden dome.
+上海有很多摩天大楼。|In Shanghai gibt es viele Wolkenkratzer.|Shanghai has many skyscrapers.
+这个城市又古老又现代。|Diese Stadt ist alt und modern zugleich.|This city is both ancient and modern.
