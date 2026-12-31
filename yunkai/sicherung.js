@@ -21,6 +21,7 @@ window.Sicherung = (app, name, st, wort, sichere, extra = []) => {
       const a = st.w[k]; if (a && (a[1] > v[1] || (a[1] === v[1] && a[0] >= v[0] && (a[2] || 0) >= (v[2] || 0)))) continue; st.w[k] = v.length > 2 ? [v[0], v[1], Math.max(v[2], a && a[2] || 0)] : [v[0], v[1]]; n++; }
     for (const k of extra) if (ganz(d[k], 0, 1e9)) st[k] = Math.max(st[k] || 0, d[k]);
       else if (k === "daily" && d[k] && ganz(d[k].nr, 1, 1e5) && ganz(d[k].sek, 0, 1e6) && typeof d[k].reihe === "string" && d[k].reihe.length < 60 && !/[<>&]/.test(d[k].reihe) && d[k].nr > (st[k].nr || 0)) st[k] = { nr: d[k].nr, sek: d[k].sek, reihe: d[k].reihe };
+    if (extra.includes("eigen") && !st.eigen && typeof d.eigen === "string" && /^[\u4e00-\u9fff]{1,3}$/.test(d.eigen)) st.eigen = d.eigen;
     sichere(); return n;
   }
   // Knöpfe in das Element w setzen; fertig() läuft nach dem Laden
