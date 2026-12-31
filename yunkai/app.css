@@ -92,6 +92,7 @@ textarea, input[type=text] { width: 100%; background: var(--glas); border: 1px s
 .blatt { background: #18213d; width: min(100%, 560px); max-height: 86%; overflow-y: auto; border-radius: 26px 26px 0 0; padding: 14px 22px calc(env(safe-area-inset-bottom) + 24px); animation: hoch .35s cubic-bezier(.2,.8,.3,1) both; } @keyframes hoch { from { transform: translateY(60px); opacity: 0; } }
 @media (min-width: 700px) { #blatt { align-items: center; } .blatt { border-radius: 26px; } }
 .blatt .kopf { position: sticky; top: -14px; background: #18213d; margin: -14px 0 0; padding: 10px 0; z-index: 1; } .blatt h3 { font-size: 20px; }
+.blatt.wisch { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; } .blatt.wisch .kopf::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(255,255,255,.3); }
 .blatt h4 { font-size: 15px; font-weight: 400; color: var(--leise); margin: 20px 0 4px; }
 .liste button { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 14px; text-align: left; border-top: 1px solid rgba(255,255,255,.1); } .liste b { font-size: 25px; font-weight: 300; width: 1.3em; } .liste span { flex: 1; } .liste small { color: var(--leise); font-variant-numeric: tabular-nums; } .liste [aria-pressed=true] { color: var(--sonne); }
 .liste .probe { font-size: 26px; width: 4.3em; white-space: nowrap; font-family: var(--zh); } .liste [aria-checked=true] { color: var(--sonne); }
