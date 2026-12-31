@@ -1,42 +1,40 @@
-"""Packt die Bilder aus insel.py ORDNER --leben: je Stück ein Grundbild, ein Bogen mit dem bewegten Ausschnitt und das Licht der Nacht.
-python3 leben_packen.py QUELLE ZIEL  ->  ZIEL/*.webp und ZIEL/leben.js (Maße, Takt)"""
-import sys, os, glob, json, math
+"""Packt die Bilder aus insel.py ORDNER --leben: je Stück ein Grundbild, ein Bogen mit den beweglichen Teilen, das Licht der Nacht und der Bewohner.
+python3 leben_packen.py QUELLE ZIEL  ->  ZIEL/*.webp und ZIEL/leben.js (Maße, Punkte)"""
+import sys, os, glob, json
 import numpy as np
 from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../wolken/build/symbole"))
-from insel_leben import LEBEN, LEUTE, WINKEN
+from insel_leben import EBENEN, NACHT, WINKEN
 q, z = sys.argv[1:3]; os.makedirs(z, exist_ok=True); aus = {}
 
 
-def bogen(bilder, name, guete, mal=1, modus="RGBA"):
-    """Nur der Ausschnitt, der sich ändert, alle Bilder in einem Raster."""
-    a = np.stack([np.asarray(b).astype(int) for b in bilder]); h, w = a.shape[1:3]
-    um = (np.abs(a - a[0]).max(axis=(0, 3)) > 5) if len(bilder) > 1 else np.zeros((h, w), bool)
-    if not um.any(): return None
-    y, x = np.where(um); g = round(1 / mal); x0, y0 = [max(0, int(v.min()) - 2) // g * g for v in (x, y)]; x1, y1 = min(w, -(-(int(x.max()) + 3) // g) * g), min(h, -(-(int(y.max()) + 3) // g) * g); b, t = x1 - x0, y1 - y0
-    bw, bh = b // g, t // g; sp = max(1, min(len(bilder), round(math.sqrt(len(bilder) * bh / bw)))); r = Image.new(modus, (sp * bw, -(-len(bilder) // sp) * bh))
-    for i, k in enumerate(bilder): r.paste(k.crop((x0, y0, x0 + bw * g, y0 + bh * g)).resize((bw, bh), Image.LANCZOS), (i % sp * bw, i // sp * bh))
-    r.save(f"{z}/{name}.webp", quality=guete, method=6, alpha_quality=80); return dict(x=x0, y=y0, b=bw * g, h=bh * g, bw=bw, bh=bh, sp=sp, n=len(bilder))
+def bogen(teile, name, guete, breite=512):
+    """Beschnittene Teile reihenweise in ein Bild. Je Teil: Ort im Stück (x, y), Größe (b, h), Ort im Bogen (u, v)."""
+    aus, x, y, reihe, setz = {}, 2, 2, 0, []
+    for n, b in sorted(teile.items(), key=lambda t: -t[1].height if t[1].getbbox() is None else -(t[1].getbbox()[3] - t[1].getbbox()[1])):
+        k = b.getbbox(); k = (max(0, k[0] - 1), max(0, k[1] - 1), min(b.width, k[2] + 1), min(b.height, k[3] + 1)); w, h = k[2] - k[0], k[3] - k[1]
+        if x + w + 2 > breite: x, y, reihe = 2, y + reihe + 4, 0
+        setz.append((b.crop(k), (x, y))); aus[n] = dict(x=k[0], y=k[1], b=w, h=h, u=x, v=y); x += w + 4; reihe = max(reihe, h)
+    r = Image.new("RGBA", (breite, y + reihe + 2)); [r.paste(b, p) for b, p in setz]; r.save(f"{z}/{name}.webp", quality=guete, method=6, alpha_quality=90); return aus
 
 
 def gluehen(b, staerke=1):
-    """Nachtlicht mit Schein um helle Stellen, zum Addieren. Auf Schwarz, leben.js macht daraus Deckkraft (spart die Hälfte)."""
+    """Nachtlicht mit Schein um helle Stellen, zum Addieren. Auf Schwarz."""
     s = Image.new("RGB", b.size); s.paste(b.convert("RGB"), mask=b.getchannel("A")); a = np.asarray(s).astype(float); hell = Image.fromarray((np.clip(a - 95, 0, 255) * 1.35).clip(0, 255).astype("uint8"))
     for r, f in ((5, .55), (16, .6)): a = 255 - (255 - a) * (1 - f * np.asarray(hell.filter(ImageFilter.GaussianBlur(r))).astype(float) / 255)
     a = np.where(a.max(axis=2, keepdims=True) < 7, 0, a * staerke).clip(0, 255)
     return Image.fromarray(a.astype("uint8"))
 
 
-lade = lambda m: [Image.open(p).convert("RGBA") for p in sorted(glob.glob(f"{q}/{m}[0-9][0-9].png"))]
-for id, (n, fps, m) in LEBEN.items():
-    t, l = lade(id + "_t"), [gluehen(b, .62 if id == "wohnung" else 1) for b in lade(id + "_l")]; assert (len(t), len(l)) == (n, m), (id, len(t), len(l))
-    t[0].save(f"{z}/{id}.webp", quality=86, method=6); l[0].save(f"{z}/{id}_n.webp", quality=74, method=6)
-    aus[id] = dict(fps=fps, t=bogen(t, id + "_t", 58 if id == "spiele" else 78), n=bogen(l, id + "_nt", 62, .5, "RGB"))
-f = [lade(id + "_n") for id in LEUTE]
-for id, l in zip(LEUTE, f): # alle Figuren im selben Rahmen: 1,3 x 1,5 Einheiten
-    r = Image.new("RGBA", (200 * 4, 231 * 2)); assert len(l) == WINKEN
-    for i, b in enumerate(l): r.paste(b.resize((200, 231), Image.LANCZOS), (i % 4 * 200, i // 4 * 231))
-    r.save(f"{z}/{id}_wer.webp", quality=84, method=6)
-p = lade("puff_n")[0]; p.crop(p.getbbox()).resize((96, 72), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3)).point(lambda v: min(255, int(v * 1.12))).save(f"{z}/puff.webp", quality=80)
+lade = lambda n: Image.open(f"{q}/{n}.png").convert("RGBA")
+for id, e in EBENEN.items():
+    lade(id + "_t").save(f"{z}/{id}.webp", quality=86, method=6); l = [gluehen(lade(f"{id}_n{i:02d}"), .62 if id == "wohnung" else 1) for i in range(NACHT[id])]; l[0].save(f"{z}/{id}_n.webp", quality=74, method=6)
+    t = {n: lade(f"{id}_{n}") for n in e if n != "t"}
+    if id == "wohnung":
+        for i in range(3): p = lade(f"puff{i}_"); p = p.crop(p.getbbox()); t[f"puff{i}"] = p.resize((104, round(104 * p.height / p.width)), Image.LANCZOS)
+    aus[id] = dict(p=json.load(open(f"{q}/{id}.json")), t=bogen(t, id + "_e", 88) if t else {})
+    if len(l) > 1:  # Lichtschein am Boden, weich, viertel Auflösung, leben.js blendet zwischen den Bildern über
+        r = Image.new("RGB", (6 * 96, 6 * 134)); [r.paste(b.resize((96, 134), Image.LANCZOS), (i % 6 * 96, i // 6 * 134)) for i, b in enumerate(l)]; r.save(f"{z}/{id}_nt.webp", quality=72, method=6)
+    r = Image.new("RGBA", (200 * 6, 231 * 4)); [r.paste(lade(f"{id}_wer{i:02d}").resize((200, 231), Image.LANCZOS), (i % 6 * 200, i // 6 * 231)) for i in range(WINKEN)]; r.save(f"{z}/{id}_wer.webp", quality=82, method=6)
 open(f"{z}/leben.js", "w").write("// Erzeugt von build/leben_packen.py\nwindow.LEBENDATEN=" + json.dumps(aus, separators=(",", ":")) + ";\n")
-for id in list(LEBEN) + ["puff"]: print(id, sum(os.path.getsize(p) for p in glob.glob(f"{z}/{id}*")) // 1024, "KB", aus.get(id))
+for id in EBENEN: print(id, sum(os.path.getsize(p) for p in glob.glob(f"{z}/{id}*")) // 1024, "KB")

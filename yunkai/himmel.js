@@ -77,7 +77,7 @@ void main(){
   }
   function takt(jetzt) {
     requestAnimationFrame(takt);
-    if (API.pause || document.hidden || jetzt - letzte < 30) return;
+    if (API.pause || document.hidden || jetzt - letzte < (API.abstand || 30)) return;
     const roh = letzte ? jetzt - letzte : 33, dt = Math.min(.1, roh / 1000); letzte = jetzt;
     // zu langsames Gerät: Auflösung stufenweise senken, die Wolken sind ohnehin weich
     langsam = roh > 55 && roh < 1000 ? langsam + 1 : Math.max(0, langsam - .5); if (langsam > 12 && guete > .22) { guete *= .75; langsam = 0; }

@@ -52,18 +52,18 @@ function maleInsel() {
   const c = ix.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight, k = INS.kam, jetzt = performance.now(), ruhig = Himmel.ruhig.matches, t = jetzt / 1000, dt = Math.min(.05, t - (INS.zeit || t)); INS.zeit = t; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
   const f = ruhig ? 1 : 1 - Math.pow(INS.fest ? .15 : .02, dt); k.x += (k.zx - k.x) * f; k.y += (k.zy - k.y) * f; k.s *= Math.pow(k.zs / k.s, f); const s = k.s, X = x => b / 2 + (x - k.x) * s, Y = y => h / 2 + (y - k.y) * s;
   ix.setTransform(d, 0, 0, d, 0, 0); ix.clearRect(0, 0, b, h); ix.imageSmoothingQuality = "high"; const r = INSEL.r * .95, ecke = (q, i) => [X(q.x + r * Math.sin(i * Math.PI / 3)), Y(q.y - r * Math.cos(i * Math.PI / 3) * INS.si)];
+  const LE = window.LEBEN && LEBEN.gl ? LEBEN : null, liste = [], plaetze = []; // mit WebGL zeichnet leben.js, hier bleiben nur die Funken
   for (const q of INS.p) if (!q.an || q.neu || jetzt < q.start) { // leerer Platz: zarter Umriss, füllt sich mit gelernten Wörtern
+    if (LE) { plaetze.push([X(q.x), Y(q.y), r * 2.065 * s, r * 2.065 * INS.si * s, .05 + .3 * q.da + (INS.wahl === q ? .12 : 0), INS.wahl === q ? .9 : .28]); continue; }
     ix.beginPath(); for (let i = 0; i < 6; i++) ix[i ? "lineTo" : "moveTo"](...ecke(q, i)); ix.closePath(); ix.fillStyle = `rgba(255,255,255,${.05 + .3 * q.da + (INS.wahl === q ? .12 : 0)})`; ix.fill(); ix.strokeStyle = `rgba(255,255,255,${INS.wahl === q ? .9 : .28})`; ix.lineWidth = INS.wahl === q ? 1.6 : 1; ix.stroke(); }
-  const LE = window.LEBEN, gemalt = []; if (LE) LE.beginn();
   for (const q of INS.p) { // hinten zuerst
-    if (!q.an || q.neu || jetzt < q.start) continue; const bild = holeScholle(q.t.id); if (!bild.complete || !bild.naturalWidth) continue;
+    if (!q.an || q.neu || jetzt < q.start) continue; const bild = LE || holeScholle(q.t.id); if (!LE && (!bild.complete || !bild.naturalWidth)) continue;
     let y = q.y + (ruhig ? 0 : .07 * Math.sin(t * .7 + (q.gruppe || 0) * 1.9)), a = 1; const auf = q.start ? (jetzt - q.start) / 2800 : 2;
     if (auf < 1 && !ruhig) { const e = 1 - Math.pow(1 - auf, 3); y += 4.5 * (1 - e) - Math.sin(auf * Math.PI) * .5; a = Math.min(1, auf * 2.2); }
     const w = (jetzt - q.wippt) / 600; if (q.wippt && w < 1 && !ruhig) y -= Math.sin(w * Math.PI) * .22;
-    const px = X(q.x - INSEL.b / 2), py = Y(y - INSEL.mitte * INS.co - INSEL.h / 2); if (px > b || py > h || px + INSEL.b * s < 0 || py + INSEL.h * s < 0) continue; ix.globalAlpha = a; const jetztBild = LE ? LE.bild(q.t.id, bild) : bild; ix.drawImage(jetztBild, px, py, INSEL.b * s, INSEL.h * s);
-    if (LE) { gemalt.push([jetztBild, px, py, INSEL.b * s, INSEL.h * s, q.t.id, a]); if (LE.daten[q.t.id]) LE.nach(ix, q.t.id, px, py, s * INSEL.b / 384, a); }
+    const px = X(q.x - INSEL.b / 2), py = Y(y - INSEL.mitte * INS.co - INSEL.h / 2); if (px > b || py > h || px + INSEL.b * s < 0 || py + INSEL.h * s < 0) continue; if (LE) { liste.push({ id: q.t.id, x: px, y: py, s: s * INSEL.b / 384, a }); continue; } ix.globalAlpha = a; ix.drawImage(bild, px, py, INSEL.b * s, INSEL.h * s);
   }
-  if (LE) { ix.globalAlpha = 1; LE.licht(ix, d, gemalt); }
+  if (LE) LE.insel(liste, plaetze);
   ix.globalAlpha = 1; for (let i = INS.funken.length - 1; i >= 0; i--) { const q = INS.funken[i]; q.t += dt; if (q.t > q.d) { INS.funken.splice(i, 1); continue; } q.vy += 1.5 * dt; q.x += q.vx * dt; q.y += q.vy * dt; const a = 1 - q.t / q.d; ix.fillStyle = `rgba(255,214,120,${a * .3})`; ix.beginPath(); ix.arc(X(q.x), Y(q.y), 7 * a, 0, 7); ix.fill(); ix.fillStyle = `rgba(255,243,205,${a})`; ix.beginPath(); ix.arc(X(q.x), Y(q.y), 2.2, 0, 7); ix.fill(); }
 }
 { // ziehen, spreizen, Rad, antippen

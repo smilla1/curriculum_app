@@ -53,10 +53,7 @@ def kamera_licht(sz, mitte, hoehe):
     licht((-1, 1.2, 1.3), 84, .8, (1, .95, .87)); licht((1.6, .2, 1.2), 20, 1.6, (.84, .88, 1)); licht((.6, 1, -1.4), 26, 1, (1, .8, .95))
 
 
-FIX = {}  # Einpassung der bewegten Stücke, für alle Bilder gleich
-
-
-def sprite(id, boden, motiv, ziel, leben=None):
+def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
     import teile, leute, bpy
     from teile import T, box, kugel, zyl, rot, platte, stab, person, bluete, blume, gras, baum, text, ring, netz, fertig, kreis
     from mathutils import Matrix, Vector
@@ -84,8 +81,7 @@ def sprite(id, boden, motiv, ziel, leben=None):
     for q in sz.objects:
         if q.type in ("MESH", "CURVE", "FONT") and not q.hide_render: ev = q.evaluated_get(dg); m = ev.to_mesh(); pk += [q.matrix_world @ v.co for v in m.vertices]; ev.to_mesh_clear()
     lo = [min(p[i] for p in pk) for i in range(3)]; hi = [max(p[i] for p in pk) for i in range(3)]
-    if id in FIX and leben: lo, hi = FIX[id]
-    FIX[id] = lo, hi; s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
+    s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
     for q in list(sz.objects): q.matrix_world = M @ q.matrix_world
     breit = (hi[0] - lo[0]) * s / 2
     if leben: leben.zusatz(id)
@@ -141,10 +137,32 @@ def sprite(id, boden, motiv, ziel, leben=None):
     elif boden == "sand": streue(5, .3, stein("#f2efe6")); streue(1, .5, lambda x, y: (ring(x, y, .03, .07, .03, "#ff8a5c")), True)
     kamera_licht(sz, (0, 0, MITTE), H)
     if leben and leben.LICHT: nur_lampen(sz)
+    if leben: # nur die Gruppen dieser Ebene, der Rest fehlt ganz, sonst blieben an Schnittstellen schwarze Flecken
+        w = set(sicht.strip("-").split())
+        for q in sz.objects:
+            if q.type in ("MESH", "CURVE", "FONT") and (q.get("g") in w) == (sicht[0] == "-"): q.hide_render = True
+        if ziel.endswith("_t.png"): punkte_(sz, ziel[:-6] + ".json")
     r = sz.render; r.filepath = ziel; r.resolution_x = o.px; r.resolution_y = round(o.px * H / B); sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
 
 
 if o.probe: b_, *l_ = o.probe.split(); LISTE = [(b_, *e.split("=")) for e in l_]
+def punkte_(sz, datei):
+    """Gemerkte Punkte in Bildpunkten (384 breit) und ob die Kamera sie sieht (Strahlen und Tropfen verdecken nicht)."""
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view as sehe
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); hin = sz.camera.matrix_world.to_quaternion() @ __import__("mathutils").Vector((0, 0, 1)); aus = {}; sz.render.resolution_x, sz.render.resolution_y = 384, round(384 * H / B)
+    for q in sz.objects:
+        if "p" not in q: continue
+        p = q.matrix_world.translation; v = sehe(sz, sz.camera, p); frei, von = 1, p + hin * .02
+        for _ in range(40):
+            t, ort, _n, _i, ob, _m = sz.ray_cast(dg, von, hin)
+            if not t: break
+            if ob.get("g") not in ("strahl", "tropfen"): frei = 0; break
+            von = ort + hin * .004
+        aus[q["p"]] = [round(v.x * 384, 1), round((1 - v.y) * 535, 1), frei]
+    json.dump(aus, open(datei, "w"))
+
+
 def nur_lampen(sz):
     """Nachtbild: Himmel und feste Lichter aus, nur Lampen und Leuchtendes."""
     import bpy
@@ -154,12 +172,16 @@ def nur_lampen(sz):
     for m in bpy.data.materials: m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.6 if m.name.startswith("leucht:") else .13 if m.name == "wasser" else .3 if m.name.startswith("#c9ecff") else 0
 
 
+PUFF = [[(0, 0, .42), (.42, -.08, .32), (-.42, -.06, .34), (.16, .3, .32), (-.2, .24, .28)], [(0, 0, .4), (.4, .02, .34), (-.36, -.1, .28), (-.08, .28, .34)], [(0, -.02, .38), (.36, -.1, .28), (-.4, 0, .33), (.1, .26, .33), (.62, -.16, .2)]]  # drei Wölkchen
+
+
 def figur_(id, ziel, leben):
     """Bewohner, doppelt so fein wie die Schollen, 1,3 x 1,5 Einheiten, Füße 0,12 über dem unteren Rand."""
     import teile, bpy
     from mathutils import Vector
     teile.leer(); sz = bpy.context.scene; sz.render.threads_mode = "FIXED"; sz.render.threads = 1
-    with teile.T(s=.52): leben.bewohner(id) if id != "puff" else [teile.kugel(x, 0, z + 1.2, g, "#ffffff") for x, z, g in ((0, 0, .4), (.35, .1, .3), (-.34, .05, .32), (.1, .32, .3), (-.1, -.2, .28))]
+    with teile.T(s=.52): leben.bewohner(id) if id[:4] != "puff" else [teile.kugel(x, 0, z + 1.2, g, "leucht:#ffffff") for x, z, g in PUFF[int(id[4])]]
+    if id[:4] == "puff": bpy.data.materials["leucht:#ffffff"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .14
     kamera_licht(sz, (0, 0, .6), 1.5); r = sz.render; r.filepath = ziel; r.resolution_x, r.resolution_y = 300, 346; sz.cycles.samples = o.proben; bpy.ops.render.render(write_still=True)
 
 
@@ -183,17 +205,12 @@ else:
         except Exception as e: print("!", id, repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
     if o.leben:
         import insel_leben as L_
-        nur = o.nur.split(",") if o.nur else list(L_.LEBEN) + ["leute"]; auf = []
-        for id, (n, _, m) in L_.LEBEN.items():
-            if id in nur: auf += [(id, 0, i, n) for i in range(n)] + [(id, 1, i, m) for i in range(m)]
-        if "leute" in nur: auf += [(id, 2, i, L_.WINKEN) for id in L_.LEUTE for i in range(L_.WINKEN)] + [("puff", 2, 0, 1)]
-        ORT_ = {id: (boden, motiv) for boden, id, motiv in LISTE}
-        for id, art, i, n in auf[o.teil::4]:
-            ziel = f"{o.ziel}/{id}_{'tln'[art]}{i:02d}.png"
+        nur = o.nur.split(",") if o.nur else list(L_.EBENEN) + ["leute"]; auf = []; ORT_ = {id: (boden, motiv) for boden, id, motiv in LISTE}
+        for id, e in L_.EBENEN.items():
+            if id in nur: auf += [(id, n, w, 0, 0) for n, w in e.items()] + [(id, f"n{i:02d}", e["t"], i / L_.NACHT[id], 1) for i in range(L_.NACHT[id])]
+        if "leute" in nur: auf += [(id, f"wer{i:02d}", "", i / L_.WINKEN, 2) for id in L_.LEUTE for i in range(L_.WINKEN)] + [(f"puff{i}", "", "", 0, 2) for i in range(3)]
+        for id, n, sicht, L_.P, art in auf[o.teil::4]:
+            ziel = f"{o.ziel}/{id}_{n}.png"; L_.LICHT = art == 1
             if os.path.exists(ziel): continue
-            L_.LICHT = False; L_.P = 0
-            try:
-                if art == 2: L_.P = i / n; figur_(id, ziel, L_); continue
-                if id not in FIX: px_, o.px, pr_, o.proben = o.px, 8, o.proben, 1; sprite(id, *ORT_[id], f"/tmp/fix{o.teil}.png", L_); o.px, o.proben = px_, pr_
-                L_.LICHT, L_.P = art == 1, i / n; sprite(id, *ORT_[id], ziel, L_)
+            try: figur_(id, ziel, L_) if art == 2 else sprite(id, *ORT_[id], ziel, L_, sicht)
             except Exception as e: print("!", id, repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
