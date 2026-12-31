@@ -4,78 +4,72 @@ from w_m8accessoires import *
 from sport import figur
 from essen import weichform
 from modell import kurve
+from w_g4krank import schlafkopf
 from w_k3medien import filmkamera, mik
 
 
+def infusion(x, y, z=0, h=2.45, seite=-1):
+    """Ständer mit Beutel, der Beutel hängt auf der Seite -1 (links) oder 1. Liefert das untere Ende des Beutels."""
+    F_ = "metall"; stab((x, y, z + .1), (x, y, z + h), .045, F_); stab((x - .3, y, z + h), (x + .3, y, z + h), .04, F_)
+    for a in range(5): w = math.radians(72 * a + 20); q = (x + .32 * math.cos(w), y + .32 * math.sin(w)); stab((x, y, z + .14), (*q, z + .09), .04, F_); kugel(*q, z + .05, .06, "dgrau")
+    b = x + .24 * seite; box(b, y - .03, z + h - .42, .42, .16, .66, "#d9f0ff", .08); box(b, y - .06, z + h - .52, .35, .15, .4, "#4aa8f0", .06); stab((b, y - .03, z + h - .74), (b, y - .03, z + h - .9), .045, "#d9f0ff")
+    return b, y - .03, z + h - .9
+
+
 def krankenbett():
-    """Krankenbett mit weißem Laken, Patient und Infusionsständer."""
-    W, F_ = "#f1f3f8", "metall"
-    for x in (-.72, .72):
-        for y in (-1.08, 1.08): stab((x, y, .16), (x, y, .5 if y < 0 else .55), .05, F_); kugel(x, y, .1, .1, "dgrau", (.6, 1, 1))
-        stab((x, -1.08, .42), (x, 1.08, .42), .06, F_)
-    for y, h in ((-1.1, .95), (1.12, 1.35)):
-        rohr([(-.72, y, .4), (-.72, y, h - .12), (-.6, y, h), (.6, y, h), (.72, y, h - .12), (.72, y, .4)], .055, F_); box(0, y, (h + .5) / 2, 1.24, .05, h - .62, "#a9d8f2", .03)
-    box(0, 0, .56, 1.4, 2.08, .24, W, .09); box(0, .74, .78, 1.02, .5, .22, "#ffffff", .1, rx=14)
-    # Laken: fällt an den Seiten weich herunter, oben umgeschlagen
-    def laken(u, v):
-        a = (u - .5) * 2; y = .22 - 1.27 * v; s = min(1, abs(a) / .72); k = max(0, (abs(a) - .72) / .28)
-        return (math.copysign(.74 * s + .05 * math.sin(math.pi * k * .5), a), y, .72 + .2 * math.cos(math.pi * .5 * s) ** .8 * (1 - .35 * v) - .4 * k - (.02 + .022 * k) * math.sin(y * 11 + a) * (.3 + k) + .035 * math.sin(4 * a + 5 * v))
-    tuch(laken, W, 60, 50, .05); tuch(lambda u, v: (lambda p: (p[0] * 1.02, p[1] + .02, p[2] + .035))(laken(u, v * .2)), "#dfe9f7", 60, 12, .05)
-    kopf(0, .66, 1.12, .36, rx=-52, mund="traurig", brauen="sorge", wangen=True); rohr([(.03, .33, .98), (.24, .1, 1.12)], .028, "#ffffff"); kugel(.25, .09, 1.13, .045, "rot")
-    # Arm auf dem Laken mit Zugang
-    stab((.42, .42, .84), (.6, -.02, .92), .1, "#a9d8f2", .095); stab((.6, -.02, .92), (.5, -.38, .97), .085, "haut", .075); kugel(.48, -.47, .98, .11, "haut"); box(.55, -.2, 1.03, .17, .13, .05, "weiss", .02, rz=-15)
-    # Infusion
-    x, y, h = 1.12, .35, 2.45; stab((x, y, .1), (x, y, h), .045, F_); stab((x - .3, y, h), (x + .3, y, h), .04, F_)
-    for a in range(5): w = math.radians(72 * a + 20); stab((x, y, .14), (x + .32 * math.cos(w), y + .32 * math.sin(w), .09), .04, F_); kugel(x + .32 * math.cos(w), y + .32 * math.sin(w), .05, .06, "dgrau")
-    box(x - .24, y - .03, h - .42, .42, .16, .66, "#d9f0ff", .08); box(x - .24, y - .06, h - .52, .35, .15, .4, "#4aa8f0", .06); stab((x - .24, y - .03, h - .74), (x - .24, y - .03, h - .9), .045, "#d9f0ff")
-    rohr([(x - .24, y - .03, h - .9), (x - .24, y - .1, 1.2), (x - .12, y - .35, .86), (.78, -.3, .98), (.56, -.2, 1.06)], .025, "#4aa8f0", weich=True)
+    """Schlafender im Bett mit hellblauer Decke, daneben der Infusionsständer."""
+    bett(0, 0, -.6, 25, 1.0, decke="#7fb0ff"); schlafkopf()
+    with T(0, 0, -.6, rz=25): b = infusion(-1.12, .5, 0, 2.3, 1); rohr([b, (b[0], b[1] - .08, 1.05), (b[0] + .02, b[1] - .3, .8), (-.74, -.02, .82), (-.56, -.1, .74)], .025, "#4aa8f0", weich=True)
 
 
-def welle(w_=80, sx=-.85, sy=-.05, sz_=.2, srz=-95):
-    """Brechende Welle über die ganze Scholle, darin ein Wellenreiter."""
-    with T(rz=w_): _welle(sx, sy, sz_, srz)
+def welle():
+    """Welle wie im Symbol 冲浪, der Wellenreiter fährt auf ihr."""
+    p = [(-1.5, -.7), (1.5, -.7), (1.5, -.3), (1.1, -.1), (.85, .3), (.95, .75), (1.25, .95), (1.45, .75), (1.6, .9), (1.45, 1.35), (1.0, 1.5), (.45, 1.3), (-.15, .7), (-.7, .1), (-1.5, -.3)]
+    platte(weichform(p, 5), 1.0, "#2f8fe0", 0, .3, 0, r=.06); [kugel(a, -.12 + .1 * k, b, r, "#e8f2fb") for a, b, r in ((1.55, .85, .14), (1.62, 1.08, .15), (1.42, 1.34, .17), (1.15, 1.5, .16), (.82, 1.5, .14)) for k in (0, 3, 6)]; box(0, -.45, -.6, 3.0, .9, .22, "#2f8fe0", .06)
+    with T(*SURF[:3], ry=SURF[3]):
+        platte([(1.05 * math.cos(t), .27 * math.sin(t)) for t in [2 * math.pi * i / 30 for i in range(30)]], .09, "rot", rx=0, r=.03)
+        with T(0, 0, .05, ry=-SURF[3] * .55): figur(0, 0, 0, .85, K=(.1, 1.4), S=(.05, .92), H=(-.1, .5), A=(((.42, 1.0), (.72, 1.05)), ((-.35, 1.0), (-.62, 1.2))), B=(((.3, .5), (.36, .24)), ((-.38, .3), (-.34, -.1))), hemd="schwarz", hose="schwarz", barfuss=True, kurz=True, blick=55, mund="froh")
+SURF = (-.38, .2, .58, -43)
 
 
-def _welle(sx, sy, sz_, srz):
-    p = kurve([(-1.45, .0), (-1.0, .05), (-.55, .16), (-.12, .42), (.2, .85), (.34, 1.35), (.3, 1.78), (.08, 2.05), (-.22, 2.08), (-.42, 1.86)], 7); r = kurve([(-.42, 1.86), (-.36, 2.2), (-.05, 2.42), (.35, 2.32), (.7, 1.85), (.95, 1.15), (1.18, .45), (1.5, .0)], 7)
-    def lage(x, z, v):  # v: 0 vorn, 1 hinten; vorn läuft die Welle flach aus
-        y = -1.05 + 2.1 * v; t = min(1, v * 1.35); g = .03 + .97 * t * t * (3 - 2 * t); k = 1 - .3 * (max(0, v - .7) / .3) ** 2
-        return (x * (.88 + .12 * g) + .1 * (1 - g) - .1, y, z * g * k)
-    def flaeche(q, f, von=0, bis=1, d=.05, ab=0):
-        n = len(q) - 1
-        def fn(u, v):
-            s = (von + (bis - von) * u) * n; j = min(n - 1, int(s)); t = s - j; a, b = q[j], q[j + 1]; nx, nz = -(b[1] - a[1]), b[0] - a[0]; l = math.hypot(nx, nz) or 1
-            return lage(a[0] + (b[0] - a[0]) * t + nx / l * ab, a[1] + (b[1] - a[1]) * t + nz / l * ab, v)
-        return tuch(fn, f, 60, 40, d)
-    flaeche(p, "#38a5f5"); flaeche(r, "#1f7fdc")
-    for a, b in ((.3, .335), (.44, .475), (.58, .61), (.72, .745)): flaeche(p, "#9bdcff", a, b, .03, .03)
-    R = random.Random(4)
-    for i in range(34):  # Schaumkrone
-        v = i / 33; x, y, z = lage(-.4 + R.uniform(-.06, .06), 1.92 + R.uniform(-.1, .12), v); kugel(x, y, z, R.uniform(.09, .15) * (.5 + .5 * min(1, 2 * v)), "#f4f8ff")
-    for i in range(26): v = i / 25; x, y, z = lage(-1.3 + R.uniform(-.1, .1), .02, v); kugel(x, y, z + .02, R.uniform(.05, .11), "#f4f8ff", (1.2, 1, .6))
-    for i in range(12): x, y, z = lage(R.uniform(.9, 1.35), .05, i / 11); kugel(x, y, z + .02, R.uniform(.05, .09), "#f4f8ff", (1.2, 1, .6))
-    for x, y, z, g in ((-.7, .75, 2.0, .06), (-.85, .5, 1.7, .05), (-.75, .3, 2.05, .045)): kugel(x, y, z, g, "#cdeeff")
-    with T(sx, sy, sz_, ry=-10, rx=-12, rz=srz):
-        platte([(1.0 * math.cos(t) * (1 if math.cos(t) > 0 else .9), .25 * math.sin(t) * (1 - .22 * math.cos(t))) for t in [2 * math.pi * i / 40 for i in range(40)]], .09, "#ffd23e", 0, 0, 0, rx=0, r=.03); platte([(.85 * math.cos(t), .045 * math.sin(t)) for t in [2 * math.pi * i / 30 for i in range(30)]], .1, "rot", 0, 0, .004, rx=0, r=.01)
-        figur(0, 0, .03, .92, K=(.16, 1.42), S=(.08, .94), H=(-.1, .52), A=(((.42, 1.08), (.76, 1.1)), ((-.3, 1.06), (-.62, 1.24))), B=(((.3, .44), (.42, .1)), ((-.36, .42), (-.44, .1))), hemd="rot", hose="dblau", barfuss=True, kurz=True, blick=60, mund="froh")
+def sonnenhut():
+    with T(0, 0, 0, rx=12, ry=-5): rot(rund([(0, .52), (.36, .5), (.47, .38), (.5, .02), (.98, -.06), (1.02, -.1), (.98, -.13), (0, -.1)]), "#ffd98a"); zyl(0, 0, .1, .515, .17, "rot")
 
 
-def hutschuh():
-    """Sonnenhut auf dem Ständer, davor rote Schuhe."""
-    zyl(-.45, .35, .06, .42, .12, "braun"); stab((-.45, .35, .1), (-.45, .35, 1.35), .07, "braun")
-    with T(-.45, .32, 1.35, rx=14, ry=-6): rot(rund([(0, .52), (.36, .5), (.47, .38), (.5, .02), (.98, -.06), (1.02, -.1), (.98, -.13), (0, -.1)]), "#ffd98a"); zyl(0, 0, .1, .515, .17, "blau")
-    def einer(): s = Schuh(); s.huelle("rot"); s.sohle("weiss"); s.oeffnung("rot"); s.schnuere(4)
-    with T(.45, -.55, .42, rz=-28, s=.85): paar(einer, .78, .22)
+def koerper():
+    """Körper: Figur in Unterhose."""
+    mensch(0, 0, 0, hemd="haut", hose="haut", schuh="haut", li=(-.5, -.05, 1.28), re=(.5, -.05, 1.28), **MANN)
+    rot(rund([(0, .43), (.2, .44), (.3, .54), (.335, .66), (.33, .75), (.3, .76), (0, .76)]), "blau"); [stab((k * .15, 0, .45), (k * .15, 0, .56), .155, "blau") for k in (-1, 1)]; rot([(.325, .715), (.345, .72), (.345, .765), (.32, .77)], "weiss"); kugel(0, -.305, .87, .022, "#d99a1f")
+
+
+def korbstaender():
+    """Basketballkorb, die Stange steht frei hinter Brett und Netz."""
+    box(0, .62, .6, 1.7, .08, 1.15, "weiss", .03); [stab(p, q, .025, "rot") for p, q in (((-.3, .56, .25), (.3, .56, .25)), ((-.3, .56, .7), (.3, .56, .7)), ((-.3, .56, .25), (-.3, .56, .7)), ((.3, .56, .25), (.3, .56, .7)))]; ring(0, 0, .15, .44, .04, "rot"); box(0, .52, .15, .22, .12, .1, "rot", .02)
+    n = 10; r = lambda t: .44 - .2 * t ** .8 + .03 * t * t; g = lambda i, t: (r(t) * math.cos(6.2832 * i / n), r(t) * math.sin(6.2832 * i / n), .13 - .72 * t)
+    for i in range(n):
+        for k in (-1, 1): rohr([g(i + k * .5 * t * 5, t) for t in [j / 15 for j in range(16)]], .02, "weiss", weich=True)
+    stab((0, 1.2, -1.7), (0, 1.2, .5), .09, "dgrau"); stab((0, 1.2, .5), (0, .78, .6), .08, "dgrau"); box(0, .7, .6, .4, .08, .4, "dgrau", .02); zyl(0, 1.2, -1.75, .42, .14, "dgrau")
 
 
 def reporter():
     """Reporterin mit Mikrofon vor der Fernsehkamera."""
-    mensch(-.8, 0, 0, rz=40, s=1.1, hemd="rot", li=(-.08, -.42, 1.2), mund="o", **FRAU); mik((-.56, -.42, 1.3), (-.42, -.42, 1.6)); filmkamera(.95, -.1, 1.5, .95)
+    mensch(-.8, 0, 0, rz=40, s=1.1, hemd="rot", li=(-.08, -.42, 1.2), mund="o", **FRAU); mik((-.56, -.42, 1.3), (-.42, -.42, 1.6), k="schwarz"); filmkamera(.95, -.1, 1.5, .95)
+
+
+def briefkasten():
+    """Briefkasten wie im Symbol 信箱, der Brief steckt sauber im Schlitz."""
+    box(0, 0, 0, 1.4, .6, 1.5, "blau", .12); box(0, -.31, .42, 1.05, .05, .2, "schwarz", .03); box(0, -.31, -.25, 1.05, .06, .75, "#5aa6ff"); zyl(.35, -.36, -.25, .07, .05, "gold", "y")
+    with T(0, -.3, .42, rx=62): box(0, 0, .27, .85, .035, .54, "weiss", .015); platte([(-.4, .0), (0, -.26), (.4, 0)], .02, "hgrau", 0, .022, .5, r=.008); kugel(0, .035, .25, .065, "rot", (1, .4, 1))
 
 
 def etagenbett():
-    """Etagenbett mit Teddy."""
+    """Etagenbett, oben liegt der Teddy unter der Decke, die Arme darauf."""
     from teile import WORT
-    WORT["双层床"][0]()
     from w_4zimmer import baer
-    with T(-.55, 0, 1.86, rz=10): baer(0, 0, 0, .42)
+    WORT["双层床"][0](); X, S_ = .22, .54
+    with T(X, 0, 2.0, ry=-90):
+        with T(rz=90): baer(0, 0, 0, S_)
+    def decke(u, v):
+        x, y = -.22 + 1.2 * u, (v - .5) * 1.0; b = math.cos(math.pi / 2 * min(1, abs(y) / .46)) ** .5; return (x, y, 1.885 + .43 * b * (1 - max(0, u - .4) / .6) ** .8)
+    tuch(decke, "blau", 40, 40, .05); tuch(lambda u, v: (lambda p: (p[0], p[1], p[2] + .03))(decke(u * .13, v)), "weiss", 10, 40, .05)
+    for k in (-1, 1): stab((-.3, k * .2, 2.14), (-.06, k * .33, 2.3), .085, "braun", .08); kugel(-.03, k * .34, 2.31, .1, "braun")
