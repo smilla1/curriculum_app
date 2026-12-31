@@ -12,7 +12,7 @@ THEMEN.forEach(t => {
   t.w = t.w.map(([k, z, p, n, de, en, h, i, ie, s]) => { const w = { k, z, p: p.split(" "), n: [...n].map(Number), de, en, h, i, ie: ie || i, s, t }; WORT.set(k, w); return w; });
 });
 const ALLE = [...WORT.values()], SPEICHER = "yk-stand";
-let st = { lang: (navigator.language || "de").startsWith("de") ? "de" : "en", ton: true, tippen: false, stufe: 1, dauer: 1, thema: "", w: {}, daily: {}, runden: 0, wische: 0, klar: 0 };
+let st = { lang: (navigator.language || "de").startsWith("de") ? "de" : "en", ton: true, musik: true, schrift: "hand", tippen: false, stufe: 1, dauer: 1, thema: "", w: {}, daily: {}, runden: 0, wische: 0, klar: 0 };
 try { Object.assign(st, JSON.parse(localStorage.getItem(SPEICHER)) || {}); } catch {}
 const sichere = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch {} };
 const heute = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
@@ -41,8 +41,8 @@ const DE = {
   kopiert: "Kopiert. Jetzt irgendwo einfügen.", bildDa: "Bild gespeichert, Text kopiert.", geht: "Teilen hat nicht geklappt.",
   pH: "Versteck eine Nachricht unter Wolken", pU: "Wer sie lesen will, muss den Himmel frei wischen und lernt dabei fünf Wörter. Ganz ohne Konto.", pText: "Deine Nachricht", pBsp: "Prüfung vorbei! Um acht Hotpot bei mir?", pName: "Dein Name (freiwillig)", pW: "Diese fünf Wörter liegen darüber", pNeu: "Andere Wörter", pLos: "Link teilen", pProbe: "Selbst ausprobieren", pLeer: "Schreib erst eine Nachricht.", pPriv: "Die Nachricht steckt nur im Link selbst. Wer den Link hat, kann sie lesen.", pTeil: "Ich habe dir etwas unter die Wolken gelegt:",
   bH: n => n ? `${n} hat dir etwas unter die Wolken gelegt.` : "Jemand hat dir etwas unter die Wolken gelegt.", bU: "Wisch den Himmel frei, dann kannst du es lesen. Fünf chinesische Wörter, etwa zwei Minuten, keine Vorkenntnisse.", bLos: "Wolken wegwischen", bVon: n => n ? `Von ${n}` : "Deine Nachricht", bAnt: "Mit einer Wolke antworten", bMehr: "Meinen Himmel ansehen", bKaputt: "Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.",
-  sU: "Jedes Wort ist ein Stern, jedes Thema ein Zeichen.", sLeer: "Mach deinen ersten Himmel frei, dann gehen hier Sterne auf.", sListe: "Alle Sternbilder", sHin: "Hier üben", einst: "Einstellungen", sprache: "Sprache", ton: "Ton und Klang", an: "an", aus2: "aus", tippen: "Töne mit Tasten statt Wischen", offline: "Für unterwegs laden", offU: "alle Wörter und Bilder, etwa 40 MB", offL: (a, b) => `${a} von ${b} geladen`, offF: "Alles geladen, läuft jetzt ohne Netz.", offX: "Nicht alles geladen. Später noch einmal antippen.",
-  recht: "Zeichenstriche der Sternbilder: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Bilder wie in der Wortwolken-App.", zu: "Schließen", zurueck: "Zurück", hoer: "Anhören", bild: "Woran denkst du bei diesem Bild?" };
+  sU: "Jedes Wort ist ein Stern, jedes Thema ein Zeichen.", sLeer: "Mach deinen ersten Himmel frei, dann gehen hier Sterne auf.", sListe: "Alle Sternbilder", sHin: "Hier üben", einst: "Einstellungen", sprache: "Sprache", ton: "Ton und Klang", an: "an", aus2: "aus", musik: "Ruhige Musik", schrift: "Chinesische Schrift", schriften: { hand: "Handschrift", notiz: "Schnell notiert", klar: "Druckschrift" }, leicht: "Kurz und leicht. Tipp irgendwo unter das Bild.", hoerB: w => `${w}, noch einmal anhören`, tippen: "Töne mit Tasten statt Wischen", offline: "Für unterwegs laden", offU: "alle Wörter und Bilder, etwa 40 MB", offL: (a, b) => `${a} von ${b} geladen`, offF: "Alles geladen, läuft jetzt ohne Netz.", offX: "Nicht alles geladen. Später noch einmal antippen.",
+  recht: "Zeichenstriche der Sternbilder: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Schriften: Source Han Sans, LXGW WenKai GB, Long Cang (alle OFL). Bilder wie in der Wortwolken-App.", zu: "Schließen", zurueck: "Zurück", hoer: "Anhören", bild: "Woran denkst du bei diesem Bild?" };
 const EN = {
   neuH: "Head full?", neuU: "Swipe the clouds away. Every stroke of your hand is a Chinese tone, and in three minutes the sky is clear.",
   wolkig: "Clouds moving in.", wolkigU: n => n === 1 ? "One word wants to come back to you." : `${n} words want to come back to you.`, klar: "Clear sky.", klarU: "You're done for today. There are always more clouds if you want them.", bereit: "Time for fresh air.", bereitU: "Nothing is due. Pick up a few new words.",
@@ -58,9 +58,11 @@ const EN = {
   kopiert: "Copied. Paste it anywhere.", bildDa: "Image saved, text copied.", geht: "Sharing didn't work.",
   pH: "Hide a message under clouds", pU: "To read it, your friend has to swipe the sky clear and learns five words on the way. No account needed.", pText: "Your message", pBsp: "Exam's over! Hotpot at mine at eight?", pName: "Your name (optional)", pW: "These five words cover it", pNeu: "Other words", pLos: "Share link", pProbe: "Try it yourself", pLeer: "Write a message first.", pPriv: "The message lives only in the link itself. Anyone with the link can read it.", pTeil: "I left something under the clouds for you:",
   bH: n => n ? `${n} left something under the clouds for you.` : "Someone left something under the clouds for you.", bU: "Swipe the sky clear to read it. Five Chinese words, about two minutes, no experience needed.", bLos: "Swipe the clouds away", bVon: n => n ? `From ${n}` : "Your message", bAnt: "Reply with a cloud", bMehr: "See my sky", bKaputt: "This link is incomplete. Ask your friend to send it again.",
-  sU: "Every word is a star, every topic a character.", sLeer: "Clear your first sky and stars will rise here.", sListe: "All constellations", sHin: "Practice here", einst: "Settings", sprache: "Language", ton: "Sound", an: "on", aus2: "off", tippen: "Use keys instead of swiping", offline: "Load for offline use", offU: "all words and pictures, about 40 MB", offL: (a, b) => `${a} of ${b} loaded`, offF: "All loaded, works without a connection now.", offX: "Not everything loaded. Tap again later.",
-  recht: "Strokes of the constellations: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Pictures as in the Word Clouds app.", zu: "Close", zurueck: "Back", hoer: "Listen", bild: "What does this picture make you think of?" };
+  sU: "Every word is a star, every topic a character.", sLeer: "Clear your first sky and stars will rise here.", sListe: "All constellations", sHin: "Practice here", einst: "Settings", sprache: "Language", ton: "Sound", an: "on", aus2: "off", musik: "Calm music", schrift: "Chinese font", schriften: { hand: "Handwriting", notiz: "Quick notes", klar: "Printed" }, leicht: "Short and light. Tap anywhere below the picture.", hoerB: w => `${w}, hear it again`, tippen: "Use keys instead of swiping", offline: "Load for offline use", offU: "all words and pictures, about 40 MB", offL: (a, b) => `${a} of ${b} loaded`, offF: "All loaded, works without a connection now.", offX: "Not everything loaded. Tap again later.",
+  recht: "Strokes of the constellations: Make Me a Hanzi / hanzi-writer-data, Arphic Public License. Fonts: Source Han Sans, LXGW WenKai GB, Long Cang (all OFL). Pictures as in the Word Clouds app.", zu: "Close", zurueck: "Back", hoer: "Listen", bild: "What does this picture make you think of?" };
 let L = st.lang === "de" ? DE : EN;
+const setzeSchrift = () => { if (!L.schriften[st.schrift]) st.schrift = "hand"; document.documentElement.dataset.schrift = st.schrift; }; setzeSchrift();
+const zhSchrift = () => ({ hand: "Hand, SHS", notiz: "Notiz, SHS", klar: "SHS" })[st.schrift]; // für Texte auf Zeichenflächen
 const sinn = w => w[st.lang], tname = t => t[st.lang], bildUrl = w => `../wolken/b/${st.lang === "de" ? w.i : w.ie}.webp`;
 
 const I = {
@@ -84,6 +86,30 @@ async function sprich(k) { // endet, wenn der Clip zu Ende ist
   await new Promise(r => { sprecher.onended = sprecher.onerror = sprecher.onpause = r; sprecher.play().catch(r); setTimeout(r, 6000); });
 }
 const still = () => { sprichNr++; sprecher.pause(); };
+/* Ruhige Musik: einzelne gezupfte Saiten und leise Flächen, zufällig aus G-Dur-Fünftonleiter wie die Glocken. Entsteht live, braucht keine Datei.
+   Während ein Wort gesprochen wird, kommt kein neuer Ton, und die Musik tritt zurück. */
+const Musik = (() => {
+  const TON = [50, 52, 55, 57, 59, 62, 64, 67, 69, 71], hz = m => 440 * Math.pow(2, (m - 69) / 12); let c = null, aus = null, zupf = null, uhr = 0, naechste = 0, lage = 4;
+  const redet = () => !sprecher.paused && !sprecher.ended;
+  function saite(m, l, t) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = zupf; s.playbackRate.value = hz(m) / zupf.f; g.gain.value = l; s.connect(g).connect(aus.ein); s.start(t); }
+  function flaeche(m, t) { [0, 7, 12].forEach((h, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = hz(m + h) * (1 + (i - 1) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + 3); g.gain.linearRampToValueAtTime(0, t + 9); o.connect(g).connect(aus.ein); o.start(t); o.stop(t + 9.1); }); }
+  function takt() {
+    if (!c || c.state !== "running") return; const t = c.currentTime, r = redet(); aus.g.gain.setTargetAtTime(r ? .35 : 1, t, r ? .08 : .6);
+    if (t < naechste || r) return; naechste = t + 2.4 + Math.random() * 4.6; lage = Math.max(0, Math.min(8, lage + Math.floor(Math.random() * 5) - 2));
+    saite(TON[lage], .16 + Math.random() * .08, t + .02); if (Math.random() < .45) saite(TON[Math.min(9, lage + 2)], .11, t + .45 + Math.random() * .5); if (Math.random() < .3) flaeche([43, 50, 52][Math.floor(Math.random() * 3)], t);
+  }
+  return {
+    get laeuft() { return !!uhr; },
+    an(ac) {
+      if (uhr) return; c = ac; const sr = c.sampleRate, n = Math.floor(sr * 3.5), ir = c.createBuffer(2, n, sr), f = 146.8, L = Math.floor(sr / f), len = Math.floor(sr * 4), r = new Float32Array(L);
+      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let l = 0; for (let i = 0; i < n; i++) { const a = Math.pow(1 - i / n, 3.4); l += (Math.random() * 2 - 1 - l) * (.12 + .4 * a); d[i] = l * a; } }
+      zupf = c.createBuffer(1, len, sr); const d = zupf.getChannelData(0); for (let i = 0; i < L; i++) r[i] = Math.random() * 2 - 1; for (let j = 0; j < 5; j++) for (let i = 1; i < L; i++) r[i] = (r[i] + r[i - 1]) / 2;
+      let mx = 0; for (let i = 0; i < len; i++) { const a = i % L, b = (a + 1) % L; d[i] = r[a]; r[a] = (r[a] + r[b]) * .4994; mx = Math.max(mx, Math.abs(d[i])); } for (let i = 0; i < len; i++) d[i] = d[i] / mx * Math.min(1, i / 60, (len - i) / 9000); zupf.f = sr / (L + .5);
+      const ein = c.createGain(), hall = c.createConvolver(), g = c.createGain(), voll = c.createGain(); hall.buffer = ir; voll.gain.setValueAtTime(0, c.currentTime); voll.gain.linearRampToValueAtTime(1, c.currentTime + 2.5); ein.connect(g); ein.connect(hall).connect(g); g.connect(voll).connect(c.destination); aus = { ein, g, voll }; naechste = c.currentTime + .8; uhr = setInterval(takt, 200);
+    },
+    aus() { clearInterval(uhr); uhr = 0; if (c && aus) { const a = aus; try { a.voll.gain.cancelScheduledValues(0); a.voll.gain.setTargetAtTime(0, c.currentTime, .25); } catch {} setTimeout(() => a.voll.disconnect(), 1500); } c = aus = null; },
+    zu() { clearInterval(uhr); uhr = 0; c = aus = null; } };
+})();
 let ac = null, regen = null, wind = null, stimme = null;
 function klangAn() {
   if (!st.ton) return;
@@ -96,8 +122,9 @@ function klangAn() {
   const rausch = (typ, f, q) => { const s = ac.createBufferSource(), fi = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = puffer; s.loop = true; fi.type = typ; fi.frequency.value = f; fi.Q.value = q; g.gain.value = 0; s.connect(fi).connect(g).connect(ac.destination); s.start(0, Math.random() * 2); return { g, fi }; };
   regen = rausch("highpass", 900, .3); wind = rausch("bandpass", 420, .8);
   const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = "triangle"; f.type = "lowpass"; f.frequency.value = 900; g.gain.value = 0; o.connect(f).connect(g).connect(ac.destination); o.start(); stimme = { o, g };
+  if (st.musik) Musik.an(ac);
 }
-function klangZu() { if (ac) ac.close().catch(() => {}); ac = regen = wind = stimme = null; }
+function klangZu() { Musik.zu(); if (ac) ac.close().catch(() => {}); ac = regen = wind = stimme = null; }
 const regle = (p, v, z = .08) => ac && p.setTargetAtTime(v, ac.currentTime, z);
 const regnen = c => regen && regle(regen.g.gain, c * .22, .8);
 function glocke(stufe) { // Fünftonleiter, steigt mit dem Himmel
@@ -267,17 +294,21 @@ async function toene(ctx, w, blind) { // ein Wort Silbe für Silbe wischen; blin
   const { s, b, r, lebt, pause, schritt } = ctx;
   b.innerHTML = `<div class="wort"><img class="bildw" src="${bildUrl(w)}" alt=""><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="bed">${E(sinn(w))}</p>${melodie(w, blind)}<p class="sagt" role="status"></p></div>`;
   const tafel = $(".wort", b), silben = [...b.querySelectorAll(".silbe")], sagt = $(".sagt", b), tasten = $(".tasten", s);
+  const bild = $(".bildw", b), aufBild = z => { const q = bild.getBoundingClientRect(), [x, y] = z.p[0]; return x > q.left && x < q.right && y > q.top && y < q.bottom; };
   if (!blind) sprich(w.k);
   if (tasten) tasten.hidden = false;
   for (let i = 0; i < w.n.length; i++) {
     const si = silben[i], n = w.n[i]; si.classList.add("dran"); const fu = $(".fuehrer", si); if (fu) fu.setAttribute("opacity", "1");
-    sagt.textContent = blind ? (i ? "" : L.kopfW) : st.wische < 14 || n === 5 ? L.tonname[n] : "";
+    sagt.textContent = blind ? (i ? "" : L.kopfW) : st.wische < 14 || n === 5 ? (n === 5 && !st.tippen ? L.leicht : L.tonname[n]) : "";
     for (let versuche = 0; ; ) {
       const [ton, zug] = await new Promise(ok => { wischer = (t, z) => ok([t, z]); const p = setInterval(() => { try { lebt(); } catch { clearInterval(p); ok([0]); } if (!wischer) clearInterval(p); }, 250); });
       wischer = null; lebt();
+      if (ton === 5 && zug && aufBild(zug)) { // Tipp auf das Icon: noch einmal hören, keine Antwort. Aus dem Kopf zählt es als kleine Hilfe.
+        bild.classList.remove("tipp"); bild.offsetWidth; bild.classList.add("tipp"); if (blind) r.fehler[w.k] = Math.max(1, r.fehler[w.k]); if (n === 5) sagt.textContent = L.leicht; sprich(w.k); continue;
+      }
       if (erlaubt(w, i).includes(ton)) { if (zug) zug.farbe = "255,207,92"; else Himmel.boe(innerWidth / 2, innerHeight * .6, 60, [0, 0, -90, 30, 90, 0][n]); st.wische++; break; }
       versuche++; if (blind || versuche > 1) r.fehler[w.k] += blind ? 1 : 0;
-      Himmel.blitz(); grollen(); si.classList.remove("blind", "ruck"); si.offsetWidth; si.classList.add("ruck"); $("span", si).textContent = w.p[i]; if (blind) sagt.textContent = L.war[n]; else sagt.textContent = L.tonname[n];
+      Himmel.blitz(); grollen(); si.classList.remove("blind", "ruck"); si.offsetWidth; si.classList.add("ruck"); $("span", si).textContent = w.p[i]; if (blind) sagt.textContent = L.war[n]; else sagt.textContent = n === 5 && !st.tippen ? L.leicht : L.tonname[n];
     }
     si.classList.remove("blind", "dran"); si.classList.add("gut"); $("span", si).textContent = w.p[i]; if (fu) fu.remove();
   }
@@ -295,9 +326,9 @@ async function finden({ b, r, lebt, pause, schritt }, teil) { // Bild und Ton �
   b.innerHTML = `<div class="ruf"></div><div class="wolke">${alle.map(w => `<button lang="zh" data-k="${w.k}" data-hilfe="${E(sinn(w))}" style="font-size:${[...w.z].length > 3 ? 27 : 32 + Math.random() * 14 | 0}px;--sd:${4 + Math.random() * 3}s;--sv:-${Math.random() * 5}s">${E(w.z)}</button>`).join("")}</div>`;
   const ruf = $(".ruf", b), wolke = $(".wolke", b); await pause(250);
   for (const w of misch(teil)) {
-    const nurTon = st.ton && r.bekannt.has(w.k), bild = `<img src="${bildUrl(w)}" alt="${E(sinn(w))}">`;
+    const nurTon = st.ton && r.bekannt.has(w.k), bild = `<button class="bildk" aria-label="${E(L.hoerB(sinn(w)))}"><img src="${bildUrl(w)}" alt=""></button>`; ruf.onclick = e => { if (e.target.closest("button")) sprich(w.k); };
     ruf.innerHTML = nurTon ? `<button class="ohr" aria-label="${L.nochmal}">${I.laut}</button>` : `${bild}<p class="bed">${E(sinn(w))}</p>`;
-    if (nurTon) $(".ohr", ruf).onclick = () => sprich(w.k); sprich(w.k);
+    sprich(w.k);
     for (let versuche = 0; ; ) {
       const k = await new Promise(ok => { wolke.onclick = e => { const k = e.target.closest("button"); if (k && !k.classList.contains("weg")) ok(k); }; const p = setInterval(() => { try { lebt(); } catch { clearInterval(p); ok(null); } if (!wolke.isConnected) clearInterval(p); }, 250); });
       wolke.onclick = null; lebt();
@@ -309,7 +340,7 @@ async function finden({ b, r, lebt, pause, schritt }, teil) { // Bild und Ton �
     }
     schritt(); await pause(420);
   }
-  ruf.innerHTML = ""; wolke.querySelectorAll("button:not(.weg)").forEach(k => verwehe(k)); await pause(520);
+  ruf.onclick = null; ruf.innerHTML = ""; wolke.querySelectorAll("button:not(.weg)").forEach(k => verwehe(k)); await pause(520);
 }
 
 /* ---------- Ende einer Runde ---------- */
@@ -346,11 +377,11 @@ async function teile(d) {
 function himmelsBild(r, z) { // Hochformat 1080 × 1920
   const b = 1080, h = 1920, c = document.createElement("canvas"); c.width = b; c.height = h; const x = c.getContext("2d"), hi = Himmel.bild(b, h);
   if (hi) x.drawImage(hi, 0, 0); else { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#103a73"); g.addColorStop(1, "#f0b27a"); x.fillStyle = g; x.fillRect(0, 0, b, h); }
-  const text = (t, px, py, gr, dick = 300, al = "left") => { x.font = `${dick} ${gr}px SHS, sans-serif`; x.textAlign = al; x.fillText(t, px, py); return x.measureText(t).width; };
+  const text = (t, px, py, gr, dick = 300, al = "left", s = "SHS") => { x.font = `${dick} ${gr}px ${s}, sans-serif`; x.textAlign = al; x.fillText(t, px, py); return x.measureText(t).width; };
   x.fillStyle = "#fff"; x.shadowColor = "rgba(10,16,36,.55)"; x.shadowBlur = 34;
-  text("云开", 84, 330, 230); text(L.frei(z), 92, 430, 58);
+  text("云开", 84, 330, 230, 300, "left", zhSchrift()); text(L.frei(z), 92, 430, 58);
   const l = r.woerter.slice(0, 7), abst = Math.min(172, 1060 / l.length); let y = 1660 - abst * (l.length - 1);
-  l.forEach((w, i) => { const px = 92 + [0, 150, 50, 210, 20, 120, 80][i], n = [...w.z].length, gr = n > 3 ? 74 : 96, br = text(w.z, px, y + i * abst, gr), py = w.p.join(""), rest = b - px - br - 100; let s = 36; x.font = `700 ${s}px SHS`; text(py, px + br + 26, y + i * abst - 44, 36, 700);
+  l.forEach((w, i) => { const px = 92 + [0, 150, 50, 210, 20, 120, 80][i], n = [...w.z].length, gr = n > 3 ? 74 : 96, br = text(w.z, px, y + i * abst, gr, 300, "left", zhSchrift()), py = w.p.join(""), rest = b - px - br - 100; let s = 36; x.font = `700 ${s}px SHS`; text(py, px + br + 26, y + i * abst - 44, 36, 700);
     let m = sinn(w); x.font = "400 34px SHS"; while (x.measureText(m).width > rest && m.length > 4) m = m.slice(0, -2).trimEnd() + (m.endsWith("…") ? "" : "…"); text(m, px + br + 26, y + i * abst, 34, 400); });
   text(HIER.replace(/^https?:\/\//, "").replace(/\/$/, ""), 92, 1830, 32, 400); return c;
 }
@@ -445,7 +476,7 @@ function maleSterne() {
       const x = u + st0[i].x * e, y = v + st0[i].y * e, m = da[i];
       if (m) { const matt = m[1] <= tag, puls = 1 + .16 * Math.sin(jetzt * 1.7 + i * 2.1), r = (1.9 + m[0] * .28) * Math.max(.42, Math.min(1.25, s)) * puls; kx.fillStyle = matt ? "rgba(214,160,110,.3)" : "rgba(255,232,170,.28)"; if (s > .5) { kx.beginPath(); kx.arc(x, y, r * 2.4, 0, 7); kx.fill(); } kx.fillStyle = matt ? "#d9a574" : "#fff6dc"; kx.beginPath(); kx.arc(x, y, r, 0, 7); kx.fill(); }
       else { kx.fillStyle = "rgba(190,208,255,.55)"; kx.beginPath(); kx.arc(x, y, Math.max(.45, Math.min(1.7, 1.15 * s)), 0, 7); kx.fill(); }
-      if (s > 1.1 && (m || s > 2.6)) { kx.fillStyle = m ? "rgba(255,255,255,.95)" : "rgba(200,215,255,.6)"; kx.font = `400 ${m ? 14 : 12}px SHS`; 
+      if (s > 1.1 && (m || s > 2.6)) { kx.fillStyle = m ? "rgba(255,255,255,.95)" : "rgba(200,215,255,.6)"; kx.font = `400 ${m ? 14 : 12}px ${zhSchrift()}`; 
         const br = [...w.z].length * (m ? 7.5 : 6.5); for (const [dx, dy] of [[0, -11], [0, 21], [br + 9, 5], [-br - 9, 5]]) { const k = [x + dx - br, y + dy - 12, x + dx + br, y + dy + 3]; if (belegt.some(q => k[0] < q[2] && k[2] > q[0] && k[1] < q[3] && k[3] > q[1])) continue; belegt.push(k); kx.fillText(w.z, x + dx, y + dy); break; } }
     });
     if (gr > 62 && fokus !== o) { kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; kx.font = `400 ${Math.min(16, 9 + gr / 30)}px SHS`; kx.fillText(tname(o.t), X, Y + gr * .62); }
@@ -474,9 +505,9 @@ function blattAuf(titel, html) {
 function blattZu() { blatt.hidden = true; blatt.innerHTML = ""; app.inert = false; if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
 blatt.addEventListener("click", e => { if (e.target === blatt) blattZu(); });
 function wortBlatt(w) {
-  const s = w.s && SAETZE[w.s], b = blattAuf(E(tname(w.t)), `<div class="karte"><img src="${bildUrl(w)}" alt=""><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="py">${E(w.p.join(""))}</p><p>${E(sinn(w))}</p><button class="ohr klein" id="sag" style="margin:12px auto 0" aria-label="${L.hoer}">${I.laut}</button>
+  const s = w.s && SAETZE[w.s], b = blattAuf(E(tname(w.t)), `<div class="karte"><button class="bildk" id="sagbild" aria-label="${L.hoer}"><img src="${bildUrl(w)}" alt=""></button><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="py">${E(w.p.join(""))}</p><p>${E(sinn(w))}</p><button class="ohr klein" id="sag" style="margin:12px auto 0" aria-label="${L.hoer}">${I.laut}</button>
   ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small><button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button></div>` : ""}</div>`);
-  an(b, "#sag", () => sprich(w.k)); an(b, "#sagsatz", () => sprich(w.s)); sprich(w.k);
+  an(b, "#sag", () => sprich(w.k)); an(b, "#sagbild", () => sprich(w.k)); an(b, "#sagsatz", () => sprich(w.s)); sprich(w.k);
 }
 function themenBlatt(f, akt) {
   let bereich = ""; const b = blattAuf(L.thema, `<div class="liste">${akt === undefined ? "" : `<button data-t="" aria-pressed="${!akt}"><b>云</b><span>${L.ueber}</span></button>`}${THEMEN.map(t => { const k = st.lang === "de" ? t.b : t.be, h = k !== bereich ? `<h4>${E(k)}</h4>` : ""; bereich = k; return `${h}<button data-t="${t.id}" aria-pressed="${akt === t.id}"><b lang="zh">${t.c}</b><span>${E(tname(t))}</span><small>${t.w.filter(w => st.w[w.k]).length}/${t.w.length}</small></button>`; }).join("")}</div>`);
@@ -488,8 +519,10 @@ function stufenBlatt() {
 }
 function sprache(l) { st.lang = l; L = l === "de" ? DE : EN; sichere(); }
 function einstellungen() {
-  const b = blattAuf(L.einst, `<div class="liste"><button id="spr"><span>${L.sprache}</span><small>${st.lang === "de" ? "Deutsch" : "English"}</small></button><button id="tip" aria-pressed="${st.tippen}"><span>${L.tippen}</span><small>${st.tippen ? L.an : L.aus2}</small></button><button id="off"><span>${L.offline}</span><small>${L.offU}</small></button></div><p style="font-size:14px;color:var(--leise);margin-top:18px">${L.recht}</p>`);
+  const b = blattAuf(L.einst, `<div class="liste"><button id="spr"><span>${L.sprache}</span><small>${st.lang === "de" ? "Deutsch" : "English"}</small></button><button id="mus" aria-pressed="${st.musik}"><span>${L.musik}</span><small>${st.musik ? L.an : L.aus2}</small></button><button id="tip" aria-pressed="${st.tippen}"><span>${L.tippen}</span><small>${st.tippen ? L.an : L.aus2}</small></button><button id="off"><span>${L.offline}</span><small>${L.offU}</small></button></div><h4 id="schr">${L.schrift}</h4><div class="liste" role="radiogroup" aria-labelledby="schr">${Object.entries(L.schriften).map(([k, n]) => `<button role="radio" data-f="${k}" aria-checked="${st.schrift === k}"><b class="probe" lang="zh" data-schrift="${k}">学中文</b><span>${n}</span></button>`).join("")}</div><p style="font-size:14px;color:var(--leise);margin-top:18px">${L.recht}</p>`);
   an(b, "#spr", () => { sprache(st.lang === "de" ? "en" : "de"); start(); einstellungen(); }); an(b, "#tip", () => { st.tippen = !st.tippen; sichere(); einstellungen(); }); an(b, "#off", offline);
+  an(b, "#mus", () => { st.musik = !st.musik; if (st.musik && !st.ton) { st.ton = true; start(); } sichere(); if (st.musik) { klangAn(); if (ac) Musik.an(ac); } else Musik.aus(); einstellungen(); });
+  b.querySelectorAll("[data-f]").forEach(k => k.onclick = () => { st.schrift = k.dataset.f; sichere(); setzeSchrift(); b.querySelectorAll("[data-f]").forEach(q => q.setAttribute("aria-checked", q === k)); });
 }
 let laedt = false;
 async function offline() {

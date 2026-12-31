@@ -3,7 +3,7 @@
 Eigene App neben den Wortwolken: Der Himmel ist voll, jedes Wort wird mit seinen Tönen weggewischt.
 Oberfläche Deutsch und Englisch, Texte in `../app.js` (`DE`, `EN`). Shader für den Himmel in `../himmel.js`.
 
-    python3 build.py --schriften PFAD/lehrbuch/src/fonts    # nach Änderungen an Wörtern oder Oberflächentexten
+    python3 build.py --schriften ORDNER    # nach Änderungen an Wörtern oder Oberflächentexten
     python3 build.py                                        # nach jeder anderen Änderung: schreibt sw.js neu
 
 Der letzte Schritt vor jedem Commit ist immer `build.py`, sonst sehen Geräte die Änderung nicht.
@@ -15,3 +15,8 @@ Wurde dort ein Clip neu vertont, die gleichnamige Datei in `../a/` löschen und 
 - Wolkenpost: Nachricht, Name und Wörter stecken base64-kodiert im Link hinter `#p=`, es gibt keinen Server.
 - Töne: `tonAus` (Strich → Ton), `erlaubt` (Tonveränderungen bei 3+3, 一, 不).
 - Sternbilder: ein Zeichen je Wolke (`ZEICHEN` in build.py), Striche aus hanzi-writer-data, Lizenz in `../LIZENZ_STERNBILDER.txt`.
+
+Schriften: `ORDNER` enthält SourceHanSansCN-Light/Normal/Bold.otf (Projektablage lehrbuch/src/fonts), LXGWWenKaiGB-Regular.ttf (github.com/lxgw/LxgwWenkaiGB) und LongCang-Regular.ttf (Google Fonts). Was fehlt, bleibt unverändert.
+Der Build verschmilzt überlappende Striche (skia-pathops), sonst zeigt das iPhone an Kreuzungen dunkle Nähte.
+Neue Zeichen brauchen einen neuen Auszug, sonst fällt nur dieses Zeichen auf eine andere Schrift zurück.
+Einstellungen in `yk-stand`: `schrift` (hand, notiz, klar), `musik`, `ton` (Hauptschalter für alles).

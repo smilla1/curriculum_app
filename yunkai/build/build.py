@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """云开 · Yúnkāi: Daten, Einzelclips, Sternbilder und Schriften erzeugen.
 
-    python3 build.py --schriften ORDNER --medians ORDNER   # alles (braucht ffmpeg, fonttools, brotli)
+    python3 build.py --schriften ORDNER --medians ORDNER   # alles (braucht ffmpeg, fonttools, brotli, skia-pathops)
     python3 build.py                                        # nur daten.js und sw.js
 
 Quelle der Wörter ist die fertige Wortwolken-App (../../wolken/index.html, english.html, a/). Die Clips werden
@@ -52,6 +52,19 @@ def lies(datei):
 def kennung(z, p): return hashlib.sha1((z + "|" + p).encode()).hexdigest()[:8]
 
 
+def schrift(ordner, quelle, ziel, cps):
+    """Auszug bilden und überlappende Striche verschmelzen: sonst zeichnet das iPhone an den Kreuzungen dunkle Nähte."""
+    pfad = os.path.join(ordner, quelle)
+    if not os.path.exists(pfad): return print("übersprungen, fehlt:", quelle)
+    from fontTools.ttLib import TTFont, removeOverlaps
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(["pyftsubset", pfad, "--unicodes=" + ",".join(f"{c:x}" for c in cps), "--layout-features=kern,palt,halt", "--no-hinting", "--desubroutinize", f"--output-file={t}/a"], check=True)
+        f = TTFont(f"{t}/a"); removeOverlaps.removeOverlaps(f, ignoreErrors=True); fehlt = [chr(c) for c in cps if 0x3400 <= c < 0xa000 and c not in f.getBestCmap()]
+        for n in f["name"].names:  # geänderte Fassung, darf den geschützten Namen nicht tragen (OFL)
+            if n.nameID in (1, 3, 4, 6, 16): n.string = "Yunkai-" + ziel
+        f.flavor = "woff2"; f.save(f"{APP}/fonts/{ziel}.woff2"); print(ziel, os.path.getsize(f"{APP}/fonts/{ziel}.woff2") // 1024, "KB", "fehlt: " + "".join(fehlt) if fehlt else "")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--schriften"); ap.add_argument("--medians"); arg = ap.parse_args()
     de, audio = lies("index.html"); en, _ = lies("english.html")
@@ -99,11 +112,11 @@ def main():
     if arg.schriften:
         roh = "".join(open(os.path.join(APP, f), encoding="utf-8").read() for f in ("daten.js", "app.js", "index.html"))
         cps = {ord(c) for c in roh if ord(c) > 0x2000} | set(range(0x20, 0x7f)) | set(range(0xa0, 0x180)) | set(range(0x1cd, 0x1dd)) | {0x2013, 0x2014, 0x201c, 0x201d, 0x201e, 0x2026}
-        for g, n in ((300, "Light"), (400, "Normal"), (700, "Bold")):
-            subprocess.run(["pyftsubset", os.path.join(arg.schriften, f"SourceHanSansCN-{n}.otf"), "--unicodes=" + ",".join(f"{c:x}" for c in cps), "--flavor=woff2",
-                            "--layout-features=kern,palt,halt", "--no-hinting", "--desubroutinize", f"--output-file={APP}/fonts/shs-{g}.woff2"], check=True)
+        han = {c for c in cps if 0x3400 <= c < 0xa000 or c in (0x3001, 0x3002, 0xff0c, 0xff01, 0xff1f, 0xff1a, 0xff1b)}
+        list(ThreadPoolExecutor(5).map(lambda a: schrift(arg.schriften, *a), [("SourceHanSansCN-Light.otf", "shs-300", cps), ("SourceHanSansCN-Normal.otf", "shs-400", cps), ("SourceHanSansCN-Bold.otf", "shs-700", cps),
+             ("LXGWWenKaiGB-Regular.ttf", "hand", han), ("LongCang-Regular.ttf", "notiz", han)]))
 
-    dateien = ["index.html", "app.css", "app.js", "himmel.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/shs-{g}.woff2" for g in (300, 400, 700)]
+    dateien = ["index.html", "app.css", "app.js", "himmel.js", "daten.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"] + [f"fonts/{g}.woff2" for g in ("shs-300", "shs-400", "shs-700", "hand", "notiz")]
     if all(os.path.exists(os.path.join(APP, d)) for d in dateien):
         stand = hashlib.sha1(b"".join(open(os.path.join(APP, d), "rb").read() for d in dateien) + open(os.path.join(HIER, "sw.tpl.js"), "rb").read()).hexdigest()[:8]
         sw = open(os.path.join(HIER, "sw.tpl.js"), encoding="utf-8").read().replace("{{STAND}}", stand).replace("{{DATEIEN}}", js(["./"] + dateien))
