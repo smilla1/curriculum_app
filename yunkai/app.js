@@ -466,7 +466,7 @@ function sternSeite() {
   const n = Object.keys(st.w).length; Himmel.farbe("nacht"); Himmel.setze(.12); regnen(0);
   const s = seite("sterne", `${kopfZurueck(L.sterneU(n, ALLE.length), `<button class="rund" id="liste" aria-label="${L.sListe}">${I.liste}</button>`)}<div class="fuss"><p>${n ? L.sU : L.sLeer}</p></div>`);
   const klein = Math.min(innerWidth, innerHeight) / 3900 * 1.02; Object.assign(kam, { x: 0, y: 0, s: klein * 1.6, zx: 0, zy: 0, zs: klein * 1.15 }); fokus = null;
-  kam.min = klein * .8;
+  kam.min = klein * .8; ALLE.forEach(w => { w.deck = 0; w.platz = -1; }); ORT.forEach(o => { o.deck = 0; });
   an(s, "#liste", () => themenBlatt(id => fokussiere(ORT.find(o => o.t.id === id))));
   const best = THEMEN.map(t => t.w.filter(w => st.w[w.k]).length), m = Math.max(...best); if (m) setTimeout(() => { if ($(".sterne") && !fokus) fokussiere(ORT[best.indexOf(m)]); }, 1300);
   const nr = ++sternLauf; const takt = () => { if (nr !== sternLauf || $("#karte").hidden) return; maleSterne(); requestAnimationFrame(takt); }; requestAnimationFrame(takt);
@@ -478,11 +478,14 @@ function fokussiere(o) {
   $("button", f).onclick = () => spiele({ art: "frei", woerter: waehle(MENGE[st.dauer], t.id) });
 }
 const kx = $("#karte").getContext("2d");
+// Beschriftung blendet weich ein und aus: Ziel hängt vom Zoom ab, die Deckkraft folgt mit Verzögerung
+const sanft = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let sternZeit = 0;
 function maleSterne() {
   const c = kx.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
   const f = Himmel.ruhig.matches ? 1 : .09; kam.x += (kam.zx - kam.x) * f; kam.y += (kam.zy - kam.y) * f; kam.s *= Math.pow(kam.zs / kam.s, f);
   kx.setTransform(d, 0, 0, d, 0, 0); kx.clearRect(0, 0, b, h); kx.fillStyle = "rgba(5,9,26,.5)"; kx.fillRect(0, 0, b, h);
-  const s = kam.s, e = GR / 1024 * s, jetzt = performance.now() / 1000, tag = heute(); kx.lineCap = kx.lineJoin = "round"; kx.textAlign = "center"; const belegt = [];
+  const s = kam.s, e = GR / 1024 * s, jetzt = performance.now() / 1000, tag = heute(); kx.lineCap = kx.lineJoin = "round"; kx.textAlign = "center"; const belegt = [], zug1 = 1 - Math.exp(-Math.min(.1, Math.max(0, jetzt - sternZeit)) / .7); sternZeit = jetzt;
   for (const o of ORT) {
     const X = b / 2 + (o.x - kam.x) * s, Y = h / 2 + (o.y - kam.y) * s, gr = GR * s; if (X < -gr || X > b + gr || Y < -gr || Y > h + gr) continue;
     const u = X - gr / 2, v = Y - gr / 2, zug = l => { kx.moveTo(u + l[0][0] * e, v + l[0][1] * e); for (let i = 1; i < l.length; i++) kx.lineTo(u + l[i][0] * e, v + l[i][1] * e); };
@@ -493,10 +496,18 @@ function maleSterne() {
       const x = u + st0[i].x * e, y = v + st0[i].y * e, m = da[i];
       if (m) { const matt = m[1] <= tag, puls = 1 + .16 * Math.sin(jetzt * 1.7 + i * 2.1), r = (1.9 + m[0] * .28) * Math.max(.42, Math.min(1.25, s)) * puls; kx.fillStyle = matt ? "rgba(214,160,110,.3)" : "rgba(255,232,170,.28)"; if (s > .5) { kx.beginPath(); kx.arc(x, y, r * 2.4, 0, 7); kx.fill(); } kx.fillStyle = matt ? "#d9a574" : "#fff6dc"; kx.beginPath(); kx.arc(x, y, r, 0, 7); kx.fill(); }
       else { kx.fillStyle = "rgba(190,208,255,.55)"; kx.beginPath(); kx.arc(x, y, Math.max(.45, Math.min(1.7, 1.15 * s)), 0, 7); kx.fill(); }
-      if (s > 1.1 && (m || s > 2.6)) { kx.fillStyle = m ? "rgba(255,255,255,.95)" : "rgba(200,215,255,.6)"; kx.font = `400 ${m ? 14 : 12}px ${zhSchrift()}`; 
-        const br = [...w.z].length * (m ? 7.5 : 6.5); for (const [dx, dy] of [[0, -11], [0, 21], [br + 9, 5], [-br - 9, 5]]) { const k = [x + dx - br, y + dy - 12, x + dx + br, y + dy + 3]; if (belegt.some(q => k[0] < q[2] && k[2] > q[0] && k[1] < q[3] && k[3] > q[1])) continue; belegt.push(k); kx.fillText(w.z, x + dx, y + dy); break; } }
+      let ziel = m ? sanft(s, .95, 1.65) : sanft(s, 2.2, 3.4);
+      if (ziel || w.deck > .01) { // Platz behalten, solange er frei ist; sonst erst ausblenden, dann an anderer Stelle wieder einblenden
+        const br = [...w.z].length * (m ? 7.5 : 6.5), orte = [[0, -11], [0, 21], [br + 9, 5], [-br - 9, 5]], frei = j => { const [dx, dy] = orte[j], k = [x + dx - br, y + dy - 12, x + dx + br, y + dy + 3]; return belegt.some(q => k[0] < q[2] && k[2] > q[0] && k[1] < q[3] && k[3] > q[1]) ? null : k; };
+        let k = w.platz >= 0 ? frei(w.platz) : null;
+        if (!k && !(w.deck > .02)) { w.platz = orte.findIndex((_, j) => frei(j)); k = w.platz >= 0 ? frei(w.platz) : null; }
+        if (k) belegt.push(k); else ziel = 0;
+        w.deck = (w.deck || 0) + (ziel - (w.deck || 0)) * zug1;
+        if (w.deck > .01 && w.platz >= 0) { const [dx, dy] = orte[w.platz]; kx.globalAlpha = w.deck; kx.fillStyle = m ? "rgba(255,255,255,.95)" : "rgba(200,215,255,.6)"; kx.font = `400 ${m ? 14 : 12}px ${zhSchrift()}`; kx.fillText(w.z, x + dx, y + dy); kx.globalAlpha = 1; }
+      }
     });
-    if (gr > 62 && fokus !== o) { kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; kx.font = `400 ${Math.min(16, 9 + gr / 30)}px SHS`; kx.fillText(tname(o.t), X, Y + gr * .62); }
+    o.deck = (o.deck || 0) + ((fokus === o ? 0 : sanft(gr, 48, 100)) - (o.deck || 0)) * zug1;
+    if (o.deck > .01) { kx.globalAlpha = o.deck; kx.fillStyle = n ? "#fff" : "rgba(200,215,255,.8)"; kx.font = `400 ${Math.min(16, 9 + gr / 30)}px SHS`; kx.fillText(tname(o.t), X, Y + gr * .62); kx.globalAlpha = 1; }
   }
 }
 { // ziehen, spreizen, Rad, antippen
