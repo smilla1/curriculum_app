@@ -1,7 +1,11 @@
 @font-face { font-family: SHS; font-weight: 300; src: url(fonts/shs-300.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: SHS; font-weight: 400; src: url(fonts/shs-400.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: SHS; font-weight: 700; src: url(fonts/shs-700.woff2) format("woff2"); font-display: swap; }
-:root { --tinte: #10172c; --papier: #fff; --leise: rgba(255,255,255,.8); --sonne: #ffcf5c; --glas: rgba(12,18,38,.46); --linie: rgba(255,255,255,.24); }
+@font-face { font-family: Hand; src: url(fonts/hand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Notiz; src: url(fonts/notiz.woff2) format("woff2"); font-display: swap; size-adjust: 116%; }
+:root { --zh: Hand, SHS, "PingFang SC", "Microsoft YaHei", sans-serif; --tinte: #10172c; --papier: #fff; --leise: rgba(255,255,255,.8); --sonne: #ffcf5c; --glas: rgba(12,18,38,.46); --linie: rgba(255,255,255,.24); }
+[data-schrift=hand] { --zh: Hand, SHS, "PingFang SC", "Microsoft YaHei", sans-serif; } [data-schrift=klar] { --zh: SHS, "PingFang SC", "Microsoft YaHei", sans-serif; } [data-schrift=notiz] { --zh: Notiz, SHS, "PingFang SC", sans-serif; }
+[lang=zh] { font-family: var(--zh); font-synthesis: none; } .marke { font-family: var(--zh); font-synthesis: none; } .marke small { font-family: SHS, system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -42,6 +46,7 @@ h2 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.01e
 .weg { animation: verweht .6s cubic-bezier(.5,0,.8,.4) both !important; pointer-events: none; }
 @keyframes verweht { to { opacity: 0; transform: translate(var(--wx,120px), var(--wy,-60px)) scale(1.2) rotate(var(--wr,6deg)); filter: blur(14px); } }
 .bildw { width: min(46vw, 24vh, 230px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 14px 24px rgba(8,12,28,.45)); pointer-events: none; }
+button.bildk { display: block; border-radius: 24px; } .bildw.tipp, .bildk:active img, .karte .bildk:active img { animation: tupf .35s; } @keyframes tupf { 40% { transform: scale(1.07); } }
 .hz { font-weight: 300; font-size: clamp(56px, min(19vw, 11vh), 104px); line-height: 1.15; text-shadow: 0 2px 26px rgba(10,16,36,.55); white-space: nowrap; } .hz.lang { font-size: clamp(38px, 12vw, 68px); }
 .bed { font-size: 20px; text-shadow: 0 1px 12px rgba(10,16,36,.8); max-width: 20em; }
 .melodie { display: flex; justify-content: center; gap: 10px; margin: 14px 0 0; }
@@ -89,7 +94,8 @@ textarea, input[type=text] { width: 100%; background: var(--glas); border: 1px s
 .blatt .kopf { position: sticky; top: -14px; background: #18213d; margin: -14px 0 0; padding: 10px 0; z-index: 1; } .blatt h3 { font-size: 20px; }
 .blatt h4 { font-size: 15px; font-weight: 400; color: var(--leise); margin: 20px 0 4px; }
 .liste button { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 14px; text-align: left; border-top: 1px solid rgba(255,255,255,.1); } .liste b { font-size: 25px; font-weight: 300; width: 1.3em; } .liste span { flex: 1; } .liste small { color: var(--leise); font-variant-numeric: tabular-nums; } .liste [aria-pressed=true] { color: var(--sonne); }
-.karte { text-align: center; } .karte img { width: 170px; height: 170px; object-fit: contain; } .karte .hz { font-size: 64px; } .karte .py { font-size: 22px; font-weight: 700; } .karte .satz { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); text-align: left; } .karte .satz p { font-size: 21px; } .karte .satz small { display: block; font-size: 15px; color: var(--leise); }
+.liste .probe { font-size: 26px; width: 4.3em; white-space: nowrap; font-family: var(--zh); } .liste [aria-checked=true] { color: var(--sonne); }
+.karte { text-align: center; } .karte .bildk { margin: 0 auto; } .karte img { width: 170px; height: 170px; object-fit: contain; } .karte .hz { font-size: 64px; } .karte .py { font-size: 22px; font-weight: 700; } .karte .satz { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); text-align: left; } .karte .satz p { font-size: 21px; } .karte .satz small { display: block; font-size: 15px; color: var(--leise); }
 #hinweis { position: fixed; z-index: 12; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 110px); transform: translateX(-50%); background: var(--tinte); padding: 11px 20px; border-radius: 22px; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; max-width: 88vw; } #hinweis.da { opacity: 1; }
 @media (max-height: 640px) { .bildw { width: 19vh; } .hz { font-size: 50px; } .silbe { width: min(74px, 18vw); } .sagt { min-height: 1.5em; } .unter { font-size: 16px; } h1 { font-size: 42px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
