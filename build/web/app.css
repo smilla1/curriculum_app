@@ -1,11 +1,15 @@
 @font-face{font-family:SHS;src:url(fonts/shs-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:SHS;src:url(fonts/shs-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:SHS;src:url(fonts/shs-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Wahlschriften nur für chinesische Zeichen, alles andere bleibt in der Grundschrift */
+@font-face{font-family:Hand;src:url(fonts/hand.woff2) format("woff2");font-display:swap;unicode-range:U+3001-301B,U+3400-9FFF,U+FF01-FF1F}
+@font-face{font-family:Notiz;src:url(fonts/notiz.woff2) format("woff2");font-display:swap;size-adjust:116%;unicode-range:U+3001-301B,U+3400-9FFF,U+FF01-FF1F}
+:root{--han:SHS}[data-schrift=hand]{--han:Hand;font-synthesis:none}[data-schrift=notiz]{--han:Notiz;font-synthesis:none}
 :root{color-scheme:dark;--bg:#15120f;--fl:#1f1b17;--fl2:#29241e;--ink:#efe8dc;--grau:#a89f92;--linie:#3a332b;
   --rot:#ec6650;--jade:#6fcfac;--gold:#e6b866;--oben:calc(env(safe-area-inset-top) + 52px)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--oben) + 52px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 SHS,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;overflow-x:clip;
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--han),SHS,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;overflow-x:clip;
   padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
 b,strong,h1,h2,h3{font-weight:700}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -127,6 +131,11 @@ th{color:var(--grau);font-weight:400;font-size:13px}
 .vm{display:flex;flex-direction:column}.vm .py{color:var(--jade);font-size:15px}.aus{font-size:12px;color:var(--grau)}
 .vd{font-size:15px;display:flex;flex-direction:column}.wa{font-size:12px;color:var(--grau)}
 .lb{margin-bottom:8px}.lb h3{color:var(--rot)}
+.schriftw{margin:22px 16px 24px}.schriftw h2{margin:0 0 8px;font-size:17px}
+.schriftw>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.schriftw button{min-height:84px;padding:8px 4px;border-radius:12px;background:var(--fl);border:2px solid transparent;font-size:14px;line-height:1.3}
+.schriftw button b{display:block;font-size:26px;font-weight:400;line-height:1.5;white-space:nowrap;font-family:var(--han),SHS,sans-serif}
+.schriftw button[aria-checked=true]{border-color:var(--gold);color:var(--gold)}
 details{margin-top:8px;background:var(--fl);border-radius:10px;padding:10px 14px}
 summary{cursor:pointer;font-weight:700}
 

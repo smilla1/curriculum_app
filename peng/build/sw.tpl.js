@@ -7,5 +7,5 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url), hier = self.registration.scope, nachbar = new URL("../yunkai/", hier).href;
   if (e.request.method !== "GET" || e.request.headers.get("range")) return;
   if (u.href.startsWith(nachbar + "a/")) e.respondWith(caches.open(MEDIEN).then(c => c.match(u.href).then(r => r || fetch(e.request).then(n => { if (n.ok) c.put(u.href, n.clone()).catch(() => {}); return n; }))));
-  else if (u.href.startsWith(hier) || u.href === nachbar + "daten.js") e.respondWith(caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  else if (u.href.startsWith(hier) || u.href === nachbar + "daten.js" || u.href.startsWith(nachbar + "fonts/")) e.respondWith(caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
 });

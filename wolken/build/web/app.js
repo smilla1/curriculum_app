@@ -424,6 +424,23 @@ $("suche").addEventListener("input", e => {
   if (!q) miniWolken();
 });
 
+/* ---------- Chinesische Schrift: Druckschrift, Handschrift (LXGW WenKai GB), Schnell notiert (Long Cang) ---------- */
+const SCHRIFTEN = { klar: L("Druckschrift", "印刷体", "Printed"), hand: L("Handschrift", "手写体", "Handwriting"), notiz: L("Schnell notiert", "随手写", "Quick notes") };
+function setzeSchrift(k) { if (!SCHRIFTEN[k]) k = "klar"; document.documentElement.dataset.schrift = k; return k; }
+setzeSchrift(document.documentElement.lang === "zh-CN" ? "klar" : speicher.get("schrift", "klar")); // en.html: dort wird Englisch gelernt
+if (document.documentElement.lang !== "zh-CN") {
+  const s = document.createElement("section"); s.className = "schriftw"; s.setAttribute("role", "radiogroup"); s.setAttribute("aria-label", L("Chinesische Schrift", "中文字体", "Chinese font"));
+  s.innerHTML = `<h2>${L("Chinesische Schrift", "中文字体", "Chinese font")}</h2><div>${Object.entries(SCHRIFTEN).map(([k, n]) => `<button type="button" role="radio" data-wahl="${k}"><b data-schrift="${k}" lang="zh-CN">学中文</b>${n}</button>`).join("")}</div>`;
+  const zeig = k => s.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.wahl === k));
+  s.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    speicher.set("schrift", b.dataset.wahl); zeig(setzeSchrift(b.dataset.wahl));
+    document.fonts.ready.then(() => { document.querySelectorAll(".mini").forEach(m => m.replaceChildren()); miniWolken(); }); // andere Breite, neu legen
+  });
+  zeig(document.documentElement.dataset.schrift);
+  $("offline").before(s);
+}
+
 /* ---------- Schalter: Wolke und Liste merken sich Pinyin und Deutsch getrennt ---------- */
 const klassen = { py: ["py-aus", false], de: ["de-aus", false], ton: ["ton-an", true] };
 const schalterName = k => k !== "ton" && sicht === "wolke" ? k + "-w" : k !== "ton" && sicht === "mosaik" ? k + "-m" : k;

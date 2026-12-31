@@ -9,7 +9,7 @@ const ruhig = matchMedia("(prefers-reduced-motion: reduce)");
 const WORT = new Map(), NACH = new Map(), MIT = new Map();
 THEMEN.forEach(t => t.w.forEach(([k, z, p, n, de, en, h]) => { if (!/^[\u4e00-\u9fff]{2,3}$/.test(z) || [...z].length !== n.length) return; const w = { k, z, c: [...z], p: p.split(" "), n: [...n].map(Number), de, en, h: h || 9 }; WORT.set(k, w); (NACH.get(z) || NACH.set(z, []).get(z)).push(w); new Set(w.c).forEach(c => (MIT.get(c) || MIT.set(c, []).get(c)).push(w)); }));
 const ALLE = [...WORT.values()];
-let st = { lang: (navigator.language || "de").startsWith("de") ? "de" : "en", ton: true, stufe: 1, ruhe: false, w: {}, best: 0, spiele: 0 };
+let st = { lang: (navigator.language || "de").startsWith("de") ? "de" : "en", ton: true, schrift: "klar", stufe: 1, ruhe: false, w: {}, best: 0, spiele: 0 };
 try { Object.assign(st, JSON.parse(localStorage.getItem("pg-stand")) || {}); } catch {}
 const sichere = () => { try { localStorage.setItem("pg-stand", JSON.stringify(st)); } catch {} };
 const heute = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); }, PAUSE = [0, 1, 2, 4, 8, 16, 35, 90];
@@ -162,18 +162,20 @@ function bild(jetzt) {
   Tropfen.faeden = f; Tropfen.liste = g.tr; Tropfen.male(jetzt / 1000, roh); schrift(jetzt / 1000);
   if (!g.demo) { const i = hud.querySelector(".kette i"); if (i) i.style.transform = `scaleX(${Math.max(0, g.kettenZeit / (st.ruhe ? 20 : 11))})`; if (g.rausch > 0) hudMeter(g.rausch / 11); }
 }
-const SCHR = "SHS, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+const SCHRIFT = { de: { klar: "Druckschrift", hand: "Handschrift", notiz: "Schnell notiert" }, en: { klar: "Printed", hand: "Handwriting", notiz: "Quick notes" } }, HAN = { klar: "SHS", hand: "Hand", notiz: "Notiz" };
+const ladeSchrift = () => { document.documentElement.dataset.schrift = st.schrift; return document.fonts.load(`700 40px ${HAN[st.schrift]}`, "学中文"); };
+const schr = () => HAN[st.schrift] + ", SHS, 'PingFang SC', 'Microsoft YaHei', sans-serif"; // für Texte auf der Zeichenfläche
 function schrift(t) {
   tx.clearRect(0, 0, B, H); tx.textAlign = "center"; tx.textBaseline = "alphabetic"; tx.lineCap = "round";
   if (!Tropfen.gl) for (const d of g.tr) { tx.fillStyle = css(d.farbe); tx.beginPath(); tx.arc(d.x, d.y, d.r, 0, 7); tx.fill(); }
   if (g.rausch > 0 && !g.aus) { tx.globalCompositeOperation = "lighter"; for (const a of g.aktiv.slice(0, 6)) { const l = [], v = [...g.tr]; for (const c of a.w.c) { const i = v.findIndex(d => d.c === c && !d.zu && !d.fest); if (i >= 0) l.push(...v.splice(i, 1)); } for (let i = 1; i < l.length; i++) { const p = l[i - 1], q = l[i], mx = (p.x + q.x) / 2 + Math.sin(t * 3 + i) * 22, my = (p.y + q.y) / 2 + Math.cos(t * 2.6) * 22; for (const [b, al] of [[7, .14], [2, .8]]) { tx.strokeStyle = `rgba(255,240,200,${al})`; tx.lineWidth = b; tx.beginPath(); tx.moveTo(p.x, p.y); tx.quadraticCurveTo(mx, my, q.x, q.y); tx.stroke(); } } } tx.globalCompositeOperation = "source-over"; }
   const wackel = g.ruck > 0 ? Math.sin(t * 70) * 3 * g.ruck : 0;
-  for (const d of g.tr) { const py = d.py && d.r > 26; tx.fillStyle = "#170a28"; tx.font = `700 ${d.r * (py ? .98 : 1.12)}px ${SCHR}`; tx.fillText(d.c, d.x + wackel, d.y + d.r * (py ? .28 : .41)); if (py) { tx.font = `700 ${d.r * .37}px ${SCHR}`; tx.fillText(d.py, d.x + wackel, d.y + d.r * .7); } }
+  for (const d of g.tr) { const py = d.py && d.r > 26; tx.fillStyle = "#170a28"; tx.font = `700 ${d.r * (py ? .98 : 1.12)}px ${schr()}`; tx.fillText(d.c, d.x + wackel, d.y + d.r * (py ? .28 : .41)); if (py) { tx.font = `700 ${d.r * .37}px ${schr()}`; tx.fillText(d.py, d.x + wackel, d.y + d.r * .7); } }
   tx.globalCompositeOperation = "lighter"; for (const p of g.teil) { const a = 1 - p.t / p.d; tx.fillStyle = css(p.f, a * .25); tx.beginPath(); tx.arc(p.x, p.y, p.r * 2.6 * a, 0, 7); tx.fill(); tx.fillStyle = css(p.f.map(v => v * .5 + .5), a); tx.beginPath(); tx.arc(p.x, p.y, p.r * a, 0, 7); tx.fill(); } tx.globalCompositeOperation = "source-over";
   tx.shadowColor = "rgba(10,4,26,.9)"; tx.shadowBlur = 16;
   if (g.vorstellung) { const w = g.vorstellung.w, m = (F.l + F.r) / 2, y = F.o + F.R * 4.1; tx.fillStyle = "#fff"; zeile(sinn(w), m, y, 25, 700); }
   for (const s of g.schild) {
-    const e = Math.min(1, s.t / .16), a = Math.min(1, (s.d - s.t) / .35), gr = s.gr * (1 + .35 * Math.sin(e * Math.PI)) * (.4 + .6 * e); tx.globalAlpha = a; tx.fillStyle = s.farbe || "#fff"; tx.font = `700 ${gr}px ${SCHR}`; const br = Math.min((F.r - F.l) / 2 - 8, Math.max(tx.measureText(s.z).width / 2 + 10, s.s ? 78 : 0)), x = Math.max(F.l + br, Math.min(F.r - br, s.x)), y = Math.max(F.o + F.R * 1.6, Math.min(H - 84, s.y)) - s.t * 16;
+    const e = Math.min(1, s.t / .16), a = Math.min(1, (s.d - s.t) / .35), gr = s.gr * (1 + .35 * Math.sin(e * Math.PI)) * (.4 + .6 * e); tx.globalAlpha = a; tx.fillStyle = s.farbe || "#fff"; tx.font = `700 ${gr}px ${schr()}`; const br = Math.min((F.r - F.l) / 2 - 8, Math.max(tx.measureText(s.z).width / 2 + 10, s.s ? 78 : 0)), x = Math.max(F.l + br, Math.min(F.r - br, s.x)), y = Math.max(F.o + F.R * 1.6, Math.min(H - 84, s.y)) - s.t * 16;
     tx.fillText(s.z, x, y); if (s.p) { tx.fillStyle = "#ffe3a3"; zeile(s.p, x, y + 27, 21, 700); tx.fillStyle = "#fff"; zeile(s.s, x, y + 51, 19, 700); }
     if (s.plus) { tx.fillStyle = "#ffc247"; zeile(s.extra ? `${s.plus}  ${s.extra}` : s.plus, x, y - s.gr * 1.02, 21, 700); }
   } tx.globalAlpha = 1;
@@ -182,7 +184,7 @@ function schrift(t) {
   }
   tx.shadowBlur = 0;
 }
-function zeile(s, x, y, gr, d) { tx.font = `${d} ${gr}px ${SCHR}`; const m = F.r - F.l - 24, b = tx.measureText(s).width; if (b > m) tx.font = `${d} ${gr * m / b}px ${SCHR}`; const h = Math.min(b, m) / 2 + 8; tx.fillText(s, Math.max(F.l + h, Math.min(F.r - h, x)), y); }
+function zeile(s, x, y, gr, d) { tx.font = `${d} ${gr}px ${schr()}`; const m = F.r - F.l - 24, b = tx.measureText(s).width; if (b > m) tx.font = `${d} ${gr * m / b}px ${schr()}`; const h = Math.min(b, m) / 2 + 8; tx.fillText(s, Math.max(F.l + h, Math.min(F.r - h, x)), y); }
 
 /* ---------- Finger ---------- */
 const flaeche = $("#text");
@@ -212,13 +214,17 @@ const blatt = (k, h) => { ui.innerHTML = `<div class="${k}">${h}</div>`; return 
 
 function start() {
   netz = null; document.documentElement.lang = st.lang; hud.hidden = true; if (!g || !g.demo) { g = neuesSpiel(true); Tropfen.wellen = []; } Musik.rausch = false; Musik.stufe = 0; Musik.laeuft = true;
-  blatt("start", `<div class="name"><b lang="zh">碰</b><span>Pèng</span></div><h1>${L.h}</h1><p>${L.u}</p><button class="haupt" id="los">${L.los}</button><div class="leiste"><button id="stufe">${L.stufe}: <b>${L.stufen[st.stufe]}</b></button><button id="ruhe"><b>${st.ruhe ? L.ruhe : L.eil}</b></button></div><div class="leiste"><button id="netz">${L.netz}</button><button id="sich">${SICHER.titel}</button><button id="ton">${L.ton}: ${st.ton ? L.an : L.aus}</button><button id="spr">${st.lang === "de" ? "English" : "Deutsch"}</button></div>`);
-  demoBoden = Math.max(150, ui.firstChild.offsetTop - 14); klick("#los", spiele); klick("#netz", netzSeite); klick("#stufe", stufen);
+  blatt("start", `<div class="name"><b lang="zh">碰</b><span>Pèng</span></div><h1>${L.h}</h1><p>${L.u}</p><button class="haupt" id="los">${L.los}</button><div class="leiste"><button id="stufe">${L.stufe}: <b>${L.stufen[st.stufe]}</b></button><button id="ruhe"><b>${st.ruhe ? L.ruhe : L.eil}</b></button></div><div class="leiste vier"><button id="schrift">${st.lang === "de" ? "Schrift" : "Font"}: <span lang="zh">学</span></button><button id="netz">${L.netz}</button><button id="sich">${SICHER.titel}</button><button id="ton">${L.ton}: ${st.ton ? L.an : L.aus}</button><button id="spr">${st.lang === "de" ? "English" : "Deutsch"}</button></div>`);
+  demoBoden = Math.max(150, ui.firstChild.offsetTop - 14); klick("#los", spiele); klick("#netz", netzSeite); klick("#stufe", stufen); klick("#schrift", schriften);
   klick("#sich", sichern); klick("#ruhe", () => { st.ruhe = !st.ruhe; sichere(); start(); sagt(st.ruhe ? L.ruheU : L.eilU); }); klick("#spr", () => { st.lang = st.lang === "de" ? "en" : "de"; L = st.lang === "de" ? DE : EN; sichere(); start(); });
   klick("#ton", () => { st.ton = Musik.an = !st.ton; sichere(); if (st.ton) Musik.wecke(); else Musik.zu(); start(); });
 }
 const SICHER = Sicherung("peng", "Pèng", st, WORT, sichere, ["best", "spiele"]);
 function sichern() { blatt("blatt", `<h2>${SICHER.titel}</h2><div style="margin-top:14px"></div><div class="leiste" style="grid-template-columns:1fr"><button id="zurueck">${L.zu}</button></div>`); SICHER.zeige(ui.querySelector("h2 + div"), "haupt", "neben"); klick("#zurueck", start); }
+function schriften() {
+  blatt("blatt", `<h2>${st.lang === "de" ? "Chinesische Schrift" : "Chinese font"}</h2><div class="liste">${Object.entries(SCHRIFT[st.lang]).map(([k, n]) => `<button data-f="${k}" aria-pressed="${st.schrift === k}"><b class="probe" lang="zh" data-schrift="${k}">学中文</b><span>${n}</span></button>`).join("")}</div>`);
+  ui.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { st.schrift = b.dataset.f; sichere(); ladeSchrift(); start(); });
+}
 function stufen() { blatt("blatt", `<h2>${L.stufe}</h2><div class="liste">${L.stufen.map((s, i) => i ? `<button data-s="${i}" aria-pressed="${st.stufe === i}"><b style="font-size:20px">${s}</b></button>` : "").join("")}</div>`); ui.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { st.stufe = +b.dataset.s; sichere(); g = null; start(); }); }
 function spiele() { ui.innerHTML = ""; g = neuesSpiel(false); Tropfen.wellen = [{ x: B / 2, y: H * .5, t: 0, k: 1 }]; Musik.laeuft = true; Musik.rausch = false; Musik.stufe = 1; hudAn(); Musik.steig(); }
 function pause() { if (g.pause || g.aus) return; g.pause = true; g.wahl = []; g.zeiger = null; Musik.laeuft = false; blatt("blatt", `<h2>${L.pause}</h2><p class="unter" style="margin-bottom:22px">${g.punkte} ${L.punkte}</p><button class="haupt" id="weiter">${L.weiter}</button><div class="leiste"><button id="ende">${L.ende}</button><button id="heim">${L.heim}</button></div>`); klick("#weiter", weiter); klick("#ende", () => { g.pause = false; schluss(false); }); klick("#heim", start); }
@@ -259,7 +265,7 @@ function maleNetz(dt) {
   tx.clearRect(0, 0, B, H); const X = k => B / 2 + (k.x - n.x) * n.s, Y = k => H / 2 + 26 + (k.y - n.y) * n.s; tx.lineCap = "round"; tx.globalCompositeOperation = "lighter";
   for (const [a, b] of n.ka) { const x1 = X(a), y1 = Y(a), x2 = X(b), y2 = Y(b); if (Math.max(x1, x2) < 0 || Math.min(x1, x2) > B || Math.max(y1, y2) < 0 || Math.min(y1, y2) > H) continue; const v = tx.createLinearGradient(x1, y1, x2, y2); v.addColorStop(0, css(a.f, .75)); v.addColorStop(1, css(b.f, .75)); tx.strokeStyle = v; tx.lineWidth = Math.max(1, 2.6 * n.s); tx.beginPath(); tx.moveTo(x1, y1); tx.lineTo(x2, y2); tx.stroke(); }
   tx.globalCompositeOperation = "source-over"; tx.textAlign = "center";
-  for (const k of n.l) { const x = X(k), y = Y(k), r = (15 + Math.min(17, Math.sqrt(k.n) * 5)) * n.s; if (x < -r || x > B + r || y < -r || y > H + r) continue; tx.fillStyle = css(k.f, .2); tx.beginPath(); tx.arc(x, y, r * 1.5, 0, 7); tx.fill(); tx.fillStyle = css(k.f); tx.beginPath(); tx.arc(x, y, r, 0, 7); tx.fill(); if (r > 6) { tx.fillStyle = "#170a28"; tx.font = `700 ${r * 1.15}px ${SCHR}`; tx.fillText(k.c, x, y + r * .42); } }
+  for (const k of n.l) { const x = X(k), y = Y(k), r = (15 + Math.min(17, Math.sqrt(k.n) * 5)) * n.s; if (x < -r || x > B + r || y < -r || y > H + r) continue; tx.fillStyle = css(k.f, .2); tx.beginPath(); tx.arc(x, y, r * 1.5, 0, 7); tx.fill(); tx.fillStyle = css(k.f); tx.beginPath(); tx.arc(x, y, r, 0, 7); tx.fill(); if (r > 6) { tx.fillStyle = "#170a28"; tx.font = `700 ${r * 1.15}px ${schr()}`; tx.fillText(k.c, x, y + r * .42); } }
 }
 const netzZoom = (z, x, y) => { const n = netz, s = Math.max(.12, Math.min(4, n.s * z)), wx = n.x + (x - B / 2) / n.s, wy = n.y + (y - H / 2 - 26) / n.s; n.s = s; n.x = wx - (x - B / 2) / s; n.y = wy - (y - H / 2 - 26) / s; n.auto = false; };
 function netzAn(e) { flaeche.setPointerCapture(e.pointerId); netz.f.set(e.pointerId, [e.clientX, e.clientY]); if (netz.f.size === 1) netz.weg = 0; netz.d = 0; }
@@ -271,5 +277,5 @@ function netzLos(e) {
 flaeche.addEventListener("wheel", e => { if (netz) { e.preventDefault(); netzZoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); } }, { passive: false });
 
 document.documentElement.style.setProperty("--sab", "env(safe-area-inset-bottom)");
-mass(); start(); requestAnimationFrame(bild); document.fonts.load("700 40px SHS", "碰电脑"); document.fonts.load("400 17px SHS", "碰");
+ladeSchrift(); mass(); start(); requestAnimationFrame(bild); document.fonts.load("700 40px SHS", "碰电脑"); document.fonts.load("400 17px SHS", "碰");
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

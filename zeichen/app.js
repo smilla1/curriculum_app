@@ -156,6 +156,22 @@ $("suche").addEventListener("input", e => {
   $("keintreffer").hidden = treffer > 0;
 });
 
+/* ---------- Chinesische Schrift: Druckschrift, Handschrift (LXGW WenKai GB), Schnell notiert (Long Cang) ---------- */
+const SCHRIFTEN = { klar: "Druckschrift", hand: "Handschrift", notiz: "Schnell notiert" };
+function setzeSchrift(k) { if (!SCHRIFTEN[k]) k = "klar"; document.documentElement.dataset.schrift = k; return k; }
+setzeSchrift(speicher.get("schrift", "klar"));
+{
+  const s = document.createElement("section"); s.className = "schriftw"; s.setAttribute("role", "radiogroup"); s.setAttribute("aria-label", "Chinesische Schrift");
+  s.innerHTML = `<h2>${"Chinesische Schrift"}</h2><div>${Object.entries(SCHRIFTEN).map(([k, n]) => `<button type="button" role="radio" data-wahl="${k}"><b data-schrift="${k}" lang="zh-CN">学中文</b>${n}</button>`).join("")}</div>`;
+  const zeig = k => s.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.wahl === k));
+  s.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    speicher.set("schrift", b.dataset.wahl); zeig(setzeSchrift(b.dataset.wahl));
+  });
+  zeig(document.documentElement.dataset.schrift);
+  $("offline").before(s);
+}
+
 /* ---------- Schalter ---------- */
 const klassen = { py: ["py-aus", false], de: ["de-aus", false], ton: ["ton-an", true] };
 document.querySelectorAll("[data-sw]").forEach(b => {

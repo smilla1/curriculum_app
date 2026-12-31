@@ -67,6 +67,22 @@ function markiere() {
 }
 addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(markiere); } }, { passive: true });
 
+/* ---------- Chinesische Schrift: Druckschrift, Handschrift (LXGW WenKai GB), Schnell notiert (Long Cang) ---------- */
+const SCHRIFTEN = { klar: "Druckschrift", hand: "Handschrift", notiz: "Schnell notiert" };
+function setzeSchrift(k) { if (!SCHRIFTEN[k]) k = "klar"; document.documentElement.dataset.schrift = k; return k; }
+setzeSchrift(speicher.get("schrift", "klar"));
+{
+  const s = document.createElement("section"); s.className = "schriftw"; s.setAttribute("role", "radiogroup"); s.setAttribute("aria-label", "Chinesische Schrift");
+  s.innerHTML = `<h2>${"Chinesische Schrift"}</h2><div>${Object.entries(SCHRIFTEN).map(([k, n]) => `<button type="button" role="radio" data-wahl="${k}"><b data-schrift="${k}" lang="zh-CN">学中文</b>${n}</button>`).join("")}</div>`;
+  const zeig = k => s.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.wahl === k));
+  s.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    speicher.set("schrift", b.dataset.wahl); zeig(setzeSchrift(b.dataset.wahl));
+  });
+  zeig(document.documentElement.dataset.schrift);
+  $("suchknopf").after(s);
+}
+
 /* ---------- Schalter ---------- */
 const schalter = [["s-py", "py-aus", true], ["s-de", "de-aus", true], ["s-lo", "loes-an", false]];
 for (const [id, klasse, umgekehrt] of schalter) {
@@ -341,7 +357,7 @@ let vtNr = 0, vtOffen = false; // laufende Frage, Lösung noch verdeckt
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
   if ((h === "uebung" || h === "ergebnis") && !ueRunde) h = "start";
-  if (h !== "frage") { vtLauf++; stumm(); mikAus(); wachAus(); }
+  if (h !== "frage") { vtLauf++; mikAus(); wachAus(); if (h !== "uebung") { stumm(); sp.pause(); } kontextZu(); }
   if (TRAINER.includes(h)) { audio.pause(); $("player").hidden = true; }
   else if (vtPos && vtPos.view === h && body.classList.contains("trainer")) speicher.set("pos", vtPos); // beim Verlassen genau dorthin zurück
   if (!TRAINER.includes(h)) vtHer = document.getElementById("v-" + h) ? h : "start";
@@ -408,32 +424,62 @@ $("vt-form").addEventListener("change", () => {
 const mische = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 $("vt-form").addEventListener("submit", e => {
   e.preventDefault();
-  tonAn(); // muss im Tipp laufen (iOS)
   // bei begrenzter Runde zuerst Fälliges, dann der Rest, jeweils zufällig ausgewählt
   const w = mische([...vtMenge()[vtWahl.w]]).sort((a, b) => faellig(b) - faellig(a)).slice(0, +vtEinst.anz);
   runde = { ...vtEinst, q: mische(w), n: w.length, ok: 0, fehl: new Set() };
+  vtTon(); // muss im Tipp laufen (iOS)
   location.hash = "frage";
   ablauf();
 });
 $("vt-neu").addEventListener("click", () => { location.replace("#trainer"); });
 $("vt-zurueck").addEventListener("click", () => { location.hash = vtHer; });
 
-/* Ton: nur das Stück MP3 des Wortes laden, dekodieren, abspielen. Kein Springen, nichts wird verschluckt. */
-let ac = null, quelle = null;
-const tonCache = new Map();
+/* Ton: nur das Stück MP3 des Wortes laden und über ein <audio>-Element spielen. Web Audio bleibt auf dem iPhone nach einem
+   App-Wechsel oft stumm und dient nur noch dem Mikrofon. Das Element muss im Tipp starten, danach darf es allein weiterspielen. */
+const RB = 144; // 48 kbit/s, 24 kHz, mono: 144 Byte je MP3-Rahmen (24 ms)
+let ac = null, vq = null, spUrl = null;
+const sp = new Audio(), tonCache = new Map();
+const leer = n => { const u = new Uint8Array(n * RB); for (let i = 0; i < n; i++) u.set([0xff, 0xf3, 0x64, 0xc4], i * RB); return u; }; // leere Rahmen = Stille
+function spQuelle(...stuecke) {
+  if (spUrl) URL.revokeObjectURL(spUrl);
+  sp.src = spUrl = URL.createObjectURL(stuecke[0] instanceof Blob ? stuecke[0] : new Blob(stuecke, { type: "audio/mpeg" }));
+  return sp.play();
+}
 const sitzung = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch {} };
 const nap = ms => new Promise(r => setTimeout(r, ms));
-function tonAn() {
-  sitzung("playback"); // auch bei Stummschalter hörbar
-  if (!ac) {
+const brumm = (() => { // 1 s unhörbarer Dauerton (30 Hz) als WAV: hält zwischen den Clips Lautsprecher und Bluetooth wach
+  const n = 8000, d = new DataView(new ArrayBuffer(44 + 2 * n)), t = (p, x) => [...x].forEach((c, i) => d.setUint8(p + i, c.charCodeAt(0)));
+  t(0, "RIFF"); d.setUint32(4, 36 + 2 * n, true); t(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, n, true); d.setUint32(28, 2 * n, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); t(36, "data"); d.setUint32(40, 2 * n, true);
+  for (let i = 0; i < n; i++) d.setInt16(44 + 2 * i, Math.round(7 * Math.sin(2 * Math.PI * 30 * i / n)), true);
+  return new Blob([d], { type: "audio/wav" });
+})();
+function brummen() { sp.loop = true; spQuelle(brumm).catch(() => {}); }
+function tonAn() { // im Tipp rufen (iOS): beim Start, nach Pause und nach App-Wechsel
+  if (!strom) sitzung("playback"); // auch bei Stummschalter hörbar
+  if (vq) sp.play().catch(() => {}); else if (sp.paused || !sp.loop) brummen();
+}
+function mikKontext() {
+  if (!ac || ac.state === "closed") {
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    // unhörbarer Dauerton hält Lautsprecher und Bluetooth wach
     const o = ac.createOscillator(), g = ac.createGain();
     o.frequency.value = 30; g.gain.value = .0002; o.connect(g).connect(ac.destination); o.start();
   }
-  ac.resume();
+  if (ac.state !== "running") ac.resume().catch(() => {});
+  return ac;
 }
-function stumm() { if (quelle) { try { quelle.stop(); } catch {} quelle = null; } }
+function kontextZu() { if (ac && ac.state !== "closed") ac.close().catch(() => {}); ac = null; }
+function vtTon() { tonAn(); if (runde && runde.a === "mic") mikKontext(); }
+function spClip(bytes) { sp.loop = false; spQuelle(leer(4), bytes, leer(4)).catch(() => {}); return vq = { aus: false }; }
+function stumm() { if (vq) { vq.aus = true; vq = null; brummen(); } }
+sp.addEventListener("ended", () => { if (vq) { vq.aus = true; if (location.hash === "#uebung") stumm(); } });
+/* App verlassen: Trainer hält an und gibt Ton und Mikrofon frei. Weiter geht es mit einem Tipp, nur dann erlaubt iOS den Ton sicher. */
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (location.hash === "#uebung") { vq = null; sp.pause(); }
+  if (location.hash !== "#frage" || !runde) return;
+  vtHalt = true; vtHaltTaste(); sp.pause(); mikAus(); kontextZu();
+});
 function ton(w, spr) {
   const [a, b] = w.ton[spr], k = w.datei + a;
   if (!tonCache.has(k)) {
@@ -441,7 +487,7 @@ function ton(w, spr) {
     const p = fetch(w.datei, { headers: { Range: `bytes=${a}-${b - 1}` } }).then(async r => {
       if (!r.ok) throw new Error(r.status);
       const buf = await r.arrayBuffer();
-      return ac.decodeAudioData(r.status === 206 ? buf : buf.slice(a, b));
+      return new Uint8Array(r.status === 206 ? buf : buf.slice(a, b));
     });
     p.catch(() => tonCache.delete(k)); // beim nächsten Mal neu versuchen
     tonCache.set(k, p);
@@ -453,16 +499,14 @@ async function sprich(w, spr, id) {
   let buf;
   try { buf = await ton(w, spr); $("vt-meld").textContent = ""; }
   catch { $("vt-meld").textContent = "Ton nicht geladen. Bist du offline?"; await warte(1500, id); return; }
-  if (!vtHalt && ac.state !== "running") await Promise.race([ac.resume().catch(() => {}), nap(800)]);
+  while (vtHalt && id === vtLauf && !urteil) await nap(50);
   if (id !== vtLauf || urteil) return;
-  const q = ac.createBufferSource(); let aus = false;
-  q.buffer = buf; q.connect(ac.destination); q.onended = () => aus = true; quelle = q;
-  q.start(ac.currentTime + .05);
-  while (id === vtLauf && !urteil && !aus) {
-    if (!vtHalt && ac.state !== "running") ac.resume().catch(() => {}); // nach Anruf o. Ä.
+  const q = spClip(buf);
+  for (let n = 1; id === vtLauf && !urteil && !q.aus && !sp.error; n++) {
+    if (!vtHalt && sp.paused && !sp.ended && n % 15 === 0) sp.play().catch(() => {}); // nach Anruf o. Ä.
     await nap(30);
   }
-  if (quelle === q) stumm();
+  if (vq === q) stumm();
 }
 // wartet auf eine Taste oder Tippen
 async function bisUrteil(id) { while (id === vtLauf && !urteil) await nap(30); }
@@ -473,7 +517,7 @@ async function warte(ms, id) { for (let t = 0; t < ms;) { if (id !== vtLauf || u
 let strom = null, mikQ = null;
 function mikAus() {
   if (!strom) return;
-  strom.getTracks().forEach(t => t.stop()); mikQ.disconnect(); strom = mikQ = null;
+  strom.getTracks().forEach(t => t.stop()); if (mikQ) mikQ.disconnect(); strom = mikQ = null;
   sitzung("playback");
 }
 async function hoere(id) { // endet nach der Antwort, nach langer Stille oder bei Abbruch
@@ -484,7 +528,16 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   catch (e) { sitzung("playback"); throw e; }
   if (weg()) { s.getTracks().forEach(t => t.stop()); if (nr === vtNr) sitzung("playback"); return; }
   strom = s;
-  if (ac.state !== "running" && !vtHalt) await Promise.race([ac.resume().catch(() => {}), nap(800)]);
+  const neustart = async () => { // Mikrofon war weg (App-Wechsel): nach der Pause von vorn zuhören
+    if (strom === s) mikAus(); else s.getTracks().forEach(t => t.stop());
+    while (vtHalt && !weg()) await nap(50);
+    if (!weg()) return hoere(id);
+  };
+  if (vtHalt) return neustart();
+  if (mikKontext().state !== "running") await Promise.race([ac.resume().catch(() => {}), nap(800)]);
+  if (weg()) return;
+  if (strom !== s || vtHalt) return neustart();
+  if (ac.state !== "running") throw new Error("Tonausgabe steht");
   mikQ = ac.createMediaStreamSource(s);
   const an = ac.createAnalyser(); an.fftSize = 1024; mikQ.connect(an);
   const buf = new Float32Array(an.fftSize), sens = +runde.sens;
@@ -497,6 +550,7 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   let spricht = false, laut = 0, letzte = 0, t = 0, vorher = performance.now();
   while (!weg()) {
     await nap(30);
+    if (strom !== s && !weg()) return neustart();
     const jetzt = performance.now(), dt = jetzt - vorher; vorher = jetzt;
     if (vtHalt) { laut = 0; continue; }
     t += dt;
@@ -580,11 +634,11 @@ async function ablauf() {
   vtWahl = { lek: vtWahl.lek, w: vtWahl.w };
   location.replace("#fertig");
 }
-$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); vtHalt ? ac.suspend() : ac.resume(); });
+$("vt-halt").addEventListener("click", () => { vtHalt = !vtHalt; vtHaltTaste(); if (!vtHalt) return vtTon(); sp.pause(); if (ac) ac.suspend().catch(() => {}); });
 for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventListener("click", () => {
   urteil = u; vtTasten(u);
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  ac.resume();
+  vtTon();
 });
 
 // Tippen auf die Karte deckt die Lösung sofort auf, ohne auf Ton, Pause oder Mikrofon zu warten
@@ -592,7 +646,7 @@ document.querySelector(".vt-bild").addEventListener("click", () => {
   if (!vtOffen || urteil) return;
   urteil = "zeig";
   if (vtHalt) { vtHalt = false; vtHaltTaste(); }
-  ac.resume();
+  vtTon();
 });
 
 /* Lernstand als Datei sichern und wieder laden */
@@ -696,11 +750,11 @@ function ueFuss(art, titel, text, tasten) {
   }
 }
 async function ueSprich() {
-  const R = ueRunde, a = R.a; stumm(); ac.resume();
+  const R = ueRunde, a = R.a; stumm(); tonAn();
   let buf; try { buf = await ton(ueClip(a, R.gesagt), "zh"); }
   catch { if (R.a === a && R.fertig) $("ue-text").insertAdjacentHTML("beforeend", '<span class="klein"> Ton nicht geladen.</span>'); return; }
   if (ueRunde !== R || R.a !== a || location.hash !== "#uebung") return; // schon weiter
-  stumm(); const q = ac.createBufferSource(); q.buffer = buf; q.connect(ac.destination); q.start(ac.currentTime + .05); quelle = q;
+  spClip(buf);
 }
 function ueFertig(titel, text) {
   const R = ueRunde; if (R.fertig) return;
