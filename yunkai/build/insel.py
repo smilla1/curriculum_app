@@ -7,7 +7,7 @@
 Die Motive stammen aus den Symbolen der Wortwolken (../../wolken/build/symbole). Neue Bilder brauchen einen neuen
 Unterordner (VER), weil Geräte die alten dauerhaft speichern.
 """
-import sys, os, math, random, subprocess, argparse, json, glob, importlib, traceback
+import sys, os, time, math, random, subprocess, argparse, json, glob, importlib, traceback
 HIER = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HIER); sys.path.insert(0, os.path.join(APP, "..", "wolken", "build", "symbole")); VER = "4"
 a = argparse.ArgumentParser(); a.add_argument("ziel"); a.add_argument("--nur"); a.add_argument("--proben", type=int, default=48); a.add_argument("--teil", type=int); a.add_argument("--webp", action="store_true"); a.add_argument("--px", type=int, default=384); a.add_argument("--leben", action="store_true", help="bewegte Stücke aus insel_leben.py"); a.add_argument("--probe", help="Entwürfe statt der Liste: 'boden id=motiv,größe id2=…'"); o = a.parse_args()
 
@@ -53,7 +53,7 @@ def kamera_licht(sz, mitte, hoehe):
     licht((-1, 1.2, 1.3), 84, .8, (1, .95, .87)); licht((1.6, .2, 1.2), 20, 1.6, (.84, .88, 1)); licht((.6, 1, -1.4), 26, 1, (1, .8, .95))
 
 
-def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
+def sprite(id, boden, motiv, ziel, leben=None, sicht="-", art=""):
     import teile, leute, bpy
     from teile import T, box, kugel, zyl, rot, platte, stab, person, bluete, blume, gras, baum, text, ring, netz, fertig, kreis
     from mathutils import Matrix, Vector
@@ -83,9 +83,9 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
     # Motiv auf den Boden stellen und einpassen
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pk = []
     for q in sz.objects:
-        if q.type in ("MESH", "CURVE", "FONT") and not q.hide_render: ev = q.evaluated_get(dg); m = ev.to_mesh(); pk += [q.matrix_world @ v.co for v in m.vertices]; ev.to_mesh_clear()
+        if q.type in ("MESH", "CURVE", "FONT") and not q.hide_render and "frei" not in q: ev = q.evaluated_get(dg); m = ev.to_mesh(); pk += [q.matrix_world @ v.co for v in m.vertices]; ev.to_mesh_clear()
     lo = [min(p[i] for p in pk) for i in range(3)]; hi = [max(p[i] for p in pk) for i in range(3)]
-    s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
+    gr *= C.get("passung", 1); s = gr * min(2.0 / (hi[0] - lo[0]), 1.9 / (hi[1] - lo[1]), 2.0 / (hi[2] - lo[2])); M = Matrix.Translation((0, .05, hoch + .015)) @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
     for q in list(sz.objects): q.matrix_world = M @ q.matrix_world
     breit = (hi[0] - lo[0]) * s / 2
     if leben: leben.zusatz(id, C.get("leuchte", 0))
@@ -140,12 +140,15 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-"):
     elif boden == "sport": streue(4, .3, halme("#3da455"))
     elif boden == "sand": streue(5, .3, stein("#f2efe6")); streue(1, .5, lambda x, y: (ring(x, y, .03, .07, .03, "#ff8a5c")), True)
     kamera_licht(sz, (0, 0, MITTE), H)
+    if art == "netz": return leben.netze(sz, C, M, ziel)
     if leben and leben.LICHT: nur_lampen(sz, C)
+    if art == "kugel": sz.cycles.samples = o.proben; return leben.kugelbilder(sz, C, ziel.rsplit("_", 1)[0] + "_netz.json", ziel, leben.LICHT)
     if leben: # nur die Gruppen dieser Ebene, der Rest fehlt ganz, sonst blieben an Schnittstellen schwarze Flecken
         w = set(sicht.strip("-").split()); schatten, frei = set(C.get("S", "").split()), set(C.get("H", "").split())
         for q in sz.objects:
             if q.type not in ("MESH", "CURVE", "FONT"): continue
             g = q.get("g")
+            if sicht[0] == "-" and g in schatten: q.location.z += C.get("hoch", 0)
             if g == "weg": q.hide_render = True
             elif (g in w) == (sicht[0] == "-"):
                 if sicht[0] == "-" and g not in schatten or sicht[0] != "-" and not w & (schatten | frei): q.hide_render = True
@@ -223,15 +226,20 @@ else:
         import insel_stuecke as St
         def ebenen(id): # Grundbild plus ein Bild je Teil
             if id in L_.EBENEN: return L_.EBENEN[id]
-            C = St.STUECKE[id]; n = [t for t, _ in C.get("teile", []) if t != "weg"] + St.EIGEN.get(id, []); return dict(t="-" + " ".join(n), **{t: t for t in n if t != "erde"})
+            C = St.STUECKE[id]; n = [t for t, _ in C.get("teile", []) if t != "weg"] + St.EIGEN.get(id, []); return dict(t="-" + " ".join(n), **{t: t for t in n if t not in C.get("netze", "").split()})
         for id in dict.fromkeys(list(L_.EBENEN) + list(St.STUECKE)):
             if o.nur and id not in nur: continue
             e = ebenen(id); auf += [(id, n, w, 0, 0) for n, w in e.items()] + [(id, f"n{i:02d}", e["t"], i / L_.NACHT.get(id, 1), 1) for i in range(L_.NACHT.get(id, 1))]
-            if id not in L_.EBENEN: auf += [(id, "l_" + n, n, 0, 1) for n in St.STUECKE[id].get("S", "").split()]
-            if id == "weltkarte": auf += [(id, f"erde{i:02d}", "erde", i / 60, 0) for i in range(60)]
+            if id not in L_.EBENEN:
+                auf += [(id, "l_" + n, n, 0, 1) for n in St.STUECKE[id].get("S", "").split() if n not in St.STUECKE[id].get("netze", "").split()]
+                if "netze" in St.STUECKE[id]: auf.insert(0, (id, "netz", "", 0, 3)); auf += [(id, "kt", "", 0, 4), (id, "kn", "", 0, 5)]
         if "leute" in nur: auf += [("wer_" + id, f"{i:02d}", "", i / L_.WINKEN, 2) for id in L_.LEUTE for i in range(L_.WINKEN)] + [(f"puff{i}", "", "", 0, 2) for i in range(3)]
         for id, n, sicht, L_.P, art in auf[o.teil::4]:
-            ziel = f"{o.ziel}/{id}_{n}.png"; L_.LICHT = art == 1
-            if os.path.exists(ziel): continue
-            try: figur_(id, ziel, L_) if art == 2 else sprite(id, *ORT_[id], ziel, L_, sicht)
+            ziel = f"{o.ziel}/{id}_{n}.{'json' if art == 3 else 'png'}"; L_.LICHT = art in (1, 5)
+            if os.path.exists(ziel) or art > 3 and os.path.exists(ziel[:-4] + "00.png"): continue
+            for _ in range(600):  # Kugelbilder brauchen das Netz, das vielleicht noch entsteht
+                if art < 4 or os.path.exists(f"{o.ziel}/{id}_netz.json"): break
+                time.sleep(.5)
+            if art > 3: time.sleep(1); ziel = ziel[:-4]
+            try: figur_(id, ziel, L_) if art == 2 else sprite(id, *ORT_[id], ziel, L_, sicht, {3: "netz", 4: "kugel", 5: "kugel"}.get(art, ""))
             except Exception as e: print("!", id, n if o.leben else "", repr(e)[:200], traceback.format_exc().splitlines()[-3:], flush=True)
