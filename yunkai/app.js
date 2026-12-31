@@ -375,7 +375,7 @@ function ende(r) {
   <div class="ernte">${r.woerter.map(w => `<button data-k="${w.k}"><b lang="zh">${E(w.z)}</b><span><i>${E(w.p.join(""))}</i>${E(sinn(w))}</span></button>`).join("")}</div></div>
   <div class="stapel">${brief ? `<button class="haupt" id="antwort">${L.bAnt}</button><button class="neben" id="heim">${L.bMehr}</button>` : `<button class="haupt" id="teile">${daily ? L.dailyT : L.teile}</button><div class="paar"><button class="neben" id="schick">${L.schick}</button><button class="neben" id="noch">${daily ? L.fertig : L.noch}</button></div>`}</div>`);
   if (brief) $("#brief", s).textContent = r.text;
-  s.querySelectorAll("[data-k]").forEach(b => b.onclick = () => wortBlatt(WORT.get(b.dataset.k)));
+  s.querySelectorAll("[data-k]").forEach(b => b.onclick = () => wortBlatt(WORT.get(b.dataset.k), r.woerter));
   const heim = () => { if (location.hash) location.hash = ""; else start(); };
   an(s, "#zu", heim); an(s, "#heim", heim); an(s, "#antwort", () => gehe("#post"));
   an(s, "#schick", () => { postWoerter = r.woerter.filter(w => w.p.length < 5).slice(0, 5); while (postWoerter.length < 5) postWoerter.push(...neueWoerter(5 - postWoerter.length, t.id).filter(w => !postWoerter.includes(w)), ...misch(t.w.filter(w => !postWoerter.includes(w) && w.p.length < 5)).slice(0, 5 - postWoerter.length)); postWoerter.length = 5; gehe("#post"); });
@@ -507,23 +507,67 @@ function maleSterne() {
     else { const [p, q] = [...f.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoom(d / abstand, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); abstand = d; weg = 99; } });
   const los = e => { if (!f.delete(e.pointerId) || e.type !== "pointerup" || weg > 8 || f.size) return; const wx = kam.x + (e.clientX - innerWidth / 2) / kam.s, wy = kam.y + (e.clientY - innerHeight / 2) / kam.s;
     const o = ORT.reduce((a, b) => Math.hypot(b.x - wx, b.y - wy) < Math.hypot(a.x - wx, a.y - wy) ? b : a);
-    if (kam.s > 1) { const k = GR / 1024, l = sterne(o.t).map((q, i) => [Math.hypot(o.x - GR / 2 + q.x * k - wx, o.y - GR / 2 + q.y * k - wy) * kam.s, i]).sort((a, b) => a[0] - b[0])[0]; if (l[0] < 26) return wortBlatt(o.t.w[l[1]]); }
+    if (kam.s > 1) { const k = GR / 1024, l = sterne(o.t).map((q, i) => [Math.hypot(o.x - GR / 2 + q.x * k - wx, o.y - GR / 2 + q.y * k - wy) * kam.s, i]).sort((a, b) => a[0] - b[0])[0]; if (l[0] < 26) return wortBlatt(o.t.w[l[1]], o.t.w); }
     if (Math.hypot(o.x - wx, o.y - wy) < GR) fokussiere(o); };
   c.addEventListener("pointerup", los); c.addEventListener("pointercancel", los); c.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
 }
 
 /* ---------- Blätter ---------- */
-let vorher = null;
+let vorher = null, blaettern = null; // blaettern: nur gesetzt, solange eine Wortkarte offen ist
 function blattAuf(titel, html) {
+  blaettern = null;
   if (blatt.hidden) vorher = document.activeElement;
   blatt.innerHTML = `<div class="blatt"><div class="kopf"><h3>${titel}</h3><button class="rund" id="bzu" aria-label="${L.zu}">${I.x}</button></div>${html}</div>`; blatt.hidden = false; app.inert = true; $("#bzu").onclick = blattZu; $("#bzu").focus({ preventScroll: true }); return blatt.firstChild;
 }
-function blattZu() { blatt.hidden = true; blatt.innerHTML = ""; app.inert = false; if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
+function blattZu() { blaettern = null; blatt.hidden = true; blatt.innerHTML = ""; app.inert = false; if (vorher && vorher.isConnected) vorher.focus({ preventScroll: true }); }
 blatt.addEventListener("click", e => { if (e.target === blatt) blattZu(); });
-function wortBlatt(w) {
+function wortBlatt(w, reihe) {
   const s = w.s && SAETZE[w.s], b = blattAuf(E(tname(w.t)), `<div class="karte"><button class="bildk" id="sagbild" aria-label="${L.hoer}"><img src="${bildUrl(w)}" alt=""></button><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="py">${E(w.p.join(""))}</p><p>${E(sinn(w))}</p><button class="ohr klein" id="sag" style="margin:12px auto 0" aria-label="${L.hoer}">${I.laut}</button>
   ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small><button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button></div>` : ""}</div>`);
   an(b, "#sag", () => sprich(w.k)); an(b, "#sagbild", () => sprich(w.k)); an(b, "#sagsatz", () => sprich(w.s)); sprich(w.k);
+  b.classList.add("wisch"); const i = reihe.indexOf(w), n = reihe.length, bei = d => reihe[(i + d + n) % n];
+  if (n > 1) for (const d of [1, -1]) new Image().src = bildUrl(bei(d));
+  blaettern = d => { if (n > 1) wortBlatt(bei(d), reihe); return n > 1; };
+}
+/* Wortkarte wischen: nach unten schließt, nach links das nächste Wort, nach rechts das vorige */
+{
+  let z = null, fliegt = false; const ruhig = matchMedia("(prefers-reduced-motion: reduce)");
+  const zieh = (e, x, y) => { e.style.animation = "none"; e.style.transform = `translate(${x}px,${y}px)`; };
+  const lauf = (e, von, nach, ms) => e.animate([von, nach], { duration: ruhig.matches ? 1 : ms, easing: "ease-out", fill: "forwards" }).finished.catch(() => {});
+  const weiter = async (d, x = 0) => {
+    const k = $(".karte", blatt), b = innerWidth; fliegt = true;
+    await lauf(k, { transform: `translateX(${x}px)`, opacity: 1 }, { transform: `translateX(${-d * b}px)`, opacity: 0 }, 140);
+    fliegt = false; if (!blaettern || !k.isConnected) return;
+    if (blaettern(d)) { blatt.firstChild.style.animation = "none"; $(".karte", blatt).animate([{ transform: `translateX(${d * b * .5}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: ruhig.matches ? 1 : 200, easing: "ease-out" }); }
+    else k.getAnimations().forEach(a => a.cancel()), k.style.transform = "";
+  };
+  const zurueck = async (e, x, y) => { e.style.transform = ""; await e.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], { duration: ruhig.matches ? 1 : 200, easing: "ease-out" }).finished.catch(() => {}); };
+  blatt.addEventListener("touchstart", e => {
+    if (z && z.art) zurueck(z.e, z.dx, z.dy); z = null;
+    if (!blaettern || fliegt || e.touches.length > 1) return;
+    const t = e.touches[0]; z = { x: t.clientX, y: t.clientY, t: e.timeStamp, dx: 0, dy: 0, art: "", oben: blatt.firstChild.scrollTop <= 0 };
+  }, { passive: true });
+  blatt.addEventListener("touchmove", e => {
+    if (!z) return; const t = e.touches[0], x = t.clientX - z.x, y = t.clientY - z.y;
+    if (!z.art) {
+      if (Math.hypot(x, y) < 6) return;
+      if (Math.abs(x) > Math.abs(y)) { z.art = "quer"; z.e = $(".karte", blatt); }
+      else if (y > 0 && z.oben) { z.art = "runter"; z.e = blatt.firstChild; }
+      else { z = null; return; } // normales Scrollen in langen Karten
+    }
+    if (e.cancelable) e.preventDefault();
+    z.dx = z.art === "quer" ? x : 0; z.dy = z.art === "runter" ? Math.max(0, y) : 0; zieh(z.e, z.dx, z.dy);
+  }, { passive: false });
+  blatt.addEventListener("touchend", async e => {
+    const s = z; z = null; if (!s || !s.art) return; if (e.cancelable) e.preventDefault();
+    const w = s.dx || s.dy, weit = Math.abs(w) > 90 || (Math.abs(w) > 30 && Math.abs(w) / (e.timeStamp - s.t) > .35);
+    if (!weit) return zurueck(s.e, s.dx, s.dy);
+    if (s.art === "quer") return weiter(s.dx < 0 ? 1 : -1, s.dx);
+    fliegt = true; await lauf(s.e, { transform: `translateY(${s.dy}px)` }, { transform: `translateY(${s.e.offsetHeight + 40}px)` }, 180); fliegt = false;
+    if (s.e.isConnected) blattZu();
+  });
+  blatt.addEventListener("touchcancel", () => { if (z && z.art) zurueck(z.e, z.dx, z.dy); z = null; });
+  addEventListener("keydown", e => { if (blaettern && !fliegt && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); weiter(e.key === "ArrowRight" ? 1 : -1); } });
 }
 function themenBlatt(f, akt) {
   let bereich = ""; const b = blattAuf(L.thema, `<div class="liste">${akt === undefined ? "" : `<button data-t="" aria-pressed="${!akt}"><b>云</b><span>${L.ueber}</span></button>`}${THEMEN.map(t => { const k = st.lang === "de" ? t.b : t.be, h = k !== bereich ? `<h4>${E(k)}</h4>` : ""; bereich = k; return `${h}<button data-t="${t.id}" aria-pressed="${akt === t.id}"><b lang="zh">${t.c}</b><span>${E(tname(t))}</span><small>${t.w.filter(w => st.w[w.k]).length}/${t.w.length}</small></button>`; }).join("")}</div>`);
