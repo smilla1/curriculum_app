@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070b1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="灯海">
+<title>灯海 · Dēnghǎi</title>
+<meta name="description" content="Ein stiller See voller Laternen. Jede trägt ein chinesisches Wort. A quiet lake full of lanterns, each one a Chinese word.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="灯海 · Dēnghǎi">
+<meta property="og:description" content="Ein stiller See, jede Laterne ein chinesisches Wort. / A quiet lake, every lantern a Chinese word.">
+<meta property="og:url" content="https://smilla1.github.io/curriculum_app/denghai/">
+<meta property="og:image" content="https://smilla1.github.io/curriculum_app/denghai/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<video id="kamera" playsinline muted autoplay hidden></video>
+<canvas id="see"></canvas>
+<div id="ziel" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg></div>
+<div id="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div id="marke" hidden></div>
+<main id="ui"></main>
+<noscript>Diese App braucht JavaScript.</noscript>
+<script src="../yunkai/daten.js"></script>
+<script src="see.js"></script>
+<script src="klang.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
