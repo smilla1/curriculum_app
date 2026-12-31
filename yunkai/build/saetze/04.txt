@@ -1,0 +1,122 @@
+# strasse
+这条路很长。|Dieser Weg ist sehr lang.|This road is very long.
+我迷路了，你能帮我吗？|Ich habe mich verlaufen, kannst du mir helfen?|I'm lost, can you help me?
+这条街道晚上很安静。|Diese Straße ist abends sehr ruhig.|This street is very quiet at night.
+过了桥就到了。|Hinter der Brücke sind wir da.|It's just across the bridge.
+北京的交通很方便。|Der Verkehr in Peking ist gut ausgebaut.|Getting around Beijing is very convenient.
+到了十字路口往左拐。|Biegen Sie an der Kreuzung links ab.|Turn left at the intersection.
+请走人行道。|Bitte benutzen Sie den Gehweg.|Please use the sidewalk.
+过马路要走斑马线。|Man überquert die Straße am Zebrastreifen.|Cross the street at the crosswalk.
+火车进了隧道。|Der Zug fuhr in den Tunnel.|The train went into the tunnel.
+开车要注意行人。|Beim Fahren muss man auf Fußgänger achten.|Watch out for pedestrians when driving.
+停车场已经满了。|Der Parkplatz ist schon voll.|The parking lot is already full.
+这个标志是什么意思？|Was bedeutet dieses Schild?|What does this sign mean?
+这是单行道，不能进去。|Das ist eine Einbahnstraße, man darf nicht hineinfahren.|This is a one-way street, you can't go in.
+这里限速五十公里。|Hier gilt Tempo fünfzig.|The speed limit here is fifty.
+入口在这边，出口在那边。|Der Eingang ist hier, der Ausgang dort.|The entrance is here, the exit is over there.
+公交车停在我家门口。|Der Bus hält direkt vor meinem Haus.|The bus stops right outside my house.
+前面在施工，过不去。|Da vorne wird gebaut, man kommt nicht durch.|There's construction ahead, we can't get through.
+学校后面有一个公园。|Hinter der Schule ist ein Park.|There's a park behind the school.
+外面冷，里面暖和。|Draußen ist es kalt, drinnen warm.|It's cold outside and warm inside.
+地铁站远不远？|Ist die U-Bahn-Station weit?|Is the subway station far?
+超市离我家很近。|Der Supermarkt ist ganz in meiner Nähe.|The supermarket is close to my home.
+银行在邮局的右边。|Die Bank ist rechts neben der Post.|The bank is to the right of the post office.
+太阳从东边出来，从西边下去。|Die Sonne geht im Osten auf und im Westen unter.|The sun rises in the east and sets in the west.
+一直往南走就到了。|Immer nach Süden, dann sind Sie da.|Just keep going south and you'll get there.
+手机上有地图，不用怕。|Auf dem Handy ist eine Karte, keine Angst.|There's a map on the phone, don't worry.
+在山里没有信号，要用指南针。|In den Bergen gibt es kein Netz, da braucht man einen Kompass.|There's no signal in the mountains, you need a compass.
+# auto
+这辆汽车是谁的？|Wem gehört dieses Auto?|Whose car is this?
+电动车没有声音。|Elektroautos sind leise.|Electric cars are quiet.
+去山里最好开越野车。|In die Berge fährt man am besten mit dem Geländewagen.|An off-road vehicle is best for the mountains.
+他梦想有一辆红色的跑车。|Er träumt von einem roten Sportwagen.|He dreams of having a red sports car.
+我们八个人坐一辆面包车。|Wir fahren zu acht in einem Kleinbus.|The eight of us are going in a minibus.
+夏天开敞篷车真舒服。|Im Sommer ist Cabriofahren herrlich.|Driving a convertible in summer is wonderful.
+车门没关好。|Die Autotür ist nicht richtig zu.|The car door isn't closed properly.
+请把车窗打开一点儿。|Mach bitte das Autofenster ein bisschen auf.|Please open the car window a little.
+天黑了，打开车灯吧。|Es ist dunkel, mach die Scheinwerfer an.|It's dark, turn on the headlights.
+冬天要换轮胎。|Im Winter muss man die Reifen wechseln.|You need to change your tyres in winter.
+你记得车牌号码吗？|Erinnerst du dich an das Kennzeichen?|Do you remember the licence plate number?
+下雨了，雨刷却坏了。|Es regnet, aber der Scheibenwischer ist kaputt.|It's raining, but the wipers are broken.
+发动机的声音有点儿怪。|Der Motor klingt etwas seltsam.|The engine sounds a bit strange.
+拐弯前要看后视镜。|Vor dem Abbiegen in den Rückspiegel schauen.|Check the mirror before you turn.
+开车的时候双手要放在方向盘上。|Beim Fahren gehören beide Hände ans Lenkrad.|Keep both hands on the wheel when driving.
+左边是刹车，右边是油门。|Links ist die Bremse, rechts das Gaspedal.|The brake is on the left, the gas is on the right.
+晚上不要按喇叭。|Nachts soll man nicht hupen.|Don't honk at night.
+导航说前面堵车。|Das Navi sagt, vorne ist Stau.|The GPS says there's a traffic jam ahead.
+小孩子必须坐儿童座椅。|Kleine Kinder müssen im Kindersitz sitzen.|Small children must sit in a child seat.
+车快没油了，得去加油。|Der Tank ist fast leer, wir müssen tanken.|We're almost out of gas, we need to fill up.
+这辆车用汽油还是柴油？|Fährt dieser Wagen mit Benzin oder Diesel?|Does this car take petrol or diesel?
+我的手机要充电了。|Mein Handy muss aufgeladen werden.|My phone needs charging.
+停车场里有充电桩。|Auf dem Parkplatz gibt es Ladesäulen.|There are charging stations in the parking lot.
+车太脏了，周末去洗车。|Das Auto ist zu schmutzig, am Wochenende wasche ich es.|The car is filthy, I'll wash it this weekend.
+自行车没气了，要打气。|Der Fahrradreifen ist platt, er muss aufgepumpt werden.|The bike tyre is flat, it needs pumping up.
+# fahrzeuge
+我坐公共汽车去上班。|Ich fahre mit dem Bus zur Arbeit.|I take the bus to work.
+出租车司机认识路。|Der Taxifahrer kennt den Weg.|The taxi driver knows the way.
+公交车站就在前面。|Die Bushaltestelle ist gleich da vorn.|The bus stop is just ahead.
+去火车站要换车吗？|Muss man zum Bahnhof umsteigen?|Do I need to change to get to the train station?
+车上的乘客很多。|Im Bus sind viele Fahrgäste.|There are a lot of passengers on the bus.
+下雨了，我们打车吧。|Es regnet, nehmen wir ein Taxi.|It's raining, let's take a taxi.
+车费一共三十块。|Die Fahrt kostet insgesamt dreißig Yuan.|The fare is thirty yuan in total.
+她骑踏板车去市场。|Sie fährt mit dem Roller zum Markt.|She rides her scooter to the market.
+骑摩托车要穿皮衣。|Zum Motorradfahren trägt man eine Lederjacke.|You should wear a leather jacket on a motorcycle.
+我每天骑车去学校。|Ich fahre jeden Tag mit dem Rad zur Schule.|I cycle to school every day.
+车把歪了，帮我看看。|Der Lenker ist schief, schau mal bitte.|The handlebars are crooked, take a look for me.
+车座太高，我踩不到踏板。|Der Sattel ist zu hoch, ich komme nicht an die Pedale.|The saddle is too high, I can't reach the pedals.
+听见车铃就让一下。|Geh zur Seite, wenn du eine Fahrradklingel hörst.|Move aside when you hear a bicycle bell.
+我把车锁的钥匙丢了。|Ich habe den Schlüssel vom Fahrradschloss verloren.|I lost the key to my bike lock.
+把包放在车筐里吧。|Leg die Tasche in den Fahrradkorb.|Put your bag in the bike basket.
+这条自行车道很宽。|Dieser Radweg ist sehr breit.|This bike lane is very wide.
+卡车上装满了水果。|Der Lastwagen ist voll mit Obst beladen.|The truck is loaded with fruit.
+农民开着拖拉机下地。|Der Bauer fährt mit dem Traktor aufs Feld.|The farmer drives his tractor to the field.
+消防车来了，快让开！|Die Feuerwehr kommt, macht Platz!|The fire truck is coming, make way!
+一辆警车停在门口。|Vor der Tür steht ein Polizeiauto.|A police car is parked outside.
+垃圾车每天早上六点来。|Der Müllwagen kommt jeden Morgen um sechs.|The garbage truck comes at six every morning.
+儿子最喜欢看挖掘机。|Mein Sohn schaut am liebsten Bagger an.|My son loves watching excavators.
+他们开房车去旅行。|Sie verreisen mit dem Wohnmobil.|They travel in a camper van.
+老人骑着三轮车卖水果。|Der alte Mann verkauft vom Dreirad aus Obst.|The old man sells fruit from his tricycle.
+# zug
+我们的座位在五号车厢。|Unsere Plätze sind in Wagen fünf.|Our seats are in car five.
+硬座便宜，但是不舒服。|Die zweite Klasse ist billig, aber unbequem.|Hard seats are cheap but uncomfortable.
+饿了吗？我们去餐车吧。|Hast du Hunger? Gehen wir in den Speisewagen.|Hungry? Let's go to the dining car.
+列车员正在检票。|Der Zugbegleiter kontrolliert gerade die Fahrkarten.|The conductor is checking the tickets.
+坐有轨电车可以看风景。|In der Straßenbahn kann man die Aussicht genießen.|You can enjoy the view from the tram.
+火车站人山人海。|Am Bahnhof ist die Hölle los.|The train station is packed.
+火车从三号站台出发。|Der Zug fährt von Bahnsteig drei ab.|The train leaves from platform three.
+售票处在一楼。|Der Fahrkartenschalter ist im Erdgeschoss.|The ticket office is on the ground floor.
+我在候车室等你。|Ich warte im Wartesaal auf dich.|I'll wait for you in the waiting room.
+先看一下时刻表。|Schau erst mal auf den Fahrplan.|Check the timetable first.
+您要单程票还是往返票？|Einfache Fahrt oder hin und zurück?|One-way or return?
+# flugzeug
+飞机几点到达？|Wann kommt das Flugzeug an?|What time does the plane arrive?
+我们明天早上七点出发。|Wir brechen morgen früh um sieben auf.|We're leaving at seven tomorrow morning.
+从窗户能看见机翼。|Vom Fenster aus sieht man die Tragfläche.|You can see the wing from the window.
+他从小就想当飞行员。|Er wollte schon als Kind Pilot werden.|He's wanted to be a pilot since he was little.
+直升机在山上降落了。|Der Hubschrauber ist auf dem Berg gelandet.|The helicopter landed on the mountain.
+这家航空公司的票很便宜。|Die Tickets dieser Fluggesellschaft sind günstig.|This airline's tickets are cheap.
+因为下雪，航班取消了。|Wegen Schnee wurde der Flug gestrichen.|The flight was cancelled because of snow.
+我喜欢坐靠过道的位子。|Ich sitze gern am Gang.|I like an aisle seat.
+空姐给我拿了一杯水。|Die Stewardess hat mir ein Glas Wasser gebracht.|The flight attendant brought me a glass of water.
+今天的飞机餐还不错。|Das Bordessen war heute gar nicht schlecht.|The airline food wasn't bad today.
+救生衣在座位下面。|Die Schwimmweste ist unter dem Sitz.|The life jacket is under your seat.
+北京和柏林有七个小时的时差。|Zwischen Peking und Berlin sind es im Winter sieben Stunden Zeitverschiebung.|There's a seven-hour time difference between Beijing and Berlin in winter.
+我一坐飞机就晕机。|Sobald ich fliege, wird mir schlecht.|I get airsick every time I fly.
+你的行李箱太重了。|Dein Koffer ist zu schwer.|Your suitcase is too heavy.
+请到十二号登机口登机。|Bitte gehen Sie an Gate zwölf an Bord.|Please board at gate twelve.
+过安检的时候要拿出电脑。|Bei der Sicherheitskontrolle muss man den Laptop herausnehmen.|Take out your laptop at security.
+过海关要排很长时间的队。|Am Zoll muss man lange anstehen.|There's a long line at customs.
+我要在上海转机。|Ich muss in Shanghai umsteigen.|I have to change planes in Shanghai.
+她在免税店买了香水。|Sie hat im Duty-free-Shop Parfüm gekauft.|She bought perfume at the duty-free shop.
+# schiff
+这艘轮船能坐两千人。|Auf dieses Schiff passen zweitausend Leute.|This ship can carry two thousand people.
+坐渡轮过江只要十分钟。|Mit der Fähre über den Fluss dauert es nur zehn Minuten.|It only takes ten minutes to cross the river by ferry.
+那艘白色的游艇真漂亮。|Die weiße Jacht da ist wirklich schön.|That white yacht is beautiful.
+船长说今天风太大。|Der Kapitän sagt, heute ist zu viel Wind.|The captain says it's too windy today.
+水手们在甲板上干活。|Die Matrosen arbeiten an Deck.|The sailors are working on deck.
+我们的船舱很小。|Unsere Kabine ist sehr klein.|Our cabin is very small.
+船已经到码头了。|Das Schiff hat schon angelegt.|The boat has already reached the dock.
+晚上灯塔给船指路。|Nachts weist der Leuchtturm den Schiffen den Weg.|At night the lighthouse guides the ships.
+起重机把集装箱放到船上。|Der Kran hebt den Container aufs Schiff.|The crane loads the container onto the ship.
+这些货物要运到德国。|Diese Waren gehen nach Deutschland.|These goods are being shipped to Germany.
+船停下来以后，他们放下了锚。|Als das Schiff hielt, warfen sie den Anker.|Once the ship stopped, they dropped anchor.

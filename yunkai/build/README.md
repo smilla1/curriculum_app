@@ -30,3 +30,8 @@ Lernstand sichern und laden: `../sicherung.js`, gemeinsam für Yúnkāi, Pèng u
 - `insel.py`: rendert die 73 Schollen mit Blender aus den Symbolmodellen der Wortwolken. `python3 insel.py ORDNER [--nur ids] --proben 40`, danach `python3 insel.py ORDNER --webp` (schreibt `insel/1/*.webp` und `insel.js`). Bilder liegen dauerhaft im Gerätespeicher: bei geänderten Bildern `VER` erhöhen.
 - `zeichen.py`: Strichdaten von 3790 Zeichen für das eigene Sternbild (`#stern`, `st.eigen`), aus dem npm-Paket hanzi-writer-data.
 - Vorschau ohne Lernen: `?vorschau` an die Adresse hängen. Es wird nichts gespeichert.
+
+## Beispielsätze
+
+Wörter ohne Satz in der Wortwolken-App bekommen einen aus `saetze/*.txt` (`# wolke`, dann `中文|Deutsch|Englisch`). Der Build ordnet zu und meldet Wörter ohne Satz. Pinyin kommt automatisch, Korrekturen stehen in `saetze_pinyin.txt` (Wort, Tab, Pinyin); neue Sätze immer durchsehen. Braucht `pypinyin`.
+Nach neuen Sätzen: `build.py`, dann `vertonen.py`, dann noch einmal `build.py`. Bis zur Aufnahme zeigt die App den Satz ohne Lautsprecher.

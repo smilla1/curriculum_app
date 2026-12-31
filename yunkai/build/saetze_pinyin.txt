@@ -1,0 +1,138 @@
+# Ergänzungen und Korrekturen zum Pinyin-Lexikon, nur für saetze/
+可爱	kě'ài
+骄傲	jiāo'ào
+女儿	nǚ'ér
+T恤	T-xù
+第一天上	dì yī tiān shàng
+太冲	tài chòng
+好处	hǎochù
+旗子	qízi
+种菜	zhòng cài
+假话	jiǎhuà
+假牙	jiǎyá
+等会儿	děng huìr
+得删除	děi shānchú
+就上了	jiù shàng le
+人山人海	rénshānrénhǎi
+姚明	Yáo Míng
+桂林	Guìlín
+青岛	Qīngdǎo
+宜兴	Yíxīng
+洛阳	Luòyáng
+哈尔滨	Hā'ěrbīn
+澳大利亚	Àodàlìyà
+加拿大	Jiānádà
+加拿大人	Jiānádàrén
+西安	Xī'ān
+天安门	Tiān'ānmén
+小明	Xiǎomíng
+机器人	jīqìrén
+雪人	xuěrén
+却	què
+今晚	jīnwǎn
+香港人	Xiānggǎngrén
+香港	Xiānggǎng
+台湾	Táiwān
+北京	Běijīng
+柏林	Bólín
+四川	Sìchuān
+四川人	Sìchuānrén
+四川菜	Sìchuāncài
+上海人	Shànghǎirén
+西班牙人	Xībānyárén
+荷兰人	Hélánrén
+欧洲人	Ōuzhōurén
+澳大利亚	Àodàlìyà
+长满	zhǎngmǎn
+涂成	túchéng
+剪断	jiǎnduàn
+剪短	jiǎnduǎn
+摔断	shuāiduàn
+握紧	wòjǐn
+变暖	biàn nuǎn
+冒烟	màoyān
+堆	duī
+对面	duìmiàn
+泡茶	pàochá
+带伞	dài sǎn
+脱鞋	tuō xié
+姜茶	jiāngchá
+茶叶	cháyè
+车快	chē kuài
+封信	fēng xìn
+道题	dào tí
+草原	cǎoyuán
+大象	dàxiàng
+公斤	gōngjīn
+钉子	dīngzi
+够不够	gòu bu gòu
+远不远	yuǎn bu yuǎn
+要不要	yào bu yào
+慢慢	mànmàn
+慢慢地	mànmàn de
+得	de
+得天天	děi tiāntiān
+得流感	dé liúgǎn
+这种植物	zhè zhǒng zhíwù
+种着	zhòngzhe
+倒了	dǎo le
+这么长	zhème cháng
+好几米长	hǎo jǐ mǐ cháng
+又长又	yòu cháng yòu
+弹着	tánzhe
+先上	xiān shàng
+再上	zài shàng
+弟弟上	dìdi shàng
+在北京上	zài Běijīng shàng
+在上海上	zài Shànghǎi shàng
+想上床	xiǎng shàng chuáng
+飞上天	fēi shàng tiān
+上个世纪	shàng ge shìjì
+一动不动地	yí dòng bú dòng de
+我得	wǒ děi
+歌手	gēshǒu
+很干	hěn gān
+没干	méi gān
+太干	tài gān
+水干了	shuǐ gān le
+胶水干了	jiāoshuǐ gān le
+有一点儿	yǒu yìdiǎnr
+说不出话来	shuō bu chū huà lái
+他的话	tā de huà
+金色	jīnsè
+大衣服	dà yīfu
+把手	bǎ shǒu
+把手电筒	bǎ shǒudiàntǒng
+他们家用	tāmen jiā yòng
+量两百	liáng liǎngbǎi
+先量	xiān liáng
+每个星期天	měi ge xīngqītiān
+会长得	huì zhǎng de
+最好吃	zuì hǎochī
+比萨	bǐsà
+尝尝	chángchang
+要点菜	yào diǎncài
+过了桥	guò le qiáo
+过安检	guò ānjiǎn
+过海关	guò hǎiguān
+过江	guò jiāng
+没有过球网	méiyǒu guò qiúwǎng
+过不去	guò bu qù
+个人	ge rén
+下地	xià dì
+让开	ràngkāi
+想开一	xiǎng kāi yí
+数学不好	shùxué bù hǎo
+说明天	shuō míngtiān
+差一点儿	chà yìdiǎnr
+一面旗	yí miàn qí
+一面旗子	yí miàn qízi
+有机器人	yǒu jīqìrén
+不便宜	bù piányi
+下楼梯	xià lóutī
+看护照	kàn hùzhào
+很早就	hěn zǎo jiù
+放暑假	fàng shǔjià
+很多种	hěn duō zhǒng
+存在银行	cún zài yínháng
+很干净	hěn gānjìng

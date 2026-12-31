@@ -1,0 +1,41 @@
+# hilfe
+每个司机都应该学急救。|Jeder Autofahrer sollte Erste Hilfe lernen.|Every driver should learn first aid.
+护士给他换了绷带。|Die Krankenschwester hat ihm den Verband gewechselt.|The nurse changed his bandage.
+车里一定要有急救箱。|Im Auto muss ein Verbandskasten sein.|You must have a first aid kit in the car.
+他马上给老人做人工呼吸。|Er beatmete den alten Mann sofort.|He immediately gave the old man mouth-to-mouth.
+吃了这种蘑菇会中毒。|Von diesen Pilzen vergiftet man sich.|These mushrooms will poison you.
+先给伤口消毒。|Desinfiziere zuerst die Wunde.|Disinfect the wound first.
+手湿的时候碰开关会触电。|Wer mit nassen Händen Schalter anfasst, bekommt einen Schlag.|You can get a shock if you touch a switch with wet hands.
+他有心脏病，不能太激动。|Er ist herzkrank und darf sich nicht aufregen.|He has a heart condition and mustn't get too excited.
+小偷拿走了她的手机。|Der Dieb hat ihr Handy gestohlen.|The thief took her phone.
+两个人抢劫了这家银行。|Zwei Leute haben diese Bank ausgeraubt.|Two people robbed this bank.
+警察在找证人。|Die Polizei sucht Zeugen.|The police are looking for witnesses.
+警察给他戴上了手铐。|Die Polizei legte ihm Handschellen an.|The police put handcuffs on him.
+请出示您的证件。|Zeigen Sie bitte Ihren Ausweis.|Please show your ID.
+在这里停车要罚款。|Wer hier parkt, zahlt eine Strafe.|You'll be fined for parking here.
+偷东西是犯罪。|Stehlen ist eine Straftat.|Stealing is a crime.
+消防员从火里救出了一只猫。|Der Feuerwehrmann rettete eine Katze aus dem Feuer.|The firefighter rescued a cat from the fire.
+灭火器在楼梯旁边。|Der Feuerlöscher ist neben der Treppe.|The fire extinguisher is next to the stairs.
+发生火灾的时候不要坐电梯。|Bei einem Brand nicht den Aufzug benutzen.|Don't use the elevator in a fire.
+厨房里都是烟。|Die Küche ist voller Rauch.|The kitchen is full of smoke.
+听到警报，大家马上跑出去了。|Als der Alarm kam, liefen alle sofort hinaus.|When the alarm went off, everyone ran outside.
+消防栓前面不能停车。|Vor dem Hydranten darf man nicht parken.|You can't park in front of a fire hydrant.
+# gefahr
+雪崩以后，路都不通了。|Nach der Lawine waren alle Wege gesperrt.|All the roads were blocked after the avalanche.
+救援队找了他们两天。|Das Rettungsteam suchte zwei Tage nach ihnen.|The rescue team searched for them for two days.
+山里天气不好，救援很困难。|Das Wetter in den Bergen ist schlecht, die Rettung ist schwierig.|The weather in the mountains is bad, making the rescue difficult.
+爬山要穿登山鞋。|In den Bergen braucht man Bergschuhe.|You need hiking boots to climb mountains.
+没戴手套，他的手冻伤了。|Er trug keine Handschuhe und hat sich die Hände erfroren.|He didn't wear gloves and got frostbite on his hands.
+山路很窄，注意落石。|Der Bergweg ist schmal, Achtung Steinschlag.|The mountain path is narrow, watch out for falling rocks.
+快把救生圈扔给他！|Wirf ihm schnell den Rettungsring zu!|Quick, throw him the life ring!
+船上有十艘救生艇。|An Bord sind zehn Rettungsboote.|There are ten lifeboats on the ship.
+他们在海底发现了一艘沉船。|Sie haben am Meeresgrund ein Wrack entdeckt.|They discovered a shipwreck on the seabed.
+有人在水里求救！|Da ruft jemand im Wasser um Hilfe!|Someone in the water is calling for help!
+这里有漩涡，不能游泳。|Hier gibt es Strudel, Baden verboten.|There are whirlpools here, you can't swim.
+昨天那家工厂爆炸了。|Gestern ist die Fabrik explodiert.|The factory exploded yesterday.
+高速公路上发生了事故。|Auf der Autobahn ist ein Unfall passiert.|There was an accident on the highway.
+那个孩子已经失踪三天了。|Das Kind wird seit drei Tagen vermisst.|The child has been missing for three days.
+小偷从窗户逃跑了。|Der Dieb ist durchs Fenster geflohen.|The thief escaped through the window.
+地震以后，大家住在避难所里。|Nach dem Erdbeben wohnten alle im Schutzraum.|After the earthquake everyone stayed in a shelter.
+情况很紧急，快打电话！|Es ist dringend, ruf schnell an!|It's an emergency, call right away!
+到家了告诉我，注意安全。|Sag Bescheid, wenn du zu Hause bist, pass auf dich auf.|Let me know when you get home, stay safe.

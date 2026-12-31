@@ -549,7 +549,7 @@ function blattZu() { blaettern = null; blatt.hidden = true; blatt.innerHTML = ""
 blatt.addEventListener("click", e => { if (e.target === blatt) blattZu(); });
 function wortBlatt(w, reihe) {
   const s = w.s && SAETZE[w.s], b = blattAuf(E(tname(w.t)), `<div class="karte"><button class="bildk" id="sagbild" aria-label="${L.hoer}"><img src="${bildUrl(w)}" alt=""></button><div class="hz${[...w.z].length > 3 ? " lang" : ""}" lang="zh">${E(w.z)}</div><p class="py">${E(w.p.join(""))}</p><p>${E(sinn(w))}</p><button class="ohr klein" id="sag" style="margin:12px auto 0" aria-label="${L.hoer}">${I.laut}</button>
-  ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small><button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button></div>` : ""}</div>`);
+  ${s ? `<div class="satz"><p lang="zh">${E(s[0])}</p><small>${E(s[1])}</small><small>${E(s[st.lang === "de" ? 2 : 3])}</small>${s[4] === 0 ? "" : `<button class="ohr klein" id="sagsatz" style="margin-top:10px" aria-label="${L.hoer}">${I.laut}</button>`}</div>` : ""}</div>`);
   an(b, "#sag", () => sprich(w.k)); an(b, "#sagbild", () => sprich(w.k)); an(b, "#sagsatz", () => sprich(w.s)); sprich(w.k);
   b.classList.add("wisch"); const i = reihe.indexOf(w), n = reihe.length, bei = d => reihe[(i + d + n) % n];
   if (n > 1) for (const d of [1, -1]) new Image().src = bildUrl(bei(d));
@@ -618,7 +618,7 @@ async function offline() {
   if (laedt) return; laedt = true; const melde = t => { const s = $("#off small"); if (s) s.textContent = t; };
   try {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3${TONSTAND}`, bildUrl(w)]), ...Object.keys(SAETZE).map(k => `a/${k}.mp3${TONSTAND}`), ...THEMEN.map(t => inselBild(t.id))])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
+    const c = await caches.open("medien-yunkai"), alle = [...new Set([...ALLE.flatMap(w => [`a/${w.k}.mp3${TONSTAND}`, bildUrl(w)]), ...Object.keys(SAETZE).filter(k => SAETZE[k][4] !== 0).map(k => `a/${k}.mp3${TONSTAND}`), ...THEMEN.map(t => inselBild(t.id))])].map(u => new URL(u, location.href).href), da = new Set((await c.keys()).map(r => r.url)), rest = alle.filter(u => !da.has(u)); let n = alle.length - rest.length, fehl = 0;
     await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = rest.pop()); ) { try { const r = await fetch(u); if (!r.ok) throw 0; await c.put(u, r); n++; } catch { fehl++; } if (n % 20 === 0) melde(L.offL(n, alle.length)); } }));
     melde(fehl ? L.offX : L.offF);
   } catch { melde(L.offX); } laedt = false;

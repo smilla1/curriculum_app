@@ -1,0 +1,164 @@
+# fleisch
+羊肉火锅冬天最好吃。|Feuertopf mit Lammfleisch schmeckt im Winter am besten.|Lamb hotpot tastes best in winter.
+我不吃肉，只吃菜。|Ich esse kein Fleisch, nur Gemüse.|I don't eat meat, only vegetables.
+您的牛排要几分熟？|Wie möchten Sie Ihr Steak gebraten?|How would you like your steak?
+德国的香肠有很多种。|In Deutschland gibt es viele Wurstsorten.|There are many kinds of sausage in Germany.
+早饭我吃了面包和火腿。|Zum Frühstück hatte ich Brot mit Schinken.|I had bread and ham for breakfast.
+培根煎得很香。|Der Speck ist schön knusprig gebraten.|The bacon is fried just right.
+做这个菜要用肉末。|Für dieses Gericht braucht man Hackfleisch.|You need ground meat for this dish.
+妈妈做的排骨最好吃。|Mamas Rippchen schmecken am besten.|Mom's ribs are the best.
+我更喜欢鸡肉，不太喜欢鸭肉。|Ich mag lieber Hühnerfleisch, Ente nicht so sehr.|I prefer chicken, I'm not so keen on duck.
+给我来一个鸡腿和两个鸡翅。|Für mich eine Hähnchenkeule und zwei Flügel.|I'll have one drumstick and two chicken wings.
+健身的人常吃鸡胸肉。|Wer Fitness macht, isst oft Hähnchenbrust.|People who work out often eat chicken breast.
+圣诞节他们家吃鹅。|Zu Weihnachten gibt es bei ihnen Gans.|They have goose for Christmas.
+这条鱼很新鲜。|Dieser Fisch ist sehr frisch.|This fish is very fresh.
+寿司里有三文鱼和金枪鱼。|Im Sushi sind Lachs und Thunfisch.|There's salmon and tuna in the sushi.
+鳕鱼没有很多刺。|Kabeljau hat nicht viele Gräten.|Cod doesn't have many bones.
+这条河里有鳟鱼。|In diesem Fluss gibt es Forellen.|There are trout in this river.
+鱼片煮两分钟就好了。|Das Fischfilet muss nur zwei Minuten kochen.|The fish fillet only needs to cook for two minutes.
+我对虾过敏。|Ich bin allergisch gegen Garnelen.|I'm allergic to shrimp.
+秋天是吃螃蟹的季节。|Der Herbst ist die Zeit für Krabben.|Autumn is the season for crab.
+龙虾太贵了，我们点别的吧。|Hummer ist zu teuer, bestellen wir etwas anderes.|Lobster is too expensive, let's order something else.
+孩子在海边找贝壳。|Das Kind sucht am Strand Muscheln.|The child is looking for shells on the beach.
+有的人喜欢生吃牡蛎。|Manche Leute essen Austern gern roh.|Some people like to eat oysters raw.
+烤鱿鱼是很受欢迎的小吃。|Gegrillter Tintenfisch ist ein beliebter Snack.|Grilled squid is a popular snack.
+# gemuese
+西红柿炒鸡蛋很容易做。|Rührei mit Tomaten ist leicht zu machen.|Scrambled eggs with tomatoes is easy to make.
+兔子爱吃胡萝卜。|Hasen fressen gern Karotten.|Rabbits love carrots.
+这个沙拉里有黄瓜和生菜。|In diesem Salat sind Gurke und Blattsalat.|This salad has cucumber and lettuce in it.
+奶奶买了一棵大白菜。|Oma hat einen großen Chinakohl gekauft.|Grandma bought a big Chinese cabbage.
+多吃菠菜对身体好。|Viel Spinat zu essen ist gesund.|Eating lots of spinach is good for you.
+我不喜欢吃茄子。|Ich mag keine Auberginen.|I don't like eggplant.
+青椒不辣，你尝尝。|Grüne Paprika ist nicht scharf, probier mal.|Green peppers aren't spicy, try one.
+我们在路边买了煮玉米。|Wir haben am Straßenrand gekochten Mais gekauft.|We bought boiled corn by the roadside.
+我做了南瓜汤。|Ich habe Kürbissuppe gekocht.|I made pumpkin soup.
+这种蘑菇不能吃。|Diese Pilze kann man nicht essen.|You can't eat this kind of mushroom.
+这些豆子要煮一个小时。|Diese Bohnen müssen eine Stunde kochen.|These beans need to cook for an hour.
+孩子们都不爱吃西兰花。|Kinder essen alle nicht gern Brokkoli.|None of the children like broccoli.
+猴子喜欢吃香蕉。|Affen essen gern Bananen.|Monkeys like bananas.
+夏天吃西瓜最舒服。|Im Sommer gibt es nichts Besseres als Wassermelone.|Nothing beats watermelon in summer.
+这个梨很甜，水也多。|Diese Birne ist süß und saftig.|This pear is sweet and juicy.
+我买了三斤橙子。|Ich habe anderthalb Kilo Orangen gekauft.|I bought a kilo and a half of oranges.
+桃子洗干净了再吃。|Wasch die Pfirsiche, bevor du sie isst.|Wash the peaches before you eat them.
+红酒是用葡萄做的。|Rotwein wird aus Weintrauben gemacht.|Red wine is made from grapes.
+蛋糕上有一颗樱桃。|Auf dem Kuchen liegt eine Kirsche.|There's a cherry on the cake.
+柠檬太酸了。|Zitronen sind zu sauer.|Lemons are too sour.
+你吃过菠萝比萨吗？|Hast du schon mal Pizza mit Ananas gegessen?|Have you ever had pineapple on pizza?
+芒果是我最喜欢的水果。|Mango ist mein Lieblingsobst.|Mango is my favourite fruit.
+猕猴桃里有很多维生素。|Kiwis enthalten viele Vitamine.|Kiwis are full of vitamins.
+新鲜的荔枝只有夏天才有。|Frische Litschis gibt es nur im Sommer.|Fresh lychees are only available in summer.
+她每天吃一点儿坚果。|Sie isst jeden Tag ein paar Nüsse.|She eats a few nuts every day.
+# vorraete
+早上我喝一杯酸奶。|Morgens trinke ich einen Joghurt.|I have a yogurt in the morning.
+在面包上抹点儿黄油吧。|Streich etwas Butter aufs Brot.|Spread some butter on the bread.
+咖啡要加奶油吗？|Möchten Sie Sahne in den Kaffee?|Would you like cream in your coffee?
+给宝宝买两罐奶粉。|Kauf zwei Dosen Milchpulver fürs Baby.|Buy two cans of formula for the baby.
+我只吃蛋白，不吃蛋黄。|Ich esse nur das Eiweiß, nicht das Eigelb.|I only eat the egg white, not the yolk.
+南方人爱吃米饭，北方人爱吃面条。|Im Süden isst man gern Reis, im Norden Nudeln.|Southerners like rice, northerners like noodles.
+家里没有大米了。|Wir haben keinen Reis mehr zu Hause.|We're out of rice at home.
+面包是用小麦做的。|Brot wird aus Weizen gemacht.|Bread is made from wheat.
+马喜欢吃燕麦。|Pferde fressen gern Hafer.|Horses like oats.
+今晚我做意大利面。|Heute Abend mache ich Spaghetti.|I'm making spaghetti tonight.
+桂林的米粉很有名。|Die Reisnudeln aus Guilin sind berühmt.|Guilin's rice noodles are famous.
+豆腐又便宜又健康。|Tofu ist billig und gesund.|Tofu is cheap and healthy.
+感冒的时候喝点儿姜茶。|Trink bei einer Erkältung etwas Ingwertee.|Drink some ginger tea when you have a cold.
+先放葱和大蒜，再放肉。|Zuerst Frühlingszwiebeln und Knoblauch, dann das Fleisch.|First add the scallions and garlic, then the meat.
+四川菜里有很多辣椒和花椒。|In der Sichuan-Küche gibt es viel Chili und Sichuanpfeffer.|Sichuan food has lots of chili and Sichuan pepper.
+汤里再放一点儿胡椒。|Gib noch etwas Pfeffer in die Suppe.|Add a little more pepper to the soup.
+苹果派里放了桂皮。|Im Apfelkuchen ist Zimt.|There's cinnamon in the apple pie.
+咖啡里我不放白糖。|Ich nehme keinen Zucker in den Kaffee.|I don't put sugar in my coffee.
+吃饺子要蘸酱油和醋。|Jiaozi tunkt man in Sojasoße und Essig.|You dip dumplings in soy sauce and vinegar.
+锅里的油太热了。|Das Öl in der Pfanne ist zu heiß.|The oil in the pan is too hot.
+薯条要不要番茄酱？|Möchten Sie Ketchup zu den Pommes?|Do you want ketchup with your fries?
+芥末太冲了，我都流眼泪了。|Der Senf ist so scharf, dass mir die Tränen kommen.|The mustard is so strong it made my eyes water.
+茶里可以加点儿蜂蜜。|Man kann etwas Honig in den Tee geben.|You can add a little honey to the tea.
+这个果酱是我自己做的。|Diese Marmelade habe ich selbst gemacht.|I made this jam myself.
+沙拉酱不要放太多。|Nimm nicht zu viel Salatsoße.|Don't use too much salad dressing.
+# getraenke
+每天要多喝水。|Man sollte jeden Tag viel Wasser trinken.|You should drink plenty of water every day.
+您想喝什么饮料？|Was möchten Sie trinken?|What would you like to drink?
+我要一瓶矿泉水。|Ich hätte gern eine Flasche Mineralwasser.|I'd like a bottle of mineral water.
+早饭的时候我喝橙汁。|Zum Frühstück trinke ich Orangensaft.|I drink orange juice at breakfast.
+天这么热，喝杯柠檬水吧。|Bei der Hitze solltest du eine Limonade trinken.|It's so hot, have some lemonade.
+汽水里有很多糖。|In Limo ist viel Zucker.|There's a lot of sugar in soda.
+你喝红茶还是花茶？|Trinkst du schwarzen Tee oder Blütentee?|Do you want black tea or flower tea?
+年轻人都爱喝奶茶。|Junge Leute lieben Milchtee.|Young people love milk tea.
+冬天来一杯热巧克力真舒服。|Eine heiße Schokolade tut im Winter richtig gut.|A hot chocolate is just the thing in winter.
+医生让我多喝开水。|Der Arzt sagt, ich soll viel abgekochtes Wasser trinken.|The doctor told me to drink plenty of boiled water.
+青岛的啤酒很有名。|Das Bier aus Qingdao ist berühmt.|Qingdao is famous for its beer.
+开车不能喝酒。|Wer fährt, darf keinen Alkohol trinken.|Don't drink and drive.
+吃牛排应该配红酒。|Zu Steak gehört Rotwein.|Steak goes well with red wine.
+白酒太厉害了，我喝不了。|Chinesischer Schnaps ist mir zu stark.|Baijiu is too strong for me.
+他们开了一瓶香槟庆祝。|Zur Feier öffneten sie eine Flasche Champagner.|They opened a bottle of champagne to celebrate.
+他喝威士忌不加冰。|Er trinkt Whisky ohne Eis.|He drinks his whisky without ice.
+这杯鸡尾酒是什么颜色的？|Welche Farbe hat dieser Cocktail?|What colour is this cocktail?
+他昨天晚上喝醉了。|Er war gestern Abend betrunken.|He got drunk last night.
+# kochen
+水开了再煮面条。|Koch die Nudeln erst, wenn das Wasser kocht.|Wait until the water boils, then cook the noodles.
+这条鱼蒸十分钟就行。|Diesen Fisch muss man nur zehn Minuten dämpfen.|This fish only needs steaming for ten minutes.
+她在烤面包。|Sie backt Brot.|She's baking bread.
+炸的东西不要吃太多。|Iss nicht zu viel Frittiertes.|Don't eat too much fried food.
+苹果要削皮吗？|Soll der Apfel geschält werden?|Should the apple be peeled?
+一边加热，一边搅拌。|Unter Rühren erhitzen.|Stir while heating.
+我按照菜谱做了一个蛋糕。|Ich habe nach Rezept einen Kuchen gebacken.|I made a cake following a recipe.
+这个西瓜真甜！|Diese Wassermelone ist richtig süß!|This watermelon is so sweet!
+牛奶酸了，不能喝了。|Die Milch ist sauer, man kann sie nicht mehr trinken.|The milk has gone sour, you can't drink it.
+这种药很苦。|Diese Medizin ist sehr bitter.|This medicine is very bitter.
+我喜欢吃清淡的，不喜欢油腻的。|Ich mag leichtes Essen, kein fettiges.|I like light food, not greasy food.
+什么味道这么香？|Was riecht hier so gut?|What smells so good?
+这家店的包子很好吃。|Die Baozi in diesem Laden sind lecker.|The steamed buns here are delicious.
+食堂的饭真难吃。|Das Kantinenessen schmeckt furchtbar.|The cafeteria food is awful.
+蔬菜和水果很有营养。|Gemüse und Obst sind sehr nahrhaft.|Vegetables and fruit are very nutritious.
+鸡蛋里有很多蛋白质。|Eier enthalten viel Eiweiß.|Eggs contain a lot of protein.
+这种牛奶脂肪很少。|Diese Milch hat wenig Fett.|This milk is low in fat.
+可乐的糖分和热量都很高。|Cola hat viel Zucker und viele Kalorien.|Cola is high in sugar and calories.
+有机蔬菜比较贵。|Biogemüse ist ziemlich teuer.|Organic vegetables are rather expensive.
+# mahlzeiten
+早饭我常吃油条和粥。|Zum Frühstück esse ich oft Youtiao und Reisbrei.|I often have fried dough sticks and porridge for breakfast.
+你要一个煎蛋还是两个？|Möchtest du ein Spiegelei oder zwei?|Do you want one fried egg or two?
+我早上吃麦片加牛奶。|Morgens esse ich Müsli mit Milch.|I have cereal with milk in the morning.
+豆沙包是甜的。|Dampfbrötchen mit Bohnenpaste sind süß.|Red bean buns are sweet.
+生日快乐，吃蛋糕吧！|Alles Gute zum Geburtstag, iss Kuchen!|Happy birthday, have some cake!
+看电影的时候我爱吃零食。|Beim Filmschauen esse ich gern Snacks.|I like to snack while watching movies.
+奶奶总是给我饼干和糖果。|Oma gibt mir immer Kekse und Süßigkeiten.|Grandma always gives me cookies and candy.
+这种巧克力是瑞士的。|Diese Schokolade ist aus der Schweiz.|This chocolate is from Switzerland.
+谁把薯片吃完了？|Wer hat die Chips aufgegessen?|Who finished the chips?
+太热了，去买冰淇淋吧。|Es ist so heiß, gehen wir Eis kaufen.|It's so hot, let's go get ice cream.
+过年的时候，桌上有瓜子和花生。|Zu Neujahr stehen Sonnenblumenkerne und Erdnüsse auf dem Tisch.|At New Year there are sunflower seeds and peanuts on the table.
+常吃快餐对身体不好。|Oft Fastfood zu essen ist ungesund.|Eating fast food often is bad for you.
+我要一个汉堡包和一份薯条。|Einen Hamburger und eine Portion Pommes, bitte.|I'd like a hamburger and fries.
+我们点一个大比萨饼吧。|Bestellen wir eine große Pizza.|Let's order a large pizza.
+午饭我只吃了一个三明治。|Zum Mittagessen hatte ich nur ein Sandwich.|I only had a sandwich for lunch.
+看球的时候他吃了两个热狗。|Beim Spiel hat er zwei Hotdogs gegessen.|He ate two hot dogs during the game.
+他们晚上吃炸鸡，喝啤酒。|Abends essen sie frittiertes Hähnchen und trinken Bier.|They have fried chicken and beer in the evening.
+您的主菜要鱼还是肉？|Möchten Sie als Hauptgericht Fisch oder Fleisch?|Would you like fish or meat for your main course?
+喝碗热汤吧。|Trink eine Schale heiße Suppe.|Have a bowl of hot soup.
+她晚上只吃沙拉。|Abends isst sie nur Salat.|She only eats salad in the evening.
+剩下的米饭可以做炒饭。|Aus dem übrigen Reis kann man gebratenen Reis machen.|You can make fried rice with the leftover rice.
+我点了一份牛肉炒面。|Ich habe gebratene Nudeln mit Rind bestellt.|I ordered fried noodles with beef.
+吃完饭还有甜点。|Nach dem Essen gibt es noch Nachtisch.|There's dessert after the meal.
+先上凉菜，再上热菜。|Erst kommen die kalten Vorspeisen, dann die warmen Gerichte.|The cold dishes come first, then the hot ones.
+# restaurant
+学校旁边有一家小饭馆。|Neben der Schule ist ein kleines Restaurant.|There's a small restaurant next to the school.
+服务员，我们要点菜。|Bedienung, wir möchten bestellen.|Waiter, we'd like to order.
+我饿了，有什么吃的吗？|Ich habe Hunger, gibt es etwas zu essen?|I'm hungry, is there anything to eat?
+谢谢，我已经吃饱了。|Danke, ich bin schon satt.|Thanks, I'm full.
+请把账单给我。|Die Rechnung, bitte.|Could I have the bill, please?
+在中国吃饭不用给小费。|In China gibt man im Restaurant kein Trinkgeld.|You don't need to tip at restaurants in China.
+吃不完可以打包。|Was übrig bleibt, kann man einpacken lassen.|You can take the leftovers home.
+我预订了七点的桌子。|Ich habe einen Tisch für sieben Uhr reserviert.|I've booked a table for seven o'clock.
+你尝一下这个菜。|Probier mal dieses Gericht.|Try this dish.
+今天我请客。|Heute lade ich euch ein.|It's my treat today.
+请再给我一个碗。|Bitte noch eine Schale.|Could I have another bowl, please?
+盘子里还有两个饺子。|Auf dem Teller sind noch zwei Jiaozi.|There are still two dumplings on the plate.
+这个杯子是谁的？|Wem gehört diese Tasse?|Whose cup is this?
+吃西餐用刀和叉子。|Westliches Essen isst man mit Messer und Gabel.|You eat Western food with a knife and fork.
+这个茶壶是从宜兴来的。|Diese Teekanne kommt aus Yixing.|This teapot is from Yixing.
+酒杯倒了，小心玻璃！|Das Weinglas ist umgefallen, Vorsicht, Scherben!|The wine glass fell over, watch out for the glass!
+请给我一根吸管。|Einen Strohhalm, bitte.|Could I have a straw, please?
+桌子上有牙签。|Auf dem Tisch liegen Zahnstocher.|There are toothpicks on the table.
+下班以后我们去酒吧。|Nach der Arbeit gehen wir in eine Bar.|We're going to a bar after work.
+爷爷每天去茶馆喝茶。|Opa geht jeden Tag ins Teehaus Tee trinken.|Grandpa goes to the teahouse every day.
+这家面包店早上六点开门。|Diese Bäckerei macht um sechs Uhr morgens auf.|This bakery opens at six in the morning.
+没有桌子了，我们坐吧台吧。|Es ist kein Tisch frei, setzen wir uns an die Theke.|There are no tables left, let's sit at the bar.
+我要拿铁，他要浓缩咖啡。|Für mich einen Latte, für ihn einen Espresso.|I'll have a latte, and he'll have an espresso.
