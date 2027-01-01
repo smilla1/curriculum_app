@@ -169,12 +169,29 @@ def zahnarzt():
     zahn(1.05, -.2, .85, .55)
 
 
+FLUG = (.1, 0, 1.45, 46, 60)  # Mitte, Neigung nach vorn und Drehung des fliegenden Helden
+
+
+def flug_(x, y, z):
+    """Gewicht des Umhangs: 0 an der Schulter, 1 am Saum, gemessen gegen die Flugrichtung."""
+    a, b, c, n, d = FLUG; n, d = math.radians(n), math.radians(d)
+    return max(0, min(1, (.5 - ((x - a) * math.sin(d) * math.sin(n) - (y - b) * math.cos(d) * math.sin(n) + (z - c) * math.cos(n))) / 1.7))
+
+
 def persoenlichkeit():
-    """Held wie im Symbol 勇敢, der rechte Arm (vom Betrachter aus) ist ausgestreckt."""
+    """Fliegender Held: ein Arm nach vorn gestreckt, der andere am Körper, Beine lang, Umhang im Fahrtwind. Die Körperachse ist z, der Rücken liegt bei +y."""
     from teile import tuch
-    tuch(lambda u, v: ((u - .5) * (.6 + 1.1 * v), .25 + .35 * v + .06 * math.sin(u * 14) * v, 1.25 - 1.1 * v), "gelb", 40, 16, .05)
-    mensch(0, 0, 0, hemd="rot", li=(-.42, -.1, .78), re=(.33, -.78, 1.34), bein=((-.12, 0), (.12, 0)), mund="schief", brauen="wut", **MANN)
-    platte([((.2 if i % 2 == 0 else .085) * math.sin(math.pi * i / 5), (.2 if i % 2 == 0 else .085) * math.cos(math.pi * i / 5)) for i in range(10)], .06, "gelb", 0, -.33, .95)
+    a, b, c, n, d = FLUG
+    with T(a, b, c, rx=n, rz=d):
+        rot([(0, -.3), (.2, -.28), (.27, -.16), (.29, .1), (.33, .38), (.3, .56), (.17, .68), (0, .71)], "rot")
+        ring(0, 0, -.1, .265, .045, "gelb")
+        stab((.27, 0, .5), (.46, -.2, 1.55), .1, "rot"); kugel(.48, -.21, 1.66, .15, "haut")
+        stab((-.28, 0, .5), (-.42, .02, .12), .1, "rot"); stab((-.42, .02, .12), (-.35, -.04, -.26), .095, "rot"); kugel(-.34, -.05, -.34, .125, "haut")
+        for k, l in ((-1, 0), (1, .1)):
+            stab((k * .14, 0, -.22), (k * .13, .02 + l, -.95), .135, "blau", .11); stab((k * .13, .02 + l, -.86), (k * .125, .03 + l, -1.12), .125, "dgrau", .115); kugel(k * .125, .0 + l, -1.2, .125, "dgrau", (.9, .9, 1.5))
+        kopf(0, -.06, .98, .37, rx=-52, mund="lach", brauen="wut", **MANN)
+        platte([((.2 if i % 2 == 0 else .085) * math.sin(math.pi * i / 5), (.2 if i % 2 == 0 else .085) * math.cos(math.pi * i / 5)) for i in range(10)], .06, "orange", 0, -.33, .32)
+        tuch(lambda u, v: ((u - .5) * (.56 + .75 * v), .3 - .1 * (2 * u - 1) ** 2 * (1 - v) + .24 * v + .05 * math.sin(u * 12) * v, .55 - 1.7 * v), "gelb", 40, 24, .05)
 
 
 def kleidung():
@@ -314,7 +331,7 @@ STUECKE = dict(
     bad=dict(teile=[("weg", lambda q: q.z > .77 and q.m in ("weiss", "#cfeeff") and q.g < .5), ("ente", lambda q: q.z > .9 and q.m in ("gelb", "orange")), ("blase", None)], netze="ente blase", maske=lambda q: q.g > 1.5, li=[(-.6, -.9, 1.1, 8, WARM), (.5, -.9, .9, 5, KALT)], leuchte=1), putzen=dict(teile=[("klammern", lambda q: q.m == "holz"), ("s0", lambda q: q.m not in ("braun", "weiss") and q.x < -.35), ("s1", lambda q: q.m not in ("braun", "weiss") and q.x < .5), ("s2", lambda q: q.m not in ("braun", "weiss"))], S="s0 s1 s2", netze="s0 s1 s2", li=[(0, -1.1, 1.2, 9, WARM)], leuchte=2),
     werkstatt=dict(teile=[("hammer", lambda q: q.x < -.3 and q.z > .75 and q.m in ("holz", "stahl") and q.y < -.05), ("schrauber", lambda q: abs(q.x - .1) < .15 and q.z > .7 and q.m in ("gelb", "metall")), ("schluessel", lambda q: q.x > .3 and q.m == "metall")], netze="hammer schrauber schluessel", maske=lambda q: q.m == "rot" or q.m == "stahl" and q.g > 1.5, li=[(0, -1.1, 1.0, 9, WARM)], leuchte=1), garten=dict(li=[(-.5, 0, .9, 6, WARM), (.5, 0, .9, 6, WARM), (0, -1.1, .5, 4, (.8, 1, .6))]),
     beziehungen=dict(teile=[("m", alles)], S="m", li=[(0, -1.1, .9, 8, WARM)], leuchte=2), feste=dict(teile=[("lf", None), ("glied", None), ("bein", None), ("flosse", None), ("perle", None), ("kopf", None)], H="lf", netze="glied bein flosse perle kopf", fein=dict(glied=420, bein=420, flosse=200, perle=300, kopf=6000), maske=alles, li=[(-.8, -1.1, .8, 7, (1, .6, .3)), (.8, -1, .8, 7, (1, .7, .35))], leuchte=2), familie=dict(S="f0 f1 f2 f2m f2g", li=[(0, -1.2, 1.1, 9, WARM)], leuchte=2),
-    aussehen=dict(fein=5000, teile=[("m", alles)], S="m", netze="m", li=[(-.6, -1, .2, 8, WARM)], leuchte=2), gefuehle=dict(teile=[("h1", aus("rosa")), ("h0", alles)], S="h0 h1", glueh={"rot": "#ff2a2a", "rosa": "#ff6ab0"}, staerke=.35, li=[(0, -1, 0, 6, (1, .4, .4))], leuchte=1), persoenlichkeit=dict(teile=[("cape", lambda q: q.m == "gelb" and q.y > .1), ("m", alles)], S="cape m", netze="cape", gew=dict(cape=lambda x, y, z: max(0, min(1, (1.2 - z) / 1.05))), li=[(-.5, -1.2, 1, 9, WARM)], leuchte=2),
+    aussehen=dict(fein=5000, teile=[("m", alles)], S="m", netze="m", li=[(-.6, -1, .2, 8, WARM)], leuchte=2), gefuehle=dict(teile=[("h1", aus("rosa")), ("h0", alles)], S="h0 h1", glueh={"rot": "#ff2a2a", "rosa": "#ff6ab0"}, staerke=.35, li=[(0, -1, 0, 6, (1, .4, .4))], leuchte=1), persoenlichkeit=dict(passung=1.18, ecken=.6, fein=dict(m=16000, cape=5000), teile=[("cape", lambda q: q.m == "gelb" and q.g > .9), ("m", alles)], S="cape m", netze="cape m", gew=dict(cape=flug_), li=[(-.5, -1.2, 1, 9, WARM)], leuchte=2),
     kleidung=dict(fein=dict(m=24000, abend=20000), teile=[("m", alles), ("abend", None)], netze="m abend", li=[(-.5, -1, .3, 8, WARM)], leuchte=2), accessoires=dict(teile=[("m", alles)], S="m", netze="m", li=[(-.4, -.9, 1, 8, WARM)], leuchte=2), koerperpflege=dict(teile=[("weg", aus("hblau")), ("ball", lambda q: q.m == "rot" and q.x > .9)], S="ball", li=[(-.5, -1, .3, 7, (1, .6, .8))], leuchte=2, pk=lambda: (pkt("ball", .84, 0, .37), pkt("duese", -.27, 0, .57))),
     fleisch=dict(teile=[(n, lambda q, a=a, b=b: a < q.x < b and q.z > 1.05 and q.g < .6) for n, a, b in (("s0", -1.4, -1.08), ("s1", -1.08, -.8), ("s2", .8, 1.08), ("s3", 1.08, 1.4))], netze="s0 s1 s2 s3", li=[(0, -1.3, .8, 9, WARM)], leuchte=2), gemuese=dict(teile=[("m", alles)], S="m", li=[(-.5, -1.1, .4, 8, WARM)], leuchte=2), vorraete=dict(teile=[("loeffel", lambda q: q.x > .5)], S="loeffel", li=[(0, -1.2, .4, 9, (1, .75, .3))], leuchte=1), getraenke=dict(hoch=.16, teile=[("m", alles)], S="m", li=[(-.5, -1.1, .4, 8, WARM)], leuchte=2),
     kochen=dict(teile=[("weg", lambda q: q.m == "weiss" and q.z > 1.25)], li=[(-.4, -1.1, 1.3, 9, WARM)], leuchte=1), mahlzeiten=dict(teile=[("weg", lambda q: q.m == "weiss" and q.z > .4), ("feuer", lambda q: q.z < -.5 and q.m not in ("gold",)), ("b", lambda q: .1 < q.z < .3 and q.g < .4 and q.m not in ("gold",))], H="b feuer", glueh={"leucht:orange": None, "leucht:gelb": None, "orange": None}, li=[(0, -.7, -1.1, 6, (1, .5, .15)), (0, -1.0, .8, 6, WARM)]),

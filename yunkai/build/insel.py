@@ -21,7 +21,7 @@ BEREICHE = [
     ("platz", "innenstadt=喷泉 hotel=宾馆 bank=银行 einkaufen=市场 sehenswertes=塔,1.15"),
     ("strasse", "strasse=桥 auto=敞篷车 fahrzeuge=公共汽车 zug=高铁 flugzeug=飞机,1.1,0,.35 schiff=灯塔,1.1"),
     ("rasen", "wohnung=房子 wohnzimmer=沙发 kueche=炉子,.9 zimmer=双层床,1.05 bad=浴缸 putzen=晾衣服 werkstatt=工具 garten=温室"),
-    ("blumen", "familie=*familie beziehungen=拥抱 feste=龙 aussehen=镜子 gefuehle=爱情,.95 persoenlichkeit=勇敢,1,-30 kleidung=旗袍 accessoires=*sonnenhut,.95 koerperpflege=香水,.95"),
+    ("blumen", "familie=*familie beziehungen=拥抱 feste=龙 aussehen=镜子 gefuehle=爱情,.95 persoenlichkeit=勇敢 kleidung=旗袍 accessoires=*sonnenhut,.95 koerperpflege=香水,.95"),
     ("feld", "fleisch=螃蟹 gemuese=菠萝 vorraete=蜂蜜,.95 getraenke=奶茶,.95 kochen=蒸 mahlzeiten=火锅 restaurant=茶馆"),
     ("lavendel", "zahl=*zahlen uhrzeit=时间,.92 kalender=*kalender masse=秤,.92"),
     ("sport", "ballsport=*korbstaender,1.2 schlaeger=乒乓球台 wassersport=*welle,,12 wintersport=滑雪场 fitness=哑铃,.92"),
