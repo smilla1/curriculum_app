@@ -37,8 +37,8 @@ def raster(bilder, name, sp, b, h, guete, modus="RGBA"):
 
 
 def stueck(id):
-    lade(id + "_t").save(f"{z}/{id}.webp", quality=84, method=6); st = STUECKE.get(id, {}); l = [gluehen(lade(f"{id}_n{i:02d}"), .62 if id == "wohnung" else 1, id not in EBENEN) for i in range(NACHT.get(id, 1))]; l[0].save(f"{z}/{id}_n.webp", quality=70, method=6)
-    n = [e for e in EBENEN[id] if e != "t"] if id in EBENEN else [e for e, _ in st.get("teile", []) if e not in ("weg", *st.get("netze", "").split())] + [e for e in EIGEN.get(id, []) if e != "erde"]; t = {e: lade(f"{id}_{e}") for e in n}
+    lade(id + "_t").save(f"{z}/{id}.webp", quality=84, method=6); st = STUECKE.get(id, {}); l = [gluehen(lade(f"{id}_n{i:02d}"), .5 if id == "wohnung" else 1, id not in EBENEN) for i in range(NACHT.get(id, 1))]; l[0].save(f"{z}/{id}_n.webp", quality=70, method=6)
+    n = [e for e in EBENEN[id] if e != "t"] if id in EBENEN else [e for e, _ in st.get("teile", []) if e not in ("weg", *st.get("netze", "").split())] + [e for e in EIGEN.get(id, []) if e not in st.get("netze", "").split()]; t = {e: lade(f"{id}_{e}") for e in n}
     if id == "wohnung":
         for i in range(3): p = lade(f"puff{i}_"); p = p.crop(p.getbbox()); t[f"puff{i}"] = p.resize((104, round(104 * p.height / p.width)), Image.LANCZOS)
     d = dict(p=json.load(open(f"{q}/{id}.json")), t=bogen(t, id + "_e", 88) if t else {}); S = [e for e in st.get("S", "").split() if e in d["t"]]

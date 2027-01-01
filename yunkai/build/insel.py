@@ -64,7 +64,7 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-", art=""):
     def kirsch():
         stab((0, 0, 0), (.05, 0, .9), .15, "dbraun", .1); stab((.05, 0, .8), (-.4, 0, 1.3), .08, "dbraun", .05); stab((.05, 0, .8), (.5, .05, 1.35), .08, "dbraun", .05)
         for x, y, z, r in ((0, 0, 1.75, .55), (-.5, -.05, 1.45, .42), (.55, 0, 1.5, .45), (.2, -.35, 1.4, .36), (-.2, .3, 1.5, .4)): kugel(x, y, z, r, "#ffb3d1" if r > .4 else "#ff9cc4")
-        for _ in range(16): w, h = Z.uniform(-2.6, -.5), Z.uniform(1.2, 2.1); bluete(.9 * math.cos(w) * .85, .62 * math.sin(w) - .05, h, .42, "#ffe3ee", "gelb", 5, 80, 0)
+        for _ in range(16): w, h = Z.uniform(-2.6, -.5), Z.uniform(1.2, 2.1); bluete(.9 * math.cos(w) * .85, .62 * math.sin(w) - .05, h, .62, "#ffe3ee", "gelb", 5, 80, 0)
     def kalender():
         box(0, 0, .85, 1.35, .22, 1.5, "weiss", .06); box(0, -.02, 1.5, 1.4, .26, .36, "rot", .06); text("31", .82, "schwarz", 0, -.13, .72)
         for k in (-.4, .4): ring(k, -.02, 1.72, .1, .035, "stahl", "x")
@@ -144,7 +144,7 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-", art=""):
     if leben and leben.LICHT: nur_lampen(sz, C)
     if art == "kugel": sz.cycles.samples = o.proben; return leben.kugelbilder(sz, C, ziel.rsplit("_", 1)[0] + "_netz.json", ziel, leben.LICHT)
     if leben: # nur die Gruppen dieser Ebene, der Rest fehlt ganz, sonst blieben an Schnittstellen schwarze Flecken
-        w = set(sicht.strip("-").split()); schatten, frei = set(C.get("S", "").split()), set(C.get("H", "").split())
+        w = set(sicht.strip("-").split()); schatten, frei = set(C.get("S", "").split()), set((C.get("H") or leben.VERDECKT.get(id, "")).split())
         for q in sz.objects:
             if q.type not in ("MESH", "CURVE", "FONT"): continue
             g = q.get("g")
@@ -152,7 +152,7 @@ def sprite(id, boden, motiv, ziel, leben=None, sicht="-", art=""):
             if g == "weg": q.hide_render = True
             elif (g in w) == (sicht[0] == "-"):
                 if sicht[0] == "-" and g not in schatten or sicht[0] != "-" and not w & (schatten | frei): q.hide_render = True
-                elif sicht[0] != "-" and w & frei: q.is_holdout = True
+                elif sicht[0] != "-" and w & frei and "frei" not in q and g not in C.get("durch", "").split(): q.is_holdout = True
                 elif sicht[0] != "-" and g is not None: q.hide_render = True
                 else: q.visible_camera = False
         if ziel.endswith("_t.png"): punkte_(sz, ziel[:-6] + ".json")
