@@ -61,7 +61,7 @@ function inselRede(q, neu, f, k) { // ein Bewohner sagt einen Satz aus der Wolke
 }
 const ix = document.querySelector("#inselc").getContext("2d");
 function maleInsel() {
-  const c = ix.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight, k = INS.kam, jetzt = performance.now(), ruhig = Himmel.ruhig.matches, t = jetzt / 1000, dt = Math.min(.05, t - (INS.zeit || t)); INS.zeit = t; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
+  const c = ix.canvas, d = Math.min(2, devicePixelRatio || 1), b = innerWidth, h = innerHeight, k = INS.kam, jetzt = performance.now(), ruhig = Himmel.ruhig.matches, t = jetzt / 1000, dt = Math.min(.05, t - (INS.zeit || t)); INS.zeit = t; if (INS.schwung) INS.schwung(jetzt); if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
   const f = ruhig ? 1 : 1 - Math.pow(INS.fest ? .15 : .02, dt); k.x += (k.zx - k.x) * f; k.y += (k.zy - k.y) * f; k.s *= Math.pow(k.zs / k.s, f); const s = k.s, X = x => b / 2 + (x - k.x) * s, Y = y => h / 2 + (y - k.y) * s;
   ix.setTransform(d, 0, 0, d, 0, 0); ix.clearRect(0, 0, b, h); ix.imageSmoothingQuality = "high"; const r = INSEL.r * .95, ecke = (q, i) => [X(q.x + r * Math.sin(i * Math.PI / 3)), Y(q.y - r * Math.cos(i * Math.PI / 3) * INS.si)];
   const LE = window.LEBEN && LEBEN.gl ? LEBEN : null, liste = [], plaetze = []; // mit WebGL zeichnet leben.js, hier bleiben nur die Funken
@@ -79,14 +79,21 @@ function maleInsel() {
   ix.globalAlpha = 1; for (let i = INS.funken.length - 1; i >= 0; i--) { const q = INS.funken[i]; q.t += dt; if (q.t > q.d) { INS.funken.splice(i, 1); continue; } q.vy += 1.5 * dt; q.x += q.vx * dt; q.y += q.vy * dt; const a = 1 - q.t / q.d; ix.fillStyle = `rgba(255,214,120,${a * .3})`; ix.beginPath(); ix.arc(X(q.x), Y(q.y), 7 * a, 0, 7); ix.fill(); ix.fillStyle = `rgba(255,243,205,${a})`; ix.beginPath(); ix.arc(X(q.x), Y(q.y), 2.2, 0, 7); ix.fill(); }
 }
 { // ziehen, spreizen, Rad, antippen
-  const c = document.querySelector("#inselc"), f = new Map(), k = INS.kam; let weg = 0, abstand = 0; const halt = () => { k.x = k.zx = Math.max(INS.x0, Math.min(INS.x1, k.x)); k.y = k.zy = Math.max(INS.y0, Math.min(INS.y1, k.y)); };
+  const c = document.querySelector("#inselc"), f = new Map(), k = INS.kam; let weg = 0, abstand = 0, spur = []; const halt = () => { k.x = k.zx = Math.max(INS.x0, Math.min(INS.x1, k.x)); k.y = k.zy = Math.max(INS.y0, Math.min(INS.y1, k.y)); };
   const zoom = (z, x, y) => { const s = Math.max(k.min, Math.min(170, k.s * z)), wx = k.x + (x - innerWidth / 2) / k.s, wy = k.y + (y - innerHeight / 2) / k.s; k.s = k.zs = s; k.x = wx - (x - innerWidth / 2) / s; k.y = wy - (y - innerHeight / 2) / s; halt(); };
-  c.addEventListener("pointerdown", e => { if ($("#weiter")) return; try { c.setPointerCapture(e.pointerId); } catch {} f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) weg = 0; abstand = 0; });
+  c.addEventListener("pointerdown", e => { if ($("#weiter")) return; INS.schwung = null; spur = []; try { c.setPointerCapture(e.pointerId); } catch {} f.set(e.pointerId, [e.clientX, e.clientY]); if (f.size === 1) weg = 0; abstand = 0; });
   c.addEventListener("pointermove", e => { const a = f.get(e.pointerId); if (!a) return; const n = [e.clientX, e.clientY]; f.set(e.pointerId, n); weg += Math.hypot(n[0] - a[0], n[1] - a[1]);
-    if (f.size === 1) { if (weg > 6) { k.x -= (n[0] - a[0]) / k.s; k.y -= (n[1] - a[1]) / k.s; k.zs = k.s; halt(); } } else { const [p, q] = [...f.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoom(d / abstand, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); abstand = d; weg = 99; } });
-  const los = e => { if (!f.delete(e.pointerId) || e.type !== "pointerup" || weg > 8 || f.size || $(".fest")) return; const x = k.x + (e.clientX - innerWidth / 2) / k.s, y = k.y + (e.clientY - innerHeight / 2) / k.s;
+    if (f.size === 1) { if (weg > 6) { k.x -= (n[0] - a[0]) / k.s; k.y -= (n[1] - a[1]) / k.s; k.zs = k.s; halt(); spur.push([e.timeStamp, ...n]); if (spur.length > 24) spur.shift(); } } else { spur = []; const [p, q] = [...f.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (abstand) zoom(d / abstand, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); abstand = d; weg = 99; } });
+  const gleite = los => { // nach dem Loslassen mit gleichem Tempo weiter und weich auslaufen, nach 1,5 Sekunden steht die Insel
+    const T = 1500, l = spur.filter(p => los - p[0] < 90), a = l[0], z = l[l.length - 1]; spur = []; if (l.length < 2 || los - z[0] > 70 || Himmel.ruhig.matches || INS.fest) return;
+    const d = Math.max(16, z[0] - a[0]) / 1000, v = Math.hypot(z[1] - a[1], z[2] - a[2]) / d, g = Math.min(1, 4000 / v) / d / k.s, ab = Math.max(z[0], performance.now() - 34); if (v < 40) return;
+    const achse = (x, v, u, o) => { const w = Math.max(u, Math.min(o, x + v * T / 3600)) - x, n = Math.abs(w) < 1e-4 ? 0 : v * T / 1000 / w; return q => n ? x + w * (1 - Math.pow(1 - q, n)) : x; }; // am Rand kürzer und früher bremsen statt anstoßen
+    const X = achse(k.x, (a[1] - z[1]) * g, INS.x0, INS.x1), Y = achse(k.y, (a[2] - z[2]) * g, INS.y0, INS.y1); let x = k.x, y = k.y;
+    INS.schwung = t => { if (k.zx !== x || k.zy !== y) { INS.schwung = null; return; } const q = Math.max(0, Math.min(1, (t - ab) / T)); k.x = X(q); k.y = Y(q); halt(); x = k.x; y = k.y; if (q >= 1) INS.schwung = null; };
+  };
+  const los = e => { if (f.size === 1 && f.has(e.pointerId) && weg > 8 && e.type === "pointerup") gleite(e.timeStamp); spur = []; if (!f.delete(e.pointerId) || e.type !== "pointerup" || weg > 8 || f.size || $(".fest")) return; const x = k.x + (e.clientX - innerWidth / 2) / k.s, y = k.y + (e.clientY - innerHeight / 2) / k.s;
     const nah = q => Math.hypot(q.x - x, (q.y - y) / INS.si); let q = [...INS.p].sort((a, b) => nah(a) - nah(b))[0]; if (nah(q) > INSEL.r) q = null; const oben = [...INS.p].reverse().find(p => p.an && Math.abs(p.x - x) < .8 && y > p.y - 1.5 && y < p.y + .3); if (oben) q = oben; inselWahl(q); }; // Tipp auf das Motiv zählt zu seiner Scholle
-  c.addEventListener("pointerup", los); c.addEventListener("pointercancel", los); c.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
+  c.addEventListener("pointerup", los); c.addEventListener("pointercancel", los); c.addEventListener("wheel", e => { e.preventDefault(); INS.schwung = null; zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
 }
 
 /* ---------- Eigenes Sternbild ---------- */

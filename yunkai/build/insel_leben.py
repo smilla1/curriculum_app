@@ -6,11 +6,12 @@ from teile import *
 from leute import *
 from w_y5tiere import kopf_t, blatt_
 
-P, LICHT = 0, False
+P, LICHT, MOTIV = 0, False, [None]
 # id: {Bild: sichtbare Gruppen}. "-a b" = alles außer a und b, "n" = Licht der Nacht (Zahl = Bilder je Runde)
-EBENEN = dict(wohnung=dict(t="-"), innenstadt=dict(t="-tropfen", tropfen="tropfen"), schiff=dict(t="-"),
+EBENEN = dict(wohnung=dict(t="-lf", lf="lf"), innenstadt=dict(t="-tropfen", tropfen="tropfen"), schiff=dict(t="-"),
               spiele=dict(t="-speichen g0 g1 g2 g3", speichen="speichen", g0="g0", g1="g1", g2="g2", g3="g3", ring="ring", vorn="vorn"),
-              tiere=dict(t="-kopf auge lid arm", kopf="kopf auge", kopfzu="kopf lid", arm="arm"))
+              tiere=dict(t="-kopf auge lid kiefer arm", kopf="kopf auge", kopfzu="kopf lid", kiefer="kiefer", arm="arm"))
+VERDECKT = dict(tiere="arm")  # Verdecktes ausschneiden, wie H in insel_stuecke
 NACHT = dict(wohnung=1, innenstadt=1, schiff=36, spiele=1, tiere=1)
 LEUTE, WINKEN = ("mutter", "opa", "oma", "matrose", "maedchen", "junge", "mann", "aerztin", "koch", "sportlerin"), 24
 w2 = lambda n=1, v=0: math.sin(2 * math.pi * (P * n + v))
@@ -30,8 +31,81 @@ def waehle_teile(C, M):
         if q.type not in ("MESH", "CURVE", "FONT") or "g" in q or q.hide_render or not q.data.materials: continue
         e = [inv @ q.matrix_world @ Vector(b) for b in q.bound_box]; lo, hi = ([f(p[k] for p in e) for k in range(3)] for f in (min, max)); o = N(x=(lo[0] + hi[0]) / 2, y=(lo[1] + hi[1]) / 2, z=(lo[2] + hi[2]) / 2, m=q.data.materials[0].name, g=max(hi[k] - lo[k] for k in range(3)))
         for n, f in C.get("teile", []):
-            if f(o): q["g"] = n; break
+            if f and f(o): q["g"] = n; break
+        if C.get("maske") and q.get("g") not in ("weg", *C["netze"].split()) and C["maske"](o): q["maske"] = 1
+    if C.get("fenster"):  # nachts leuchtende Kopien der Scheiben, ein Hauch vor dem Original
+        wahl, f = C["fenster"]; from werkzeug import mat
+        for q in list(bpy.data.objects):
+            if q.type != "MESH" or not q.data.materials or not wahl(q.data.materials[0].name): continue
+            k = q.copy(); k.data = q.data.copy(); k.data.materials.clear(); k.data.materials.append(mat("leucht:" + f)); k["g"] = "lf"; k["frei"] = 1; bpy.context.collection.objects.link(k); k.matrix_world = Matrix.Translation((0, -.008, .006)) @ q.matrix_world
+    MOTIV[0] = M.copy()
+    for o in bpy.data.objects: o["motiv"] = 1
     for x, y, z, w, f in C.get("li", []): punkt(x, y, z, w * 2.4, f)
+
+
+def netze(sz, C, M, datei):
+    """Teile als Dreiecksnetze sichern, Punkte im Maß des Motivs. Je Punkt: Ort, Normale, Material, Gewicht zum Verformen, Verdeckung (Schatten in Ecken)."""
+    import json
+    import numpy as np
+    from mathutils.bvhtree import BVHTree
+    A = M @ MOTIV[0]; inv = A.inverted(); mats, aus, roh = [], {}, {}
+    def fest(o):
+        """Ausgewertetes Netz, Naht verschweißt, Flächen nach außen gedreht."""
+        import bmesh
+        bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); me.transform(inv @ o.matrix_world); b = bmesh.new(); b.from_mesh(me); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-4); bmesh.ops.recalc_face_normals(b, faces=b.faces); bmesh.ops.triangulate(b, faces=b.faces); b.to_mesh(me); b.free(); return me
+    def weniger(me, ziel):
+        if len(me.polygons) > ziel * 1.1:
+            t = bpy.data.objects.new("t", me); sz.collection.objects.link(t); d = t.modifiers.new("d", "DECIMATE"); d.ratio = ziel / len(me.polygons); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(t)
+        me.calc_loop_triangles(); return me
+    liste = C["netze"].split() + (["maske"] if C.get("maske") else [])
+    for n in liste:
+        P_, N_, X_ = [], [], []; da = [o for o in sz.objects if o.type in ("MESH", "CURVE", "FONT") and (o.get("maske") == 1 if n == "maske" else o.get("g") == n) and not o.hide_render]
+        erde = n == "erde"; roh_ = [fest(o) for o in da]; zahlen = [len(m.polygons) for m in roh_]; voll = C.get("fein", 3200); voll = voll.get(n, 3200) if isinstance(voll, dict) else voll; soll = [min(z, max(700, voll // 3)) for z in zahlen]; eng = min(1, (900 if n == "maske" else 700 if n == "blase" else voll) / max(1, sum(soll)))  # Budget je Teil
+        for o, me, zahl, ziel in zip(da, roh_, zahlen, soll):
+            f = o.data.materials[0].name; me = weniger(me, (900 if zahl > 700 and f[0] == "#" else zahl) if erde else ziel if zahl < 61 else max(60, ziel * eng))
+            if f not in mats and n != "maske": mats.append(f)
+            m = mats.index(f) if n != "maske" else 0; cn = me.corner_normals; v = me.vertices
+            for t in me.loop_triangles:
+                for k, l in zip(t.vertices, t.loops): P_.append(v[k].co[:]); N_.append(cn[l].vector.normalized()[:]); X_.append(m)
+        roh[n] = [np.array(a) for a in (P_, N_, X_)]
+        if erde: m = (roh[n][0].min(0) + roh[n][0].max(0)) / 2; d = roh[n][0] - m; roh[n][1] = d / np.linalg.norm(d, axis=1)[:, None]
+    frei = {o["g"] for o in sz.objects if "frei" in o and "g" in o}; baum_ = lambda l: BVHTree.FromPolygons([tuple(p) for n in l for p in roh[n][0]], [(i, i + 1, i + 2) for i in range(0, sum(len(roh[n][0]) for n in l), 3)])
+    alle = baum_([n for n in liste if n != "maske" and n not in frei] or [liste[0]])  # Zusatzteile liegen alle im Ursprung und verdecken einander nicht
+    R = random_dirs(24)
+    for n in liste:
+        P_, N_, X_ = roh[n]; key = np.concatenate([np.round(P_, 4), np.round(N_, 2), X_[:, None]], 1); _, i, j = np.unique(key, axis=0, return_index=True, return_inverse=True); P_, N_, X_ = P_[i], N_[i], X_[i]; ao = np.ones(len(P_))
+        if n not in ("maske", "erde"):
+            um_ = baum_([n]) if n in frei else alle
+            for a, (p, q) in enumerate(zip(P_, N_)):
+                p, q = Vector(p), Vector(q); treffer = 0
+                for d in R:
+                    d = d if d.dot(q) > 0 else -d; h = um_.ray_cast(p + q * .012, d, .7); treffer += d.dot(q) * (1 - h[3] / .7) if h[0] else 0
+                ao[a] = max(C.get("ecken", 0), 1 - min(1, treffer / 12))
+        g = C.get("gew", {}).get(n); w = np.array([g(*p) if g else 0 for p in P_]); aus[n] = dict(p=P_.round(5).tolist(), n=N_.round(3).tolist(), m=X_.tolist(), w=w.round(4).tolist(), a=ao.round(3).tolist(), i=np.asarray(j).reshape(-1).tolist())
+    orte = {}
+    for n in C["netze"].split():
+        for m in set(aus[n]["m"]): orte.setdefault(m, (0, -.4, .9) if any(o.get("g") == n and "frei" in o for o in sz.objects) else (A @ Vector((np.array(aus[n]["p"]).min(0) + np.array(aus[n]["p"]).max(0)) / 2))[:])
+    json.dump(dict(A=[list(z) for z in A][:3], mats=mats, orte=[orte[k] for k in range(len(mats))], netze=aus), open(datei, "w"))
+
+
+def random_dirs(n):
+    return [Vector((math.sqrt(1 - z * z) * math.cos(a), math.sqrt(1 - z * z) * math.sin(a), z)) for z, a in ((1 - 2 * (i + .5) / n, 2.39996 * i) for i in range(n))]
+
+
+def kugelbilder(sz, C, datei, ziel, nacht):
+    """Je Material eine Kugel an der Stelle des Teils: ihr Bild sagt, wie hell und bunt jede Richtung aussieht."""
+    import json
+    bpy.context.view_layer.update(); N = json.load(open(datei)); weg = set(C["netze"].split()); hin = sz.camera.matrix_world.to_quaternion() @ Vector((0, 0, 1)); r = sz.render; r.resolution_x = r.resolution_y = 96; rad = .28
+    for q in sz.objects:
+        if q.type in ("MESH", "CURVE", "FONT"):
+            q.visible_camera = False
+            if "motiv" in q: q.hide_render = True  # nur Boden und Himmel spiegeln und werfen Licht zurück
+    STAPEL[:] = [Matrix()]
+    for f in C.get("matt", ()):  # ohne Glanzlicht
+        from werkzeug import mat
+        b = mat(f).node_tree.nodes["Principled BSDF"].inputs; b["Roughness"].default_value = 1; b["Specular IOR Level"].default_value = 0
+    for k, (f, ort) in enumerate(zip(N["mats"], N["orte"])):
+        ort = Vector((ort[0], ort[1], max(ort[2], .7))); b = kugel(*ort, rad, f); sz.camera.location = ort + hin * 30; sz.camera.data.ortho_scale = rad * 2; r.filepath = f"{ziel}{k:02d}.png"; bpy.ops.render.render(write_still=True); bpy.data.objects.remove(b)
 
 
 def pkt(name, x, y, z):
@@ -46,9 +120,15 @@ def punkt(x, y, z, watt=8, f=(1, .72, .35), r=.12):
 
 def wohnung():
     pkt("rauch", .45, .35, 2.1)
-    haus(glas="leucht:#ffcf5a" if LICHT else "hblau")
-    for k in (-.52, .52): punkt(k, -1.0, .6, 7)
-    punkt(0, -.95, .95, 5)
+    haus(glas="hblau")
+    for k in (-.52, .52): punkt(k, -.95, .6, 2)
+    with gruppe("lf"): [box(k, -.74, .65, .27, .03, .29, "leucht:#ffb43a", .01) for k in (-.52, .52)]; [(box(k, -.76, .65, .025, .03, .29, "creme", .005), box(k, -.76, .65, .27, .03, .025, "creme", .005)) for k in (-.52, .52)]
+    lampen = [(-.29, -.8, .74, .05), (.29, -.8, .74, .05), (0, -.79, 1.3, .06)]  # Wandlampen neben der Tür und im Giebel
+    for i, (x, y, z, r) in enumerate(lampen):
+        stab((x, -.7, z + .06), (x, y, z + .06), .016, "dgrau"); rot([(0, .05), (r * 1.3, 0), (0, 0)], "dgrau", x, y, z + r * .8, n=24); kugel(x, y, z, r, "creme")
+        with gruppe("lf"): kugel(x, y - .01, z, r * 1.06, "leucht:#ffe2a0")
+        pkt(f"q{i}", x, y, z); punkt(x, y - .12, z - .03, 3.2, r=.04)
+    punkt(0, -1.25, .5, 6)
 
 
 def innenstadt():
@@ -96,16 +176,20 @@ def spiele():
 
 
 def tiere():
-    kugel(0, .1, -.45, .68, "weiss", (1, .9, 1)); [kugel(k * .45, -.5, -.92, .24, "schwarz", (1, 1.3, .9)) for k in (-1, 1)]; kugel(-.5, -.3, -.15, .2, "schwarz", (.9, .9, 1.7), ry=35)
-    pkt("kopf", 0, -.02, .12); pkt("arm", .5, -.3, .05)
+    kugel(0, .1, -.45, .68, "weiss", (1, .9, 1)); [kugel(k * .45, -.5, -.92, .24, "schwarz", (1, 1.3, .9)) for k in (-1, 1)]; [kugel(k * .47, -.16, -.02, .19, "schwarz") for k in (-1, 1)]
+    pkt("kopf", 0, -.02, .12); pkt("arm", 0, -.3, -.1); pkt("mund", -.04, -.74, .2)
     with gruppe("kopf"), T(0, -.05, .45):
         r = .56; kugel(0, 0, 0, r, "weiss"); kugel(0, -r * 1.07, -r * .1, r * .13, "schwarz", (1.2, .8, .8))
         for k in (-1, 1): kugel(k * r * .72, 0, r * .72, r * .32, "schwarz", (1, .6, 1)); kugel(k * r * .22, -r * .85, -r * .28, r * .28, "weiss", (1, .7, .8)); kugel(k * .235, -.46, .1, .15, "schwarz", (1, .5, 1.25), ry=k * 25)
+        kugel(0, -.5, -.27, .1, "#6a2430", (1.25, .7, .8))
         for k in (-1, 1):
             with gruppe("auge"): kugel(k * .22, -.55, .13, .045, "weiss")
             with gruppe("lid"): rohr([(k * .22 - .06, -.545, .12), (k * .22, -.56, .09), (k * .22 + .06, -.545, .12)], .011, "weiss", weich=True)
-    with gruppe("arm"), T(.5, -.3, .05):  # Arm mit Bambus
-        kugel(0, 0, -.2, .2, "schwarz", (.9, .9, 1.7), ry=-35); stab((-.15, -.38, -.65), (.22, -.42, .3), .05, "gruen"); [blatt_(.22 + a, -.42, .3 + c, .35, .1, ry=d) for a, c, d in ((0, 0, -40), (-.05, -.1, 200))]
+    with gruppe("kiefer"): kugel(0, -.5, .08, .13, "weiss", (1.25, .75, .62))
+    with gruppe("arm"):  # beide Pfoten halten den Bambus, das obere Ende steckt im Maul
+        A, B = Vector((.3, -.98, -.78)), Vector((-.05, -.72, .2)); stab(A, B, .07, "gruen"); [zyl(*(A + (B - A) * t), .08, .03, "dgruen", ry=-19) for t in (.12, .38, .64, .88)]
+        [blatt_(*(A + (B - A) * t), .36, .11, ry=w, rz=d) for t, w, d in ((.1, -35, 10), (.2, 25, -10), (.14, 205, 15), (.94, 200, -20))]
+        for k, t in ((-1, .72), (1, .36)): q = A + (B - A) * t; stab((k * .47, -.2, -.04), (q.x + k * .1, q.y + .02, q.z), .17, "schwarz", .125); kugel(q.x + k * .02, q.y - .02, q.z, .14, "schwarz", (1.1, .95, .9))
 
 
 def zusatz(id, leuchten=0):
