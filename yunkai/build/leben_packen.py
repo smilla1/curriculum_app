@@ -44,7 +44,7 @@ def stueck(id):
     d = dict(p=json.load(open(f"{q}/{id}.json")), t=bogen(t, id + "_e", 88) if t else {}); S = [e for e in st.get("S", "").split() if e in d["t"]]
     if S:  # Nachtlicht der Teile, gleiche Anordnung wie im Bogen
         g = Image.open(f"{z}/{id}_e.webp"); r = Image.new("RGB", g.size)
-        for e in S: m = d["t"][e]; r.paste(gluehen(lade(f"{id}_l_{e}"), 1, True).crop((m["x"], m["y"], m["x"] + m["b"], m["y"] + m["h"])), (m["u"], m["v"]))
+        for e in S: m = d["t"][e]; k = gluehen(lade(f"{id}_l_{e}"), 1, True); k = Image.composite(k, Image.new("RGB", k.size), lade(f"{id}_l_{e}").getchannel("A")) if st.get("randlos") else k; r.paste(k.crop((m["x"], m["y"], m["x"] + m["b"], m["y"] + m["h"])), (m["u"], m["v"]))
         r.save(f"{z}/{id}_l.webp", quality=72, method=6); d["l"] = 1
     if len(l) > 1: raster(l, id + "_nt", 6, 96, 134, 72, "RGB")  # Lichtschein am Boden, weich, leben.js blendet zwischen den Bildern über
     return id, d

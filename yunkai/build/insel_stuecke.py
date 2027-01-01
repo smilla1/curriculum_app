@@ -9,6 +9,7 @@ hoch    um so viel angehoben wirft das Teil seinen Schatten ins Grundbild: weich
 fenster (Auswahl der Materialien, Farbe): leuchtende Kopien der Scheiben als Teil "lf", leben.js blendet sie nachts ein; durch = Teile, die "lf" nicht verdecken
 matt    diese Materialien ohne Glanzlicht (sonst wandert der Glanz beim Drehen über das Netz)
 pkt("q…") = Lampe, leben.js gibt ihr nachts einen Schein
+randlos Nachtlicht der Teile ohne Schein darum, für Teile, die an andere Flächen grenzen
 passung Faktor auf die eingepasste Größe
 Eigene Bauweise steht unten als Funktion mit dem Namen der Wolke. Die Bewegungen dazu stehen in leben.js."""
 import math
@@ -65,6 +66,9 @@ def fahrzeuge():
 def ferien():
     WORT["帐篷"][0]()
     with frei("kopf"): kopf(0, 0, 0, .33, mund="froh")
+    with gruppe("zu"), T(0, 0, -.6, s=1.1):  # Klappe mit Reißverschluss, nur nachts
+        platte([(-.47, .01), (.47, .01), (.16, .75), (0, 1.27), (-.16, .75)], .03, "#ff8488", 0, -.875, 0, r=.005)
+        stab((0, -.9, .03), (0, -.9, 1.08), .014, "weiss"); kugel(0, -.915, .1, .035, "gold", (.8, .8, 1.5))
 
 
 def kueche():
@@ -340,6 +344,6 @@ STUECKE = dict(
     ballsport=dict(teile=[("netz", lambda q: q.y < .45 and q.m in ("rot", "weiss") and q.g < 1.2)], S="netz", li=[(-.5, -1, 1, 9, (.9, .95, 1)), (.4, -.8, -.8, 5, WARM)], leuchte=1), schlaeger=dict(teile=[("ball", aus("orange"))], li=[(0, -.6, 2.0, 10, (.9, .95, 1))], leuchte=1, pk=lambda: (pkt("a", -1.15, -.35, .93), pkt("b", 1.15, .35, .93), pkt("ho", -1.15, -.35, 1.93))),
     wassersport=dict(teile=[("surfer", lambda q: q.m not in ("#2f8fe0", "#e8f2fb")), ("schaum", aus("#e8f2fb"))], glueh={"#2f8fe0": "#1f7be0"}, staerke=.25, li=[(0, -1.1, .6, 7, KALT)], leuchte=1, pk=lambda: (pkt("c", -.38, .2, .58), pkt("ex", .29, .2, 1.32))), wintersport=dict(teile=[("ski", lambda q: abs(q.x + .1) < .6 and q.y < -.3 and q.g < 1 and q.m not in ("weiss", "gruen", "dgruen", "braun"))], S="ski", li=[(-.4, -1.1, .8, 7, WARM), (.6, -.8, 1, 5, KALT)], leuchte=1),
     fitness=dict(teile=[("m", alles)], S="m", li=[(0, -1.2, .8, 9, WARM)], leuchte=1), musik=dict(teile=[("tw", None), ("ts", None), ("flamme", None), ("weg", lambda q: abs(q.y + .75) < .06 and q.g < .4 and q.z > .97)], netze="tw ts", maske=lambda q: q.m == "schwarz" and q.y < -.6 and q.g > 1.5, li=[(-.3, -1.2, 1.7, 10, WARM)], leuchte=2), kino=dict(teile=[("m", alles)], S="m", li=[(-.5, -1.3, .4, 8, WARM)], leuchte=2), kunst=dict(teile=[("pinsel", lambda q: q.x > .8 and q.y < -.5 and q.m in ("holz", "metall", "rot"))], li=[(-.3, -.9, 1.0, 9, WARM)], leuchte=1, pk=lambda: (pkt("spitze", .79, -.55, -.75), pkt("c", -.15, .0, .2), pkt("ex", .85, .0, .2), pkt("ez", -.15, .0, 1.2))),
-    ferien=dict(teile=[("kopf", None)], netze="kopf", maske=lambda q: q.m in ("rot", "#ff8488", "#c9303a"), glueh={"rot": "#ff5a2a", "#ff8488": "#ff8a4a"}, staerke=.3, li=[(0, -.2, -.1, 9, WARM), (0, -1.4, -.3, 5, WARM)]), zimmer=dict(li=[(-.4, -1.0, 1.5, 6, WARM), (-.2, -.3, 1.4, 4, WARM)], leuchte=1),
+    ferien=dict(teile=[("kopf", None), ("zu", None)], S="zu", randlos=1, netze="kopf", maske=lambda q: q.m in ("rot", "#ff8488", "#c9303a"), glueh={"rot": "#ff5a2a", "#ff8488": "#ff8a4a"}, staerke=.3, li=[(0, -.2, -.1, 9, WARM), (0, -1.5, -.2, 2.5, WARM)]), zimmer=dict(li=[(-.4, -1.0, 1.5, 6, WARM), (-.2, -.3, 1.4, 4, WARM)], leuchte=1),
     strasse=dict(teile=[("lf", None)], H="lf", li=[(-.9, -.9, .6, 5, WARM), (.9, -.9, .6, 5, WARM), (0, -.7, 0, 4, KALT)]),
 )
