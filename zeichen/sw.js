@@ -1,7 +1,7 @@
 // Offline-Speicher für die App selbst (Seite, Schrift, Symbole). Erzeugt von zeichen/build/offline.py.
 // Die Tondateien verwaltet offline.js in einem eigenen Speicher, damit ein App-Update sie nicht neu lädt.
-const APP = "zeichen-", CACHE = APP + "b2bd52ed";
-const DATEIEN = ["./", "index.html", "app.css", "app.js", "offline.js", "manifest.json", "fonts/hand.woff2", "fonts/notiz.woff2", "fonts/shs-300.woff2", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "fonts/zitat.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
+const APP = "zeichen-", CACHE = APP + "c5a0f4fd";
+const DATEIEN = ["./", "index.html", "app.css", "app.js", "offline.js", "manifest.json", "english.html", "manifest-english.json", "fonts/hand.woff2", "fonts/notiz.woff2", "fonts/shs-300.woff2", "fonts/shs-400.woff2", "fonts/shs-700.woff2", "fonts/zitat.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting()));
 });

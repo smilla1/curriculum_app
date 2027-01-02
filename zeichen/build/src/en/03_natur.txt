@@ -1,0 +1,216 @@
+@ Nature and World
+
+# 日 | sun, day | Picture of the sun: a circle with a dot
+B: A circle with a dot in the middle, later turned square: the *sun*. Because the sun makes the day, 日 also means *day*. As a component it appears in characters for light and time: 明 bright, 早 early, 晚 late, 时 time, 春 spring.
+G: 日本, *origin of the sun*, is the Chinese name for Japan: seen from China, it lies in the east, where the sun rises. In written language 日 marks the day in a date: 五月一日 *May 1st*. In conversation you say 号 instead: 五月一号.
+H: A birthday is a 生日, the *day of birth*. 日记 is a diary, 日常 is everyday life, and on schedules and forms 日期 stands for *date*.
+== Days and holidays
+生日 = birthday
+节日 = holiday, festival
+日期 = date
+日历 = calendar
+星期日 = Sunday
+> 祝你生日快乐！ = Happy birthday!
+== Everyday life
+日记 = diary
+日常 = everyday, daily
+日用品 = daily necessities
+日程 = schedule, program
+> 我每天晚上用中文写日记。 = I write in my diary in Chinese every evening.
+== Sun
+日出 = sunrise
+日本 = Japan
+> 我们早上五点起床去山上看日出。 = We got up at five to go and watch the sunrise on the mountain.
+
+# 月 | moon, month | Picture of a crescent moon
+B: A crescent moon that has turned upright. Because one cycle of the moon lasts about a month, 月 also means *month*: 一月 January, 十二月 December. ¶ Careful: on the left of characters, 月 is usually not a moon at all but a shortened form of 肉 *flesh*. That is why it appears in many body parts: 脸 face, 脚 foot, 脑 brain, 肚 belly.
+G: The Chinese calendar follows the moon. The Mid-Autumn Festival 中秋节 falls on the 15th day of the 8th lunar month, when the full moon is at its roundest. People eat 月饼, mooncakes, and think of their family, because the round moon stands for being together.
+H: Every child knows one poem by 李白: 床前明月光 *Before my bed, the bright moonlight*. It is about feeling homesick while looking at the moon. And 月光族, literally the *moonlight tribe*, are young people who spend their entire salary every month: here 月光 means *the month is used up*.
+== Months
+一月 = January
+上个月 = last month
+下个月 = next month
+每月 = every month
+> 我下个月去北京。 = I'm going to Beijing next month.
+== Moon
+月亮 = moon
+月饼 = mooncake
+月光 = moonlight
+> 今天晚上的月亮又大又圆。 = The moon is big and round tonight.
+
+# 天 | sky, heaven; day | 大 (person with outstretched arms) + 一 (above)
+B: A person 大 with outstretched arms and a line above the head: what lies above people, the *sky*. In the oldest forms it is a big round head. Because the sky turns light and dark, 天 also means *day*.
+G: The emperor was called 天子, *Son of Heaven*. He ruled by the 天命, the *Mandate of Heaven*: if he ruled badly, floods and famines came, and Heaven withdrew his mandate. This is how every change of dynasty was justified.
+H: In daily life 天 is above all the day: 今天, 明天, 每天. 天气 is the weather, and 聊天 means *to chat*. Beijing's Square of Heavenly Peace, Tiananmen Square, is called 天安门广场.
+== Days
+今天 = today
+明天 = tomorrow
+昨天 = yesterday
+每天 = every day
+天天 = day after day
+> 我天天学习汉语。 = I study Chinese every day.
+== Sky and weather
+天气 = weather
+天空 = sky
+晴天 = sunny day
+天上 = in the sky
+> 明天天气怎么样？ = What will the weather be like tomorrow?
+== Chatting and being natural
+聊天 = to chat
+天真 = naive, innocent
+> 我们一边喝茶一边聊天。 = We chat while drinking tea.
+
+# 地 | earth, ground; place | 土 (earth) + 也 (sound)
+B: On the left 土, a mound of earth on the ground, on the right 也 for the sound. 地{dì} is the *ground*, the *earth* and any *place*. Together with 天 it forms the pair 天地, *heaven and earth*, that is, the whole world.
+G: In the ancient view of the world, heaven was round and the earth square: 天圆地方. You can find this idea in buildings: the Temple of Heaven in Beijing is round, the Altar of Earth square. Old coins, too, are round with a square hole.
+H: You won't get far in China without 地{dì}: 地铁 *subway*, 地图 *map*, 地址 *address*. And as a grammar word, read de, 地{de} links an adjective to a verb: 慢慢地走 *to walk slowly*.
+M: As a particle, 地 is read toneless de: 认真地学习.
+== Places and routes
+地方 = place, spot
+地铁 = subway
+地图 = map
+地址 = address
+当地 = local, in that place
+> 请把你的地址发给我。 = Please send me your address.
+== Earth
+地球 = Earth (planet)
+土地 = land, soil
+地震 = earthquake
+地上 = on the ground
+> 别把东西扔在地上。 = Don't throw your things on the floor.
+== Genuine and local
+地道 = genuine, authentic
+地区 = area, region
+> 这家饭馆的菜很地道。 = The food at this restaurant is very authentic.
+
+# 水 | water | Picture of a flowing stream with splashes
+B: A stream flows in the middle, drops splash left and right. On the left of characters 水 becomes three drops 氵: 河 river, 海 sea, 洗 to wash, 游 to swim, 汤 soup, 酒 alcohol. Everything that flows has 氵.
+G: For the philosophers, water was a role model. 老子 wrote: 上善若水, *the highest good is like water*. Water is soft and yielding, and yet it wears away stone. In art, the pair 山水, *mountains and water*, stands for landscape painting as a whole.
+H: In restaurants you will often be given hot water instead of cold, because many Chinese drink 热水 for their health. 水平 means *level*, as in a *spirit level*: water is always level.
+== Drinks and food
+水果 = fruit
+开水 = boiled water
+矿泉水 = mineral water
+热水 = hot water
+> 请给我一瓶矿泉水。 = A bottle of mineral water, please.
+== Figurative
+水平 = level, standard
+薪水 = salary
+山水 = landscape (mountains and water)
+> 他的汉语水平很高。 = His Chinese is at a high level.
+== Water in everyday life
+水平线 = horizon
+下水道 = sewer
+喝水 = to drink water
+> 天气很热，多喝水。 = It's hot, drink plenty of water.
+
+# 火 | fire | Picture of blazing flames
+B: Flames leaping upward. On the left of characters it stays 火 (烧 to burn, 炒 to stir-fry, 灯 lamp), at the bottom it becomes four dots 灬: 热 hot, 点 dot, 照 to shine on, 煮 to boil.
+G: The first word for train was 火车, *fire wagon*, because steam engines ran on fire. The name stuck, even in the age of high-speed trains. The Lantern Festival, 元宵节, ends the New Year season with fireworks and lights.
+H: On the internet 火 means *trending, viral*: 这首歌最近很火 *this song is really hot right now*. 火锅, hot pot, is one of the most popular dishes. And someone who gets angry, 发火, *lets out fire*.
+== Fire and cooking
+火锅 = hot pot
+火车 = train
+火车站 = train station
+火柴 = match
+> 我们今天晚上去吃火锅吧！ = Let's go eat hot pot tonight!
+== Fire in feelings
+发火 = to get angry
+火 = hot, trending (slang)
+上火 = to have internal heat (Chinese medicine)
+> 这首歌最近很火。 = This song is really hot right now.
+
+# 山 | mountain | Picture of three peaks
+B: Three peaks, the middle one the tallest. Picture characters hardly get simpler. As a component, 山 appears in 岛 island (a mountain in the sea), 岸 shore and 峰 peak.
+G: Five sacred mountains, the 五岳, were seen as the pillars of the world. The most famous is 泰山 in Shandong: emperors climbed it to make offerings to Heaven. A saying goes 不识庐山真面目: you cannot see the true face of Mount Lu as long as you are standing in the middle of it.
+H: 爬山, *climbing mountains*, is a popular weekend outing. On popular mountains such as 黄山, stone steps lead all the way to the summit, and in the fall the paths are full of people.
+== Mountains
+爬山 = to hike, climb mountains
+山上 = on the mountain
+火山 = volcano
+山区 = mountain region
+> 周末我们去爬山吧。 = Let's go hiking this weekend.
+== Places and art
+山水画 = landscape painting
+泰山 = Mount Tai
+江山 = land, realm (poetic)
+> 他很喜欢中国的山水画。 = He really likes Chinese landscape painting.
+
+# 气 | air, steam; breath; mood | Traditional 氣: 气 (steam) + 米 (rice)
+B: Three curved lines show rising steam or clouds. The traditional form 氣 added 米 *rice*: the steam above the boiling rice. This became *air*, *breath* and the *life force* qi.
+G: Qi is a basic concept of Chinese medicine and philosophy: an energy that flows through the body and through nature. Acupuncture, 气功 and 太极拳 build on it. Many everyday words carry this idea: someone who is angry, 生气, *produces qi*.
+H: 气 describes weather and mood: 天气 *weather*, 空气 *air*, 气氛 *atmosphere*. And 客气 is politeness: the answer to 谢谢 is 不客气, *no need to be so formal*.
+== Air and weather
+天气 = weather
+空气 = air
+气候 = climate
+气温 = temperature
+> 这里的空气很新鲜。 = The air here is very fresh.
+== Feelings
+生气 = to be angry
+脾气 = temper
+勇气 = courage
+小气 = stingy
+> 别生气了，我错了。 = Don't be angry anymore, it was my fault.
+== Manners and atmosphere
+客气 = polite, formal
+不客气 = you're welcome
+气氛 = atmosphere, mood
+运气 = luck
+> 晚会的气氛很好。 = The atmosphere at the party was great.
+
+# 电 | lightning, electricity | 雨 (rain) + 申 (lightning)
+B: The old form 電 has 雨, rain, on top and 申, a bolt of lightning, below: a jagged line branching downward. A thunderstorm, in other words. The simplified form 电 dropped the rain; what remains is the lightning with its hook at the end. ¶ It is not far from lightning to *electricity*. That is why almost everything that runs on power begins with 电. Translated literally, many of these words are little pictures.
+G: On the oracle bones of the Shang period (around 1200 BC), lightning is a jagged line with small branches. This picture became today's 申. Because 申 was later borrowed for other meanings (today it appears, for example, in 申请, *to apply for*), the rain 雨 was placed on top to make clear: this is about lightning. That is how 電 came about. ¶ 神, *god, spirit*, also contains the lightning 申: on the left is 礻, the sign for altar and worship. To people in antiquity, lightning was the most visible power of heaven. ¶ In the 19th century the telegraph, telephone and light bulb came to China, and new words were needed. In Shanghai the telephone was first called 德律风, imitating the sound of *telephone*. But 电话, *electric speech*, won out. Similarly, the movies were first called 影戏, *shadow play*, before they became 电影.
+H: Almost everything in Chinese daily life runs on electricity and digitally. You can borrow power banks everywhere in restaurants and subway stations (共享充电宝), millions of quiet 电动车 travel the streets, and much of the shopping is done online at a 电商. ¶ Two nice figurative uses: 充电, *to charge*, is also what you say when you build up your knowledge, for instance with a weekend course. And when there is a spark between two people, you say 来电, literally *the power comes on*.
+M: Literally: 电脑 electric brain, 电影 electric shadows, 电梯 electric ladder, 电池 electric pond.
+== Devices
+电脑 = computer %% 脑 = brain
+电视 = television %% 视 = to see
+电话 = telephone %% 话 = speech
+电梯 = elevator %% 梯 = ladder
+电灯 = electric light, lamp %% 灯 = lamp
+电池 = battery %% 池 = pond
+> 电梯坏了，我们走楼梯吧。 = The elevator is broken, let's take the stairs.
+== Media
+电影 = movie %% 影 = shadow
+电影院 = movie theater
+电视剧 = TV series
+电子邮件 = email
+> 周末我们去电影院看电影吧。 = Let's go to the movies this weekend.
+== Power
+没电了 = out of battery, no power
+充电 = to charge %% 充 = to fill
+充电器 = charger
+停电 = power outage
+电动车 = electric scooter, electric vehicle
+> 我的手机没电了，可以借你的充电器吗？ = My phone is out of battery, can I borrow your charger?
+== Back to lightning
+闪电 = lightning %% 闪 = to flash
+> 外面又打雷又闪电。 = There's thunder and lightning outside.
+== Everyday life today
+充电宝 = power bank %% 宝 = treasure
+电商 = online retailer, e-commerce
+来电 = to hit it off, feel a spark; incoming call
+> 周末我去上课充充电。 = On the weekend I'm taking a class to recharge my mind.
+> 我们俩不来电。 = There is no spark between the two of us.
+
+# 风 | wind; style, custom | Traditional 風: 凡 (sound) + 虫
+B: The traditional form 風 contains 凡 for the sound and below it 虫, the sign for small creatures. Why there is an insect in the wind is disputed; an old explanation says that insects awaken with the spring wind. On the oracle bones, wind was still written with the picture of a phoenix 凤.
+G: 风 means not only wind but also *custom, style*: whatever spreads everywhere like the wind. The oldest songs of the 诗经 are called 国风, *Airs of the States*. 风水, *wind and water*, is the art of finding a favorable site for houses and graves.
+H: 风景 is scenery, 风格 the style of an artist or a design. 风险 means *risk*: literally danger from the wind, a word from seafaring. And 麦克风 is the microphone, borrowed by sound from English.
+== Wind and scenery
+刮风 = to be windy
+大风 = strong wind
+风景 = scenery, view
+台风 = typhoon
+> 外面刮大风了。 = A strong wind is blowing outside.
+== Style and custom
+风格 = style
+风俗 = custom, tradition
+风水 = feng shui
+> 每个地方的风俗都不一样。 = Every place has its own customs.
+== Risk and technology
+风险 = risk
+麦克风 = microphone
+> 投资有风险。 = Investing involves risk.

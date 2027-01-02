@@ -1,87 +1,91 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="[[de¦en]]">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+[[<script>try { if (localStorage.getItem("zw-sprache") === '"en"') location.replace("english.html" + location.hash); } catch {} // zuletzt English gewählt</script>
+¦]]<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15120f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>汉字 · Zeichen & Wortfamilien</title>
-<meta name="claude:search" content="Lern-App für chinesische Schriftzeichen im Dunkelmodus: über 100 häufige Zeichen nach Themen, jeweils mit Herkunft, Geschichte und heutigem Gebrauch, dazu Wortfamilien als Vokabelliste mit Pinyin, Tonfarben, deutscher Bedeutung, HSK-Stufe und Audio. Ähnlich einem Zeichenlexikon oder einer Vokabel-App für HSK 3 und 4.">
-<link rel="manifest" href="manifest.json">
+<title>汉字 · [[Zeichen & Wortfamilien¦Characters & Word Families]]</title>
+<meta name="claude:search" content="[[Lern-App für chinesische Schriftzeichen im Dunkelmodus: über 100 häufige Zeichen nach Themen, jeweils mit Herkunft, Geschichte und heutigem Gebrauch, dazu Wortfamilien als Vokabelliste mit Pinyin, Tonfarben, deutscher Bedeutung, HSK-Stufe und Audio. Ähnlich einem Zeichenlexikon oder einer Vokabel-App für HSK 3 und 4.¦App for learning Chinese characters in dark mode: more than 200 common characters by theme, each with its origin, history and use today, plus word families as vocabulary lists with pinyin, tone colors, English meaning, HSK level and audio. Similar to a character dictionary or a vocabulary app for HSK 3 and 4.]]">
+<link rel="manifest" href="[[manifest.json¦manifest-english.json]]">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="bar"><a class="heim" href="#start" aria-label="Zur Zeichenübersicht"><span class="logo zh">字</span><span class="ht">Übersicht</span></a><span class="bt" id="bartitel">Zeichen &amp; Wortfamilien</span><nav class="leiste" id="leiste" aria-label="Zeichen wechseln" hidden><a id="l-vor"></a><a id="l-akt" aria-current="page"></a><a id="l-nach"></a></nav><button class="vt-x" id="vt-x" aria-label="Trainer verlassen" hidden>✕</button></header>
+<header class="bar"><a class="heim" href="#start" aria-label="[[Zur Zeichenübersicht¦To the character overview]]"><span class="logo zh">字</span><span class="ht">[[Übersicht¦Overview]]</span></a><span class="bt" id="bartitel">[[Zeichen &amp; Wortfamilien¦Characters &amp; Word Families]]</span><nav class="leiste" id="leiste" aria-label="[[Zeichen wechseln¦Switch character]]" hidden><a id="l-vor"></a><a id="l-akt" aria-current="page"></a><a id="l-nach"></a></nav><button class="vt-x" id="vt-x" aria-label="[[Trainer verlassen¦Leave trainer]]" hidden>✕</button></header>
 <main class="inhalt">
-  <section class="view" id="v-start" data-titel="Zeichen &amp; Wortfamilien">
-  <div class="intro">
-    <h1><span class="zh">字</span><span class="pyi">zì</span> und <span class="zh">词</span><span class="pyi">cí</span></h1>
-    <p>{{ANZAHL}} häufige Zeichen: woher sie kommen, was sie bedeuten und welche Wörter aus ihnen entstehen. Wortschatz für HSK 3 und 4.</p>
+  <section class="view" id="v-start" data-titel="[[Zeichen &amp; Wortfamilien¦Characters &amp; Word Families]]">
+[[  <nav class="fassung" id="fassung" aria-label="Sprache"><a href="./" lang="de" aria-current="page">Deutsch</a><a href="english.html" lang="en">English</a></nav>
+¦  <nav class="fassung" id="fassung" aria-label="Language"><a href="./" lang="de">Deutsch</a><a href="english.html" lang="en" aria-current="page">English</a></nav>
+]]  <div class="intro">
+    <h1><span class="zh">字</span><span class="pyi">zì</span>[[ und ¦ and ]]<span class="zh">词</span><span class="pyi">cí</span></h1>
+    <p>{{ANZAHL}} [[häufige Zeichen: woher sie kommen, was sie bedeuten und welche Wörter aus ihnen entstehen. Wortschatz für HSK 3 und 4.¦common characters: where they come from, what they mean and which words are built from them. Vocabulary for HSK 3 and 4.]]</p>
   </div>
-  <div class="suche"><input id="suche" type="search" placeholder="Suchen: Zeichen, Pinyin oder Deutsch" autocomplete="off" aria-label="Zeichen suchen"></div>
-  <p class="klein" id="keintreffer" hidden>Kein Zeichen gefunden.</p>
+  <div class="suche"><input id="suche" type="search" placeholder="[[Suchen: Zeichen, Pinyin oder Deutsch¦Search: character, pinyin or English]]" autocomplete="off" aria-label="[[Zeichen suchen¦Search characters]]"></div>
+  <p class="klein" id="keintreffer" hidden>[[Kein Zeichen gefunden.¦No character found.]]</p>
   {{UEBERSICHT}}
-  <section class="off" id="offline" aria-label="Offline nutzen" hidden><h2>Offline nutzen</h2>
-    <p class="off-ios" hidden>Auf dem iPhone zuerst in Safari „Teilen“ → „Zum Home-Bildschirm“ wählen und den Ton dann in der App vom Home-Bildschirm laden. Safari selbst löscht gespeicherte Daten nach einigen Tagen ohne Besuch. Der Lernstand zieht nicht von selbst um: vorher im Vokabeltrainer „Lernstand sichern“, danach in der App laden.</p>
+  <section class="off" id="offline" aria-label="[[Offline nutzen¦Use offline]]" hidden><h2>[[Offline nutzen¦Use offline]]</h2>
+    <p class="off-ios" hidden>[[Auf dem iPhone zuerst in Safari „Teilen“ → „Zum Home-Bildschirm“ wählen und den Ton dann in der App vom Home-Bildschirm laden. Safari selbst löscht gespeicherte Daten nach einigen Tagen ohne Besuch. Der Lernstand zieht nicht von selbst um: vorher im Vokabeltrainer „Lernstand sichern“, danach in der App laden.¦On iPhone, first choose “Share” → “Add to Home Screen” in Safari, then download the audio in the app on your Home Screen. Safari itself deletes stored data after a few days without a visit. Your progress does not move over by itself: use “Back up progress” in the vocabulary trainer first, then load the file in the app.]]</p>
     <p class="off-text" aria-live="polite"></p><span class="off-balken" hidden><i></i></span><button type="button" class="vt-k off-knopf" hidden></button>
   </section>
-  <details class="hilfe"><summary>Legende</summary>
-    <div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>
-    <p class="klein">HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk ziel">HSK 3</span> und <span class="hsk ziel">HSK 4</span> sind Zielwortschatz. <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Tippe auf eine Zeile oder ein Beispiel, um es zu hören. Die Stimmen sind computererzeugt (KI, Microsoft Azure).</p>
+  <details class="hilfe"><summary>[[Legende¦Legend]]</summary>
+    [[<div class="legende"><span class="t1">ā 1. Ton</span><span class="t2">á 2. Ton</span><span class="t3">ǎ 3. Ton</span><span class="t4">à 4. Ton</span><span class="t5">a neutral</span></div>¦<div class="legende"><span class="t1">ā 1st tone</span><span class="t2">á 2nd tone</span><span class="t3">ǎ 3rd tone</span><span class="t4">à 4th tone</span><span class="t5">a neutral</span></div>]]
+    <p class="klein">[[HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk ziel">HSK 3</span> und <span class="hsk ziel">HSK 4</span> sind Zielwortschatz. <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Tippe auf eine Zeile oder ein Beispiel, um es zu hören. Die Stimmen sind computererzeugt (KI, Microsoft Azure).¦HSK level from the classic list (HSK 2.0, levels 1–6). <span class="hsk ziel">HSK 3</span> and <span class="hsk ziel">HSK 4</span> are target vocabulary. <span class="hsk neu">3.0·4</span> appears only in the new HSK 3.0 list, <span class="hsk leer">–</span> is an everyday word that is not on any list. Tap a row or an example to hear it. The voices are computer-generated (AI, Microsoft Azure).]]</p>
   </details>
   </section>
   {{INHALT}}
 
-  <section class="view" id="v-trainer" data-titel="Vokabeltrainer" hidden><form class="vt" id="vt-form">
-    <fieldset><legend>Abfrage</legend><div class="vt-w">
-      <label><input type="radio" name="r" value="de">Deutsch → Mandarin</label>
-      <label><input type="radio" name="r" value="zh">Mandarin → Deutsch</label>
-      <label><input type="radio" name="r" value="au">Nur hören<small>Mandarin zweimal hören ohne Text, Bedeutung sagen</small></label></div></fieldset>
-    <fieldset><legend>Wann kommt die Lösung?</legend><div class="vt-w zwei">
-      <label><input type="radio" name="a" value="mic">Nach dem Sprechen<small>wartet per Mikrofon</small></label>
-      <label><input type="radio" name="a" value="pau">Nach fester Pause<small id="vt-pause-t"></small></label></div></fieldset>
-    <fieldset><legend>Wörter</legend><select id="vt-zei" aria-label="Zeichen"></select><div class="vt-w">
-      <label><input type="radio" name="w" id="vt-w-n" value="n">Neue und fällige<small id="vt-zn"></small></label>
-      <label><input type="radio" name="w" id="vt-w-l" value="l">Ganze Wortfamilie<small id="vt-zl"></small></label>
-      <label><input type="radio" name="w" id="vt-w-f" value="f">Alles Fällige<small id="vt-zf"></small></label></div></fieldset>
+  <section class="view" id="v-trainer" data-titel="[[Vokabeltrainer¦Vocabulary trainer]]" hidden><form class="vt" id="vt-form">
+    <fieldset><legend>[[Abfrage¦Quiz mode]]</legend><div class="vt-w">
+      <label><input type="radio" name="r" value="de">[[Deutsch → Mandarin¦English → Mandarin]]</label>
+      <label><input type="radio" name="r" value="zh">[[Mandarin → Deutsch¦Mandarin → English]]</label>
+      <label><input type="radio" name="r" value="au">[[Nur hören¦Listening only]]<small>[[Mandarin zweimal hören ohne Text, Bedeutung sagen¦Hear the Mandarin twice without text, then say the meaning]]</small></label></div></fieldset>
+    <fieldset><legend>[[Wann kommt die Lösung?¦When does the answer appear?]]</legend><div class="vt-w zwei">
+      <label><input type="radio" name="a" value="mic">[[Nach dem Sprechen¦After you speak]]<small>[[wartet per Mikrofon¦waits using the microphone]]</small></label>
+      <label><input type="radio" name="a" value="pau">[[Nach fester Pause¦After a fixed pause]]<small id="vt-pause-t"></small></label></div></fieldset>
+    <fieldset><legend>[[Wörter¦Words]]</legend><select id="vt-zei" aria-label="[[Zeichen¦Character]]"></select><div class="vt-w">
+      <label><input type="radio" name="w" id="vt-w-n" value="n">[[Neue und fällige¦New and due]]<small id="vt-zn"></small></label>
+      <label><input type="radio" name="w" id="vt-w-l" value="l">[[Ganze Wortfamilie¦Whole word family]]<small id="vt-zl"></small></label>
+      <label><input type="radio" name="w" id="vt-w-f" value="f">[[Alles Fällige¦Everything due]]<small id="vt-zf"></small></label></div></fieldset>
     <button class="vt-go" id="vt-start">Start</button>
-    <p class="klein vt-hin">Die Reihenfolge ist immer zufällig. Tippst du während der Frage auf den Bildschirm, kommt die Lösung sofort. Danach wartet der Trainer, bis du „Gewusst“ oder „Nochmal“ tippst.</p>
-    <details><summary>Einstellungen</summary>
-      <label class="vt-e">Wörter pro Runde<select id="vt-anz"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="999">Alle</option></select></label>
-      <label class="vt-e">Feste Pause<select id="vt-pause"><option value="2">2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="5">5 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option></select></label>
-      <label class="vt-e">Mikrofon wartet höchstens<select id="vt-max"><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label>
-      <label class="vt-e">Fertig nach Stille von<select id="vt-ruhe"><option value="600">0,6 s</option><option value="900">0,9 s</option><option value="1300">1,3 s</option><option value="2000">2 s</option></select></label>
-      <label class="vt-e">Mikrofon-Empfindlichkeit<input type="range" id="vt-sens" min="1" max="10" step="1"></label>
+    <p class="klein vt-hin">[[Die Reihenfolge ist immer zufällig. Tippst du während der Frage auf den Bildschirm, kommt die Lösung sofort. Danach wartet der Trainer, bis du „Gewusst“ oder „Nochmal“ tippst.¦The order is always random. Tap the screen during a question to see the answer right away. The trainer then waits until you tap “Got it” or “Again”.]]</p>
+    <details><summary>[[Einstellungen¦Settings]]</summary>
+      <label class="vt-e">[[Wörter pro Runde¦Words per round]]<select id="vt-anz"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="999">[[Alle¦All]]</option></select></label>
+      <label class="vt-e">[[Feste Pause¦Fixed pause]]<select id="vt-pause"><option value="2">2 s</option><option value="3">3 s</option><option value="4">4 s</option><option value="5">5 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="10">10 s</option><option value="15">15 s</option></select></label>
+      <label class="vt-e">[[Mikrofon wartet höchstens¦Microphone waits at most]]<select id="vt-max"><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label>
+      <label class="vt-e">[[Fertig nach Stille von¦Done after silence of]]<select id="vt-ruhe"><option value="600">[[0,6¦0.6]] s</option><option value="900">[[0,9¦0.9]] s</option><option value="1300">[[1,3¦1.3]] s</option><option value="2000">2 s</option></select></label>
+      <label class="vt-e">[[Mikrofon-Empfindlichkeit¦Microphone sensitivity]]<input type="range" id="vt-sens" min="1" max="10" step="1"></label>
     </details>
-    <details><summary>Lernstand sichern</summary>
-      <p class="klein">Der Lernstand liegt nur auf diesem Gerät, getrennt vom Trainer im Lehrbuch. Beim Laden wird die Datei mit dem vorhandenen Stand zusammengeführt.</p>
-      <button type="button" class="vt-k" id="vt-sichern">Sicherungsdatei speichern</button>
-      <label class="vt-k">Sicherungsdatei laden<input type="file" id="vt-laden" accept=".json,application/json"></label>
+    <details><summary>[[Lernstand sichern¦Back up progress]]</summary>
+      <p class="klein">[[Der Lernstand liegt nur auf diesem Gerät, getrennt vom Trainer im Lehrbuch. Beim Laden wird die Datei mit dem vorhandenen Stand zusammengeführt.¦Your progress is stored on this device only, separate from the trainer in the textbook, and is shared by the German and English versions. Loading a file merges it with your current progress.]]</p>
+      <button type="button" class="vt-k" id="vt-sichern">[[Sicherungsdatei speichern¦Save backup file]]</button>
+      <label class="vt-k">[[Sicherungsdatei laden¦Load backup file]]<input type="file" id="vt-laden" accept=".json,application/json"></label>
       <p class="klein" id="vt-smeld" aria-live="polite"></p>
     </details>
   </form></section>
 
-  <section class="view" id="v-frage" data-titel="Vokabeltrainer" hidden><div class="vt-run">
+  <section class="view" id="v-frage" data-titel="[[Vokabeltrainer¦Vocabulary trainer]]" hidden><div class="vt-run">
     <div class="vt-fort"><i id="vt-fort"></i></div>
     <div class="vt-bild" id="vt-bild"><div id="vt-zahl" class="klein"></div><div id="vt-f"></div><div id="vt-l" aria-live="polite"></div><div class="vt-stat" id="vt-stat"></div><p class="klein" id="vt-meld"></p></div>
-    <div class="vt-tasten"><button id="vt-noch">Nochmal</button><button id="vt-halt" aria-label="Pause"></button><button id="vt-gew">Gewusst</button></div>
+    <div class="vt-tasten"><button id="vt-noch">[[Nochmal¦Again]]</button><button id="vt-halt" aria-label="Pause"></button><button id="vt-gew">[[Gewusst¦Got it]]</button></div>
   </div></section>
 
-  <section class="view" id="v-fertig" data-titel="Runde beendet" hidden><div class="vt-erg">
+  <section class="view" id="v-fertig" data-titel="[[Runde beendet¦Round finished]]" hidden><div class="vt-erg">
     <div class="vt-gross zh">完成了</div><p id="vt-satz"></p><span class="vt-balken"><i id="vt-ebalken"></i></span><div class="klein" id="vt-wann"></div>
-    <button class="vt-go" id="vt-zurueck">Zurück zum Zeichen</button><button class="vt-k" id="vt-neu">Noch eine Runde</button>
+    <button class="vt-go" id="vt-zurueck">[[Zurück zum Zeichen¦Back to the character]]</button><button class="vt-k" id="vt-neu">[[Noch eine Runde¦Another round]]</button>
   </div></section>
 </main>
 <div class="unten">
   <div class="schalter">
     <button data-sw="py" aria-pressed="true">Pinyin</button>
-    <button data-sw="de" aria-pressed="true">Deutsch</button>
-    <button data-sw="ton" aria-pressed="true">Tonfarben</button>
+    <button data-sw="de" aria-pressed="true">[[Deutsch¦English]]</button>
+    <button data-sw="ton" aria-pressed="true">[[Tonfarben¦Tone colors]]</button>
   </div>
 </div>
-<script>window.AUDIO = {{AUDIO}};</script>
+<script>window.AUDIO = {{AUDIO}};
+window.BRAUCHT = z => z in window.AUDIO; // nur die Tondateien dieser Sprachfassung</script>
 <script src="offline.js"></script>
 <script src="app.js"></script>
 </body>

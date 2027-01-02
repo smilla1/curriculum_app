@@ -1,0 +1,239 @@
+@ People and Family
+
+# 人 | person, human being | Picture of a person in profile
+B: The oldest inscriptions show a person seen from the side: leaning slightly forward, one arm hanging down. What remains today are two strokes that look like two legs. As a component on the left it is written narrow as 亻, for example in 你, 他, 们 and 住.
+G: The philosopher 孟子 taught that people are good by nature. A famous children's primer, the 三字经, therefore begins with 人之初，性本善: *At the beginning, people are good by nature.* Generations of children learned to read with these lines.
+H: China's currency is called 人民币, *the people's money*. And anyone grumbling in a line will often hear 人太多了, *too many people*: in a country of over 1.4 billion, that is an everyday sentence.
+M: Do not confuse 人 (person) with 入 (to enter): in 入 the left stroke is the shorter one.
+== People
+男人 = man
+女人 = woman
+别人 = other people
+客人 = guest
+个人 = individual; personal
+> 别人怎么想，我不在乎。 = I don't care what other people think.
+== Person + activity ## 人 forms words for jobs and roles.
+工人 = worker
+主人 = host; owner
+行人 = pedestrian
+病人 = patient, sick person
+> 这条路上行人很多。 = There are many pedestrians on this street.
+== Society
+人口 = population
+人民币 = renminbi (currency)
+人生 = life (a person's)
+人才 = talent, capable people
+> 中国的人口很多。 = China has a large population.
+
+# 子 | child; suffix -zi | Picture of a swaddled baby with a big head and outstretched arms
+B: An infant, tightly wrapped: the big head on top, the arms across, the legs inside the cloth. 子 means *child* and is part of 好 (woman + child = good) and 字 (child under a roof). ¶ Far more often, though, you will meet 子 as the toneless suffix zi. It turns a single syllable into a clear word: 桌 → 桌子 *table*, 杯 → 杯子 *cup*. In speech this helps keep similar-sounding syllables apart.
+G: In ancient times 子 was an honorific for teachers and thinkers: 孔子 (Confucius), 老子 (Laozi), 孟子 (Mencius). Literally, then, *Master Kong*, *the Old Master*.
+H: A popular expression is 一辈子, *a whole lifetime*. And when parents talk about their only child, they often say 孩子 affectionately, or 儿子 and 女儿.
+M: As a suffix, 子 has no tone: 桌子, 杯子. In 孔子 or 子女 it has the 3rd tone.
+== Children and family
+孩子 = child
+儿子 = son
+妻子 = wife
+孙子 = grandson
+> 他们的孩子今年六岁。 = Their child is six this year.
+== Things around the house (suffix -zi)
+桌子 = table
+椅子 = chair
+杯子 = cup, glass
+盘子 = plate
+筷子 = chopsticks
+镜子 = mirror
+> 请把盘子放在桌子上。 = Please put the plate on the table.
+== Clothes and body
+帽子 = hat, cap
+裤子 = pants
+裙子 = skirt
+鼻子 = nose
+肚子 = belly
+个子 = height, build
+> 我肚子疼。 = My stomach hurts.
+== Food and animals
+饺子 = dumplings, jiaozi
+包子 = steamed stuffed buns
+猴子 = monkey
+兔子 = rabbit
+> 春节的时候，北方人喜欢吃饺子。 = At the Spring Festival, people in the north like to eat dumplings.
+== Abstract words
+样子 = appearance, manner
+句子 = sentence
+一辈子 = a whole lifetime
+> 我会记住你一辈子。 = I will remember you all my life.
+
+# 女 | woman, female | Picture of a kneeling woman with crossed arms
+B: On the oracle bones a woman is kneeling, her arms crossed in front of her chest. This was the usual way to sit in ancient China; chairs arrived only much later. As a component you will find 女 in many words about women and family: 妈, 姐, 妹, 奶, 她 and in 好.
+G: The pronoun 她 *she* is young. Until the 20th century, 他 was written for both he and she. Around 1920 the linguist 刘半农 proposed using 女 instead of 亻 for women. After heated debate, 她 won out.
+H: As a form of address, 女士 *Ms./lady* is polite, while 美女 *beautiful woman* is now a casual way to address young women, for instance in a shop. 女朋友 is a girlfriend, and 女生 is used for girls and young women, also at university.
+== People
+女儿 = daughter
+女人 = woman
+女士 = lady, Ms.
+女生 = girl, female student
+女朋友 = girlfriend
+> 各位女士们、先生们，晚上好！ = Ladies and gentlemen, good evening!
+== 女 as a component ## These characters have 女 on the left: family and women.
+妈妈 = mom
+姐姐 = older sister
+妹妹 = younger sister
+奶奶 = grandma (father's side)
+> 我姐姐比我大三岁。 = My older sister is three years older than me.
+
+# 儿 | child, son; the -r ending | Traditional 兒: head with open fontanelle + legs
+B: The traditional form 兒 shows a small child: the head with its still open fontanelle on top, the legs below. The simplified form keeps only the legs. 儿 means *child* (儿童, 儿子) and *son*.
+G: In Beijing, people add an r to many words: 一点儿, 玩儿, 哪儿. This 儿化 comes from the dialect of the capital and instantly sounds like Beijing to many Chinese, much as a drawl sounds like Texas to Americans.
+H: In the south and in Taiwan, people prefer 哪里 to 哪儿, and simply 一点 instead of 一点儿. Both are correct. In textbooks and in the HSK you will often meet the form with 儿; in conversations with people from Shanghai or Guangzhou, more often the one without.
+M: As an ending, 儿 does not form a syllable of its own: 一会儿 is pronounced roughly “ee-hwar”.
+== Children
+儿子 = son
+女儿 = daughter
+儿童 = children (formal)
+幼儿园 = kindergarten
+> 我女儿在幼儿园。 = My daughter is in kindergarten.
+== The Beijing -r ending
+一会儿 = a moment
+一点儿 = a little
+哪儿 = where
+玩儿 = to play, have fun
+这儿 = here
+> 你等一会儿，我马上来。 = Wait a moment, I'll be right there.
+
+# 家 | home, family | 宀 (roof) + 豕 (pig)
+B: A pig stands under a roof. In old farmhouses the pigs lived right inside or beneath the house; they were the family's most valuable possession. So where the pig lives is *home*. ¶ 家 is also a suffix for experts: 专家 *specialist*, 画家 *painter*, 作家 *writer*. Someone who is “at home” in a field is a 家.
+G: In Confucian thinking the state is one big family: 国家, literally *country-family*. The emperor was seen as the father, his subjects as the children. This image still shapes the word for state today.
+H: For the Spring Festival, hundreds of millions of people travel home: 回家过年. This wave of travel is called 春运 and is considered the largest annual human migration in the world.
+== Family and home
+回家 = to go home
+家人 = family members
+家庭 = family, household
+家乡 = hometown
+搬家 = to move house
+> 今年春节我回家过年。 = This Spring Festival I'm going home to celebrate.
+== Group and state
+大家 = everyone
+国家 = country, state
+> 大家好！ = Hello, everyone!
+== Experts (-jia)
+专家 = expert
+作家 = writer
+画家 = painter
+> 他是一位有名的作家。 = He is a well-known writer.
+== In the household
+家具 = furniture
+家务 = housework
+家电 = household appliances
+> 周末我们一起做家务。 = On weekends we do the housework together.
+
+# 友 | friend | 又 + 又: two right hands
+B: On the oracle bones two right hands stand side by side, both pointing the same way: two people pitching in together. Whoever helps you is your *friend*.
+G: The very first passage of the 论语, the Analects of Confucius, contains the line 有朋自远方来，不亦乐乎: *When a friend comes from afar, is that not a joy?* Almost everyone in China knows it by heart, and it hangs in hotels and restaurants.
+H: A 好朋友 is a good friend. 男朋友 and 女朋友 mean boyfriend and girlfriend. On social media, contacts are called 好友, and 网友 are people you know from the internet.
+== Friends
+朋友 = friend
+男朋友 = boyfriend
+好友 = good friend; contact (online)
+网友 = online friend, internet user
+> 我们是十年的老朋友了。 = We have been friends for ten years.
+== Friendly
+友好 = friendly
+友谊 = friendship
+> 这里的人对外国人很友好。 = People here are very friendly to foreigners.
+
+# 亲 | related, close; to kiss | Traditional 親: 亲 (sound) + 見 (to see)
+B: The traditional form 親 has 見, *to see*, on the right: relatives are the people you see regularly. The simplified form dropped 見. 亲 means *closely connected, related by blood*, and as a verb also *to kiss*.
+G: The family was strictly ordered in ancient China. There is a separate word for every kind of relative, and 亲戚 are all relatives beyond the immediate family. At the Spring Festival people visit them one after another: 走亲戚.
+H: Online sellers on 淘宝 address their customers as 亲, something like *dear*: very friendly and a bit salesy. This form of address became so well known that friends now use it jokingly with each other.
+== Family
+父亲 = father
+母亲 = mother
+亲戚 = relatives
+亲人 = family members, close relatives
+> 春节的时候我们去看亲戚。 = At the Spring Festival we visit our relatives.
+== Close and personal
+亲爱的 = dear, darling
+亲切 = warm, kind
+亲自 = personally, oneself
+亲眼 = with one's own eyes
+> 经理亲自来机场接我们。 = The manager came to the airport in person to pick us up.
+
+# 老 | old; very; familiar | Picture of an old person with long hair and a cane
+B: A stooped old person with long hair, leaning on a cane. In Chinese, *old* is not disparaging but expresses respect and familiarity.
+G: Age meant experience and authority. That is why 老 appears in 老师 (teacher) and 老板 (boss), even if the person is young. The name of the philosopher 老子 literally means *the Old Master*.
+H: In front of a surname, 老 shows familiarity: colleagues simply call an older Mr. Wang 老王. 老外 is the casual word for foreigner, as friendly as it is slightly cheeky. And 老是 means *constantly*: 他老是迟到 *he is always late*.
+== Old and familiar
+老人 = old person
+老朋友 = old friend
+古老 = ancient
+老家 = hometown
+> 我老家在南方。 = My hometown is in the south.
+== Respect (regardless of age)
+老师 = teacher
+老板 = boss, owner
+老百姓 = ordinary people
+老外 = foreigner (casual)
+> 老板，这个多少钱？ = Excuse me, boss, how much is this?
+== Animals and adverbs
+老虎 = tiger
+老鼠 = mouse, rat
+老是 = always, constantly
+老实 = honest, well-behaved
+> 他老是忘记带钥匙。 = He always forgets to bring his keys.
+
+# 师 | teacher, master | Traditional 師
+B: The traditional form 師 originally meant a military unit: in the Zhou period, a 师 was a formation of 2,500 soldiers. The leader of a troop became the teacher and master who guides others.
+G: In the Tang period the scholar 韩愈 wrote the famous essay 师说 on teaching. A teacher, it says, is someone who *passes on the Way, imparts knowledge and resolves doubts*. The old meaning lives on in the army: to this day, 师 is a division.
+H: 师傅 is the respectful way to address tradespeople, cooks and taxi drivers: 师傅，去火车站. For trained professions you add 师: 律师 *lawyer*, 工程师 *engineer*, 设计师 *designer*.
+== Teachers
+老师 = teacher
+教师 = teacher (profession)
+师生 = teachers and students
+> 王老师教我们汉语。 = Ms. Wang teaches us Chinese.
+== Professions (-shi)
+师傅 = master; form of address for drivers, tradespeople
+律师 = lawyer
+工程师 = engineer
+厨师 = cook, chef
+> 师傅，请在前面停一下。 = Driver, please stop just up ahead.
+
+# 主 | lord, main | Picture of an oil lamp: 丶 is the flame
+B: The dot on top is a flame, below it the lamp stand. The lamp stood in the middle of the room, and whoever tended the light was the master of the house. This became *lord, owner* and *the most important, main*. The wick now has its own character with fire: 炷.
+G: 主 is the sound component in many characters: 住 *to live*, 注 *to pour, pay attention to*, 柱 *pillar*, 驻 *to station*. All of them are read zhù. If you see 主 in a character, zhu is a good guess for the pronunciation.
+H: The 主人 is the host. Someone with a good idea has a 主意. And 主播 are livestreamers: selling by livestream is a billion-dollar business in China.
+== Most important, main
+主要 = main, mainly
+主意 = idea
+主动 = on one's own initiative, active
+主题 = topic, theme
+> 这是个好主意！ = That's a good idea!
+== Lord and leadership
+主人 = host, owner
+主任 = director, head
+主持 = to host, preside over
+民主 = democracy
+> 她主动帮我搬家。 = She offered to help me move without being asked.
+
+# 自 | self; from | Picture of a nose
+B: 自 shows a nose from the front. When Chinese people mean “me”, they point a finger at their own nose, not at their chest. That is how the nose became *self*.
+G: Because 自 lost its meaning *nose*, the nose got a new character: 鼻 = 自 + 畀 (sound). So the old nose still sits at the top of the new character.
+H: Typical words of today: 自拍 *selfie*, 自助 *self-service* (自助餐 is a buffet), 自媒体 *self-media*, meaning bloggers and influencers.
+M: When you talk about yourself, go ahead and point at your nose. In China everyone will understand at once.
+== Self
+自己 = oneself
+自信 = confident
+自由 = free; freedom
+自私 = selfish
+自拍 = selfie
+> 你要相信自己。 = You have to believe in yourself.
+== By itself, automatic
+自然 = nature; natural
+自动 = automatic
+自行车 = bicycle
+自助餐 = buffet
+> 我每天骑自行车上班。 = I ride my bike to work every day.
+== Origin: from
+来自 = to come from
+自从 = since
+> 我来自德国。 = I come from Germany.

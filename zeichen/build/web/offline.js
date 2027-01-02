@@ -43,7 +43,7 @@ async function stand() {
   block.classList.toggle("da", !rest.length);
   if (!rest.length) zeige(L("Bereit. Alles liegt auf diesem Gerät, auch " + (NUR_TON ? "der Ton" : WAS), "准备好了。全部内容已保存在这台设备上，包括" + WAS, "Ready. Everything is on this device, including " + WAS) + " (" + mb(GESAMT) + ").");
   else zeige(L("Lesen geht schon ohne Netz. Für " + (app === "wolken" ? "Vorlesen, Trainer, Bilder und Hörmodus" : "Vorlesen und Trainer") + " einmal " + (NUR_TON ? "den Ton" : WAS) + " laden, am besten im WLAN.",
-      "没有网络也可以阅读。想离线听发音、练习和看图片，请先下载一次" + WAS + "，建议使用 Wi-Fi。", "Reading already works offline. For playback, trainer, pictures and listening mode, download the " + WAS + " once, ideally over Wi-Fi."),
+      "没有网络也可以阅读。想离线听发音、练习和看图片，请先下载一次" + WAS + "，建议使用 Wi-Fi。", "Reading already works offline. For " + (app === "wolken" ? "playback, trainer, pictures and listening mode" : "playback and the trainer") + ", download the " + WAS + " once, ideally over Wi-Fi."),
     L(WAS + " laden", "下载" + WAS, "Download " + WAS) + " · " + mb(rest.reduce((s, z) => s + ton[z][1], 0)));
   return rest;
 }
