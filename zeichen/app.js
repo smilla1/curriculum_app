@@ -1,6 +1,7 @@
 {
 const $ = id => document.getElementById(id);
 const body = document.body;
+const L = (de, en) => document.documentElement.lang === "en" ? en : de; // english.html: gleiche App mit englischer Oberfläche, gemeinsamer Lernstand
 const speicher = {
   get(k, d) { try { const v = localStorage.getItem("zw-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("zw-" + k, JSON.stringify(v)); } catch {} }
@@ -66,7 +67,7 @@ sp.addEventListener("pause", () => { // von iOS angehalten, z. B. beim App-Wechs
 
 let zeile = null, lauf = 0, alleBtn = null;
 function markiere(el) { if (zeile) zeile.classList.remove("akt"); zeile = el; if (el) el.classList.add("akt"); }
-function alleAus() { if (alleBtn) { alleBtn.classList.remove("on"); alleBtn.querySelector("span").textContent = "alle hören"; alleBtn = null; } }
+function alleAus() { if (alleBtn) { alleBtn.classList.remove("on"); alleBtn.querySelector("span").textContent = L("alle hören", "play all"); alleBtn = null; } }
 async function spiele(ref, el) {
   const n = ++lauf; alleAus(); markiere(el);
   try { await clip(ref); } catch {}
@@ -74,7 +75,7 @@ async function spiele(ref, el) {
 }
 async function spieleListe(btn) {
   const n = ++lauf; alleAus();
-  alleBtn = btn; btn.classList.add("on"); btn.querySelector("span").textContent = "stopp";
+  alleBtn = btn; btn.classList.add("on"); btn.querySelector("span").textContent = L("stopp", "stop");
   const gruppe = btn.closest(".gruppe");
   for (const ref of btn.dataset.liste.split(" ")) {
     markiere(gruppe.querySelector(`li[data-a="${ref}"]`));
@@ -157,12 +158,12 @@ $("suche").addEventListener("input", e => {
 });
 
 /* ---------- Chinesische Schrift: Druckschrift, Handschrift (LXGW WenKai GB), Schnell notiert (Long Cang) ---------- */
-const SCHRIFTEN = { klar: "Druckschrift", hand: "Handschrift", notiz: "Schnell notiert" };
+const SCHRIFTEN = { klar: L("Druckschrift", "Printed"), hand: L("Handschrift", "Handwriting"), notiz: L("Schnell notiert", "Quick notes") };
 function setzeSchrift(k) { if (!SCHRIFTEN[k]) k = "klar"; document.documentElement.dataset.schrift = k; return k; }
 setzeSchrift(speicher.get("schrift", "klar"));
 {
-  const s = document.createElement("section"); s.className = "schriftw"; s.setAttribute("role", "radiogroup"); s.setAttribute("aria-label", "Chinesische Schrift");
-  s.innerHTML = `<h2>${"Chinesische Schrift"}</h2><div>${Object.entries(SCHRIFTEN).map(([k, n]) => `<button type="button" role="radio" data-wahl="${k}"><b data-schrift="${k}" lang="zh-CN">学中文</b>${n}</button>`).join("")}</div>`;
+  const s = document.createElement("section"); s.className = "schriftw"; s.setAttribute("role", "radiogroup"); s.setAttribute("aria-label", L("Chinesische Schrift", "Chinese font"));
+  s.innerHTML = `<h2>${L("Chinesische Schrift", "Chinese font")}</h2><div>${Object.entries(SCHRIFTEN).map(([k, n]) => `<button type="button" role="radio" data-wahl="${k}"><b data-schrift="${k}" lang="zh-CN">学中文</b>${n}</button>`).join("")}</div>`;
   const zeig = k => s.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.wahl === k));
   s.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -171,6 +172,9 @@ setzeSchrift(speicher.get("schrift", "klar"));
   zeig(document.documentElement.dataset.schrift);
   $("offline").before(s);
 }
+
+/* ---------- Umschalter Deutsch / English: Wahl merken, index.html leitet beim nächsten Start danach weiter ---------- */
+$("fassung").addEventListener("click", e => { const a = e.target.closest("a"); if (a) speicher.set("sprache", a.lang); });
 
 /* ---------- Schalter ---------- */
 const klassen = { py: ["py-aus", false], de: ["de-aus", false], ton: ["ton-an", true] };
@@ -204,7 +208,7 @@ let tipp = false; // Tipp auf den Bildschirm: Lösung sofort zeigen, ohne Audio 
 function trainerAnsicht(h) {
   if ((h === "frage" || h === "fertig") && !runde) h = "trainer";
   if (h !== "frage") { vtLauf++; vtStumm(); mikAus(); wachAus(); sp.pause(); kontextZu(); }
-  if (TRAINER.includes(h)) { $("bartitel").textContent = "Vokabeltrainer"; }
+  if (TRAINER.includes(h)) { $("bartitel").textContent = L("Vokabeltrainer", "Vocabulary trainer"); }
   else vtHer = h && document.getElementById("v-" + h) ? h : "start";
   if (h === "trainer") vtFormular();
   return h;
@@ -218,11 +222,12 @@ function zeichneVok() {
   for (const x of ZEICHEN) {
     const sp = x.v.querySelector(".ueben span"); if (!sp) continue;
     const f = x.w.filter(faellig).length, neu = x.w.filter(w => !vok[w.key]).length;
-    sp.textContent = [f && f + " fällig", neu && neu + " neu"].filter(Boolean).join(" · ") || "nichts fällig";
+    sp.textContent = [f && f + L(" fällig", " due"), neu && neu + L(" neu", " new")].filter(Boolean).join(" · ") || L("nichts fällig", "nothing due");
   }
 }
 
 /* Auswahlseite */
+const anzahl = n => n === 1 ? L("1 Wort", "1 word") : n + L(" Wörter", " words");
 const vtEinst = Object.assign({ r: "de", a: "pau", anz: "20", pause: "4", max: "8", ruhe: "900", sens: "5" }, speicher.get("vt", {}));
 let vtWahl = { zei: null, w: null };
 document.addEventListener("click", e => {
@@ -234,7 +239,7 @@ document.addEventListener("click", e => {
   for (const x of ZEICHEN) {
     const t = x.v.querySelector(".kthema").textContent;
     if (t !== thema) { html += (thema ? "</optgroup>" : "") + `<optgroup label="${esc(t)}">`; thema = t; }
-    html += `<option value="${x.id}">${esc(x.z)} ${esc(x.py)} · ${x.w.length} Wörter</option>`;
+    html += `<option value="${x.id}">${esc(x.z)} ${esc(x.py)} · ${anzahl(x.w.length)}</option>`;
   }
   $("vt-zei").innerHTML = html + "</optgroup>";
 }
@@ -252,13 +257,13 @@ function vtFormular() {
   vtZahlen();
 }
 function vtZahlen() {
-  const m = vtMenge(), zahl = n => n === 1 ? "1 Wort" : n + " Wörter";
+  const m = vtMenge(), zahl = anzahl;
   if (!m[vtWahl.w].length) vtWahl.w = m.n.length ? "n" : "l";
-  $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + " aus dieser Wortfamilie" : "gerade keine bei diesem Zeichen";
-  $("vt-zl").textContent = zahl(m.l.length) + ", auch noch nicht fällige";
-  $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + " aus allen Zeichen" : "gerade keine";
+  $("vt-zn").textContent = m.n.length ? zahl(m.n.length) + L(" aus dieser Wortfamilie", " from this word family") : L("gerade keine bei diesem Zeichen", "none for this character right now");
+  $("vt-zl").textContent = zahl(m.l.length) + L(", auch noch nicht fällige", ", including those not due yet");
+  $("vt-zf").textContent = m.f.length ? zahl(m.f.length) + L(" aus allen Zeichen", " from all characters") : L("gerade keine", "none right now");
   for (const k of ["n", "l", "f"]) { const i = $("vt-w-" + k); i.disabled = !m[k].length; i.checked = k === vtWahl.w; }
-  $("vt-pause-t").textContent = vtEinst.pause + " Sekunden";
+  $("vt-pause-t").textContent = vtEinst.pause + L(" Sekunden", " seconds");
   $("vt-start").textContent = "Start · " + zahl(Math.min(m[vtWahl.w].length, +vtEinst.anz));
 }
 $("vt-form").addEventListener("change", e => {
@@ -317,7 +322,7 @@ async function sprich(w, spr, id) {
   if (id !== vtLauf || urteil || tipp) return;
   const [zid, o] = clipInfo(w.ton[spr]);
   try { if (!o) throw 0; if (!fertigeRoh[zid]) await vorholen(zid); $("vt-meld").textContent = ""; }
-  catch { $("vt-meld").textContent = "Ton nicht geladen. Bist du offline?"; await warte(1500, id); return; }
+  catch { $("vt-meld").textContent = L("Ton nicht geladen. Bist du offline?", "Audio did not load. Are you offline?"); await warte(1500, id); return; }
   while (vtHalt && id === vtLauf && !urteil && !tipp) await nap(50);
   if (id !== vtLauf || urteil || tipp) return;
   const q = vq = { aus: false };
@@ -361,7 +366,7 @@ async function hoere(id) { // endet nach der Antwort, nach langer Stille oder be
   let grund = 0, n = 0;
   for (; n < 10; n++) { await nap(25); grund += pegel(); }
   const grenze = Math.max(grund / n * (4 - sens * .25), .012 - sens * .0009);
-  vtStatus("Ich höre zu …", "hoer");
+  vtStatus(L("Ich höre zu …", "Listening …"), "hoer");
   let spricht = false, laut = 0, letzte = 0, t = 0, vorher = performance.now();
   while (id === vtLauf && !urteil && !tipp) {
     await nap(30);
@@ -387,7 +392,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && lo
 /* Runde */
 function vtStatus(t, k = "") { $("vt-stat").textContent = t; $("vt-stat").className = "vt-stat " + k; }
 function vtTasten(u) { $("vt-noch").classList.toggle("an", u === "noch"); $("vt-gew").classList.toggle("an", u === "gew"); }
-function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? "Fortsetzen" : "Pause"); }
+function vtHaltTaste() { $("vt-halt").innerHTML = vtHalt ? IC_PLAY : IC_PAUSE; $("vt-halt").setAttribute("aria-label", vtHalt ? L("Fortsetzen", "Resume") : "Pause"); }
 function vtMerke(w, gewusst) {
   const alt = vok[w.key];
   if (!gewusst) vok[w.key] = [0, tagIn(1)];
@@ -403,19 +408,19 @@ async function ablauf() {
   while (S.q.length) {
     const w = S.q[0], an = S.q[1]; urteil = null; tipp = false; S.frage = true;
     vorladen(w); if (an) vorladen(an);
-    $("vt-zahl").textContent = S.ok + " von " + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
-    $("vt-f").className = S.r === "zh" ? "zh" : ""; $("vt-f").textContent = vonDe ? w.de : S.r === "zh" ? w.zh : "Was hörst du?";
-    $("vt-l").innerHTML = ""; vtTasten(null); vtStatus("Frage");
+    $("vt-zahl").textContent = S.ok + L(" von ", " of ") + S.n; $("vt-fort").style.width = S.ok / S.n * 100 + "%";
+    $("vt-f").className = S.r === "zh" ? "zh" : ""; $("vt-f").textContent = vonDe ? w.de : S.r === "zh" ? w.zh : L("Was hörst du?", "What do you hear?");
+    $("vt-l").innerHTML = ""; vtTasten(null); vtStatus(L("Frage", "Question"));
     await sprich(w, vonDe ? "de" : "zh", id);
     if (!vonDe) { await warte(700, id); await sprich(w, "zh", id); } // Mandarin in der Frage zweimal
     if (id === vtLauf && !urteil) {
       let mik = S.a === "mic";
       if (mik) {
-        vtStatus("Mikrofon …");
+        vtStatus(L("Mikrofon …", "Microphone …"));
         try { await hoere(id); mikAus(); await nap(250); }
-        catch { mik = false; if (id === vtLauf) $("vt-meld").textContent = "Mikrofon nicht verfügbar, ich warte stattdessen " + S.pause + " s."; }
+        catch { mik = false; if (id === vtLauf) $("vt-meld").textContent = L("Mikrofon nicht verfügbar, ich warte stattdessen ", "Microphone not available, waiting instead for ") + S.pause + " s."; }
       }
-      if (!mik) { vtStatus("Deine Antwort"); await warte(+S.pause * 1000, id); }
+      if (!mik) { vtStatus(L("Deine Antwort", "Your answer")); await warte(+S.pause * 1000, id); }
     }
     mikAus(); vtStumm();
     if (id !== vtLauf) return;
@@ -425,12 +430,12 @@ async function ablauf() {
     vtTasten(frueh);
     $("vt-f").className = ""; $("vt-f").textContent = vonDe ? w.de : "";
     $("vt-l").innerHTML = `<b class="zh">${esc(w.zh)}</b><i>${esc(w.py)}</i>` + (vonDe ? "" : `<span>${esc(w.de)}</span>`);
-    vtStatus("Lösung", "lsg");
+    vtStatus(L("Lösung", "Answer"), "lsg");
     await sprich(w, vonDe ? "zh" : "de", id);
     if (frueh) await warte(1800, id); // schon vor der Lösung entschieden: Zeit zum Ansehen und Ändern
     else {
       await warte(500, id); await sprich(w, "zh", id);
-      if (id === vtLauf && !urteil) vtStatus("Gewusst?", "lsg");
+      if (id === vtLauf && !urteil) vtStatus(L("Gewusst?", "Did you know it?"), "lsg");
       while (id === vtLauf && !urteil) await nap(50);
     }
     if (id !== vtLauf) return;
@@ -440,10 +445,10 @@ async function ablauf() {
     if (gewusst) S.ok++; else { S.fehl.add(w.key); S.q.push(w); }
   }
   const g = S.n - S.fehl.size, f = S.fehl.size;
-  $("vt-satz").textContent = `${g} von ${S.n} ${S.n === 1 ? "Wort" : "Wörtern"} auf Anhieb gewusst`;
+  $("vt-satz").textContent = L(`${g} von ${S.n} ${S.n === 1 ? "Wort" : "Wörtern"} auf Anhieb gewusst`, `${g} of ${anzahl(S.n)} known on the first try`);
   $("vt-ebalken").style.width = g / S.n * 100 + "%";
-  $("vt-wann").textContent = f ? (f === 1 ? "1 Wort kommt" : f + " Wörter kommen") + " morgen wieder." : "Die Wörter kommen in wachsenden Abständen wieder.";
-  $("vt-zurueck").textContent = zk.includes($("v-" + vtHer)) ? "Zurück zum Zeichen" : "Zurück";
+  $("vt-wann").textContent = f ? L(f === 1 ? "1 Wort kommt morgen wieder." : f + " Wörter kommen morgen wieder.", anzahl(f) + (f === 1 ? " comes" : " come") + " back tomorrow.") : L("Die Wörter kommen in wachsenden Abständen wieder.", "The words come back at growing intervals.");
+  $("vt-zurueck").textContent = zk.includes($("v-" + vtHer)) ? L("Zurück zum Zeichen", "Back to the character") : L("Zurück", "Back");
   location.replace("#fertig");
 }
 $("vt-bild").addEventListener("click", () => {
@@ -461,7 +466,7 @@ for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventLi
 
 /* Lernstand als Datei sichern und wieder laden */
 $("vt-sichern").addEventListener("click", async () => {
-  const name = "Zeichen_Lernstand_" + tagKey(new Date()) + ".json";
+  const name = L("Zeichen_Lernstand_", "Characters_progress_") + tagKey(new Date()) + ".json";
   const datei = new File([JSON.stringify({ app: "zeichen", version: 1, vok })], name, { type: "application/json" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [datei] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [datei] });
@@ -469,8 +474,8 @@ $("vt-sichern").addEventListener("click", async () => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = name; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }
-    $("vt-smeld").textContent = "Datei erstellt: " + name;
-  } catch (e) { $("vt-smeld").textContent = e.name === "AbortError" ? "Abgebrochen." : "Speichern hat nicht geklappt."; }
+    $("vt-smeld").textContent = L("Datei erstellt: ", "File created: ") + name;
+  } catch (e) { $("vt-smeld").textContent = e.name === "AbortError" ? L("Abgebrochen.", "Canceled.") : L("Speichern hat nicht geklappt.", "Saving did not work."); }
 });
 $("vt-laden").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -480,8 +485,8 @@ $("vt-laden").addEventListener("change", async e => {
     let n = 0; // zusammenführen: je Wort der weiter in der Zukunft liegende Termin
     for (const [k, v] of Object.entries(d.vok)) if (Array.isArray(v) && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= 5 && tag(v[1]) && (!vok[k] || v[1] > vok[k][1])) { vok[k] = [v[0], v[1]]; n++; }
     speicher.set("vok", vok); vtZahlen(); zeichneVok();
-    $("vt-smeld").textContent = `Geladen: ${n} ${n === 1 ? "Eintrag" : "Einträge"} übernommen.`;
-  } catch { $("vt-smeld").textContent = "Das ist keine Sicherungsdatei der Zeichen-App."; }
+    $("vt-smeld").textContent = L(`Geladen: ${n} ${n === 1 ? "Eintrag" : "Einträge"} übernommen.`, `Loaded: ${n} ${n === 1 ? "entry" : "entries"} added.`);
+  } catch { $("vt-smeld").textContent = L("Das ist keine Sicherungsdatei der Zeichen-App.", "This is not a backup file from the characters app."); }
   e.target.value = "";
 });
 

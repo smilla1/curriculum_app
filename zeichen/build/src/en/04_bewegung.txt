@@ -1,0 +1,350 @@
+@ Direction and Movement
+
+# 上 | up, on top; previous | A short stroke above a line
+B: Originally a short stroke above a long one: *above*. Its counterpart 下 has the stroke below. The vertical stroke was added later so that 上 would not be confused with the number 二.
+G: In time, 上 means *previous*: 上个月 *last month*, 上次 *last time*. In Chinese, time flows from top to bottom, like the text in old books. What is above is already over.
+H: As a verb, 上 means *to go up, get on, attend*: 上车 *to get in*, 上班 *to go to work*, 上学 *to go to school*, 上网 *to go online*. And anyone who was tricked, 上当, *took the bait*.
+M: 上个星期 = last week, 下个星期 = next week: what is above is over, what is below is still to come.
+== Up and into
+上车 = to get in, get on
+上班 = to go to work
+上学 = to go to school
+上网 = to go online
+上课 = to have class
+> 你每天几点上班？ = What time do you start work every day?
+== Above
+上面 = above, on top
+楼上 = upstairs
+晚上 = evening
+早上 = morning
+> 我住在楼上，他住在楼下。 = I live upstairs, he lives downstairs.
+== Time: previous
+上午 = morning, a.m.
+上次 = last time
+上个月 = last month
+马上 = right away
+> 我马上就到。 = I'll be there in a moment.
+== 上 after the verb ## As a complement, 上 shows that something closes or reaches a goal.
+关上 = to close, shut
+爱上 = to fall in love with
+考上 = to pass the entrance exam
+> 请把门关上。 = Please close the door.
+
+# 下 | down, below; next | A short stroke below a line
+B: The mirror image of 上: a stroke below the line means *below*. As a verb: *to go down, get off, fall*. 下雨 literally means *rain is falling*.
+G: In ancient China 天下, *everything under heaven*, was the word for the whole world, that is, for the emperor's realm. The first emperor 秦始皇 prided himself on having united the 天下.
+H: In time, whatever is *below* is still to come: 下次 *next time*, 下个星期 *next week*. 下载 is *to download*, and 一下 softens a request: 你看一下 *have a quick look*.
+== Down and out
+下车 = to get out, get off
+下班 = to finish work
+下课 = to finish class
+下雨 = to rain
+下载 = to download
+> 我下班以后去超市。 = After work I'm going to the supermarket.
+== Time: next
+下午 = afternoon
+下次 = next time
+下个月 = next month
+> 下次见！ = See you next time!
+== Softening: 一下
+一下 = briefly, a bit
+等一下 = wait a moment
+介绍一下 = to introduce briefly
+> 我来介绍一下，这是我的同事。 = Let me introduce my colleague.
+== Below and world
+楼下 = downstairs
+地下 = underground
+天下 = the world, all under heaven
+> 停车场在地下。 = The parking lot is underground.
+
+# 中 | middle; in | Picture of a flagpole in the middle of a field
+B: A vertical pole through a rectangle. On the oracle bones, streamers flutter from its top and bottom: a flag set up in the middle of the camp to gather the people. This became *middle*.
+G: 中国, *Middle Kingdom*, originally meant the heartland of the Zhou dynasty on the Yellow River, surrounded by peoples regarded as living on the fringes. Only in the 20th century did 中国 become the official name of the whole country.
+H: 中 forms words for China: 中文 *Chinese*, 中餐 *Chinese food*, 中药 *Chinese medicine*. In Henan people also say 中 for *okay, that works*. And 中奖 *to win a prize* is read zhòng, in the 4th tone: *to hit the target*.
+M: zhōng = middle; zhòng (4th tone) = to hit: 中奖, 看中.
+== China
+中国 = China
+中文 = Chinese (language, writing)
+中餐 = Chinese food
+中药 = Chinese medicine
+> 你喜欢吃中餐还是西餐？ = Do you prefer Chinese or Western food?
+== Middle
+中间 = middle, between
+中午 = noon
+中心 = center
+中学 = middle school
+> 我们中午一起吃饭吧。 = Let's have lunch together at noon.
+== Right in the middle
+其中 = among them, of which
+集中 = to concentrate
+中奖 = to win a prize %% zhòng
+> 我有很多朋友，其中两个是中国人。 = I have many friends, two of them are Chinese.
+
+# 出 | to go out | A foot 止 stepping out of a pit 凵
+B: On the oracle bones a foot steps out of a pit or cave dwelling. This became *to go out, come out*. Today the character looks like two mountains 山 stacked on top of each other.
+G: An old expression for *making a career* is 出人头地, *to raise one's head above others*. Parents hope that their children will have 有出息: *make something of themselves*.
+H: The most important sign in the city is 出口 *exit*. 出租车 is a taxi, 出差 a business trip. And after verbs, 出 shows the direction outward: 说出来 *to say out loud*, 看出来 *to make out, tell*.
+== Going out
+出去 = to go out
+出发 = to set off
+出门 = to leave the house
+出差 = to go on a business trip
+出国 = to go abroad
+> 我们明天早上八点出发。 = We set off tomorrow morning at eight.
+== Appearing
+出现 = to appear, show up
+出生 = to be born
+演出 = performance
+出版 = to publish
+> 我出生在一个小城市。 = I was born in a small city.
+== Things and services
+出租车 = taxi
+出口 = exit; export
+出色 = outstanding
+> 我们坐出租车去吧。 = Let's take a taxi.
+== 出 after the verb
+看出来 = to tell, notice
+说出来 = to say out loud
+想出 = to think up
+> 我看出来你不高兴。 = I can tell you're not happy.
+
+# 来 | to come | Traditional 來: picture of a wheat plant
+B: 來 shows a wheat plant with ears of grain. *To come* and *wheat* sounded the same in Old Chinese, so the character was borrowed for the verb. Wheat got a new character with a foot underneath: 麦 (麥).
+G: Such sound loans are common: a word that is hard to draw takes the character of a thing that sounds the same. The same happened with 我 *I*, originally a weapon, and with 来 *to come*. The ear of wheat is still there in the shape of the character.
+H: 来 is everywhere: 来了！ *coming!*, 我来 *let me do it*. After verbs it shows the direction toward the speaker: 回来 *to come back*, 拿来 *to bring here*. And 起来 means not only *to get up* but also *to begin* or *to seem*: 看起来 *it looks like*.
+== Coming
+回来 = to come back
+进来 = to come in
+出来 = to come out
+过来 = to come over
+起来 = to get up; to begin
+> 请进来坐吧。 = Please come in and have a seat.
+== Time
+将来 = future, in the future
+后来 = later, afterwards
+原来 = originally; so that's it!
+从来 = always, never (with negation)
+未来 = future
+> 原来是你！ = Oh, it's you!
+== In time
+来得及 = to still have time
+来不及 = to be too late
+看来 = it seems
+> 快走吧，还来得及。 = Hurry up, we can still make it.
+
+# 去 | to go | 土 + 厶; old form: a person 大 above an opening
+B: The old form shows a person 大 above an opening, probably the entrance of a dwelling: the person is leaving it. This reading is not entirely certain, but the picture fits: 去 is *to leave, go there*, the direction away from the speaker.
+G: In the old language, 去 mainly meant *to leave*: 去国 meant *to leave the country*. Traces of this remain in 过去 *past* and 去年 *last year*: the year that has left.
+H: You will hear 我去！ as an exclamation of surprise, something like *wow!* or *what?!*. In grammar and everyday speech, 去 is the counterpart of 来: 上去 *to go up* (away from the speaker), 上来 *to come up* (toward the speaker).
+== Going there
+出去 = to go out
+回去 = to go back
+上去 = to go up
+进去 = to go in
+> 外面冷，别出去了。 = It's cold outside, don't go out anymore.
+== Past
+去年 = last year
+过去 = past; to go past
+去世 = to pass away
+失去 = to lose
+> 去年我去了上海。 = Last year I went to Shanghai.
+
+# 回 | to return; time, occurrence | Picture of a spiral or whirlpool
+B: Originally a spiral, like water swirling in circles. This became a frame within a frame. *To turn, return* fits well: if you walk in a circle, you come back.
+G: As a measure word, 回 counts occurrences and chapters: classic novels such as 红楼梦 are divided into 回, and each chapter ends with a cliffhanger and the formula *find out what happens in the next 回*.
+H: 回 is part of 回家 *to go home*, 回答 *to answer* and 回复 *to reply to a message*. In conversation 怎么回事？ means *What's going on?*, and 一回事 *one thing*: 这是两回事 *those are two different things*.
+== Back
+回家 = to go home
+回来 = to come back
+回国 = to return to one's country
+回头见 = see you later
+> 你什么时候回国？ = When are you going back to your country?
+== Answering
+回答 = to answer
+回复 = to reply to a message
+回忆 = memory; to recall
+> 他还没回复我的微信。 = He hasn't replied to my WeChat message yet.
+== Matter, time
+怎么回事 = What's going on?
+一回事 = one thing, the same thing
+这回 = this time
+> 到底是怎么回事？ = What on earth is going on?
+
+# 走 | to walk; to leave | A person with swinging arms + 止 (foot)
+B: On top a person swinging their arms while running, below a foot 止. Originally 走 meant *to run*. Today it means *to walk* and *to leave*. As a component you will find it in 起 to rise, 超 to overtake, 越 to go beyond.
+G: In the old language 走 was fast and 行 was slow. This is where the saying 走马观花 comes from, *to look at flowers from a galloping horse*: to take only a passing glance at something.
+H: 走 is an everyday verb with many faces: 走路 *to walk*, 走吧 *let's go*, 他走了 *he has left*. And 走红 means *to become famous*: literally *to go red*, because red is the color of success.
+== Walking
+走路 = to walk, go on foot
+走吧 = let's go
+走开 = to go away
+散步 = to take a walk %% for comparison
+> 我每天走路去公司。 = I walk to the office every day.
+== Figurative
+走红 = to become famous
+走马观花 = to take only a passing glance
+走亲戚 = to visit relatives
+> 我们只有一天，只能走马观花。 = We only have one day, so we can only take a quick look at everything.
+
+# 过 | to pass, cross; experience | 辶 (to walk) + 寸; traditional 過
+B: 辶 is the element for *walking, moving*: it appears in 这, 还, 近, 远, 道 and 送. In 過, 咼 gives the sound; the simplified form uses 寸 instead. 过{guò} means *across something, past*.
+G: From passing by it is a short step to *experience*: what you have put behind you, you have lived through. Hence the grammar particle 过: 我去过中国 *I have been to China*. And *going too far* leads to *mistake*: 过错, 过分.
+H: You need 过{guò} for celebrations: 过年 *to celebrate New Year*, 过生日 *to celebrate a birthday*. Someone who is sad is 难过, *it is hard to get past it*.
+M: Verb + 过 = experienced before: 我吃过北京烤鸭.
+== Past and across
+过去 = to go past; past
+经过 = to pass by; course of events
+过马路 = to cross the street
+通过 = through; to pass
+> 过马路的时候要小心。 = Be careful when you cross the street.
+== Celebrating and spending time
+过年 = to celebrate New Year
+过生日 = to celebrate a birthday
+过程 = process, course
+> 你今年在哪儿过年？ = Where are you celebrating New Year this year?
+== Feeling and limits
+难过 = sad
+不过 = but, however
+过分 = excessive, going too far
+超过 = to exceed
+> 他说的话太过分了。 = What he said really went too far.
+
+# 到 | to arrive; until | 至 (to arrive, an arrow at its target) + 刂 (knife, here 刀 for the sound)
+B: 至 shows an arrow whose tip is stuck in the ground: it has *arrived*. On the right is 刂, the narrow form of 刀, for the sound. Together: *to arrive, reach*.
+G: To this day 至 itself means *until, extremely*: 至少 *at least*, 至今 *until now*. In 到 it joined with the sound of 刀, and 到 became the everyday word.
+H: When attendance is taken at school, you answer 到！ *here!*. After verbs, 到 shows success: 买到 *to manage to buy*, 找到 *to find*, 想到 *to think of*.
+== Arriving
+到达 = to arrive
+迟到 = to be late
+到处 = everywhere
+到底 = after all, on earth
+> 对不起，我迟到了。 = Sorry I'm late.
+== 到 after the verb: success
+找到 = to find
+买到 = to manage to buy
+遇到 = to come across, encounter
+想到 = to think of, occur to
+受到 = to receive, be subject to
+> 我终于找到工作了！ = I finally found a job!
+== Until
+从早到晚 = from morning till night
+周到 = thoughtful, considerate
+> 我从九点到五点上班。 = I work from nine to five.
+
+# 起 | to get up, rise; to begin | 走 (to walk) + 己 (sound)
+B: 走 on the left, 己 on the right for the sound. Whoever gets ready to walk stands up first: 起 means *to rise*, then *to begin*.
+G: 起 holds the beginning of every story: classical essays and poems follow the pattern 起承转合, *opening, development, turn, conclusion*. Chinese students still learn this structure today.
+H: The most important apology is 对不起: literally something like *I cannot face you upright*. 了不起, on the other hand, is praise: *amazing*. And 一起 means *together*.
+== Getting up and rising
+起床 = to get up (out of bed)
+起飞 = to take off (airplane)
+起来 = to get up; to begin
+> 我每天早上六点起床。 = I get up at six every morning.
+== Together and sorry
+一起 = together
+对不起 = sorry
+了不起 = amazing
+看不起 = to look down on
+> 我们一起去吧！ = Let's go together!
+== Beginning
+起点 = starting point
+引起 = to cause
+说起 = to speak of
+> 这件事引起了很多人的注意。 = This matter attracted a lot of people's attention.
+
+# 开 | to open | 一 (bolt) + 廾 (two hands)
+B: The old form 開 shows a gate 門 with a crossbar inside and two hands below, lifting the bolt: *The gate is being opened.* The simplified form 开 dropped the gate and kept only the essentials: the bolt 一 and the two hands 廾. ¶ Everything else grows out of “opening”: a device is “opened” (switched on), a vehicle “set going” (driven), an event “opened” (begun), and an “open heart” is happy.
+G: China's oldest character dictionary, the 说文解字 by the scholar 许慎 (around 100 AD), explains 開 very briefly as 张: *to stretch open, pull apart*. It also records an old variant that shows inside the gate exactly what 开 still is today: a bolt and two hands. ¶ The simplified form 开 is not a 20th-century invention. Scribes had used such shortcuts in handwriting for centuries. 开 became official with the People's Republic's script reform in 1956. In Taiwan, Hong Kong and Macau people still write 開, and you will meet the traditional form on the mainland too, in calligraphy or on old shop signs.
+H: Hardly any expression has shaped modern China as much as 改革开放, *Reform and Opening Up*: the policy with which the country opened its economy to the outside world under 邓小平 from 1978 on. To this day 开放 means *open, open-minded*, of people too. ¶ Openings are celebrated. When a shop has its 开业, there are flower baskets, lion dances and red banners. On the first working day after the Spring Festival, the 开工, many bosses hand out red envelopes (红包). A successful start is called 开门红, literally *everything is red when the door opens*, because red stands for luck. ¶ 开挂 is popular on the internet: it really means *to switch on a cheat program*, but is now praise for someone who is incredibly good. And to cheer someone up you say 开心就好: *As long as you're happy.*
+M: Opposite: 关 to close, switch off. 关 once had a gate too: 關.
+== Opening
+开门 = to open the door; to be open (shop)
+打开 = to open
+开窗 = to open the window
+离开 = to leave %% literally: to come loose and away
+> 请把窗户打开。 = Please open the window.
+> 超市几点开门？ = What time does the supermarket open?
+== Switching on: “opening” devices ## In Chinese, devices are opened and closed: 开 = on, 关 = off.
+开灯 = to turn on the light
+开空调 = to turn on the air conditioning
+开电视 = to turn on the TV
+开机 = to switch on, boot up (a device)
+关灯 = to turn off the light %% opposite
+> 太黑了，开灯吧。 = It's too dark, turn on the light.
+== Driving, steering ## 开 means being at the wheel yourself. As a passenger you say 坐.
+开车 = to drive a car
+开飞机 = to fly a plane (as the pilot)
+坐车 = to ride in a vehicle %% for comparison
+> 我不会开车，所以每天坐地铁。 = I can't drive, so I take the subway every day.
+== Beginning, opening
+开始 = to begin, start
+开学 = to start school, start the semester
+开会 = to have a meeting
+开业 = to open (a business)
+> 经理正在开会。 = The manager is in a meeting right now.
+> 下个星期一开学。 = School starts next Monday.
+== An open heart
+开心 = happy, cheerful
+开玩笑 = to make a joke, kid around
+想开 = to take it easy, get over something
+> 别生气，我是开玩笑的。 = Don't be angry, I was only joking.
+== More everyday life
+开水 = boiled water
+开花 = to bloom
+开药 = to prescribe medicine
+开发票 = to issue an invoice
+> 水开了。 = The water is boiling.
+> 春天到了，花都开了。 = Spring is here, all the flowers are blooming.
+== 开 after the verb: open, away, apart ## As a complement after a verb, 开 shows the result: something opens or moves away. With 不 in between it becomes a potential complement.
+分开 = to separate, part
+走开 = to go away; “Go away!”
+推开 = to push open, push away
+离不开 = to be unable to do without
+> 我离不开手机。 = I can't do without my cell phone.
+== From history and the present
+改革开放 = Reform and Opening Up (from 1978)
+开放 = open, open-minded; to open up
+开门红 = a great start
+开工 = to start work again (after the holidays)
+开挂 = to be incredibly good, as if cheating %% internet slang
+> 祝你新年开门红！ = I wish you a great start to the new year!
+> 他今天像开挂了一样。 = Today he's playing like he's got cheats on.
+
+# 关 | to close, switch off; to concern | Traditional 關: 門 (gate) + bolt
+B: The traditional form 關 shows a gate 門 with a bolt that locks it. The simplified form 关 dropped the gate. Opposite: 开, the gate is opened.
+G: A 关 was also a *border pass*: the gate in the wall through which you entered the empire. The most famous is 山海关, where the Great Wall meets the sea. From *pass, passage* comes the meaning *link, connection*: 关系.
+H: 关系 is a key word in Chinese society: relationships and networks that make many things easier. 没关系 means *it doesn't matter*, and 关注 is *to follow* on social media.
+== Closing
+关门 = to close the door; to close (shop)
+关灯 = to turn off the light
+关机 = to switch off (a device)
+海关 = customs
+> 睡觉前别忘了关灯。 = Don't forget to turn off the light before you go to sleep.
+== Relationship and interest
+关系 = relationship
+没关系 = it doesn't matter
+关心 = to care about
+关于 = about, regarding
+关注 = to follow closely; to follow (online)
+> 我们是什么关系？ = What is our relationship?
+== Important
+关键 = key, crucial
+有关 = related to, concerning
+> 这是解决问题的关键。 = This is the key to solving the problem.
+
+# 进 | to enter; forward | Traditional 進: 辶 (to walk) + 隹 (bird)
+B: The traditional form 進 has a bird 隹 on the path 辶. An old explanation: birds cannot walk backward, only forward. Hence *to go forward*. The simplified form 进 replaces the bird with 井.
+G: In imperial times, whoever passed the highest civil service examination was called 进士, *advanced scholar*. The exams lasted for days, candidates wrote in tiny cells, and only a small fraction passed.
+H: Every learner likes to hear 进步 *progress*: 你的汉语进步很大 *your Chinese has improved a lot*. In daily life 请进 means *please come in*.
+== Into
+进来 = to come in
+进去 = to go in
+请进 = please come in
+进口 = to import
+> 请进，请坐。 = Please come in and sit down.
+== Forward
+进步 = progress
+进行 = to carry out
+改进 = to improve
+先进 = advanced
+> 你的汉语进步很大！ = Your Chinese has improved a lot!

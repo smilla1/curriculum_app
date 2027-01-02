@@ -203,3 +203,8 @@ body.trainer{padding-bottom:env(safe-area-inset-bottom)}body.trainer .unten{disp
 .off-balken{display:block;height:6px;margin:0 0 12px;border-radius:3px;background:var(--fl2);overflow:hidden}
 .off-balken i{display:block;height:100%;width:0;background:var(--jade)}
 .off [hidden]{display:none}
+
+/* Umschalter Deutsch / English auf der Startseite */
+.fassung{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;border-radius:12px;background:var(--fl)}
+.fassung a{display:grid;place-items:center;min-height:44px;border-radius:9px;font-size:16px;color:var(--grau)}
+.fassung a[aria-current]{background:var(--ink);color:#15120f;font-weight:700}

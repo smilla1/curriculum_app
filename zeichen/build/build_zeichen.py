@@ -25,7 +25,7 @@ from azure_tts import sprich
 STIMME, TEMPO = "zh-CN-XiaoxiaoNeural", "-15%"
 DE_STIMME, DE_TEMPO = "de-DE-AmalaNeural", "-10%"   # wie im Lehrbuch (Wahl Thomas 19.12.2026)
 DE = "DE|"                                          # Präfix: deutscher Clip für den Trainer
-EN = "EN|"                                          # Präfix: englischer Clip (nur Wortwolken)
+EN = "EN|"                                          # Präfix: englischer Clip (english.html)
 EN_STIMME, EN_TEMPO = "en-US-AvaNeural", "-10%"
 ZH = "ZH|"                                          # Präfix: Chinesisch als Muttersprache, normales Tempo (en.html)
 GESCH = "GESCH|"                                    # Präfix: Geschichten der Wortwolken, 80 % des Lerntempos (Wunsch Thomas 28.12.2026)
@@ -294,6 +294,7 @@ def seite(themen):
     inhalt = "".join(zeichen_html(z, flach[i - 1][0] if i else None, flach[i + 1][0] if i + 1 < len(flach) else None, t)
                      for i, (z, t) in enumerate(flach))
     tpl = open(os.path.join(HERE, "web", "index.tpl.html"), encoding="utf-8").read()
+    tpl = re.sub(r"\[\[(.*?)¦.*?\]\]", r"\1", tpl, flags=re.S)   # [[Deutsch¦Englisch]], Englisch baut zeichen_en.py
     return (tpl.replace("{{UEBERSICHT}}", "".join(uebersicht)).replace("{{INHALT}}", inhalt)
                .replace("{{ANZAHL}}", str(len(flach)))), len(flach)
 
