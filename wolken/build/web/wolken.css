@@ -173,3 +173,11 @@ html:lang(zh-CN) .tr{grid-template-columns:minmax(0,8em) minmax(0,1fr)}html:lang
 .gesch .dz::before{content:none}.gesch .satz .zh{font-size:21px;line-height:1.65}
 .gw{font-weight:400;color:var(--gf);cursor:pointer;border-radius:6px}.gw.an{background:var(--gf);color:var(--bg)}
 .de-aus .gesch .gt,.de-aus .gesch .de,.py-aus .gesch .py{display:none}
+
+/* Wolkeninsel: Kachel, Meldung nach der Runde, Insel über der ganzen Seite */
+.ik canvas{display:block;width:100%;height:92px;border-radius:9px;background:#5f88bf}
+.vt-insel{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--fl)}.vt-insel[hidden]{display:none}
+.vt-insel img{width:82px;height:114px;margin:-14px 0 -4px;object-fit:contain;flex:none}.vt-insel span{display:grid;gap:3px;min-width:0}.vt-insel b{font-size:17px;line-height:1.3}
+.vt-insel small{font-size:14px;color:var(--grau)}.vt-insel em{font-style:normal;font-size:15px;color:var(--orange)}
+#v-insel{position:fixed;inset:0;z-index:60;padding:0;background:#39476b}#v-insel[hidden]{display:none}#v-insel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#insel-rand{position:absolute;visibility:hidden;height:env(safe-area-inset-top);width:env(safe-area-inset-bottom)}

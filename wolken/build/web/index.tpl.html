@@ -26,7 +26,7 @@
   <p class="klein" id="keintreffer" hidden>[[Kein Wort gefunden.¦没有找到单词。¦No word found.]]</p>
   <ul id="treffer"></ul>
   <section class="torte" data-torte="alle" aria-label="[[Lernstand¦学习进度¦Progress]]"></section>
-  <nav class="tks" id="kacheln">{{KACHELN}}</nav>
+  <nav class="tks" id="kacheln">{{KACHELN}}<a class="tk ik" id="insel-k" href="#insel"><canvas aria-hidden="true"></canvas><span class="tkt"><b class="zh">[[云岛¦Cloud Island¦云岛]]</b><span>[[Wolkeninsel¦云岛¦Cloud Island]]</span><em>[[ein Teil je fertiger Wolke¦完成一个词云得一块¦one piece per cloud]]</em></span><span class="tkb"><i></i></span><small></small></a></nav>
   <div class="hf" data-hf="alle"></div>
   <a class="ueben" href="#trainer" data-ueben="alle"><b>[[Alle Bereiche gemischt üben¦混合练习所有主题¦Practice all topics mixed]]</b><span></span></a>
   <section class="off" id="offline" aria-label="[[Offline nutzen¦离线使用¦Use offline]]" hidden><h2>[[Offline nutzen¦离线使用¦Use offline]]</h2>
@@ -40,6 +40,7 @@
 ]]    <p class="klein">[[HSK-Stufe nach der klassischen Liste (HSK 2.0, Stufen 1–6). <span class="hsk neu">3.0·4</span> steht nur in der neuen Liste HSK 3.0, <span class="hsk leer">–</span> ist ein Alltagswort ohne Listeneintrag. Die Stimmen sind computererzeugt (KI, Microsoft Azure).¦级别：CEFR 欧洲语言标准，A1 为入门，C2 为精通；词组和词表中没有的单词，级别为估计值。数据来源：CEFR-J Wordlist Version 1.5（投野由纪夫，东京外国语大学）；C1、C2 级：Octanove Vocabulary Profile C1/C2（Octanove Labs，CC BY-SA 4.0）。音标：美式发音。语音由人工智能合成（Microsoft Azure）。¦HSK level from the classic list (HSK 2.0, levels 1–6). <span class="hsk neu">3.0·4</span> appears only in the new HSK 3.0 list, <span class="hsk leer">–</span> is an everyday word that is not on any list. The voices are computer-generated (AI, Microsoft Azure).]]</p>
     <p class="klein">[[Tortendiagramm: Grün sind Wörter, die du auf Anhieb gewusst hast. Tippst du bei einem grünen Wort „Nochmal“, wird es gelb (unsicher), beim nächsten Fehler rot. Ein neues Wort wird bei „Nochmal“ gleich rot. Weißt du ein Wort in einer neuen Runde auf Anhieb, geht es eine Farbe zurück Richtung Grün. Grau hast du noch nicht geübt.¦饼图：绿色是一次就答对的单词。绿色单词点了“再来”会变成黄色（不确定），再错一次变成红色；新单词点了“再来”直接变成红色。在新一轮中一次答对，就向绿色方向变回一种颜色。灰色是还没练习的。¦Pie chart: green words are ones you knew on the first try. If you tap “Again” on a green word, it turns yellow (unsure), and red at the next mistake. A new word turns red right away. If you know a word on the first try in a new round, it moves one color back toward green. Gray ones you have not practiced yet.]]</p>
     <p class="klein">[[HSK-Filter: gilt überall gleichzeitig, für Trainer, Mosaik, Liste und Anhören. Wörter mit <span class="hsk neu">3.0·4</span> zählen mit ihrer neuen Stufe, 7+ steht für die Stufen 7–9. Wörter mit <span class="hsk leer">–</span> sind nur dabei, wenn „ohne Stufe“ an ist. Der Lernstand bleibt unverändert.¦级别筛选：同时用于练习、图片墙、列表和听单词。学习进度不受影响。¦HSK filter: applies everywhere at once, to trainer, mosaic, list and listening mode. Words with <span class="hsk neu">3.0·4</span> count at their new level, 7+ stands for levels 7–9. Words with <span class="hsk leer">–</span> are included only when “no level” is on. Your progress stays unchanged.]]</p>
+    <p class="klein">[[Wolkeninsel: Sind alle Wörter einer Wolke gleichzeitig grün, bekommst du ihr Inselteil. Es bleibt, auch wenn ein Wort später wieder gelb oder rot wird. Es zählt immer die ganze Wolke, auch bei eingeschaltetem HSK-Filter.¦云岛：一个词云里的单词全部同时变绿，你就会得到它的那一块岛屿。以后有单词变回黄色或红色，这一块也不会消失。无论是否使用级别筛选，都按整个词云计算。¦Cloud Island: when all words of a cloud are green at the same time, you get its island piece. You keep it even if a word turns yellow or red later. The whole cloud always counts, even with the HSK filter on.]]</p>
     <p class="klein">[[Bilder¦图片¦Pictures]]: <a href="b/LIZENZ.txt">Fluent Emoji</a> [[von¦来自¦by]] Microsoft.</p>
   </details>
   </section>
@@ -101,8 +102,11 @@
 
   <section class="view" id="v-fertig" data-titel="[[Runde beendet¦本轮结束¦Round finished]]" hidden><div class="vt-erg">
     <div class="vt-gross zh">[[完成了¦Well done!]]</div><p id="vt-satz"></p><span class="vt-balken"><i id="vt-ebalken"></i></span><div class="klein" id="vt-wann"></div>
+    <a class="vt-insel" id="vt-insel" href="#insel" hidden><img alt=""><span><b></b><small></small><em>[[Auf der Insel ansehen¦去岛上看看¦See it on the island]]</em></span></a>
     <button class="vt-go" id="vt-zurueck">[[Zurück zur Wolke¦返回词云¦Back to the cloud]]</button><button class="vt-k" id="vt-neu">[[Noch eine Runde¦再来一轮¦Another round]]</button>
   </div></section>
+
+  <section class="view" id="v-insel" data-titel="[[Wolkeninsel¦云岛¦Cloud Island]]" hidden><i id="insel-rand" aria-hidden="true"></i></section>
 </main>
 <div class="karte" id="karte" role="region" aria-label="[[Wort¦单词¦Word]]" hidden><button id="karte-zu" aria-label="[[Schließen¦关闭¦Close]]">✕</button><div id="karte-in"></div></div>
 <div class="unten">
@@ -114,10 +118,10 @@
 ¦¦    <button data-sw="ton" aria-pressed="true">Tone colors</button>
 ]]  </div>
 </div>
-<script>window.AUDIO = {{AUDIO}}; window.HELL = {{HELL}};[[
-window.BRAUCHT = z => z in window.AUDIO || z.startsWith("b/") && !/^b\/(en|zh)-/.test(z); // ohne die Dateien von en.html¦
-{ const bilder = new Set([...document.querySelectorAll("[data-i]")].map(e => "b/" + e.dataset.i)); window.BRAUCHT = z => z in window.AUDIO || bilder.has(z); }¦
-{ const bilder = new Set([...document.querySelectorAll("[data-i]")].map(e => "b/" + e.dataset.i)); window.BRAUCHT = z => z in window.AUDIO || bilder.has(z); }]]</script>
+<script>window.AUDIO = {{AUDIO}}; window.HELL = {{HELL}}; window.INSEL = {{INSEL}}; window.INSELSEITE = "{{INSELSEITE}}";[[
+window.BRAUCHT = z => z in window.AUDIO || z.startsWith("i/") || z.startsWith("b/") && !/^b\/(en|zh)-/.test(z); // ohne die Dateien von en.html¦
+{ const bilder = new Set([...document.querySelectorAll("[data-i]")].map(e => "b/" + e.dataset.i)); window.BRAUCHT = z => z in window.AUDIO || /^(i\/|b\/insel-)/.test(z) || bilder.has(z); }¦
+{ const bilder = new Set([...document.querySelectorAll("[data-i]")].map(e => "b/" + e.dataset.i)); window.BRAUCHT = z => z in window.AUDIO || /^(i\/|b\/insel-)/.test(z) || bilder.has(z); }]]</script>
 <script src="offline.js"></script>
 <script src="app.js"></script>
 </body>
