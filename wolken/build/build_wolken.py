@@ -12,7 +12,7 @@ Aufruf: python3 build_wolken.py --schriften ORDNER [--cache ORDNER] [--ohne-audi
 
 index.html: Mandarin für Deutsche. english.html: dasselbe mit englischer Oberfläche (Übersetzungen: src/mandarin_en/, siehe mandarin_en.py), Umschalter auf der Startseite. en.html: Englisch für Chinesen (Inhalte: src/en/, siehe englisch.py). app.js, app.css und Bilder sind gemeinsam.
 """
-import argparse, asyncio, glob, json, os, re, sys
+import argparse, asyncio, glob, hashlib, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -343,6 +343,18 @@ def ipa_schrift(text):
     subset.save_font(f, os.path.join(ZIEL, "fonts", "ipa.woff2"), opt)
 
 
+def insel_seite():
+    """insel.html: die schwebende Insel aus Yúnkāi, mit deren Skripten im Dokument, damit sie offline und in einem Stand läuft."""
+    web, yun = lambda n: open(os.path.join(WEB, n), encoding="utf-8").read(), lambda n: open(os.path.join(ZIEL, "..", "yunkai", n), encoding="utf-8").read()
+    # Reihenfolge wie in yunkai/index.html; die Brücke ersetzt dort daten.js und app.js und steht deshalb davor
+    teile = "\n".join(f"<script>{yun(n)}</script>" for n in ("insel.js", "himmel.js", "lebendaten.js", "leben.js", "welt.js"))
+    h = web("insel.tpl.html")
+    for k, v in {"CSS": web("insel.css"), "BRUECKE": web("insel.js"), "YUNKAI": teile}.items(): h = h.replace("{{" + k + "}}", v)
+    open(os.path.join(ZIEL, "insel.html"), "w", encoding="utf-8").write(h)
+    lage = json.dumps(json.loads(re.search(r"INSEL=(\{.*\});", yun("insel.js"), re.S)[1]), separators=(",", ":"))
+    return {"{{INSEL}}": lage, "{{INSELSEITE}}": "insel.html?v=" + hashlib.md5(h.encode()).hexdigest()[:8]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--schriften", required=True); ap.add_argument("--cache", default=os.path.join(HERE, "cache_audio"))
@@ -367,14 +379,16 @@ def main():
     erzaehlt, erzaehlt_en = ([z for z in clips if z.startswith("g-") and z.endswith("-en") == en] for en in (False, True))
     ton = {"index.html": [t["id"] + x for t in themen for x in ("", "-de")] + erzaehlt, "en.html": [t["id"] + x for t in themen_en for x in ("-en", "-zh")] + erzaehlt_en,
            "english.html": [t["id"] + x for t in themen for x in ("", "-en", "-us")] + erzaehlt}
+    insel = insel_seite()
     for name, h in seiten.items():
+        for k, v in insel.items(): h = h.replace(k, v)
         h = seiten[name] = h.replace("{{AUDIO}}", json.dumps({z: offs[z] for z in ton[name] if z in offs}, separators=(",", ":")))
         open(os.path.join(ZIEL, name), "w", encoding="utf-8").write(h)
     css = open(os.path.join(ZEI, "web", "app.css"), encoding="utf-8").read() + open(os.path.join(WEB, "wolken.css"), encoding="utf-8").read()
     open(os.path.join(ZIEL, "app.css"), "w", encoding="utf-8").write(css)
     js = open(os.path.join(WEB, "app.js"), encoding="utf-8").read()
     open(os.path.join(ZIEL, "app.js"), "w", encoding="utf-8").write(js)
-    Z.fonts("".join(seiten.values()) + js + open(os.path.join(ZEI, "web", "offline.js"), encoding="utf-8").read())
+    Z.fonts("".join(seiten.values()) + js + open(os.path.join(WEB, "insel.js"), encoding="utf-8").read() + open(os.path.join(ZEI, "web", "offline.js"), encoding="utf-8").read())
     ipa_schrift(" abcdefghijklmnopqrstuvwxyzæɑɒɔəɜɡɪŋʃʊʌʒθðˈˌː")
     offline(ZIEL)
     print(f"fertig: {sum(clips.values())} Clips -> {ZIEL}")

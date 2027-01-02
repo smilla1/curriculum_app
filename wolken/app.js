@@ -259,7 +259,7 @@ if (document.fonts) document.fonts.ready.then(() => wolkeNeu());
 
 /* Übersichten: kleine Wolke je Bereich oder Thema aus den größten Wörtern */
 function miniWolken() {
-  document.querySelectorAll(".view:not([hidden]) .tk").forEach(k => {
+  document.querySelectorAll(".view:not([hidden]) .tk:not(.ik)").forEach(k => {
     const m = k.querySelector(".mini"); if (m.children.length) return;
     const id = k.hash.slice(1), v = $("v-" + id); // Bereich: je Wolke eine Farbe, Wolke: je Untergruppe
     const teile = v.classList.contains("bk") ? THEMEN.filter(x => x.b === id).slice(0, 5).map(x => x.v) : [...v.querySelectorAll(".gruppe")];
@@ -337,13 +337,13 @@ function zeichneTorten() {
 const standText = li => AMPEL.find(([k]) => k === stand(li))[1];
 function zeichneStand() {
   document.querySelectorAll(".wort").forEach(w => { w.dataset.st = stand(w.li); });
-  document.querySelectorAll(".tk").forEach(k => {
+  document.querySelectorAll(".tk:not(.ik)").forEach(k => {
     const x = AUSWAHL[k.hash.slice(1)], gewusst = x.w.filter(w => ampel(w) === "ja").length, geuebt = x.w.some(w => vok[w.key]);
     const f = x.w.filter(faellig).length;
     k.querySelector(".tkb i").style.width = gewusst / x.w.length * 100 + "%";
     k.querySelector("small").textContent = geuebt ? L(`${gewusst} von ${x.w.length} gewusst`, `已掌握 ${gewusst}/${x.w.length}`, `${gewusst} of ${x.w.length} known`) + (f ? ` · ${f} ` + L("fällig", "待复习", "due") : "") : anzahl(x.w.length);
   });
-  zeichneTorten();
+  zeichneTorten(); zeichneInselKachel();
 }
 
 /* ---------- Ansichten: #start = Übersicht, #b-xxxx = Bereich, #t-xxxx = Wolke ---------- */
@@ -380,7 +380,7 @@ function zeige() {
   const h = trainerAnsicht(location.hash.slice(1));
   const v = (h && document.getElementById("v-" + h)) || $("v-start");
   const tr = TRAINER.includes(h);
-  body.classList.toggle("trainer", tr); $("vt-x").hidden = !tr || location.hash === "#hoeren"; // Hörmodus: Pfeil unten links
+  body.classList.toggle("trainer", tr); $("vt-x").hidden = !tr || ["#hoeren", "#insel"].includes(location.hash); // Hörmodus: Pfeil unten links, Insel: eigener Kopf
   document.querySelectorAll(".view").forEach(x => x.hidden = x !== v);
   const i = zk.indexOf(v), an = i >= 0, inBereich = bk.includes(v);
   body.classList.toggle("auf-start", v === $("v-start")); body.classList.toggle("auf-bereich", inBereich);
@@ -400,6 +400,7 @@ function zeige() {
   else if (inBereich) { miniWolken(); vtZurueck = null; scrollTo({ top: bereichY[h] || 0, behavior: "instant" }); }
   else { const y = speicher.get("starty", 0); miniWolken(); scrollTo({ top: y, behavior: "instant" }); }
   zeichneVok();
+  if (h === "insel") inselAuf(); else inselZu();
 }
 addEventListener("scroll", () => {
   if (body.classList.contains("auf-bereich")) bereichY[location.hash.slice(1)] = scrollY;
@@ -458,7 +459,7 @@ document.querySelectorAll("[data-sw]").forEach(b => b.addEventListener("click", 
 /* ---------- Vokabeltrainer (wie in der Zeichen-App) ----------
    Lernstand in ww-vok: { "汉字|pinyin": [Stufe, fällig am] }. Stufe 0 = zuletzt nicht gewusst.
    Dritter Wert 1 = unsicher (gelb). Jeder Fehler geht eine Farbe zurück (grün → gelb → rot), jede Runde auf Anhieb eine vor. */
-const TRAINER = ["trainer", "frage", "fertig", "hoeren", "mosaik"]; // Ansichten mit ✕ statt Themenleiste
+const TRAINER = ["trainer", "frage", "fertig", "hoeren", "mosaik", "insel"]; // Ansichten mit ✕ statt Themenleiste
 const ABSTAND = [1, 1, 3, 7, 16, 35]; // Tage bis zur nächsten Abfrage je Stufe
 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -475,6 +476,68 @@ const THEMEN = zk.map(v => ({ id: v.id.slice(2), b: v.dataset.b, z: v.dataset.z,
 const ALLE = [...new Map(THEMEN.flatMap(x => x.w).map(w => [w.key, w])).values()]; // jedes Wort einmal
 const BEREICHE = bk.map(v => { const id = v.id.slice(2); return { id, z: v.dataset.z, de: v.dataset.de, v, w: THEMEN.filter(x => x.b === id).flatMap(x => x.w) }; });
 const AUSWAHL = Object.fromEntries([...THEMEN, ...BEREICHE, { id: "alle", v: $("v-start"), w: ALLE }].map(x => [x.id, x])); // alles, was sich üben lässt
+
+/* ---------- Wolkeninsel ----------
+   Sind alle Wörter einer Wolke gleichzeitig grün, gibt es ein Inselteil; es bleibt, auch wenn ein Wort wieder unsicher wird. Zählt immer die ganze Wolke, ohne HSK-Filter.
+   ww-insel: { da: [Wolken], neu: [verdient, auf der Insel noch nicht gezeigt] }. Die Insel selbst läuft in einem Rahmen (insel.html, gebaut aus Yúnkāi). */
+const kurzId = x => x.id.slice(2), INSELALLE = new Set(THEMEN.map(kurzId)), inselVorschau = /[?&]vorschau\b/.test(location.search); // ?vorschau#insel zeigt alle Teile, ohne etwas zu speichern
+const insel = (d => ({ da: ((d && d.da) || []).filter(i => INSELALLE.has(i)), neu: ((d && d.neu) || []).filter(i => INSELALLE.has(i)) }))(speicher.get("insel", null));
+function inselPruefe(melden) { // gibt die gerade verdienten Wolken zurück
+  const neu = THEMEN.filter(x => !insel.da.includes(kurzId(x)) && x.w.every(w => ampel(w) === "ja"));
+  if (!neu.length) return neu;
+  insel.da.push(...neu.map(kurzId)); if (melden) insel.neu.push(...neu.map(kurzId));
+  speicher.set("insel", insel); return neu;
+}
+inselPruefe(false); // schon vor dem Einbau der Insel Gelerntes zählt mit
+const inselDa = () => inselVorschau ? [...INSELALLE] : insel.da;
+const inselBilder = new Map();
+function inselBild(id) { // kleines Standbild, erst geladen, wenn das Teil da ist
+  if (!inselBilder.has(id)) inselBilder.set(id, new Promise(r => { const b = new Image(); b.onload = () => r(b); b.onerror = () => { inselBilder.delete(id); r(null); }; b.src = bildAdresse("insel-" + id); }));
+  return inselBilder.get(id);
+}
+let inselMal = 0;
+async function zeichneInselKachel() {
+  const k = $("insel-k"), da = inselDa(), n = THEMEN.length;
+  k.querySelector("small").textContent = L(`${da.length} von ${n} Teilen`, `${da.length}/${n} 块`, `${da.length} of ${n} pieces`);
+  k.querySelector(".tkb i").style.width = da.length / n * 100 + "%";
+  const c = k.querySelector("canvas"), b = c.clientWidth, h = c.clientHeight, d = Math.min(3, devicePixelRatio || 1), nr = ++inselMal; if (!b) return;
+  const { platz, r, el, b: bb, h: bh, mitte } = window.INSEL, si = Math.sin(el * Math.PI / 180), co = Math.cos(el * Math.PI / 180), alle = [...INSELALLE].filter(i => platz[i]).map(i => ({ i, x: platz[i][0], y: -platz[i][1] * si, an: da.includes(i) })).sort((p, q) => p.y - q.y);
+  const bilder = new Map(await Promise.all(alle.filter(p => p.an).map(async p => [p.i, await inselBild(p.i)]))); if (nr !== inselMal) return;
+  const im = alle.filter(p => p.an), mitt = im.find(p => p.i === da[da.length - 1]) || alle[36], s = im.length ? 22 : 15; // Ausschnitt rund um das neueste Teil
+  const X = x => b / 2 + (x - mitt.x) * s, Y = y => h / 2 + (y - mitt.y + (im.length ? .9 : 0)) * s;
+  c.width = b * d; c.height = h * d; const g = c.getContext("2d"); g.scale(d, d); g.imageSmoothingQuality = "high";
+  const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, "#2f5f9f"); f.addColorStop(1, "#9fb9df"); g.fillStyle = f; g.fillRect(0, 0, b, h);
+  g.strokeStyle = "rgba(255,255,255,.4)"; g.fillStyle = "rgba(255,255,255,.1)";
+  for (const p of alle) if (!p.an) { g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(X(p.x + r * .95 * Math.sin(i * Math.PI / 3)), Y(p.y - r * .95 * Math.cos(i * Math.PI / 3) * si)); g.closePath(); g.fill(); g.stroke(); }
+  for (const p of im) { const q = bilder.get(p.i); if (q) g.drawImage(q, X(p.x - bb / 2), Y(p.y - mitte * co - bh / 2), bb * s, bh * s); }
+}
+function inselMeldung(neu) { // am Ende einer Runde, nur wenn eine Wolke fertig wurde
+  const k = $("vt-insel"); k.hidden = !neu.length; if (!neu.length) return;
+  const namen = neu.map(x => x.de), eins = neu.length === 1;
+  k.querySelector("b").textContent = eins ? L(`Neues Inselteil: ${namen[0]}`, `岛屿新增一块：${namen[0]}`, `New island piece: ${namen[0]}`) : L(`${neu.length} neue Inselteile`, `岛屿新增 ${neu.length} 块`, `${neu.length} new island pieces`);
+  k.querySelector("small").textContent = eins ? L(`Alle ${neu[0].w.length} Wörter gewusst.`, `${neu[0].w.length} 个单词全部掌握。`, `All ${neu[0].w.length} words known.`) : namen.join(L(", ", "、"));
+  k.querySelector("img").src = bildAdresse("insel-" + kurzId(neu[0]));
+}
+function inselAuf() {
+  if ($("v-insel").querySelector("iframe")) return;
+  const f = neuEl("iframe"); f.title = L("Wolkeninsel", "云岛", "Cloud Island"); f.src = window.INSELSEITE; $("v-insel").append(f);
+}
+function inselZu() { const f = $("v-insel").querySelector("iframe"); if (f) f.remove(); }
+for (const i of ["insel-k", "vt-insel"]) $(i).addEventListener("click", () => { sp.loop = false; spQuelle(leer(8)).catch(() => {}); }); // im Tipp: danach darf die Insel auf dem iPhone sprechen
+window.INSELBRUECKE = { // ruft insel.js im Rahmen
+  daten() {
+    const da = inselDa(), neu = inselVorschau ? [] : insel.neu, rand = $("insel-rand");
+    const d = { sprache: SPRACHE, schrift: document.documentElement.dataset.schrift, neu, rand: [rand.offsetHeight, rand.offsetWidth], themen: THEMEN.map(x => {
+      const id = kurzId(x), alle = [...x.v.querySelectorAll(".bsp li.dz")], eigene = alle.filter(l => !l.closest(".gesch")), zeilen = eigene.length > 5 ? eigene : alle; // wenige Beispielsätze: Sätze der Geschichte dazu
+      const t = (l, k) => { const e = l.querySelector(k); return e ? e.textContent.trim() : ""; };
+      return { id, de: x.de, zh: x.z, b: x.v.dataset.bn, n: x.w.length, ok: x.w.filter(w => ampel(w) === "ja").length, da: da.includes(id), bild: "../wolken/" + bildAdresse("insel-" + id),
+        saetze: [...new Map(zeilen.map(l => [l.dataset.a, [l.dataset.a, t(l, ".zh"), t(l, ".py"), t(l, ".de")]])).values()] }; }) };
+    if (insel.neu.length && !inselVorschau) { insel.neu = []; speicher.set("insel", insel); }
+    return d;
+  },
+  sprich: ref => spiele(ref, null), still() { lauf++; stopp(); }, redet: () => !!quelle,
+  zu() { $("vt-x").click(); }, wolke(id) { location.hash = "t-" + id; }
+};
 const gruppeVon = id => +AUSWAHL[id].v.dataset.nur || 0; // in der Wolke hervorgehobene Untergruppe, 0 = alle
 function teilwahl(id, g) { // Bereich oder Wolke, mit g nur diese Untergruppe der Wolke
   const x = AUSWAHL[id], chip = x && g && x.v.querySelector(`.chip[data-chip="${g}"]`);
@@ -773,7 +836,7 @@ $("vt-form").addEventListener("submit", e => {
   }
   // bei begrenzter Runde zuerst Fälliges, dann der Rest, jeweils zufällig ausgewählt
   const w = mische([...vtMenge()[vtWahl.w]]).sort((a, b) => faellig(b) - faellig(a)).slice(0, +vtEinst.anz);
-  runde = { ...vtEinst, q: mische(w), n: w.length, ok: 0, fehl: new Set() };
+  runde = { ...vtEinst, q: mische(w), n: w.length, ok: 0, fehl: new Set(), insel: [] };
   stopp(); tonAn(); // muss im Tipp laufen (iOS)
   location.hash = "frage";
   ablauf();
@@ -899,6 +962,7 @@ function vtMerke(w, gewusst) {
     if (farbe === "nein") vok[w.key].push(1); // rot → gelb; bei gelb fällt die Markierung weg: grün
   }
   speicher.set("vok", vok);
+  if (gewusst) runde.insel.push(...inselPruefe(true));
 }
 /* Bildkarte: Frage = Bild mit dem Wort in der Muttersprache darunter, Tippen dreht um, jeder weitere Tipp spricht das Wort erneut, dann „Nochmal“ oder „Gewusst“ */
 async function bildFrage(w, an, id) {
@@ -973,6 +1037,7 @@ async function ablauf() {
   $("vt-ebalken").style.width = g / S.n * 100 + "%";
   $("vt-wann").textContent = f ? L(f === 1 ? "1 Wort kommt morgen wieder." : f + " Wörter kommen morgen wieder.", anzahl(f) + "明天再复习。", anzahl(f) + (f === 1 ? " comes" : " come") + " back tomorrow.") : L("Die Wörter kommen in wachsenden Abständen wieder.", "这些单词会以越来越长的间隔再次出现。", "The words come back at growing intervals.");
   $("vt-zurueck").textContent = zk.includes($("v-" + vtHer)) ? L("Zurück zur Wolke", "返回词云", "Back to the cloud") : L("Zurück", "返回", "Back");
+  inselMeldung(S.insel);
   location.replace("#fertig");
 }
 $("vt-bild").addEventListener("click", () => {
@@ -992,7 +1057,7 @@ for (const [id, u] of [["vt-noch", "noch"], ["vt-gew", "gew"]]) $(id).addEventLi
 /* Lernstand als Datei sichern und wieder laden */
 $("vt-sichern").addEventListener("click", async () => {
   const name = L("Wortwolken_Lernstand_", "英语词云_进度_", "WordClouds_progress_") + tagKey(new Date()) + ".json";
-  const datei = new File([JSON.stringify({ app: APP, version: 1, vok })], name, { type: "application/json" });
+  const datei = new File([JSON.stringify({ app: APP, version: 1, vok, insel: insel.da })], name, { type: "application/json" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [datei] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [datei] });
     else {
@@ -1009,7 +1074,9 @@ $("vt-laden").addEventListener("change", async e => {
     if (d.app !== APP || !d.vok) throw 0;
     let n = 0; // zusammenführen: je Wort der weiter in der Zukunft liegende Termin
     for (const [k, v] of Object.entries(d.vok)) if (Array.isArray(v) && Number.isInteger(v[0]) && v[0] >= 0 && v[0] <= 5 && tag(v[1]) && (!vok[k] || v[1] > vok[k][1])) { vok[k] = v[2] === 1 ? [v[0], v[1], 1] : [v[0], v[1]]; n++; }
-    speicher.set("vok", vok); vtZahlen(); zeichneVok();
+    speicher.set("vok", vok);
+    if (Array.isArray(d.insel)) { for (const i of d.insel) if (INSELALLE.has(i) && !insel.da.includes(i)) insel.da.push(i); speicher.set("insel", insel); }
+    inselPruefe(false); vtZahlen(); zeichneVok();
     $("vt-smeld").textContent = L(`Geladen: ${n} ${n === 1 ? "Eintrag" : "Einträge"} übernommen.`, `已载入 ${n} 条记录。`, `Loaded: ${n} ${n === 1 ? "entry" : "entries"} added.`);
   } catch { $("vt-smeld").textContent = L("Das ist keine Sicherungsdatei der Wortwolken-App.", "这不是英语词云的备份文件。", "This is not a backup file from the Word Clouds app."); }
   e.target.value = "";

@@ -1,12 +1,12 @@
 /* Offline-Nutzung, gemeinsam für Zeichen- und Wortwolken-App. Die Zeile davor (window.OFFLINE) schreibt build/offline.py:
-   { app: Name, ton: { Datei ohne .mp3: [Prüfsumme, Bytes] } }. Bilder (Wortwolken) stehen als "b/name" in derselben Liste. Die Prüfsumme steht in der Adresse, deshalb
+   { app: Name, ton: { Datei ohne .mp3: [Prüfsumme, Bytes] } }. Bilder (Wortwolken) stehen als "b/name" in derselben Liste, die der Insel als "i/…" (liegen in ../yunkai/insel/). Die Prüfsumme steht in der Adresse, deshalb
    lädt ein Update nur geänderte Tondateien neu. */
 {
 const { app, ton } = window.OFFLINE, namen = Object.keys(ton).filter(window.BRAUCHT || (() => true)); // BRAUCHT: nur Dateien dieser Sprachfassung
 const SPRACHE = document.documentElement.lang, L = (de, zh, en) => ({ "zh-CN": zh, en })[SPRACHE] || de; // Wortwolken: en.html ist chinesisch, english.html englisch
 const block = document.getElementById("offline"), teil = k => block.querySelector(".off-" + k);
 const mb = n => Math.round(n / 1e6) + " MB", GESAMT = namen.reduce((s, z) => s + ton[z][1], 0);
-const adresse = z => (z.startsWith("b/") ? z + ".webp" : "a/" + z + ".mp3") + (ton[z] ? "?v=" + ton[z][0] : "");
+const adresse = z => z.startsWith("i/") ? "../yunkai/insel/" + z.slice(2) : (z.startsWith("b/") ? z + ".webp" : "a/" + z + ".mp3") + (ton[z] ? "?v=" + ton[z][0] : "");
 const WAS = namen.some(z => z.startsWith("b/")) ? L("Ton und Bilder", "发音和图片", "audio and images") : L("Ton", "发音", "audio"), NUR_TON = !namen.some(z => z.startsWith("b/"));
 window.bildAdresse = name => adresse("b/" + name); // der Service Worker legt geladene Bilder im selben Speicher ab
 const oeffne = () => self.caches ? caches.open("ton-" + app).catch(() => null) : Promise.resolve(null);

@@ -32,6 +32,12 @@ HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, 
 Tortendiagramm (Startseite und Bereiche, `zeichneTorten` in `web/app.js`): `ampel(w)` leitet die Farbe aus `ww-vok` ab. Gelb = dritter Wert 1 im Eintrag, Rot = Stufe 0 ohne diesen Wert, Grün = alle übrigen geübten Wörter, Grau = noch nicht geübt. Jeder Fehler geht eine Farbe zurück (grün → gelb → rot, neu → rot), jede Runde auf Anhieb eine vor (rot → gelb → grün, neu → grün). Dieselbe Regel gilt für die Punkte in der Wolke, die Wortkarte und die Kacheln.
 Der Trainer hat dazu die Wortwahl „Nur unsichere“ (gelb) und „Nur nicht gewusste“ (rot), jeweils aus der Auswahl und auch noch nicht fällige. Der HSK-Filter gilt auch hier.
 
+## Wolkeninsel
+
+Sind alle Wörter einer Wolke gleichzeitig grün, gibt es ihr Inselteil, das danach bleibt (`ww-insel` bzw. `we-insel`, `inselPruefe` in `web/app.js`). Der HSK-Filter zählt dabei nicht. Zugang: Kachel am Ende der Startseite, dazu eine Meldung nach der Runde, in der die Wolke fertig wurde.
+`insel.html` läuft als Rahmen über der App (`#insel`). Der Build setzt sie aus `web/insel.tpl.html`, `web/insel.css`, `web/insel.js` und den Skripten der Yúnkāi-Insel (`../../yunkai/{insel,himmel,lebendaten,leben,welt}.js`) zusammen: **Nach Änderungen an diesen Dateien auch die Wortwolken neu bauen.** Die Bilder holt sie aus `../../yunkai/insel/leben2/`; neuer Ordnername dort heißt: auch in `../../zeichen/build/offline.py` ändern.
+Kachel, Meldung und Liste zeigen die Standbilder `../b/insel-<Wolke>.webp` (Ansicht bei Tag, aus `leben.js` abgegriffen, 230 × 320). Alles ansehen, ohne zu lernen: `?vorschau#insel`.
+
 ## Sprache der Navigation
 
 Obere Leiste, Pfad über dem Titel und Navigation am Ende der Wolke stehen immer in der Sprache der Oberfläche (`data-de` bzw. `["de"]`): `index.html` Deutsch, `english.html` Englisch, `en.html` Chinesisch. Die Lernsprache steht nur in Titeln, Kacheln und Inhalten.

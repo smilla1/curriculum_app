@@ -29,11 +29,14 @@ def offline(ordner):
     for f in sorted(glob.glob(pfad("b", "*.webp"))):   # Bilder der Wortwolken, Schlüssel „b/name“
         b = lies(f)
         ton["b/" + os.path.basename(f)[:-5]] = [summe(b), len(b)]
+    insel = pfad("..", "yunkai", "insel", "leben2")   # Wolkeninsel: Bilder aus Yúnkāi, Schlüssel „i/leben2/name.webp“, bei Änderung neuer Ordnername statt Prüfsumme
+    if app == "wolken":
+        for f in sorted(glob.glob(os.path.join(insel, "*"))): ton["i/leben2/" + os.path.basename(f)] = [0, os.path.getsize(f)]
     kopf = "window.OFFLINE = " + json.dumps({"app": app, "ton": ton}, separators=(",", ":")) + ";\n"
     schreibe(pfad("offline.js"), kopf + lies(os.path.join(WEB, "offline.js")).decode())
 
     # Prüfsumme an die Adressen hängen, damit nie eine alte app.js zu einer neuen Seite geladen wird
-    weitere = [d for d in ("en.html", "manifest-en.json", "english.html", "manifest-english.json") if os.path.exists(pfad(d))]   # englische Fassung der Wortwolken
+    weitere = [d for d in ("en.html", "manifest-en.json", "english.html", "manifest-english.json", "insel.html") if os.path.exists(pfad(d))]   # englische Fassung der Wortwolken
     for seite in ["index.html"] + [d for d in weitere if d.endswith(".html")]:
         html = lies(pfad(seite)).decode()
         html = re.sub(r'"(app\.css|app\.js|offline\.js)(?:\?v=\w*)?"', lambda m: f'"{m[1]}?v={summe(lies(pfad(m[1])))}"', html)
