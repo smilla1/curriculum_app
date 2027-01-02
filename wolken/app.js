@@ -373,8 +373,8 @@ function hebeHervor(v, n) { // n = Gruppe, 0 = alle
 function fuelle(id, el) {
   const a = $(id); a.replaceChildren();
   if (!el) { a.removeAttribute("href"); return; }
-  a.href = "#" + el.id.slice(2); a.setAttribute("aria-label", el.dataset.de);
-  a.append(neuEl("span", "zh", el.dataset.z));
+  a.href = "#" + el.id.slice(2);
+  a.append(neuEl("span", "", el.dataset.de)); // Navigation immer in der Sprache der Oberfläche
 }
 function zeige() {
   const h = trainerAnsicht(location.hash.slice(1));

@@ -32,6 +32,10 @@ HSK-Filter „von – bis“ (`ww-hsk`): eine Einstellung für Trainer, Mosaik, 
 Tortendiagramm (Startseite und Bereiche, `zeichneTorten` in `web/app.js`): `ampel(w)` leitet die Farbe aus `ww-vok` ab. Gelb = dritter Wert 1 im Eintrag, Rot = Stufe 0 ohne diesen Wert, Grün = alle übrigen geübten Wörter, Grau = noch nicht geübt. Jeder Fehler geht eine Farbe zurück (grün → gelb → rot, neu → rot), jede Runde auf Anhieb eine vor (rot → gelb → grün, neu → grün). Dieselbe Regel gilt für die Punkte in der Wolke, die Wortkarte und die Kacheln.
 Der Trainer hat dazu die Wortwahl „Nur unsichere“ (gelb) und „Nur nicht gewusste“ (rot), jeweils aus der Auswahl und auch noch nicht fällige. Der HSK-Filter gilt auch hier.
 
+## Sprache der Navigation
+
+Obere Leiste, Pfad über dem Titel und Navigation am Ende der Wolke stehen immer in der Sprache der Oberfläche (`data-de` bzw. `["de"]`): `index.html` Deutsch, `english.html` Englisch, `en.html` Chinesisch. Die Lernsprache steht nur in Titeln, Kacheln und Inhalten.
+
 ## Geschichten
 
 `src/geschichten/<Bereich>.txt`: `# id | 中文 | Deutsch | Englisch`, danach je Satz `中文 = Deutsch = Englisch`. Der Build bricht ab, wenn eine Vokabel der Wolke in ihrer Geschichte fehlt. Wolken mit Geschichte bekommen in `index.html` und `english.html` den vierten Reiter „Geschichte“. Seit 28.12.2026 haben alle 73 Wolken eine. Pinyin entsteht automatisch und muss gegengelesen werden (Korrekturen in `src/pinyin.txt`; `gesch_pinyin` im Build setzt Großschreibung und die Partikel 得 = de). Ton: `a/g-<id>.mp3`, eine Datei je Geschichte, wird über `<audio>` am Stück gespielt. Nach Textänderungen diese Datei löschen und mit `--neues-audio` bauen.

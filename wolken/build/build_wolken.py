@@ -250,7 +250,7 @@ def thema_html(t, vor, nach, bereich, bsp, bild, geschichte=None):
     ti, n = t["id"], sum(len(g["w"]) for g in t["gruppen"])
     heben = 4 - max(groesse(kenn(w)) for g in t["gruppen"] for w in g["w"])   # Fachwolken ohne Grundwörter nicht winzig setzen
     o = [f'<section class="view zk" id="v-{ti}" data-titel="{E(t["de"])}" data-z="{E(t["zh"])}" data-de="{E(t["de"])}" data-b="{bereich["id"]}" data-bz="{E(bereich["zh"])}" data-bn="{E(bereich["de"])}" hidden>',
-         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}"><span class="zh">{E(bereich["zh"])}</span> {E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span>{titelpinyin(t)}</h1>'
+         f'<div class="tkopf"><a class="pfad" href="#{bereich["id"]}">{E(bereich["de"])}</a><h1><span class="zh">{E(t["zh"])}</span>{titelpinyin(t)}</h1>'
          f'<p>{E(t["de"])} · {n}{L(" Wörter", "个单词", " words")}</p></div>',
          hoeren(t, L("Wolke anhören", "听这个词云", "Listen to this cloud")),
          f'<a class="ueben" href="#trainer" data-ueben="{ti}"><b>{L("Vokabeln trainieren", "练习单词", "Practice vocabulary")}</b><span>{n}{L(" Wörter", "个单词", " words")}</span></a>',
@@ -281,9 +281,9 @@ def thema_html(t, vor, nach, bereich, bsp, bild, geschichte=None):
     o.append("</div>")
     if geschichte: o.append(geschichte_html(t, geschichte))
     nb = lambda x, text: f'<a class="nb" href="#{x["id"]}">{text}</a>' if x else "<span></span>"
-    o.append('<nav class="zeichennav">' + nb(vor, f'← <span class="zh">{E(vor["zh"])}</span>' if vor else "")
+    o.append('<nav class="zeichennav">' + nb(vor, f'← <span>{E(vor["de"])}</span>' if vor else "")
              + f'<a class="nb mitte" href="#{bereich["id"]}">{E(bereich["de"])}</a>'
-             + nb(nach, f'<span class="zh">{E(nach["zh"])}</span> →' if nach else "") + "</nav></section>")
+             + nb(nach, f'<span>{E(nach["de"])}</span> →' if nach else "") + "</nav></section>")
     return "".join(o)
 
 

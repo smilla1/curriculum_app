@@ -207,10 +207,14 @@ body.trainer{padding-bottom:env(safe-area-inset-bottom)}body.trainer .unten{disp
 /* ---------- Wortwolken (Ergänzung zum Stil der Zeichen-App) ---------- */
 .g1{--gf:var(--gold)}.g2{--gf:var(--jade)}.g3{--gf:var(--rot)}.g4{--gf:var(--t3)}.g5{--gf:var(--t4)}
 .intro h1 .pyi{font-size:.6em}
-.leiste{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr)}
-.leiste a .zh{font-size:17px;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.leiste{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.leiste a{min-width:0;padding:0 2px;white-space:normal;text-align:center}
+.leiste a span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:100%;font-size:12px;line-height:1.2;font-weight:700;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+:lang(zh) .leiste a span{font-size:14px}
+@media (max-width:560px){.bar:has(.leiste:not([hidden])){gap:4px}.bar:has(.leiste:not([hidden])) .heim{padding:0 8px;gap:4px}.bar:has(.leiste:not([hidden])) .heim .ht{font-size:13px}}
+@media (min-width:561px){.leiste a span,:lang(zh) .leiste a span{font-size:15px}}
 body.auf-start .unten,body.auf-bereich .unten{display:none}
-.nb .zh{font-size:18px}
+.zeichennav{grid-template-columns:repeat(3,minmax(0,1fr))}.nb{min-width:0;text-align:center;line-height:1.3;padding:8px 4px}.nb span{font-size:14px;min-width:0;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .unten .schalter{grid-template-columns:60px repeat(3,minmax(0,1fr))}
 @media (max-width:350px){.unten .schalter{grid-template-columns:48px repeat(3,minmax(0,1fr))}.schalter button{font-size:13px;padding:0}}
 .hoch{display:grid;place-items:center;height:44px;border-radius:10px;background:var(--orange);color:#1a0d09}
